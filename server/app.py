@@ -3,6 +3,7 @@ import json, os, re, time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from . import agent, vision
@@ -17,6 +18,8 @@ async def life(app): index(); store(); yield
 
 
 app = FastAPI(title="Bean Archive", lifespan=life)
+# 발표자료처럼 다른 곳에 넣은 화면에서도 열리게 한다. 쿠키를 쓰지 않고 원두함은 코드를 아는 쪽만 열 수 있어 출처를 가리지 않는다
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"])
 
 
 def who_is(r: Request):

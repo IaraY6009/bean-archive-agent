@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Item, Recipe } from "./types";
 import { clock, facts, polite, range, task } from "./format";
-import { hush, say, stayAwake, tint } from "./device";
+import { box, hush, say, stayAwake, tint } from "./device";
 import { Check, Close, Pause, Play, Sound } from "./icons";
 import { span, until, Water, type Bar } from "./Pour";
 
 const VOICE = "bean.voice";
 function useVoice() {
-  const [on, set] = useState(localStorage.getItem(VOICE) !== "off");
-  return { on, say: (t: string) => { if (on) say(t); }, toggle: () => { set(!on); localStorage.setItem(VOICE, on ? "off" : "on"); if (on) hush(); } };
+  const [on, set] = useState(box.getItem(VOICE) !== "off");
+  return { on, say: (t: string) => { if (on) say(t); }, toggle: () => { set(!on); box.setItem(VOICE, on ? "off" : "on"); if (on) hush(); } };
 }
 
 /** 실제 시각을 기준으로 재서 탭이 잠시 멈춰도 시간이 밀리지 않는다. */

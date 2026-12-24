@@ -112,3 +112,9 @@ def test_photo_without_ai_or_ocr(c, monkeypatch):
     from server import app as web, vision
     monkeypatch.setattr(web, "connect", lambda: None); monkeypatch.setattr(vision, "has_ocr", lambda: False); b = io.BytesIO(); Image.new("RGB", (40, 40)).save(b, "JPEG")
     r = last(c.post("/api/find", data={"shelf": store().new_shelf()}, files={"image": ("a.jpg", b.getvalue(), "image/jpeg")})); assert r["type"] == "none" and "이름을 입력" in r["text"]
+
+
+def test_embedded_page_can_call_api(c):
+    """발표자료의 격리된 틀(출처가 null)에서도 화면 파일과 API를 받을 수 있다. 쿠키는 허용하지 않는다."""
+    for r in (c.get("/api/status", headers={"Origin": "null"}), c.post("/api/shelf", headers={"Origin": "null"})):
+        assert r.status_code == 200 and r.headers["access-control-allow-origin"] == "*" and "access-control-allow-credentials" not in r.headers

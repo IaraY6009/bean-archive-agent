@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import * as api from "./api";
 import { Brew } from "./Brew";
-import { onBack, tint } from "./device";
+import { onBack, onGiven, ready, tint } from "./device";
 import { Back, Camera, Check, Close, Device, Out, Photo, Search, Trash } from "./icons";
 import { differs, extra, Plan, Pours, SumChart } from "./Pour";
 import { canBrew, country, date, day, facts, methods, polite, sale, toolName, trust } from "./format";
@@ -31,7 +31,7 @@ export function App() {
 
   useEffect(() => { if (!note) return; const id = setTimeout(() => { setNote(""); setFresh([]); }, fresh.length ? 6000 : 3000); return () => clearTimeout(id); }, [note]);
 
-  useEffect(() => tint(), []);
+  useEffect(() => { tint(); ready(); }, []);
   useEffect(() => () => URL.revokeObjectURL(shot), [shot]);
 
   // 웹과 앱이 같은 원두함을 쓴다. 3초마다, 그리고 화면으로 돌아올 때 다른 기기에서 바뀐 것을 가져온다. 찾거나 내리는 동안은 건드리지 않는다
@@ -71,6 +71,7 @@ export function App() {
 
   const shut = () => { setSeek(false); setText(""); (document.activeElement as HTMLElement | null)?.blur?.(); };
   const leave = () => { ctl.current?.abort(); setBusy(false); back(); };
+  onGiven((p) => { setBrew(false); setSheet(null); go(p); });
   onBack(() => { if (brew) stop.current(); else if (sheet) setSheet(null); else if (seek) shut(); else if (open_ || res || busy) leave(); else return false; return true; });
 
   // 지우기는 묻지 않고 바로 하되 6초 동안 되돌릴 수 있다. 화면을 벗어나거나 다른 일을 시작하면 그때 확정한다
