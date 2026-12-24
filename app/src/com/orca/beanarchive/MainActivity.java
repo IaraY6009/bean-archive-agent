@@ -1,0 +1,156 @@
+package com.orca.beanarchive;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.speech.tts.TextToSpeech;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * 웹 화면(web/dist)을 APK 안에 넣어 보여 주는 앱. 화면 파일은 앱에서, /api 요청만 서버에서 받는다.
+ * 그래서 서버나 인터넷이 끊겨도 저장한 원두와 추출 타이머가 열린다.
+ * 웹뷰가 못 하는 것(음성, 화면 켜 두기, 카메라, 뒤로 가기)만 여기서 한다.
+ */
+public class MainActivity extends Activity {
+    private static final int PHOTO = 1;
+    private static final Map<String, String> TYPES = Map.of("html", "text/html", "js", "text/javascript", "css", "text/css",
+            "svg", "image/svg+xml", "webp", "image/webp", "woff2", "font/woff2");
+
+    private Uri server;
+    private View above, below;   // 상태 표시줄과 제스처 막대 뒤
+    private WebView web;
+    private TextToSpeech tts;
+    private volatile boolean voice;
+    private ValueCallback<Uri[]> picking;
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        server = Uri.parse(BuildConfig.SERVER);
+        PhotoProvider.file(this).delete();
+        tts = new TextToSpeech(this, ok -> voice = ok == TextToSpeech.SUCCESS && tts.setLanguage(Locale.KOREAN) >= TextToSpeech.LANG_AVAILABLE);
+
+        web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.paper));
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        web.setWebViewClient(new Client());
+        web.setWebChromeClient(new Chrome());
+        web.addJavascriptInterface(new Bridge(), "BeanApp");
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.addView(above = new View(this), LinearLayout.LayoutParams.MATCH_PARENT, 0);
+        root.addView(web, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        root.addView(below = new View(this), LinearLayout.LayoutParams.MATCH_PARENT, 0);
+        root.setBackgroundColor(getColor(R.color.paper));
+        setContentView(root);
+        root.setOnApplyWindowInsetsListener((v, in) -> {   // 상태 표시줄과 키보드에 가리지 않게 한다
+            Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(i.left, 0, i.right, 0);
+            tall(above, i.top);
+            tall(below, i.bottom);
+            return WindowInsets.CONSUMED;
+        });
+        web.loadUrl(server + "/");
+    }
+
+    private static void tall(View v, int h) { v.getLayoutParams().height = h; v.requestLayout(); }
+
+    @Override protected void onDestroy() {
+        tts.shutdown();
+        web.destroy();
+        super.onDestroy();
+    }
+
+    /** 뒤로 가기는 웹 화면이 먼저 처리한다(추출 화면 닫기, 원두함으로). 처리할 것이 없으면 홈으로 나간다. */
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("!!(window.beanBack && window.beanBack())", done -> { if (!"true".equals(done)) moveTaskToBack(true); });   // 끝내지 않고 뒤로 보내야 방금 지운 것이 서버로 간다
+    }
+
+    private boolean ours(Uri u) { return server.getScheme().equals(u.getScheme()) && server.getAuthority().equals(u.getAuthority()); }
+
+    private class Client extends WebViewClient {
+        @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl();
+            String path = u.getPath() == null ? "/" : u.getPath();
+            if (!ours(u) || path.startsWith("/api/")) return null;
+            if (path.equals("/")) path = "/index.html";
+            try {
+                String type = TYPES.getOrDefault(path.substring(path.lastIndexOf('.') + 1), "application/octet-stream");
+                return new WebResourceResponse(type, "utf-8", getAssets().open("web" + path));
+            } catch (IOException e) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Map.of(), new ByteArrayInputStream(new byte[0]));
+            }
+        }
+
+        /** 판매처 링크는 브라우저로 연다. 앱 안에는 우리 화면만 띄운다. */
+        @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+            if (ours(r.getUrl())) return false;
+            if ("https".equals(r.getUrl().getScheme())) try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (ActivityNotFoundException ignored) { }
+            return true;
+        }
+    }
+
+    private class Chrome extends WebChromeClient {
+        @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> done, FileChooserParams p) {
+            if (picking != null) picking.onReceiveValue(null);
+            picking = done;
+            PhotoProvider.file(MainActivity.this).delete();
+            Intent shoot = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, PhotoProvider.PHOTO);
+            shoot.setClipData(ClipData.newRawUri(null, PhotoProvider.PHOTO));
+            shoot.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent album = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(Intent.createChooser(album, getString(R.string.pick_photo)).putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[] {shoot}), PHOTO);
+            return true;
+        }
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        if (request != PHOTO || picking == null) return;
+        Uri got = result != RESULT_OK ? null : data != null && data.getData() != null ? data.getData() : PhotoProvider.file(this).length() > 0 ? PhotoProvider.PHOTO : null;
+        picking.onReceiveValue(got == null ? null : new Uri[] {got});
+        picking = null;
+    }
+
+    /** 웹 화면이 window.BeanApp으로 부르는 것들. */
+    private class Bridge {
+        @JavascriptInterface public void say(String text) { if (voice) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bean"); }
+        @JavascriptInterface public void hush() { tts.stop(); }
+        /** 상태 표시줄과 제스처 막대 뒤를 화면 위, 아래와 같은 색으로 칠한다. */
+        @JavascriptInterface public void tint(String top, String bottom) {
+            runOnUiThread(() -> {
+                int a = Color.parseColor(top), b = Color.parseColor(bottom), bars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                above.setBackgroundColor(a);
+                below.setBackgroundColor(b);
+                if (getWindow().getInsetsController() != null) getWindow().getInsetsController().setSystemBarsAppearance(Color.luminance(a) > 0.5 ? bars : 0, bars);   // 어두운 화면에서는 시계와 배터리를 흰색으로
+            });
+        }
+        @JavascriptInterface public void awake(boolean on) {
+            runOnUiThread(() -> { if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); });
+        }
+    }
+}

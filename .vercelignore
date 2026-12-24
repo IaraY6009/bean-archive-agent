@@ -1,0 +1,14 @@
+# Vercel에는 서버, 원두 목록, 미리 빌드한 화면(web/dist)만 보낸다
+/*
+!/index.py
+!/vercel.json
+!/pyproject.toml
+!/uv.lock
+!/server
+!/data
+!/web
+/web/*
+!/web/dist
+/data/*
+!/data/catalog.json
+__pycache__

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 안드로이드 12부터는 시작 화면을 시스템이 그린다. 앱 아이콘과 같은 바탕과 봉투로 맞춘다. 나머지는 values/values.xml과 같다 -->
+<resources>
+    <style name="Bean" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/leaf</item>
+        <item name="android:colorAccent">@color/leaf</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSplashScreenBackground">@color/leaf</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

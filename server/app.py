@@ -1,0 +1,103 @@
+"""웹 서버: 화면과 API를 한 포트에서 제공한다."""
+import json, os, re, time
+from contextlib import asynccontextmanager
+from pathlib import Path
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from . import agent, vision
+from .llm import connect, models
+from .tools import brief, index, store
+
+WEB = Path(__file__).resolve().parent.parent / "web" / "dist"
+
+
+@asynccontextmanager
+async def life(app): index(); store(); yield
+
+
+app = FastAPI(title="Bean Archive", lifespan=life)
+
+
+def who_is(r: Request):
+    """번호를 틀린 횟수를 셀 주소. Vercel은 앞에 선 서버가 실제 주소를 x-real-ip에 넣어 준다."""
+    return (os.environ.get("VERCEL") and r.headers.get("x-real-ip")) or (r.client.host if r.client else "")
+
+def ai():
+    """AI_DAILY를 적어 두면 하루에 그만큼만 AI를 쓰고, 넘으면 규칙으로 찾는다. 공개한 서버에서 키의 사용량을 지킨다."""
+    most = int(os.environ.get("AI_DAILY") or 0); return None if most and store().asked() >= most else connect()
+
+def need(code):
+    code = store().code(code)
+    if not store().has(code): raise HTTPException(404, "원두함 코드를 찾을 수 없습니다. 코드를 다시 확인해 주세요.")
+    return code
+
+
+@app.get("/api/status")
+def status():
+    it = index().items
+    return {"ai": list(dict.fromkeys(m[0] for m in models())), "beans": len(it), "recipes": sum(len(p["recipes"]) for p in it), "roasters": len({p["roaster"] for p in it}), "countries": len({p["country"] for p in it}), "kr_beans": sum(p["country"] == "KR" for p in it), "kr_roasters": len({p["roaster"] for p in it if p["country"] == "KR"})}
+
+@app.get("/api/suggest")
+def suggest(q: str):
+    if len(q.strip()) < 2: return []
+    return [brief(index().by_id[i]) for i in index().suggest(q[:80])]
+
+@app.post("/api/shelf")
+def new_shelf(): return {"code": store().new_shelf()}
+
+@app.get("/api/shelf/{code}")
+def shelf(code: str): return store().list(need(code))
+
+@app.get("/api/shelf/{code}/linked")
+def is_linked(code: str): return {"linked": store().linked(need(code))}
+
+@app.delete("/api/shelf/{code}/{item}")
+def remove(code: str, item: int, bean: str = ""): return {"removed": store().remove(need(code), item, bean)}
+
+@app.post("/api/shelf/{code}/{item}/brewed")
+def brewed(code: str, item: int, ago: float = 0): store().brewed(need(code), item, min(max(ago, 0), 90 * 86400)); return {"ok": True}
+
+# 웹과 앱 연결: 한 기기에 나온 6자리 번호를 다른 기기에 넣으면 두 원두함이 하나가 된다
+LIFE = 600   # 번호를 쓸 수 있는 시간(초)
+
+@app.post("/api/link")
+def link(shelf: str = Form()): pin, left = store().new_pin(need(shelf), LIFE); return {"pin": pin, "seconds": left}
+
+@app.get("/api/link/{pin}")
+def linked(pin: str): p = store().pin(pin); return {"used": bool(p and p["used"])}
+
+@app.post("/api/join")
+def join(request: Request, key: str = Form(), shelf: str = Form()):
+    mine, who = need(shelf), who_is(request)
+    if store().missed(who, LIFE) >= 10: raise HTTPException(429, "번호를 여러 번 틀렸습니다. 10분 뒤에 다시 해 주세요.")
+    k = re.sub(r"[^A-Z0-9]", "", key.upper()); six = len(k) == 6
+    if six: p = store().pin(k); to = p["code"] if p and p["ends"] > time.time() and not p["used"] else None
+    else: to = store().code("-".join(k[i:i + 4] for i in range(0, len(k), 4)))
+    if to and store().has(store().code(to)):
+        if store().code(to) == mine: raise HTTPException(400, "이미 같은 원두함을 쓰고 있습니다. 번호는 다른 기기에 넣어 주세요.")
+        if not six or store().use_pin(k):
+            store().drop_pins(mine)   # 합쳐지면 이쪽 기기에 떠 있던 번호는 더 쓰지 못한다
+            to = store().join(to, mine); return {"code": to, "items": store().list(to)}
+    store().miss(who); raise HTTPException(404, "맞는 번호가 없습니다. 다른 기기에 지금 나온 번호를 넣어 주세요." if six else "맞는 보관 코드가 없습니다. 코드를 다시 확인해 주세요.")
+
+@app.post("/api/find")
+async def find(shelf: str = Form(), text: str = Form(""), asked_back: bool = Form(False), chosen: str = Form(""), image: UploadFile | None = File(None)):
+    shelf, data = need(shelf), None
+    if image:
+        try: data = vision.clean(await image.read(vision.MAX_BYTES + 1))
+        except ValueError as e: raise HTTPException(400, str(e))
+    if not (data or text.strip() or chosen): raise HTTPException(400, "원두 이름을 입력하거나 봉투 사진을 올려 주세요.")
+    async def stream():
+        async for e in agent.find(shelf, text.strip()[:120], data, asked_back, chosen or None, ai()): yield f"data: {json.dumps(e, ensure_ascii=False)}\n\n"
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
+
+@app.get("/api/runs/{code}")
+def runs(code: str): return store().runs(need(code))
+
+
+if WEB.exists():
+    app.mount("/assets", StaticFiles(directory=WEB / "assets"), name="assets")
+    @app.get("/{path:path}", include_in_schema=False)
+    def page(path: str):
+        f = (WEB / path).resolve(); return FileResponse(f if path and f.is_relative_to(WEB) and f.is_file() else WEB / "index.html")

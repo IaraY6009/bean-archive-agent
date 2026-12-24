@@ -1,0 +1,346 @@
+{
+ "photos": [
+  {
+   "photo": "10542",
+   "bean": "너티 마운틴",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 4.05
+  },
+  {
+   "photo": "1097",
+   "bean": "에콰도르 하시엔다 필코카하 에티오페 워시드",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 4.03
+  },
+  {
+   "photo": "11289",
+   "bean": "에티오피아 예가체프 워카 사카로 워시드",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 4.22
+  },
+  {
+   "photo": "119",
+   "bean": "다크우드",
+   "verdict": "choose",
+   "right": false,
+   "offered": false,
+   "seconds": 2.51
+  },
+  {
+   "photo": "1477",
+   "bean": "율 디캐프",
+   "verdict": "none",
+   "right": false,
+   "offered": false,
+   "seconds": 2.26
+  },
+  {
+   "photo": "1732",
+   "bean": "포레스트 블렌드",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 3.75
+  },
+  {
+   "photo": "178",
+   "bean": "과테말라 엘 소코로 마라카투라",
+   "verdict": "none",
+   "right": false,
+   "offered": false,
+   "seconds": 1.8
+  },
+  {
+   "photo": "280",
+   "bean": "극야 블렌드",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 3.68
+  },
+  {
+   "photo": "3448",
+   "bean": "코스타리카 돈 사비노 게이샤 내추럴",
+   "verdict": "none",
+   "right": false,
+   "offered": false,
+   "seconds": 2.38
+  },
+  {
+   "photo": "3590",
+   "bean": "에티오피아 예가체프 아리차 G1 워시드",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 4.3
+  },
+  {
+   "photo": "4429",
+   "bean": "과테말라 안티구아 파노라마 SHB EP 풀리워시드",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 3.96
+  },
+  {
+   "photo": "4546",
+   "bean": "콜롬비아 디에고 베르가라 자바 이스트 무산소발효 워시드",
+   "verdict": "choose",
+   "right": false,
+   "offered": false,
+   "seconds": 3.1
+  },
+  {
+   "photo": "57",
+   "bean": "에티오피아 아리차 스페셜 G1 내추럴",
+   "verdict": "choose",
+   "right": false,
+   "offered": false,
+   "seconds": 2.06
+  },
+  {
+   "photo": "5700",
+   "bean": "콜롬비아 엘 엔칸토 핑크 버번 허니 스윗 넥타",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 3.92
+  },
+  {
+   "photo": "7913",
+   "bean": "화양연화",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 3.16
+  },
+  {
+   "photo": "8177",
+   "bean": "케냐 타가이니 무랑가 기투구 AA",
+   "verdict": "none",
+   "right": false,
+   "offered": false,
+   "seconds": 1.74
+  }
+ ],
+ "korea": {
+  "n": 99,
+  "confirmed": 86,
+  "wrong": 0,
+  "in_top3": 12,
+  "missed": 1,
+  "first": 94,
+  "first_original_text": 65
+ },
+ "korea_none": {
+  "n": 40,
+  "wrong": 0,
+  "offered": 6,
+  "none": 34
+ },
+ "unseen": {
+  "n": 91,
+  "confirmed": 60,
+  "wrong": 0,
+  "in_top3": 30,
+  "missed": 1,
+  "first": 91,
+  "first_original_text": 8
+ },
+ "unseen_world": {
+  "n": 100,
+  "confirmed": 77,
+  "wrong": 0,
+  "in_top3": 20,
+  "missed": 3,
+  "first": 97,
+  "first_original_text": 8
+ },
+ "tuned": {
+  "n": 99,
+  "confirmed": 59,
+  "wrong": 0,
+  "in_top3": 37,
+  "missed": 3,
+  "first": 95,
+  "first_original_text": 7
+ },
+ "names": {
+  "한국어 이름 + 로스터": {
+   "n": 1329,
+   "confirmed": 1221,
+   "wrong": 0,
+   "in_top3": 104,
+   "missed": 4
+  },
+  "원래 이름 + 로스터": {
+   "n": 1329,
+   "confirmed": 1229,
+   "wrong": 0,
+   "in_top3": 96,
+   "missed": 4
+  },
+  "한국어 이름만": {
+   "n": 1329,
+   "confirmed": 1061,
+   "wrong": 0,
+   "in_top3": 214,
+   "missed": 54
+  },
+  "한국어 이름에서 한 글자 빠짐": {
+   "n": 1329,
+   "confirmed": 1110,
+   "wrong": 0,
+   "in_top3": 215,
+   "missed": 4
+  }
+ },
+ "methods": {
+  "n": 469,
+  "original_text": 24,
+  "combined": 420
+ },
+ "unknown": {
+  "n": 40,
+  "wrong": 0
+ },
+ "check": {
+  "n": 20,
+  "blocked": 20
+ },
+ "photos_ai": [
+  {
+   "photo": "10542",
+   "bean": "너티 마운틴",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 1.66
+  },
+  {
+   "photo": "1097",
+   "bean": "에콰도르 하시엔다 필코카하 에티오페 워시드",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 2.32
+  },
+  {
+   "photo": "11289",
+   "bean": "에티오피아 예가체프 워카 사카로 워시드",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 1.41
+  },
+  {
+   "photo": "119",
+   "bean": "다크우드",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 1.16
+  },
+  {
+   "photo": "1477",
+   "bean": "율 디캐프",
+   "verdict": "choose",
+   "right": false,
+   "offered": false,
+   "seconds": 1.56
+  },
+  {
+   "photo": "1732",
+   "bean": "포레스트 블렌드",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 1.55
+  },
+  {
+   "photo": "178",
+   "bean": "과테말라 엘 소코로 마라카투라",
+   "verdict": "none",
+   "right": false,
+   "offered": false,
+   "seconds": 1.23
+  },
+  {
+   "photo": "280",
+   "bean": "극야 블렌드",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 6.33
+  },
+  {
+   "photo": "3448",
+   "bean": "코스타리카 돈 사비노 게이샤 내추럴",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 3.02
+  },
+  {
+   "photo": "3590",
+   "bean": "에티오피아 예가체프 아리차 G1 워시드",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 3.43
+  },
+  {
+   "photo": "4429",
+   "bean": "과테말라 안티구아 파노라마 SHB EP 풀리워시드",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 1.45
+  },
+  {
+   "photo": "4546",
+   "bean": "콜롬비아 디에고 베르가라 자바 이스트 무산소발효 워시드",
+   "verdict": "choose",
+   "right": false,
+   "offered": true,
+   "seconds": 5.06
+  },
+  {
+   "photo": "57",
+   "bean": "에티오피아 아리차 스페셜 G1 내추럴",
+   "verdict": "choose",
+   "right": false,
+   "offered": false,
+   "seconds": 1.48
+  },
+  {
+   "photo": "5700",
+   "bean": "콜롬비아 엘 엔칸토 핑크 버번 허니 스윗 넥타",
+   "verdict": "failed",
+   "right": false,
+   "offered": false
+  },
+  {
+   "photo": "7913",
+   "bean": "화양연화",
+   "verdict": "confirm",
+   "right": true,
+   "offered": false,
+   "seconds": 2.33
+  },
+  {
+   "photo": "8177",
+   "bean": "케냐 타가이니 무랑가 기투구 AA",
+   "verdict": "none",
+   "right": false,
+   "offered": false,
+   "seconds": 4.14
+  }
+ ]
+}

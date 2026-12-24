@@ -1,0 +1,11 @@
+export type Step = { t: number | null; to_g: number; label: string };
+export type Mode = "timed" | "steps" | "shot" | "plain" | "source";
+export type Recipe = { method: "filter" | "espresso"; tool: string; dose_g: number | null; water_g: number | null; yield_g: number[] | null; temp_c: number[] | null; time_s: number[] | null; grind: string | null; ratio: string | null; note?: string; style?: string; steps: Step[]; scope: "bean" | "roaster"; shared_by: number; mode: Mode; evidence: string; source?: { label: string; url: string }; problems?: string[] };
+export type Bean = { roaster: string; roaster_ko: string; country: string | null; name: string; name_ko: string; kind: string | null; origin: string | null; process: string | null; unstated?: string[] | null; partial?: string[] | null; notes: string | null; ended: boolean };
+export type Card = { id: string; tier: "official" | "bag"; bean: Bean; source: { url: string | null; label: string; checked: string }; recipes: Recipe[] };
+export type Item = { item: number; version: number; saved: number; brewed: number | null; brews: number; card: Card };
+export type Brief = { id: string; roaster: string; roaster_ko: string; name: string; name_ko: string; origin: string | null; process: string | null; country: string; ended: boolean; methods: string[]; recipe?: Recipe; why?: string[] };
+export type StepEvent = { type: "step"; text: string; tool: string | null; detail: string | null; ms: number };
+export type Result = ({ type: "saved"; existing: boolean } & Item) | { type: "choose"; text: string; candidates: Brief[] } | { type: "back"; text: string } | { type: "none"; text: string; query: string; refs?: Brief[] } | { type: "error"; text: string };
+export type RunLog = { id: number; at: number; brain: string; kind: string; result: string; ms: number; tools: number; tokens_in: number; tokens_out: number; steps: StepEvent[] };
+export type Status = { ai: string[]; beans: number; recipes: number; roasters: number; countries: number; kr_beans: number; kr_roasters: number };

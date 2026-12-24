@@ -1,0 +1,7436 @@
+[
+{
+"ids": [
+"kr-540"
+],
+"tool": "하리오 드리퍼",
+"drop": true,
+"why": "페이지 글이 kr-538 글을 그대로 옮긴 것이라 이 원두의 추출법이 아니다"
+},
+{
+"ids": [
+"kr-536"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": null,
+"water_g": null,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+30,
+30
+],
+"grind": null,
+"ratio": "1:2",
+"steps": [],
+"note": "취향에 따라 물이나 우유를 섞는다",
+"_ev": "[상세 이미지] 에스프레소 / 30초 동안 1:2 (원두:물) 비율로 추출 / 기호에 따라 물 또는 우유와 섞어서 음용"
+}
+},
+{
+"ids": [
+"kr-534"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 드리퍼",
+"dose_g": null,
+"water_g": null,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": null,
+"ratio": "1:15",
+"steps": [],
+"note": "원두 무게의 2배로 30초 뜸을 들이고 3회에 나눠 붓는다. 3분 안에 끝낸다",
+"_ev": "[상세 이미지] 하리오 / 원두:물= 1:15 / 1) 원두량의 2배로 물을 부어 30초간 블루밍 / 2) 3회에 나누어 가볍게 푸어오버 / 3) 3분안에 모두 추출하여 음용"
+}
+},
+{
+"ids": [
+"kr-534"
+],
+"add": {
+"method": "filter",
+"tool": "칼리타 (아이스)",
+"dose_g": null,
+"water_g": null,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+240,
+240
+],
+"grind": null,
+"ratio": "1:10",
+"steps": [],
+"note": "원두 무게의 2배로 1분 뜸을 들이고, 1분 간격으로 3회 천천히 동전 드립. 4분 안에 끝내고 얼음 잔에 붓는다",
+"_ev": "[상세 이미지] 칼리타(아이스) / 원두: 물 = 1:10 / 1) 원두량의 2배로 물을 부어 1분간 블루밍 / 2) 1분 간격으로 3회에 나누어 천천히 동전 드립 / 3) 4분안에 추출 마무리 후 얼음 잔에 부어 음용"
+}
+},
+{
+"ids": [
+"kr-535"
+],
+"add": {
+"method": "filter",
+"tool": "킨토 드리퍼",
+"dose_g": null,
+"water_g": null,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": "1:15",
+"steps": [],
+"note": "원두 무게의 2배로 뜸을 들이고 3회에 걸쳐 천천히 추출한다",
+"_ev": "[상세 이미지] 킨토 / 원두 : 물 = 1 : 15 / 1 원두의 2배수로 브루잉 / 2 3차에 걸쳐 천천히 추출 후 음용"
+}
+},
+{
+"ids": [
+"kr-1095"
+],
+"tool": "하리오 V60",
+"set": {
+"conflict": "같은 그림 아래쪽의 원두별 표에는 코만단테 25클릭, EK43s 10.9, 비율 1:16, 2분 10초라고 다르게 적혀 있습니다.",
+"_scope": "bean"
+},
+"was": {
+"conflict": null
+},
+"ev": "아래 표: EK43s 10.9 / Comandante 25 Clicks / V60 BREW RATIO 1:16 / BREW TIME 2:10"
+},
+{
+"ids": [
+"kr-542"
+],
+"tool": "클레버",
+"set": {
+"conflict": "같은 그림 아래쪽의 원두별 표에는 코만단테 26클릭, EK43s 13.7, 비율 1:16.6, 2분 50초라고 다르게 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "아래 표: EK43s 13.7 / Comandante 26 Clicks / Clever 1:16.6 / 2:50"
+},
+{
+"ids": [
+"kr-558",
+"kr-569"
+],
+"tool": "하리오 V60",
+"set": {
+"conflict": "같은 그림 맨 위에는 강배전의 물 온도가 90~92℃로 따로 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "맨 위 표: 강배전 90~92℃"
+},
+{
+"ids": [
+"kr-558",
+"kr-569"
+],
+"tool": "하리오 V60 (아이스)",
+"set": {
+"conflict": "같은 그림 맨 위에는 강배전의 물 온도가 90~92℃로 따로 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "맨 위 표: 강배전 90~92℃"
+},
+{
+"ids": [
+"kr-561",
+"kr-568",
+"kr-570",
+"kr-572"
+],
+"tool": "하리오 V60",
+"set": {
+"conflict": "같은 그림 맨 위에는 중강배전의 물 온도가 92~94℃로 따로 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "맨 위 표: 중강배전 92~94℃"
+},
+{
+"ids": [
+"kr-561",
+"kr-568",
+"kr-570",
+"kr-572"
+],
+"tool": "하리오 V60 (아이스)",
+"set": {
+"conflict": "같은 그림 맨 위에는 중강배전의 물 온도가 92~94℃로 따로 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "맨 위 표: 중강배전 92~94℃"
+},
+{
+"ids": [
+"kr-567"
+],
+"tool": "하리오 V60",
+"set": {
+"conflict": "같은 그림 맨 위에는 크리스마스 블렌드의 물 온도가 92~94℃로 따로 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "맨 위 표: 크리스마스 블렌드 92~94℃"
+},
+{
+"ids": [
+"kr-567"
+],
+"tool": "하리오 V60 (아이스)",
+"set": {
+"conflict": "같은 그림 맨 위에는 크리스마스 블렌드의 물 온도가 92~94℃로 따로 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "맨 위 표: 크리스마스 블렌드 92~94℃"
+},
+{
+"ids": [
+"kr-559",
+"kr-560",
+"kr-562",
+"kr-563",
+"kr-564",
+"kr-566",
+"kr-571"
+],
+"tool": "에스프레소 머신",
+"set": {
+"dose_g": 19
+},
+"was": {
+"dose_g": 18
+},
+"ev": "약~중약배전 19~19.5g"
+},
+{
+"ids": [
+"kr-565",
+"kr-568",
+"kr-569",
+"kr-570",
+"kr-571",
+"kr-572"
+],
+"tool": "에스프레소 머신",
+"set": {
+"conflict": "같은 그림의 순서에는 원두 19.5~20g(20g 바스켓), 25~30초에 30~40g이라고 다르게 적혀 있습니다."
+},
+"was": {
+"conflict": null
+}
+},
+{
+"ids": [
+"kr-558",
+"kr-559",
+"kr-560",
+"kr-561",
+"kr-562",
+"kr-563",
+"kr-564",
+"kr-566",
+"kr-567"
+],
+"tool": "에스프레소 머신",
+"note": "순서 설명에는 원두를 17~19g 담는다고 적혀 있다"
+},
+{
+"ids": [
+"kr-558",
+"kr-559",
+"kr-560",
+"kr-561",
+"kr-562",
+"kr-563",
+"kr-564",
+"kr-565",
+"kr-566",
+"kr-567",
+"kr-568",
+"kr-569",
+"kr-570",
+"kr-571",
+"kr-572"
+],
+"tool": "하리오 V60 (아이스)",
+"note": "마지막 물이 다 빠지면 드리퍼를 내린다"
+},
+{
+"ids": [
+"kr-615",
+"kr-1197",
+"kr-1155",
+"kr-1201",
+"kr-1203",
+"kr-1198",
+"kr-1199",
+"kr-1141",
+"kr-1142",
+"kr-1200",
+"kr-1202"
+],
+"tool": "하리오 V60",
+"note": "시간은 첫 물을 다 부은 직후부터 잰다. 물은 90도를 권하고 취향에 따라 87도도 쓴다"
+},
+{
+"ids": [
+"kr-615",
+"kr-1197",
+"kr-1155",
+"kr-1201",
+"kr-1203"
+],
+"tool": "하리오 V60",
+"set": {
+"conflict": "그림 위에는 총 추출시간 2분 전후, 아래에는 1분 40초 전후라고 적혀 있습니다."
+},
+"was": {
+"conflict": null
+}
+},
+{
+"ids": [
+"kr-539"
+],
+"tool": "하리오 알파 드리퍼",
+"set": {
+"note": "뜨겁게 마실 때는 추출한 뒤 물 50g을 더하고, 차갑게 마실 때는 얼음을 많이 넣는다"
+}
+},
+{
+"ids": [
+"kr-1178"
+],
+"tool": "에어로프레스",
+"note": "뒤집어서(역방향) 추출하고 필터는 2장을 헹궈 쓴다. 0:00 물을 붓고 0:30 힘차게 저은 뒤 2:30에 끝낸다. 강하게 누르고 취향에 따라 물을 더한다"
+},
+{
+"ids": [
+"kr-1379"
+],
+"tool": "킨토 드리퍼",
+"note": "물 40g으로 뜸을 들인다. 취향에 따라 물을 더한다"
+},
+{
+"ids": [
+"kr-535"
+],
+"tool": "에어로프레스",
+"set": {
+"grind": "드립용 분쇄"
+},
+"was": {
+"grind": null
+}
+},
+{
+"ids": [
+"kr-537"
+],
+"tool": "에스프레소 머신",
+"note": "취향에 따라 물이나 우유를 넣는다"
+},
+{
+"ids": [
+"kr-1284"
+],
+"tool": "빈디 실크 드리퍼",
+"note": "칼리타 KWF-155 웨이브 필터를 쓴다"
+},
+{
+"ids": [
+"kr-1284"
+],
+"tool": "빈디 실크 드리퍼 (아이스)",
+"note": "칼리타 KWF-155 웨이브 필터를 쓴다"
+},
+{
+"ids": [
+"kr-199",
+"kr-706",
+"kr-895",
+"kr-1131",
+"kr-1134"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 21,
+"water_g": null,
+"yield_g": [
+38,
+40
+],
+"temp_c": null,
+"time_s": [
+30,
+35
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_scope": "bean",
+"_ev": "[상세 이미지] 에스프레소 추출 레시피 / 원두도징량 : 21g / 추출시간 : 30~35sec / 추출량 : 38~40g"
+}
+},
+{
+"ids": [
+"kr-1132",
+"kr-1133"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 20,
+"water_g": null,
+"yield_g": [
+38,
+40
+],
+"temp_c": null,
+"time_s": [
+30,
+35
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_scope": "bean",
+"_ev": "[상세 이미지] 에스프레소 추출 레시피 / 원두도징량 : 20g / 추출시간 : 30~35sec / 추출량 : 38~40g"
+}
+},
+{
+"ids": [
+"kr-1130"
+],
+"add": {
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": null,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+150,
+180
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "300g을 추출한다",
+"_scope": "bean",
+"_ev": "[상세 이미지] Brewing Recipe / 20g/ 92°C/ 300g 추출, 2min 30sec~3min"
+}
+},
+{
+"ids": [
+"kr-199"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-706"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-1130"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-895"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-1131"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-1132"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-1133"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-1134"
+],
+"tool": "드리퍼",
+"dose": 18,
+"note": "추출량 220g"
+},
+{
+"ids": [
+"kr-633",
+"kr-1100"
+],
+"tool": "에스프레소 머신",
+"set": {
+"grind": "EK43 0.5, 코만단테 5~6클릭"
+},
+"was": {
+"grind": null
+},
+"ev": "GRIND 0.5/5-6 (EK43/COMANDANTE)"
+},
+{
+"ids": [
+"kr-1099"
+],
+"tool": "에스프레소 머신",
+"set": {
+"grind": "EK43 0.4, 코만단테 4클릭"
+},
+"was": {
+"grind": null
+},
+"ev": "GRIND 0.4/4 (EK43/COMANDANTE)"
+},
+{
+"ids": [
+"kr-1125",
+"kr-1126",
+"kr-1127",
+"kr-1129",
+"kr-1128"
+],
+"tool": "드리퍼",
+"set": {
+"tool": "하리오 V60"
+},
+"ev": "Hario V60 Brew Guide"
+},
+{
+"ids": [
+"kr-1125"
+],
+"tool": "하리오 V60",
+"set": {
+"grind": "1030μm (코만단테 28클릭, EK43S 11)"
+},
+"was": {
+"grind": "1030μm"
+},
+"ev": "분쇄도 참고 / 굵은 모래, 코만단테 28, EK43s 11"
+},
+{
+"ids": [
+"kr-1125",
+"kr-1126",
+"kr-1127",
+"kr-1129"
+],
+"tool": "드리퍼 (아이스)",
+"set": {
+"tool": "하리오 V60 (아이스)"
+},
+"ev": "Hario V60 Brew Guide"
+},
+{
+"ids": [
+"kr-1125"
+],
+"tool": "하리오 V60 (아이스)",
+"set": {
+"grind": "1030μm (코만단테 28클릭, EK43S 11)"
+},
+"was": {
+"grind": "1030μm"
+}
+},
+{
+"ids": [
+"kr-705"
+],
+"index": 0,
+"set": {
+"grind": "EK43 11, 코만단테 28클릭"
+},
+"was": {
+"grind": "EK43 11"
+},
+"ev": "분쇄도 참고 / 굵은 모래, 코만단테 28, EK43s 11"
+},
+{
+"ids": [
+"kr-705"
+],
+"index": 1,
+"set": {
+"grind": "EK43 11, 코만단테 28클릭"
+},
+"was": {
+"grind": "EK43 11"
+},
+"ev": "분쇄도 참고 / 굵은 모래, 코만단테 28, EK43s 11"
+},
+{
+"ids": [
+"kr-1126",
+"kr-1127",
+"kr-1129"
+],
+"tool": "하리오 V60",
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"kr-1126",
+"kr-1127",
+"kr-1129"
+],
+"tool": "하리오 V60 (아이스)",
+"set": {
+"_scope": "bean",
+"water_g": 120
+},
+"was": {
+"water_g": null
+}
+},
+{
+"ids": [
+"kr-1157"
+],
+"tool": "에스프레소 머신",
+"set": {
+"_scope": "roaster"
+}
+},
+{
+"ids": [
+"kr-1157"
+],
+"tool": "하리오 V60",
+"set": {
+"_scope": "roaster"
+}
+},
+{
+"ids": [
+"kr-1148"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+30,
+35
+],
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "더블샷 기준, 원두는 18~20g. 추출량은 40g을 넘기지 않는다",
+"_scope": "bean",
+"_ev": "[상세 이미지] 최소 18g~20g의 원두를 사용하셔야 하며, 추출양은 더블샷 30~35g 정도 / 추출양 40g이 넘지 않게"
+}
+},
+{
+"ids": [
+"kr-598",
+"kr-599",
+"kr-600",
+"kr-601",
+"kr-602",
+"kr-603",
+"kr-604",
+"kr-605",
+"kr-606",
+"kr-607"
+],
+"add": {
+"method": "filter",
+"tool": "오레아 V4 와이드 (아이스)",
+"dose_g": 22,
+"water_g": 220,
+"yield_g": null,
+"temp_c": [
+93,
+94
+],
+"time_s": null,
+"grind": "코만단테 22~23클릭 (800~900μm)",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 110,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 170,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 220,
+"label": "붓기"
+}
+],
+"note": "클래식 바텀 기준. 패스트 바텀은 1~2클릭 줄인다",
+"_scope": "roaster",
+"_ev": "[상세 이미지] 오레아 V4와이드(클래식 바텀) ICE / 원두 22g / 코만단테 C40 기준 22-23클릭 (800-900μm) / 물온도 93-94℃ / 물 220g / 뜸 50g (0:00-) / 1차 누적물양 110g (0:30-) / 2차 누적물양 170g (1:00-) / 3차 누적물양 220g (1:30-)"
+}
+},
+{
+"ids": [
+"kr-598",
+"kr-599",
+"kr-600",
+"kr-601",
+"kr-602",
+"kr-603",
+"kr-604",
+"kr-605",
+"kr-606",
+"kr-607"
+],
+"add": {
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 20,
+"water_g": 150,
+"yield_g": null,
+"temp_c": [
+91,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 20클릭",
+"ratio": null,
+"steps": [],
+"note": "정방향. 물을 한 번에 붓고 10번 가볍게 저은 뒤 2분까지 기다려 30초 동안 누른다. 추출이 끝나면 물 70g을 더한다",
+"_scope": "roaster",
+"_ev": "[상세 이미지] 에어로 프레스(정방향 레시피) / 원두 20g / 코만단테 C40 기준 20클릭 / 물온도 91-93℃ / 물 150g 원푸어 이후 가볍게 10번 저어주기 / 2:00 될때까지 기다리고 30초 동안 천천히 프레스 / 2:30 추출 완료 / 이후 가수 70g"
+}
+},
+{
+"ids": [
+"kr-598",
+"kr-599",
+"kr-600",
+"kr-601",
+"kr-602",
+"kr-603",
+"kr-604",
+"kr-605",
+"kr-606",
+"kr-607"
+],
+"add": {
+"method": "filter",
+"tool": "오레아 V4 와이드",
+"dose_g": 16,
+"water_g": 260,
+"yield_g": null,
+"temp_c": [
+93,
+94
+],
+"time_s": null,
+"grind": "코만단테 24클릭 (850μm)",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 200,
+"label": "붓기"
+}
+],
+"conflict": "뜸 50g에 80g을 부으면 130g인데 누적 물양은 100g으로 적혀 있고, 총 물은 260g인데 마지막 누적은 200g입니다.",
+"_scope": "roaster",
+"_ev": "[상세 이미지] 오레아 V4와이드(클래식 바텀) HOT / 원두 16g / 코만단테 C40 기준 24클릭 (850μm) / 물온도 93-94℃ / 물 260g / 뜸 50g (0:00-) / 1차추출 80g, 누적물양 100g (0:30-) / 2차추출 70g, 누적물양 150g (1:00-) / 3차추출 50g, 누적물양 200g (1:30-)"
+}
+},
+{
+"ids": [
+"kr-605"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+34,
+35
+],
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "10oz 잔, 18g/20g 바스켓, 원두 18~18.5g",
+"_ev": "[상세 이미지] 에스프레소 추출 레시피 / 10oz 잔 기준 / 딥블렌딩 / 바스켓 18g/20g / 도징량 18g-18.5g / 추출량 34g-35g"
+}
+},
+{
+"ids": [
+"kr-605"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+36,
+38
+],
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "12oz 잔, 20g/22g 바스켓, 원두 19~21g",
+"_ev": "[상세 이미지] 에스프레소 추출 레시피 / 12oz 잔 기준 / 딥블렌딩 / 바스켓 20g/22g / 도징량 19g-21g / 추출량 36g-38g"
+}
+},
+{
+"ids": [
+"kr-600"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18.4,
+"water_g": null,
+"yield_g": [
+38,
+40
+],
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "10oz 잔, 18g/20g 바스켓, 원두 18.4~18.8g",
+"_ev": "[상세 이미지] 에스프레소 추출 레시피 / 10oz 잔 기준 / 블루블렌딩 / 바스켓 18g/20g / 도징량 18.4g-18.8g / 추출량 38g-40g"
+}
+},
+{
+"ids": [
+"kr-600"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+40,
+40
+],
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "12oz 잔, 20g/22g 바스켓, 원두 19~21g",
+"_ev": "[상세 이미지] 에스프레소 추출 레시피 / 12oz 잔 기준 / 블루블렌딩 / 바스켓 20g/22g / 도징량 19g-21g / 추출량 40g"
+}
+},
+{
+"ids": [
+"kr-697",
+"kr-698",
+"kr-699",
+"kr-700",
+"kr-701",
+"kr-702",
+"kr-703",
+"kr-704"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 11,
+"water_g": 100,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+235,
+240
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "원두 11~12g, 물 100~110g. 100℃ 이상의 물을 쓰고 40~45g을 추출한다",
+"_scope": "roaster",
+"_ev": "[상세 이미지] 모카포트 / 원두 11g -12g / 주입량 100g - 110g / 물온도 100℃ 이상 / 추출량 40g -45g / 시간 3분55초-4분"
+}
+},
+{
+"ids": [
+"kr-613"
+],
+"add": {
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17,
+"water_g": 100,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+90,
+90
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "물을 붓고 바로 10초 젓는다. 추출이 끝나면 물 200ml를 더한다",
+"_ev": "[상세 이미지] 에어로프레스 / 원두17g / 물온도 92℃ / 추출시간 1m30s / 물의양 100ml / 바이패스 200ml / 부은 후 바로 10초 간 젓는다"
+}
+},
+{
+"ids": [
+"kr-613"
+],
+"add": {
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 17,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+170,
+170
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "2~3회 젓고 2분 50초 뒤에 플런저를 누른다",
+"_ev": "[상세 이미지] 프렌치 프레스 / 원두17g / 물온도 92℃ / 추출시간 2m50s / 물의양 300ml / 스틱으로 2~3회 천천히 잘 젓는다 / 2분 50초 후 플런저를 천천히 눌러준다"
+}
+},
+{
+"ids": [
+"kr-613"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 17,
+"water_g": 80,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "2컵용. 50ml를 추출한다",
+"_ev": "[상세 이미지] 모카포트 (2cup) / 원두 17g / 물 80ml / 추출양 50ml"
+}
+},
+{
+"ids": [
+"kr-613"
+],
+"add": {
+"method": "filter",
+"tool": "커피메이커",
+"dose_g": 17,
+"water_g": null,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+170,
+170
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "270ml를 추출한다",
+"_ev": "[상세 이미지] 커피메이커 / 원두 17g / 물온도 92℃ / 추출시간 2m50s / 추출양 270ml"
+}
+},
+{
+"ids": [
+"kr-1096"
+],
+"add": {
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 18,
+"water_g": 100,
+"yield_g": null,
+"temp_c": [
+90,
+90
+],
+"time_s": [
+90,
+90
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "물을 붓고 바로 10초 젓는다. 추출이 끝나면 물 200ml를 더한다",
+"_ev": "[상세 이미지] 에어로프레스 / 원두18g / 물온도 90℃ / 추출시간 1m30s / 물의양 100ml / 바이패스 200ml / 부은 후 바로 10초 간 젓는다"
+}
+},
+{
+"ids": [
+"kr-1096"
+],
+"add": {
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 18,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+90,
+90
+],
+"time_s": [
+150,
+150
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "2~3회 젓고 2분 30초 뒤에 플런저를 누른다",
+"_ev": "[상세 이미지] 프렌치 프레스 / 원두18g / 물온도 90℃ / 추출시간 2m30s / 물의양 300ml / 스틱으로 2~3회 천천히 잘 젓는다 / 2분 30초 후 플런저를 천천히 눌러준다"
+}
+},
+{
+"ids": [
+"kr-1096"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 17,
+"water_g": 80,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "2컵용. 50ml를 추출한다",
+"_ev": "[상세 이미지] 모카포트 (2cup) / 원두 17g / 물 80ml / 추출양 50ml"
+}
+},
+{
+"ids": [
+"kr-1096"
+],
+"add": {
+"method": "filter",
+"tool": "커피메이커",
+"dose_g": 18,
+"water_g": null,
+"yield_g": null,
+"temp_c": [
+90,
+90
+],
+"time_s": [
+150,
+150
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "270ml를 추출한다",
+"_ev": "[상세 이미지] 커피메이커 / 원두 18g / 물온도 90℃ / 추출시간 2m30s / 추출양 270ml"
+}
+},
+{
+"ids": [
+"kr-1097",
+"kr-614",
+"kr-1098"
+],
+"add": {
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17,
+"water_g": 100,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+90,
+90
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "물을 붓고 바로 10초 젓는다. 추출이 끝나면 물 200ml를 더한다",
+"_ev": "[상세 이미지] 에어로프레스 / 원두17g / 물온도 93℃ / 추출시간 1m30s / 물의양 100ml / 바이패스 200ml / 부은 후 바로 10초 간 젓는다"
+}
+},
+{
+"ids": [
+"kr-1097",
+"kr-614",
+"kr-1098"
+],
+"add": {
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 17,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "2~3회 젓고 3분 뒤에 플런저를 누른다",
+"_ev": "[상세 이미지] 프렌치 프레스 / 원두17g / 물온도 93℃ / 추출시간 3m / 물의양 300ml / 스틱으로 2~3회 천천히 잘 젓는다 / 3분 후 플런저를 천천히 눌러준다"
+}
+},
+{
+"ids": [
+"kr-1097",
+"kr-614",
+"kr-1098"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 17,
+"water_g": 80,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "2컵용. 50ml를 추출한다",
+"_ev": "[상세 이미지] 모카포트 (2cup) / 원두 17g / 물 80ml / 추출양 50ml"
+}
+},
+{
+"ids": [
+"kr-1097",
+"kr-614",
+"kr-1098"
+],
+"add": {
+"method": "filter",
+"tool": "커피메이커",
+"dose_g": 17,
+"water_g": null,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "270ml를 추출한다",
+"_ev": "[상세 이미지] 커피메이커 / 원두 17g / 물온도 93℃ / 추출시간 3m / 추출양 270ml"
+}
+},
+{
+"ids": [
+"kr-1143"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 8,
+"water_g": null,
+"yield_g": [
+25,
+30
+],
+"temp_c": null,
+"time_s": [
+23,
+28
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "1샷 기준, 원두 8~9g. 추출량은 ml로 적혀 있고, 아메리카노는 물 200ml를 더한다",
+"_ev": "[상세 이미지] 에스프레소 추출 가이드 / 1샷 / 원두량 8~9g / 추출량 25~30ml / 추출시간 23초~28초 / 추가 물량 200ml 추가"
+}
+},
+{
+"ids": [
+"kr-1144"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 8,
+"water_g": null,
+"yield_g": [
+25,
+30
+],
+"temp_c": null,
+"time_s": [
+27,
+30
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "1샷 기준, 원두 8~9g. 추출량은 ml로 적혀 있고, 아메리카노는 물 200ml를 더한다",
+"_ev": "[상세 이미지] 에스프레소 추출 가이드 / 1샷 / 원두량 8~9g / 추출량 25~30ml / 추출시간 27초~30초 / 추가 물량 200ml 추가"
+}
+},
+{
+"ids": [
+"kr-1245"
+],
+"add": {
+"method": "filter",
+"tool": "OXO 브루어",
+"dose_g": 22,
+"water_g": 200,
+"yield_g": null,
+"temp_c": [
+88,
+88
+],
+"time_s": null,
+"grind": "코만단테 18~22클릭",
+"ratio": null,
+"steps": [],
+"note": "에어로프레스 필터를 원두 위아래에 끼운다. 물을 붓자마자 두 번 펌프하고, 물이 다 빠질 때까지 일정하게 누른다",
+"_scope": "roaster",
+"_ev": "[상세 이미지] OXO SOUP 옥소 수프 레시피(OXO 브루어) / 필터 에어로프레스 필터 / 코만단테 C40 약 18~22 클릭 / 물 온도 88°C / 원두 양 22g / 추출 비율 약 1:9 / 1차 200g (누적 200g) 붓자마자 2회 펌프 / 2차 일정하게 펌핑 물이 모두 빠질 때까지"
+}
+},
+{
+"ids": [
+"si-354"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": "중간보다 곱게 (400~500 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Moka pot / Coffee: 15 g / Water: Cold water 150 ml / Time: approximately 3 minutes / Grinding: medium fine (400–500 μm)"
+}
+},
+{
+"ids": [
+"si-354"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": "아주 곱게 (50~100 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml (cold water) / Preparation time: 3–4 minutes / Grinding: extra fine (approx. 50–100 μm)"
+}
+},
+{
+"ids": [
+"si-355"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": "중간보다 곱게 (400~500 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Moka pot / Coffee: 15 g / Water: 150 ml of cold water / Time: Approximately 3 minutes / Grind size: Medium-fine (400–500 μm)"
+}
+},
+{
+"ids": [
+"si-355"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": "아주 곱게 (50~100 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml (cold water) / Brewing time: 3–4 minutes / Grind size: Extra fine (approximately 50–100 μm)"
+}
+},
+{
+"ids": [
+"si-356"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": "중간보다 곱게 (400~500 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Moka pot / Coffee: 15 g / Water: 150 ml of cold water / Time: Approximately 3 minutes / Grind size: Medium-fine (400–500 μm)"
+}
+},
+{
+"ids": [
+"si-356"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": "아주 곱게 (50~100 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml (cold water) / Brewing time: 3–4 minutes / Grind size: Extra fine (approximately 50–100 μm)"
+}
+},
+{
+"ids": [
+"si-357"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": "중간보다 곱게 (400~500 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Moka pot / Coffee: 15 g / Water: 150 ml of cold water / Time: Approximately 3 minutes / Grind size: Medium-fine (400–500 μm)"
+}
+},
+{
+"ids": [
+"si-357"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": "아주 곱게 (50~100 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml (cold water) / Brewing time: 3–4 minutes / Grind size: Extra fine (approximately 50–100 μm)"
+}
+},
+{
+"ids": [
+"si-358"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": "중간보다 곱게",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Moka pot / Coffee: 15 g / Water: Cold water 150 ml / Time: approximately 3 minutes / Grind: medium fine"
+}
+},
+{
+"ids": [
+"si-358"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": "아주 곱게",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml (cold water) / Preparation time: 3–4 minutes / Grind: extra fine"
+}
+},
+{
+"ids": [
+"si-360"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": "중간보다 곱게 (400~500 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Moka pot / Coffee: 15 g / Water: Cold water, 150 ml / Time: Approximately 3 minutes / Grind: Medium-fine (400–500 μm)"
+}
+},
+{
+"ids": [
+"si-360"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": "아주 곱게 (50~100 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml (cold water) / Brew time: 3–4 minutes / Grind: Extra fine (approximately 50–100 μm)"
+}
+},
+{
+"ids": [
+"si-361"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": "중간보다 곱게 (400~500 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Moka pot / Coffee: 15 g / Water: cold water, 150 ml / Time: approximately 3 minutes / Grind size: medium-fine (400–500 μm)"
+}
+},
+{
+"ids": [
+"si-361"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": "아주 곱게 (50~100 μm)",
+"ratio": null,
+"steps": [],
+"note": "찬물로 시작한다",
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml cold water / Preparation time: 3–4 minutes / Grind size: extremely fine (approximately 50–100 μm)"
+}
+},
+{
+"ids": [
+"si-364"
+],
+"add": {
+"method": "filter",
+"tool": "모카포트",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+180
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_ev": "Moka pot / Coffee: 15 g / Water: 150 ml / Time: 3 min"
+}
+},
+{
+"ids": [
+"si-364"
+],
+"add": {
+"method": "filter",
+"tool": "체즈베",
+"dose_g": 15,
+"water_g": 150,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+180,
+240
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_ev": "Turkish / Coffee: 15 g / Water: 150 ml / Time: 3–4 min"
+}
+},
+{
+"ids": [
+"au-178"
+],
+"index": 0,
+"set": {
+"yield_g": [
+39,
+42
+]
+},
+"was": {
+"yield_g": [
+39.0,
+39.0
+]
+},
+"ev": "EXTRACTION / 39g - 42g"
+},
+{
+"ids": [
+"ie-396"
+],
+"index": 0,
+"set": {
+"tool": "하리오 V60"
+},
+"was": {
+"tool": "드리퍼"
+}
+},
+{
+"ids": [
+"ie-396"
+],
+"index": 0,
+"note": "시간은 '2.23 minutes'라고 적혀 있다",
+"ev": "Brew time: 2.23 minutes"
+},
+{
+"ids": [
+"za-445"
+],
+"index": 0,
+"set": {
+"time_s": [
+255,
+255
+]
+},
+"was": {
+"time_s": null
+},
+"ev": "Plunger 50g:800g (4.25 mins)"
+},
+{
+"ids": [
+"sk-476"
+],
+"index": 1,
+"set": {
+"note": "에어로프레스를 드리퍼처럼 쓰는 방식. 다 부은 뒤 약 30초 동안 추출한다"
+},
+"was": {
+"note": "에어로프레스를 드리퍼처럼 쓰는 방식. 2분에 필터 뚜껑을 끼우고 내린다"
+}
+},
+{
+"ids": [
+"pl-293"
+],
+"index": 0,
+"set": {
+"conflict": "표에는 물 220g·2분 20초, 순서에는 물 250g·2분 30초라고 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "yield 220 g, time 2:20 / \"pour in water until the scale reads 250 g\" / \"finishing at 2:30\""
+},
+{
+"ids": [
+"pl-299"
+],
+"index": 0,
+"set": {
+"conflict": "표에는 3분 45초, 순서에는 3분쯤 끝난다고 적혀 있습니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "time 3:45 / \"The brew should finish at around 3 minutes\""
+},
+{
+"ids": [
+"es-487"
+],
+"index": 0,
+"set": {
+"note": "비율은 1:17(15:255)로 적혀 있지만 물의 양과 붓는 순서는 모두 225g이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"za-460"
+],
+"index": 0,
+"set": {
+"conflict": "원두 15g에 45g이라고만 적혀 있습니다. 에어로프레스에 프리즈모(Prismo)를 달아 에스프레소처럼 짧게 내리는 방식입니다."
+},
+"was": {
+"conflict": null
+},
+"ev": "AeroPress / 15g:45g – with Prismo"
+},
+{
+"ids": [
+"ca-095"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-097"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-102"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-105"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-106"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-108"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-109"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-110"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-111"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-112"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-113"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-115"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-117"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-119"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-120"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-121"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-122"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"ca-124"
+],
+"index": 0,
+"set": {
+"note": "온도는 물이 아니라 커피와 물이 섞인 상태에서 잰 값이다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-130"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-131"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-132"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-133"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-134"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-135"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-137"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-138"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-139"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-140"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-141"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-143"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"gb-144"
+],
+"index": 0,
+"set": {
+"note": "물은 표에 255ml, 붓는 순서에는 250g까지로 적혀 있다"
+},
+"was": {
+"note": null
+}
+},
+{
+"ids": [
+"pl-289"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 400,
+"label": "한 번에 모두 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "0:00 → Pour in 400 g ... steep for 2:30 / 2:30 → drain through"
+},
+{
+"ids": [
+"pl-295"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": null,
+"to_g": 250,
+"label": "세게 두 번 젓고 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "0:00 first pour until 50 g / Stir vigorously twice / until 250 g / 1:50 flip, press, finishing at 2:30"
+},
+{
+"ids": [
+"pl-298"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 220,
+"label": "붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "0:00 – pour 50 g / 0:30 – Top up to 220 ml / 1:40 Start pressing / 2:20 Finish"
+},
+{
+"ids": [
+"cz-337"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "원을 그리며 붓기"
+},
+{
+"t": null,
+"to_g": 230,
+"label": "가운데로 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "Nálev 60g ... vyčkat do celé minuty, dolít zbytek krouživým pohybem a posledních 50g do středu"
+},
+{
+"ids": [
+"cz-338"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 100,
+"label": "50g은 원을 그리며, 50g은 가운데로 붓기"
+},
+{
+"t": 50,
+"to_g": 250,
+"label": "100g은 원을 그리며, 50g은 가운데로 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "1. 50 g krouživým, 50 g do středu 0:00-0:10 / 2. 100 g krouživým, 50 g do středu 0:50-1:00"
+},
+{
+"ids": [
+"cz-340"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 100,
+"label": "50g은 원을 그리며, 50g은 가운데로 붓기"
+},
+{
+"t": 50,
+"to_g": 250,
+"label": "100g은 원을 그리며, 50g은 가운데로 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "1. 50g + 50 g 0:00-0:10 / 2. 100g + 50g 0:50-1:00"
+},
+{
+"ids": [
+"cz-339"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 100,
+"label": "원을 그리며 붓기"
+},
+{
+"t": 30,
+"to_g": 245,
+"label": "원을 그리며 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "1. 100g 0:00-0:10, nechat na 0:30 / 2. 145g 0:30-0:50"
+},
+{
+"ids": [
+"cz-345"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "붓고 섞기"
+},
+{
+"t": 15,
+"to_g": 250,
+"label": "붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "1. 50 g vody, promíchejte, do 0:15 / 2. dolijte 200 g"
+},
+{
+"ids": [
+"cz-347"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 250,
+"label": "1:00까지 이어서 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "zalijte 50 g ... 30 sekund / dolijte až do 250 g, ideálně do času 1:00"
+},
+{
+"ids": [
+"cz-351"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 45,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": null,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": null,
+"to_g": 240,
+"label": "붓기"
+},
+{
+"t": null,
+"to_g": 300,
+"label": "붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "60 g, bloom 45 s / At 0:45 another 60 g / total of five times, about 45 seconds between"
+},
+{
+"ids": [
+"si-352"
+],
+"index": 0,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 160,
+"label": "원을 그리며 붓기"
+},
+{
+"t": 90,
+"to_g": 270,
+"label": "원을 그리며 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "50 ml / At 30 seconds 110 ml / At 90 seconds remaining 110 ml"
+},
+{
+"ids": [
+"si-352"
+],
+"index": 1,
+"set": {
+"steps": [
+{
+"t": 0,
+"to_g": 70,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 170,
+"label": "원을 그리며 붓기"
+},
+{
+"t": null,
+"to_g": 270,
+"label": "물이 거의 빠지면 붓기"
+}
+]
+},
+"was": {
+"steps": []
+},
+"ev": "70 g, 40 seconds / First 100 g / Second 100 g"
+},
+{
+"ids": [
+"us-006"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "오리가미 + 하리오 원뿔 필터",
+"dose_g": 25,
+"water_g": 400,
+"yield_g": null,
+"temp_c": [
+94,
+94
+],
+"time_s": null,
+"grind": "789µm",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 160,
+"label": "나선으로 붓기"
+},
+{
+"t": 45,
+"to_g": 220,
+"label": "나선으로 붓기"
+},
+{
+"t": 65,
+"to_g": 280,
+"label": "나선으로 붓기"
+},
+{
+"t": 90,
+"to_g": 340,
+"label": "나선으로 붓기"
+},
+{
+"t": 120,
+"to_g": 400,
+"label": "나선으로 붓기"
+}
+],
+"_f": true,
+"_ev": "Coffee: 25g / Water: 400g @ 202°F / Grind / 789µm / Grind Calculator → / Recipe / 0:00 - / Bloom - 50g / 0:30 - / Heavy Spiral Pour - 160g / 0:45 - / Spiral Pour - 220g / 1:05 - / Spiral Pour - 280g / 1:30 - / Spiral Pour - 340g / 2:00 -"
+}
+},
+{
+"ids": [
+"us-007"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18.5,
+"water_g": null,
+"yield_g": [
+47,
+47
+],
+"temp_c": null,
+"time_s": [
+27,
+27
+],
+"grind": null,
+"steps": [],
+"_ev": "Coffee: 18.5g / Yield: 47g / Recipe / Line Pressure: 0-3.5s / 9 Bar: 27s"
+}
+},
+{
+"ids": [
+"us-022"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19.5,
+"water_g": null,
+"yield_g": [
+30,
+36
+],
+"temp_c": null,
+"time_s": [
+23,
+28
+],
+"grind": "곱게",
+"steps": [],
+"note": "원두는 19.5~20.1g 범위",
+"_ev": "Espresso / Coffee 19.5-20.1g / Grind Fine / Water 30-36g / Ratio 1:1.5 / Time 23-28 sec"
+}
+},
+{
+"ids": [
+"us-027"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19.2,
+"water_g": null,
+"yield_g": [
+31,
+35
+],
+"temp_c": null,
+"time_s": [
+23,
+25
+],
+"grind": "곱게",
+"steps": [],
+"note": "원두는 19.2~19.7g 범위",
+"_ev": "Espresso / Coffee 19.2-19.7g in / Grind Fine / Water 31-35g out / Ratio N/A / Time 23-25 sec."
+}
+},
+{
+"ids": [
+"nl-266"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 15,
+"water_g": 260,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+165,
+165
+],
+"grind": null,
+"steps": [],
+"_ev": "15 coffee / 260 water / 2:45 minutes"
+}
+},
+{
+"ids": [
+"nl-272"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19.5,
+"water_g": null,
+"yield_g": [
+45,
+45
+],
+"temp_c": null,
+"time_s": [
+38,
+38
+],
+"grind": null,
+"steps": [],
+"_ev": "19,5g coffee / 45g out / 38 seconds"
+}
+},
+{
+"ids": [
+"nl-274"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+50,
+50
+],
+"temp_c": null,
+"time_s": [
+41,
+41
+],
+"grind": null,
+"steps": [],
+"_ev": "19g coffee / 50g out / 41 seconds"
+}
+},
+{
+"ids": [
+"nl-275"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+40,
+40
+],
+"temp_c": null,
+"time_s": [
+32,
+32
+],
+"grind": null,
+"steps": [],
+"_ev": "19g coffee / 40g out / 32 seconds"
+}
+},
+{
+"ids": [
+"nl-276"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+45,
+45
+],
+"temp_c": null,
+"time_s": [
+35,
+35
+],
+"grind": null,
+"steps": [],
+"_ev": "19 coffee / 45 out / 35 seconds"
+}
+},
+{
+"ids": [
+"nl-277"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+40,
+40
+],
+"temp_c": null,
+"time_s": [
+35,
+35
+],
+"grind": null,
+"steps": [],
+"_ev": "19g coffee / 40g out / 0:35 seconds"
+}
+},
+{
+"ids": [
+"nl-279"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+40,
+40
+],
+"temp_c": null,
+"time_s": [
+35,
+35
+],
+"grind": null,
+"steps": [],
+"_ev": "19g coffee / 40g out / 35 seconds"
+}
+},
+{
+"ids": [
+"nl-280"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19.5,
+"water_g": null,
+"yield_g": [
+45,
+45
+],
+"temp_c": null,
+"time_s": [
+34,
+34
+],
+"grind": null,
+"steps": [],
+"_ev": "19,5g coffee / 45g out / 34 seconds"
+}
+},
+{
+"ids": [
+"si-363"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 19,
+"water_g": null,
+"yield_g": [
+42,
+42
+],
+"temp_c": [
+94,
+94
+],
+"time_s": [
+29,
+29
+],
+"grind": null,
+"steps": [],
+"_ev": "Coffee: 19 g / Beverage weight: 42 g / Extraction time: 29 seconds / Water temperature: 94°C"
+}
+},
+{
+"ids": [
+"in-410"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "케멕스",
+"dose_g": 16,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+165,
+165
+],
+"grind": null,
+"steps": [],
+"_ev": "16g / Coffee Dose / 240ml of water / of water / 1:15 ratio of coffee to water / ratio of / Coffee to water. / 93°C / Temperature / 2:45 min"
+}
+},
+{
+"ids": [
+"in-411"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "케멕스",
+"dose_g": 30,
+"water_g": 480,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+240,
+270
+],
+"grind": null,
+"steps": [],
+"_ev": "30g / Coffee Dose / 480ML / of water / 1:16 ratio of / Coffee to water. / 93°C / Temperature / 4:00-4:30"
+}
+},
+{
+"ids": [
+"in-413"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 18,
+"water_g": 230,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+150,
+150
+],
+"grind": null,
+"steps": [],
+"_ev": "18g / Coffee Dose / 230ml / of water / 1:12.8 ratio of / Coffee to water. / 92°C / Temperature / 2:30"
+}
+},
+{
+"ids": [
+"in-415"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "케멕스",
+"dose_g": 30,
+"water_g": 480,
+"yield_g": null,
+"temp_c": [
+94,
+94
+],
+"time_s": [
+270,
+270
+],
+"grind": null,
+"steps": [],
+"_ev": "30g / Coffee Dose / 480ML / of water / 1:16 ratio of / Coffee to water. / 94°C / Temperature / 4:30 min"
+}
+},
+{
+"ids": [
+"in-419"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "케멕스",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+220,
+220
+],
+"grind": null,
+"steps": [],
+"_ev": "20g / Coffee Dose / 300ML / of water / 1:15 ratio of / Coffee to water. / 93°C / Temperature / 3:40"
+}
+},
+{
+"ids": [
+"in-426"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 18,
+"water_g": 230,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+150,
+150
+],
+"grind": null,
+"steps": [],
+"_ev": "18g / Coffee Dose / 230ml / of water / 1:12.8 ratio of / Coffee to water. / 92°C / Temperature / 2:30"
+}
+},
+{
+"ids": [
+"in-428"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 18,
+"water_g": 230,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+150,
+150
+],
+"grind": null,
+"steps": [],
+"_ev": "18g / Coffee Dose / 230ml / of water / 1:12.8 ratio of / Coffee to water. / 92°C / Temperature / 2:30"
+}
+},
+{
+"ids": [
+"in-438"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "케멕스",
+"dose_g": 30,
+"water_g": 480,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+240,
+270
+],
+"grind": null,
+"steps": [],
+"_ev": "30g / Coffee Dose / 480ML / of water / 1:16 ratio of / Coffee to water. / 93°C / Temperature / 4:00-4:30"
+}
+},
+{
+"ids": [
+"in-422"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 17,
+"water_g": null,
+"yield_g": [
+36,
+36
+],
+"temp_c": [
+93,
+93
+],
+"time_s": [
+28,
+28
+],
+"grind": null,
+"steps": [],
+"_ev": "17g / Coffee Dose / 36g / of espresso output / 1:2.1 ratio of / coffee to espresso. / 93oC / Temperature / 28 secs"
+}
+},
+{
+"ids": [
+"in-431"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+36
+],
+"temp_c": [
+93,
+93
+],
+"time_s": [
+26,
+28
+],
+"grind": null,
+"steps": [],
+"_ev": "18g / Coffee Dose / 36g / of espresso / 1:2 ratio of / Coffee to Espresso. / 93°C / Temperature / 26 – 28 secs"
+}
+},
+{
+"ids": [
+"in-432"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+36
+],
+"temp_c": [
+93,
+93
+],
+"time_s": [
+26,
+28
+],
+"grind": null,
+"steps": [],
+"_ev": "18g / Coffee Dose / 36g / of espresso / 1:2 ratio of / Coffee to Espresso. / 93°C / Temperature / 26 – 28 secs"
+}
+},
+{
+"ids": [
+"in-434"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 17,
+"water_g": null,
+"yield_g": [
+34,
+34
+],
+"temp_c": [
+92,
+92
+],
+"time_s": [
+24,
+26
+],
+"grind": null,
+"steps": [],
+"_ev": "17g / coffee dose / 34g / of espresso output / 1:2 ratio of / coffee to water. / 92°C / 24 – 26 secs"
+}
+},
+{
+"ids": [
+"za-463"
+],
+"add": {
+"ratio": null,
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 17,
+"water_g": null,
+"yield_g": [
+32.2,
+32.2
+],
+"temp_c": null,
+"time_s": [
+35,
+35
+],
+"grind": null,
+"steps": [],
+"_ev": "1:1.9 (17g in, 32.2g) out – 35 sec pull."
+}
+},
+{
+"ids": [
+"za-443"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 18.5,
+"water_g": 300.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "18.5g:300g"
+}
+},
+{
+"ids": [
+"za-444"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 17.5,
+"water_g": 300.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "17.5g:300g"
+}
+},
+{
+"ids": [
+"za-445"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 16.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+120,
+120
+],
+"grind": null,
+"steps": [],
+"_ev": "16.5g:200g (2min steep)"
+}
+},
+{
+"ids": [
+"za-448"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "17.5g:200g"
+}
+},
+{
+"ids": [
+"za-450"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 18.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "18.5:200g"
+}
+},
+{
+"ids": [
+"za-451"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 16.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": "곱게",
+"steps": [],
+"_ev": "16.5g:200g (fine)"
+}
+},
+{
+"ids": [
+"za-452"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "17.5g:200g"
+}
+},
+{
+"ids": [
+"za-453"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "17.5g:200g"
+}
+},
+{
+"ids": [
+"za-456"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "17.5g:200g"
+}
+},
+{
+"ids": [
+"za-459"
+],
+"index": 0,
+"set": {
+"grind": "곱게"
+},
+"was": {
+"grind": null
+},
+"ev": "AeroPress 14g:180g (fine)"
+},
+{
+"ids": [
+"za-460"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 18.5,
+"water_g": 300.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "18.5g:300g"
+}
+},
+{
+"ids": [
+"za-461"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 16.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "16.5g:200g"
+}
+},
+{
+"ids": [
+"za-462"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 16.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "16.5g:200g"
+}
+},
+{
+"ids": [
+"za-463"
+],
+"index": 0,
+"set": {
+"grind": "곱게"
+},
+"was": {
+"grind": null
+},
+"ev": "AeroPress 14g:180g (fine grind)."
+},
+{
+"ids": [
+"za-464"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 18.5,
+"water_g": 300.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "18.5g:300g"
+}
+},
+{
+"ids": [
+"za-465"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "17.5g:200g"
+}
+},
+{
+"ids": [
+"za-466"
+],
+"index": 0,
+"set": {
+"grind": "더 곱게"
+},
+"was": {
+"grind": null
+},
+"ev": "AeroPress 17g:200g (finer)"
+},
+{
+"ids": [
+"za-467"
+],
+"index": 0,
+"set": {
+"grind": "중간"
+},
+"was": {
+"grind": null
+},
+"ev": "AeroPress 17g:200g (medium)"
+},
+{
+"ids": [
+"za-468"
+],
+"index": 0,
+"set": {
+"grind": "중간"
+},
+"was": {
+"grind": null
+},
+"ev": "AeroPress 16g:200g (medium)"
+},
+{
+"ids": [
+"za-469"
+],
+"index": 0,
+"set": {
+"grind": "중간"
+},
+"was": {
+"grind": null
+},
+"ev": "AeroPress 17g:200g (medium)"
+},
+{
+"ids": [
+"za-469"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 18.5,
+"water_g": 300.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "18.5g:300g"
+}
+},
+{
+"ids": [
+"za-470"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "에어로프레스",
+"dose_g": 17.5,
+"water_g": 200.0,
+"yield_g": null,
+"temp_c": null,
+"time_s": null,
+"grind": null,
+"steps": [],
+"_ev": "17.5:200g"
+}
+},
+{
+"ids": [
+"sk-475"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+96,
+96
+],
+"time_s": [
+165,
+180
+],
+"grind": "코만단테 22클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"_ev": "20 g kávy na 300 ml vody (pomer 1:15) / 22 klikov comandante / 96 stupňov voda / extrakcia 2:45 - 3 min. / - prvý nálev 60g vody a púšťam stopky / - druhý nálev je pri 30 sekundách a dolejem 60g vody (dokopy tam je 120g) / - tretí nálev je pri 1 min. a dolejem 60g vody (dokopy tam je 180g) / - štvrtý nálev je pri 1 min. 30 sek. a dolejem 60g vody (dokopy tam je 240g)"
+}
+},
+{
+"ids": [
+"sk-476"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+95,
+95
+],
+"time_s": [
+165,
+180
+],
+"grind": "코만단테 21클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"_ev": "20 g kávy na 300 ml vody (pomer 1:15) / 21 klikov comandante / 95 stupňov voda / extrakcia 2:45 - 3 min. / - prvý nálev 60g vody a púšťam stopky / - druhý nálev je pri 30 sekundách a dolejem 60g vody (dokopy tam je 120g) / - tretí nálev je pri 1 min. a dolejem 60g vody (dokopy tam je 180g) / - štvrtý nálev je pri 1 min. 30 sek. a dolejem 60g vody (dokopy tam je 240g)"
+}
+},
+{
+"ids": [
+"sk-477"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+96,
+96
+],
+"time_s": [
+165,
+180
+],
+"grind": "코만단테 18~19클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"_ev": "20 g kávy na 300 ml vody (pomer 1:15) / 18 - 19 klikov comandante / 96 stupňov voda / extrakcia 2:45 - 3 min. / - prvý nálev 60g vody a púšťam stopky / - druhý nálev je pri 30 sekundách a dolejem 60g vody (dokopy tam je 120g) / - tretí nálev je pri 1 min. a dolejem 60g vody (dokopy tam je 180g) / - štvrtý nálev je pri 1 min. 30 sek. a dolejem 60g vody (dokopy tam je 240g)"
+}
+},
+{
+"ids": [
+"sk-478"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+96,
+96
+],
+"time_s": [
+165,
+180
+],
+"grind": "코만단테 22클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"_ev": "20 g kávy na 300 ml vody (pomer 1:15) / 22 klikov comandante / 96 stupňov voda / extrakcia 2:45 - 3 min. / - prvý nálev 60g vody a púšťam stopky / - druhý nálev je pri 30 sekundách a dolejem 60g vody (dokopy tam je 120g) / - tretí nálev je pri 1 min. a dolejem 60g vody (dokopy tam je 180g) / - štvrtý nálev je pri 1 min. 30 sek. a dolejem 60g vody (dokopy tam je 240g)"
+}
+},
+{
+"ids": [
+"sk-477"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 30,
+"water_g": 450,
+"yield_g": null,
+"temp_c": [
+95,
+95
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 19~20클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 250,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 350,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 450,
+"label": "붓기"
+}
+],
+"_ev": "30 g kávy na 450 ml vody (pomer 1:15) / 19 - 20 klikov na comandante / 95 stupňov voda / extrakcia do 3 min. / - prvý nálev 60g vody a púšťam stopky / - druhý nálev je pri 30 sekundách a dolejem 90g vody (dokopy tam je 150g) / - tretí nálev je pri 1 min. a dolejem 100g vody (dokopy tam je 250g) / - štvrtý nálev je pri 1 min. 30 sek. a dolejem 100g vody (dokopy tam je 350g) / - piaty nálev je pri 2 min a dolejem 100g vody (dokopy tam je 450g)"
+}
+},
+{
+"ids": [
+"sk-477"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 21,
+"water_g": 350,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": null,
+"grind": "코만단테 26클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 70,
+"label": "뜸 들이기"
+},
+{
+"t": 15,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 40,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 350,
+"label": "붓기"
+}
+],
+"_sum": true,
+"_ev": "21g in, 350 out. 26 clicks na Comandante. / 93 stupnova voda. / 00:00 - 00:15 rychly bloom 70g / 00:15 - 00:40 dalsich 50g vody"
+}
+},
+{
+"ids": [
+"sk-478"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+96,
+96
+],
+"time_s": null,
+"grind": "코만단테 25클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"_sum": true,
+"_ev": "20g in, 300g out. / Bwt voda, 96 stupnova / Chcel som podporit sladkost kavy a mat ju pekne vybalancovanu s prijemnou aciditou. / 25 clickov Comandante. / 00:00-00:40 60g blooming / 00:40 - 1:30 120g 96 stupnovej vody"
+}
+},
+{
+"ids": [
+"sk-472"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+195
+],
+"grind": "코만단테 28클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 45,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 200,
+"label": "붓기"
+},
+{
+"t": 75,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_ev": "18 gramov kávy / 28 klikov Comandante (stredne hrubé mletie) / 240 ml prefiltrovanej vody (93 stupňov Celzia) / 0:00-0:30 50 ml (krúživý nálev a zamiešanie lyžičkou) / 0:30-0:45 do 100 ml (krúživý nálev a zamiešanie celým dripperom) / 0:45-1:00 do 150 ml (krúživý nálev a zamiešanie celým dripperom) / 1:00-1:15 do 200 ml (krúživý nálev a zamiešanie celým dripperom) / 1:15-1:30 do 240 ml (nálev do stredu a zamiešanie celým dripperom) / Výsledný čas extrakcie cca 3:00 až 3:15"
+}
+},
+{
+"ids": [
+"sk-479"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 17,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+94,
+94
+],
+"time_s": [
+165,
+180
+],
+"grind": "코만단테 30클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 140,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_ev": "17 gramov kávy / 30 klikov Comandante (stredne hrubé mletie) / 240 ml prefiltrovanej vody (94 stupňov Celzia) / Nálevy: / 0:00-0:30 50 ml (krúživý nálev a zamiešanie lyžičkou) / 0:30-1:00 do 140 ml (krúživý nálev a zamiešanie celým dripperom) / 1:00-1:30 do 240 ml (nálev do stredu a zamiešanie celým dripperom) / Výsledný čas extrakcie 2:45 až 3:00"
+}
+},
+{
+"ids": [
+"sk-480"
+],
+"add": {
+"ratio": null,
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 17,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+94,
+94
+],
+"time_s": [
+180,
+195
+],
+"grind": "코만단테 25클릭",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 140,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_ev": "17 gramov kávy / 25 klikov Comandante (stredne hrubé mletie) / 240 ml prefiltrovanej vody (94 stupňov Celzia) / Nálevy: / 0:00-0:30 50 ml (krúživý nálev a zamiešanie lyžičkou) / 0:30-1:00 do 140 ml (krúživý nálev a zamiešanie celým dripperom) / 1:00-1:30 do 240 ml (nálev do stredu a zamiešanie celým dripperom) / Výsledný čas extrakcie 3:00 až 3:15"
+}
+},
+{
+"ids": [
+"si-352"
+],
+"index": 0,
+"set": {
+"grind": "650μm"
+},
+"was": {
+"grind": null
+},
+"ev": "650 μm (similar to sea salt)"
+},
+{
+"ids": [
+"si-352"
+],
+"index": 1,
+"set": {
+"grind": "700μm"
+},
+"was": {
+"grind": null
+},
+"ev": "700 μm"
+},
+{
+"ids": [
+"si-353"
+],
+"index": 0,
+"set": {
+"grind": "중간보다 굵게, 650~700μm"
+},
+"was": {
+"grind": null
+},
+"ev": "medium-coarse, approximately 650–700 μm"
+},
+{
+"ids": [
+"si-359"
+],
+"index": 0,
+"set": {
+"grind": "중간보다 굵게, 600μm"
+},
+"was": {
+"grind": null
+},
+"ev": "medium-coarse, 600 μm"
+},
+{
+"ids": [
+"si-362"
+],
+"index": 0,
+"set": {
+"grind": "650μm"
+},
+"was": {
+"grind": null
+},
+"ev": "650 μm"
+},
+{
+"ids": [
+"si-362"
+],
+"index": 1,
+"set": {
+"grind": "700μm"
+},
+"was": {
+"grind": null
+},
+"ev": "700 μm"
+},
+{
+"ids": [
+"si-363"
+],
+"index": 0,
+"set": {
+"grind": "600μm"
+},
+"was": {
+"grind": null
+},
+"ev": "600 μm"
+},
+{
+"ids": [
+"si-365"
+],
+"index": 0,
+"set": {
+"grind": "650μm"
+},
+"was": {
+"grind": null
+},
+"ev": "650 μm"
+},
+{
+"ids": [
+"si-365"
+],
+"index": 1,
+"set": {
+"grind": "700μm"
+},
+"was": {
+"grind": null
+},
+"ev": "700 μm"
+},
+{
+"ids": [
+"si-366"
+],
+"index": 0,
+"set": {
+"grind": "650μm"
+},
+"was": {
+"grind": null
+},
+"ev": "650 μm"
+},
+{
+"ids": [
+"si-366"
+],
+"index": 1,
+"set": {
+"grind": "700μm"
+},
+"was": {
+"grind": null
+},
+"ev": "700 μm"
+},
+{
+"ids": [
+"pl-293"
+],
+"index": 0,
+"set": {
+"grind": "곱게"
+},
+"was": {
+"grind": null
+},
+"ev": "grinding / fine"
+},
+{
+"ids": [
+"pl-295"
+],
+"index": 0,
+"set": {
+"grind": "중간보다 곱게"
+},
+"was": {
+"grind": null
+},
+"ev": "GRINDING / MID-FINE"
+},
+{
+"ids": [
+"pl-299"
+],
+"index": 0,
+"set": {
+"grind": "중간보다 굵게"
+},
+"was": {
+"grind": null
+},
+"ev": "grinding / mid-coarse"
+},
+{
+"ids": [
+"es-164"
+],
+"index": 0,
+"set": {
+"grind": "펠로우 오드 9번"
+},
+"was": {
+"grind": null
+},
+"ev": "Molino: Fellow Ode, ajuste #9"
+},
+{
+"ids": [
+"es-165"
+],
+"index": 0,
+"set": {
+"grind": "펠로우 오드 9번"
+},
+"was": {
+"grind": null
+},
+"ev": "Molino: Fellow Ode, ajuste #9"
+},
+{
+"ids": [
+"es-166"
+],
+"index": 0,
+"set": {
+"grind": "펠로우 오드 9II"
+},
+"was": {
+"grind": null
+},
+"ev": "Molino: Fellow Ode, ajuste #9II"
+},
+{
+"ids": [
+"es-486"
+],
+"index": 0,
+"set": {
+"grind": "중간, EK43 7"
+},
+"was": {
+"grind": null
+},
+"ev": "media, 7 Mahlkonig EK43"
+},
+{
+"ids": [
+"es-487"
+],
+"index": 0,
+"set": {
+"grind": "중간, EK43 8"
+},
+"was": {
+"grind": null
+},
+"ev": "media, 8 Mahlkonig EK43"
+},
+{
+"ids": [
+"es-488"
+],
+"index": 0,
+"set": {
+"grind": "중간보다 굵게, EK43 9"
+},
+"was": {
+"grind": null
+},
+"ev": "media-gruesa, 9 Mahlkonig EK43"
+},
+{
+"ids": [
+"es-491"
+],
+"index": 0,
+"set": {
+"grind": "중간, EK43 7.5"
+},
+"was": {
+"grind": null
+},
+"ev": "media 7,5 Mahlkonig EK43"
+},
+{
+"ids": [
+"es-493"
+],
+"index": 0,
+"set": {
+"grind": "중간, EK43 7"
+},
+"was": {
+"grind": null
+},
+"ev": "media, 7 Mahlkonig EK43"
+},
+{
+"ids": [
+"cz-338"
+],
+"index": 0,
+"set": {
+"grind": "중간, 코만단테 20클릭"
+},
+"was": {
+"grind": null
+},
+"ev": "na střední hrubost. 20 clicků na Comandante"
+},
+{
+"ids": [
+"cz-339"
+],
+"index": 0,
+"set": {
+"grind": "중간"
+},
+"was": {
+"grind": null
+},
+"ev": "na střední hrubost"
+},
+{
+"ids": [
+"cz-340"
+],
+"index": 0,
+"set": {
+"grind": "조금 곱게, EK43 5.5"
+},
+"was": {
+"grind": null
+},
+"ev": "spíše jemně: 18 clicků na Timemore Chestnut, 5 Fellow Opus, 5,5 EK43"
+},
+{
+"ids": [
+"cz-345"
+],
+"index": 0,
+"set": {
+"grind": "중간"
+},
+"was": {
+"grind": null
+},
+"ev": "na střední hrubost"
+},
+{
+"ids": [
+"us-001"
+],
+"index": 1,
+"set": {
+"note": "처음 3.5초는 낮은 압력, 그다음 9bar로 20초"
+},
+"was": {
+"note": "낮은 압력 0-3.5s 뒤 9bar로 20초"
+}
+},
+{
+"ids": [
+"us-002"
+],
+"index": 1,
+"set": {
+"note": "처음 3.5초는 낮은 압력, 그다음 9bar로 27초"
+},
+"was": {
+"note": "낮은 압력 0-3.5s 뒤 9bar로 27초"
+}
+},
+{
+"ids": [
+"us-003"
+],
+"index": 1,
+"set": {
+"note": "처음 3.5초는 낮은 압력, 그다음 9bar로 21초"
+},
+"was": {
+"note": "낮은 압력 0-3.5s 뒤 9bar로 21초"
+}
+},
+{
+"ids": [
+"us-004"
+],
+"index": 1,
+"set": {
+"note": "처음 3.5초는 낮은 압력, 그다음 9bar로 26초"
+},
+"was": {
+"note": "낮은 압력 0-3.5s 뒤 9bar로 26초"
+}
+},
+{
+"ids": [
+"us-005"
+],
+"index": 1,
+"set": {
+"note": "처음 3.5초는 낮은 압력, 그다음 9bar로 22초"
+},
+"was": {
+"note": "낮은 압력 0-3.5s 뒤 9bar로 22초"
+}
+},
+{
+"ids": [
+"us-006"
+],
+"index": 0,
+"set": {
+"note": "처음 3.5초는 낮은 압력, 그다음 9bar로 22초"
+},
+"was": {
+"note": "낮은 압력 0-3.5s 뒤 9bar로 22초"
+}
+},
+{
+"ids": [
+"us-008"
+],
+"index": 1,
+"set": {
+"note": "처음 3.5초는 낮은 압력, 그다음 9bar로 22초"
+},
+"was": {
+"note": "낮은 압력 0-3.5s 뒤 9bar로 22초"
+}
+},
+{
+"ids": [
+"us-010"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-011"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-013"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-015"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-016"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-019"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-022"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-023"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-030"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-032"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-033"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-035"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-036"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-038"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-039"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-040"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-041"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-046"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-047"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-048"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-050"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-054"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"us-055"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"nl-267"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"nl-271"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"nl-272"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"ie-397"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"ie-398"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"ie-406"
+],
+"index": 0,
+"set": {
+"_scope": "bean"
+}
+},
+{
+"ids": [
+"de-241"
+],
+"index": 0,
+"set": {
+"_scope": "roaster"
+}
+},
+{
+"ids": [
+"kr-1183"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 17,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+83,
+83
+],
+"time_s": [
+140,
+150
+],
+"grind": "EK43 9.1",
+"ratio": "1:17.6",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 250,
+"label": "붓기"
+},
+{
+"t": 110,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"note": "V60 01. 초당 약 10ml로 붓는다",
+"_ev": "[듁스커피 한국 안내] 필터 드리퍼 : 하리오 V60 (01 size) / POUR OVER RECIPE (HOT) / •원두 : 17g / •총 물 양 : 300ml (50/100/100/50) / 0s : 50ml / 30s : 100ml (누적 150) / 1m 10s : 100ml (누적 250) / 1m 50s : 50ml (누적 300) / •추출 비율 1:17.6 / *초당 유량은 약 10ml 정도가 되도록 푸어링해 주세요. / [Market Blend] / •추출 온도 : 약 83℃ / •추출 시간 : 약 2분 20초-2분 30초 / *Ek43 기준 약 9.1"
+},
+"why": "게시물이 원두 이름을 걸고 온도·시간·분쇄도를 따로 적음(같은 글의 싱글오리진은 86~94℃). 원두량·물 양·붓는 순서는 그 글의 공통값",
+"src": "https://coffee.pebblecompany.com/pebblez/"
+},
+{
+"ids": [
+"kr-1183"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60 (아이스)",
+"dose_g": 17,
+"water_g": 200,
+"yield_g": null,
+"temp_c": [
+83,
+83
+],
+"time_s": null,
+"grind": null,
+"ratio": "1:11.7",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 200,
+"label": "붓기"
+}
+],
+"note": "V60 01. 서버에 얼음을 담아 놓고 추출한다(얼음 양은 원문에 없음). 초당 약 5ml로 붓는다",
+"_ev": "[듁스커피 한국 안내] 필터 드리퍼 : 하리오 V60 (01 size) / POUR OVER RECIPE (ICE) / •원두 : 17g / •총 물 양 : 200ml (50/50/50/50) / 0s : 50ml / 30s : 50ml (누적 100) / 1m : 50ml (누적 150) / 1m 30s : 50ml (누적 200) / •추출 비율 1:11.7 / •추출 전 서버에 얼음을 담아 추출과 동시에 칠링이 되도록 해주세요. / *물 온도는 HOT 레시피와 동일하게 설정해 주세요. / *초당 유량은 약 5ml 정도가 되도록 푸어링해 주세요. / [Market Blend] / •추출 온도 : 약 83℃"
+},
+"why": "아이스는 온도만 원두별 값(HOT과 동일)이고 나머지는 그 글의 공통값. 원두 전용으로 보는 근거는 HOT보다 약함",
+"src": "https://coffee.pebblecompany.com/pebblez/"
+},
+{
+"ids": [
+"kr-1183"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 20,
+"water_g": null,
+"yield_g": [
+38,
+40
+],
+"temp_c": [
+93.0,
+93.0
+],
+"time_s": [
+25,
+30
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "압력 약 7.5-8bar, 20g VST 바스켓",
+"_ev": "[듁스커피 한국 안내] •추출 압력 : 약 7.5-8bar / 20g 바스켓을 사용합니다 / [Market Blend] / •추출 온도 : 약 93.0℃ / •도징량 : 20g / •추출 시간 : 약 25-30s / •추출량 38-40g"
+},
+"why": "게시물이 원두 이름별로 온도와 추출량을 다르게 적음",
+"src": "https://coffee.pebblecompany.com/pebblez/"
+},
+{
+"ids": [
+"kr-1237"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 17,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+83,
+83
+],
+"time_s": [
+140,
+150
+],
+"grind": "EK43 9.0",
+"ratio": "1:17.6",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 250,
+"label": "붓기"
+},
+{
+"t": 110,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"note": "V60 01. 초당 약 10ml로 붓는다",
+"_ev": "[듁스커피 한국 안내] 필터 드리퍼 : 하리오 V60 (01 size) / POUR OVER RECIPE (HOT) / •원두 : 17g / •총 물 양 : 300ml (50/100/100/50) / 0s : 50ml / 30s : 100ml (누적 150) / 1m 10s : 100ml (누적 250) / 1m 50s : 50ml (누적 300) / •추출 비율 1:17.6 / *초당 유량은 약 10ml 정도가 되도록 푸어링해 주세요. / [Dukes Blend] / •추출 온도 : 약 83℃ / •추출 시간 : 약 2분 20초-2분 30초 / *Ek43 기준 약 9.0"
+},
+"why": "게시물이 원두 이름을 걸고 온도·시간·분쇄도를 따로 적음(같은 글의 싱글오리진은 86~94℃). 원두량·물 양·붓는 순서는 그 글의 공통값",
+"src": "https://coffee.pebblecompany.com/pebblez/"
+},
+{
+"ids": [
+"kr-1237"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60 (아이스)",
+"dose_g": 17,
+"water_g": 200,
+"yield_g": null,
+"temp_c": [
+83,
+83
+],
+"time_s": null,
+"grind": null,
+"ratio": "1:11.7",
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 200,
+"label": "붓기"
+}
+],
+"note": "V60 01. 서버에 얼음을 담아 놓고 추출한다(얼음 양은 원문에 없음). 초당 약 5ml로 붓는다",
+"_ev": "[듁스커피 한국 안내] 필터 드리퍼 : 하리오 V60 (01 size) / POUR OVER RECIPE (ICE) / •원두 : 17g / •총 물 양 : 200ml (50/50/50/50) / 0s : 50ml / 30s : 50ml (누적 100) / 1m : 50ml (누적 150) / 1m 30s : 50ml (누적 200) / •추출 비율 1:11.7 / •추출 전 서버에 얼음을 담아 추출과 동시에 칠링이 되도록 해주세요. / *물 온도는 HOT 레시피와 동일하게 설정해 주세요. / *초당 유량은 약 5ml 정도가 되도록 푸어링해 주세요. / [Dukes Blend] / •추출 온도 : 약 83℃"
+},
+"why": "아이스는 온도만 원두별 값(HOT과 동일)이고 나머지는 그 글의 공통값. 원두 전용으로 보는 근거는 HOT보다 약함",
+"src": "https://coffee.pebblecompany.com/pebblez/"
+},
+{
+"ids": [
+"kr-1237"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 20,
+"water_g": null,
+"yield_g": [
+40,
+45
+],
+"temp_c": [
+93.5,
+93.5
+],
+"time_s": [
+25,
+30
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "압력 약 7.5-8bar, 20g VST 바스켓",
+"_ev": "[듁스커피 한국 안내] •추출 압력 : 약 7.5-8bar / 20g 바스켓을 사용합니다 / [Dukes Blend] / •추출 온도 : 약 93.5℃ / •도징량 : 20g / •추출 시간 : 약 25-30s / •추출량 40-45g"
+},
+"why": "게시물이 원두 이름별로 온도와 추출량을 다르게 적음",
+"src": "https://coffee.pebblecompany.com/pebblez/"
+},
+{
+"ids": [
+"kr-1161",
+"kr-1162",
+"kr-1163",
+"kr-1164",
+"kr-1165",
+"kr-1166",
+"kr-1167",
+"kr-1168",
+"kr-1169",
+"kr-1170",
+"kr-1171",
+"kr-1172",
+"kr-1173",
+"kr-1174",
+"kr-1175",
+"kr-1176"
+],
+"tool": "칼리타 웨이브",
+"set": {
+"temp_c": [
+94,
+94
+]
+},
+"was": {
+"temp_c": null
+},
+"ev": "READY! Kalita Wave Dripper / LIGHT ROAST COFFEE 20g / WATER 300g 94°C",
+"why": "안내 페이지(guide_brew)의 그림에 물 온도 94도가 있는데 빠져 있었다"
+},
+{
+"ids": [
+"kr-1161",
+"kr-1162",
+"kr-1163",
+"kr-1164",
+"kr-1165",
+"kr-1167",
+"kr-1169",
+"kr-1170",
+"kr-1171",
+"kr-1172",
+"kr-1173",
+"kr-1174",
+"kr-1175",
+"kr-1176"
+],
+"tool": "칼리타 웨이브",
+"note": "상품 그림에는 물 온도가 92도로 적혀 있다",
+"why": "상품 상세 그림 DRIP BREWER GUIDE \"300g 92°C\""
+},
+{
+"ids": [
+"kr-1166"
+],
+"tool": "칼리타 웨이브",
+"note": "이 원두는 진하게(Dark) 볶은 것이라 그대로 맞지 않을 수 있다",
+"why": "상품 페이지의 로스팅 표시가 Dark"
+},
+{
+"ids": [
+"kr-1161",
+"kr-1162",
+"kr-1163",
+"kr-1164",
+"kr-1165",
+"kr-1166",
+"kr-1167",
+"kr-1168",
+"kr-1169",
+"kr-1170",
+"kr-1171",
+"kr-1172",
+"kr-1173",
+"kr-1174",
+"kr-1175",
+"kr-1176"
+],
+"add": {
+"method": "filter",
+"tool": "델터 프레스",
+"dose_g": 16,
+"water_g": 200,
+"yield_g": null,
+"temp_c": [
+96,
+96
+],
+"time_s": null,
+"grind": null,
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 200,
+"label": "눌러서 추출"
+}
+],
+"note": "원두는 1~2g 늘리거나 줄여도 된다",
+"_common": true,
+"_ev": "[벙커컴퍼니 Delter 안내] READY! Delter Coffee Press / COFFEE 16g (±1-2g) / WATER 200g 96°C / Blooming Water 50g Wait 30s / Press Water 150g (누적 200g)"
+},
+"why": "벙커 원두 상품이 모두 이 안내로 연결되는데 빠져 있었다",
+"src": "https://bunkercompany.co.kr/guide_delter"
+},
+{
+"ids": [
+"kr-1291"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1291"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1291"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1291"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1298"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1298"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1298"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1298"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1299"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1299"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1299"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1299"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1309"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1309"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1309"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1309"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1300"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1300"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1300"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1300"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1301"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1301"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1301"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1301"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1302"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1302"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1302"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1302"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1303"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1303"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1303"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1303"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1304"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1304"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1304"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1304"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1305"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1305"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1305"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1305"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1306"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1306"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1306"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1306"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1308"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1308"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1308"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1308"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1350"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1350"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1350"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1350"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1351"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1351"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1351"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1351"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1352"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1352"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1352"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1352"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1353"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1353"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1353"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1353"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1354"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1354"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1354"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1354"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1355"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1355"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1355"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1355"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1356"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1356"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1356"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1356"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1357"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1357"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1357"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1357"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1349"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1349"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1349"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1349"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1358"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1358"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1358"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1358"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1359"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1359"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1359"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1359"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1360"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1360"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1360"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1360"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1361"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1361"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1361"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1361"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1362"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1362"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1362"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1362"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1363"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1363"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1363"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1363"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1364"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1364"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1364"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1364"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1365"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1365"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1365"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1365"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1366"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1366"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1366"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1366"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1367"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1367"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1367"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1367"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1328"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1328"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1328"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1328"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1329"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1329"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1329"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1329"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1330"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1330"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1330"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1330"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1331"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1331"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1331"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1331"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1332"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1332"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1332"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1332"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1333"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1333"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1333"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1333"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1334"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1334"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1334"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1334"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1335"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1335"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1335"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1335"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1336"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1336"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1336"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1336"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1368"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1368"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1368"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1368"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 BLOOM라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1369"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1369"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1369"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1369"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1370"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1370"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1370"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1370"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1371"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1371"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1371"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1371"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 JUICY라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1372"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1372"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1372"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1372"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1373"
+],
+"index": 7,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1373"
+],
+"index": 6,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1373"
+],
+"index": 3,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1373"
+],
+"index": 2,
+"drop": true,
+"why": "판매 자료의 커피톤이 COZY라 '부드러운 질감' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1374"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1374"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1374"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1374"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1375"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1375"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1375"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1375"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1376"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1376"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1376"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1376"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1377"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1377"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1377"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1377"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1378"
+],
+"index": 5,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1378"
+],
+"index": 4,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1378"
+],
+"index": 1,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-1378"
+],
+"index": 0,
+"drop": true,
+"why": "판매 자료의 커피톤이 EXOTIC라 '단맛과 복합성' 추출법만 맞는다"
+},
+{
+"ids": [
+"kr-502"
+],
+"tool": "클레버",
+"drop": true,
+"why": "같은 이름의 지난 상품(goodsNo=1000000041)에 있던 값. 지금 상품 페이지에는 이 원두용 추출법이 따로 있다"
+},
+{
+"ids": [
+"kr-502"
+],
+"tool": "에스프레소 머신",
+"drop": true,
+"why": "같은 이름의 지난 상품(goodsNo=1000000041)에 있던 값. 지금 상품 페이지에는 이 원두용 추출법이 따로 있다"
+},
+{
+"ids": [
+"kr-502"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 스위치",
+"dose_g": 16,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": null,
+"grind": "코만단테 30클릭",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "스위치를 닫고 붓기"
+},
+{
+"t": 40,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 130,
+"to_g": 240,
+"label": "스위치를 연 채로 붓기"
+}
+],
+"note": "2분에 스위치를 연다. 클레버로도 내릴 수 있다",
+"_ev": "클레버 드리퍼나 하리오 스위치를 활용한 침지 추출 / HOT / 원두 16g, 물 93℃, 240g, 비율 1:15, 코만단테 C40 기준 30클릭 / 1. 스위치를 닫은 채 시작해요. / 2. 원두 16g을 담고, 물 60g (누적 60g)을 나선형으로 부어요. / 3. 00:40 물 60g (누적 120g)을 나선형으로 부어요. / 4. 01:20 물 60g (누적 180g)을 나선형으로 부어요. / 5. 02:00 스위치를 개방해요. / 6. 02:10 물 60g (누적 240g)을 나선형으로 부어요."
+},
+"why": "상품 상세에 'FILTER RECIPE_LUCAS VER.'라는 제목으로 '크리스마스 블렌드를 맛있게 즐길 수 있도록 구성했어요'라고 적혀 있고, 저장된 빈브라더스 상품 가운데 이 원두에만 있다",
+"src": "https://www.beanbrothers.co.kr/goods/goods_view.php?goodsNo=1000001418"
+},
+{
+"ids": [
+"kr-502"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 스위치 (아이스)",
+"dose_g": 16,
+"water_g": 180,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": null,
+"grind": "코만단테 28클릭",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "스위치를 닫고 붓기"
+},
+{
+"t": 60,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 130,
+"to_g": 180,
+"label": "스위치를 연 채로 붓기"
+}
+],
+"note": "2분에 스위치를 연다. 추출이 끝나면 얼음 60g을 넣고 얼음 컵에 담는다. 클레버로도 내릴 수 있다",
+"_ev": "클레버 드리퍼나 하리오 스위치를 활용한 침지 추출 / ICED / 원두 16g, 물 93℃, 180g, 비율 1:11.25, 코만단테 C40 기준 28클릭 / 1. 스위치를 닫은 채 시작해요. / 2. 원두 16g을 담고, 물 60g (누적 60g)을 나선형으로 부어요. / 3. 01:00 물 60g (누적 120g)을 나선형으로 부어요. / 4. 02:00 스위치를 개방해요. / 5. 02:10 물 60g (누적 180g)을 나선형으로 부어요. / 6. 완성된 커피에 얼음 60g을 넣어 농도를 맞춰요. 이후 얼음 컵에 담아 즐겨 주세요!"
+},
+"why": "상품 상세에 'FILTER RECIPE_LUCAS VER.'라는 제목으로 '크리스마스 블렌드를 맛있게 즐길 수 있도록 구성했어요'라고 적혀 있고, 저장된 빈브라더스 상품 가운데 이 원두에만 있다",
+"src": "https://www.beanbrothers.co.kr/goods/goods_view.php?goodsNo=1000001418"
+},
+{
+"ids": [
+"kr-502"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 20.5,
+"water_g": null,
+"yield_g": [
+38,
+38
+],
+"temp_c": null,
+"time_s": [
+35,
+40
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "58mm 바스켓 기준",
+"_ev": "ESPRESSO RECIPE / 58mm 바스켓 레시피 / 에스프레소: 원두 20.5g, 추출량 38g, 추출시간 35~40초"
+},
+"why": "이 원두의 상품 상세에만 적힌 에스프레소 레시피다. 빈브라더스 저널의 블렌드별 표에는 크리스마스 블렌드가 없다",
+"src": "https://www.beanbrothers.co.kr/goods/goods_view.php?goodsNo=1000001418"
+},
+{
+"ids": [
+"kr-502"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+35,
+35
+],
+"temp_c": null,
+"time_s": [
+35,
+40
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "54mm 바스켓 기준",
+"_ev": "ESPRESSO RECIPE / 54mm 바스켓 레시피 / 에스프레소: 원두 18g, 추출량 35g, 추출시간 35~40초"
+},
+"why": "이 원두의 상품 상세에만 적힌 에스프레소 레시피다. 빈브라더스 저널의 블렌드별 표에는 크리스마스 블렌드가 없다",
+"src": "https://www.beanbrothers.co.kr/goods/goods_view.php?goodsNo=1000001418"
+},
+{
+"ids": [
+"kr-702"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 20,
+"water_g": null,
+"yield_g": [
+40,
+40
+],
+"temp_c": null,
+"time_s": [
+24,
+29
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "VST 20g 바스켓 기준. 베르크 매장에서 쓰는 바스켓",
+"_ev": "[베르크 에스프레소 추출 가이드] BABY / 그라인더 : E80 GBW, 안핌 / VST 20g / 24~29sec / 도징양/추출양 20g / 40g"
+},
+"why": "베르크 공식 '에스프레소 추출 가이드'의 '블렌드별 추출 허용 범위' 표에서 BABY 표에만 적힌 추출 시간이다. BABY 표와 HAUS/PUBLIK 표의 시간이 서로 다르다",
+"src": "https://werkroastersb2b.oopy.io/0e1cfd4e-0df5-4e5e-be79-7467e04197b0"
+},
+{
+"ids": [
+"kr-702"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+36
+],
+"temp_c": null,
+"time_s": [
+25,
+31
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "VST 18g 바스켓 기준",
+"_ev": "[베르크 에스프레소 추출 가이드] BABY / 그라인더 : E80 GBW, 안핌 / VST 18g / 25~31sec / 도징양/추출양 18g / 36g"
+},
+"why": "베르크 공식 '에스프레소 추출 가이드'의 '블렌드별 추출 허용 범위' 표에서 BABY 표에만 적힌 추출 시간이다. BABY 표와 HAUS/PUBLIK 표의 시간이 서로 다르다",
+"src": "https://werkroastersb2b.oopy.io/0e1cfd4e-0df5-4e5e-be79-7467e04197b0"
+},
+{
+"ids": [
+"kr-703"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 20,
+"water_g": null,
+"yield_g": [
+40,
+40
+],
+"temp_c": null,
+"time_s": [
+25,
+31
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "VST 20g 바스켓 기준. 베르크 매장에서 쓰는 바스켓",
+"_ev": "[베르크 에스프레소 추출 가이드] HAUS/PUBLIK / 그라인더 : E80 GBW, 안핌 / VST 20g / 25~31sec / 도징양/추출양 20g / 40g"
+},
+"why": "베르크 공식 '에스프레소 추출 가이드'의 '블렌드별 추출 허용 범위' 표에서 HAUS/PUBLIK 표에만 적힌 추출 시간이다. BABY 표와 HAUS/PUBLIK 표의 시간이 서로 다르다. HAUS 표는 납품 전용 PUBLIK과 같이 쓴다",
+"src": "https://werkroastersb2b.oopy.io/0e1cfd4e-0df5-4e5e-be79-7467e04197b0"
+},
+{
+"ids": [
+"kr-703"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+36
+],
+"temp_c": null,
+"time_s": [
+25,
+30
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "VST 18g 바스켓 기준",
+"_ev": "[베르크 에스프레소 추출 가이드] HAUS/PUBLIK / 그라인더 : E80 GBW, 안핌 / VST 18g / 25~30sec / 도징양/추출양 18g / 36g"
+},
+"why": "베르크 공식 '에스프레소 추출 가이드'의 '블렌드별 추출 허용 범위' 표에서 HAUS/PUBLIK 표에만 적힌 추출 시간이다. BABY 표와 HAUS/PUBLIK 표의 시간이 서로 다르다. HAUS 표는 납품 전용 PUBLIK과 같이 쓴다",
+"src": "https://werkroastersb2b.oopy.io/0e1cfd4e-0df5-4e5e-be79-7467e04197b0"
+},
+{
+"ids": [
+"kr-575"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+36
+],
+"temp_c": [
+92,
+93
+],
+"time_s": [
+30,
+30
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "18g 바스켓 기준",
+"_ev": "[코케 홈카페에 실린 로스터 추천] 에스프레소 머신 / 물온도 92~93℃ / 커피양 18g (18g 바스켓 기준) / 추출양 36g / 추출시간 추출 30초 전후"
+},
+"why": "코케 상품 페이지의 '이 원두를 직접 볶은 로스터리에서 추천하는 레시피입니다' 칸. 코케의 다른 커피몽타주 원두 3종(18g/30g, 17~18g/30g, 19~20g/38~40g)과 숫자가 다르다. 공식몰의 19g/38g은 5개 원두 공통값이다",
+"src": "https://www.koke.kr/products/5024"
+},
+{
+"ids": [
+"kr-692"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 21,
+"water_g": null,
+"yield_g": [
+27,
+30
+],
+"temp_c": [
+93,
+95
+],
+"time_s": [
+30,
+33
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "더블 바스켓 기준",
+"_ev": "[코케 홈카페에 실린 로스터 추천] 에스프레소 머신 / * 더블바스켓 기준 / - 원두양: 21g / - 추출양: 27~30g / - 추출시간: 30~33초 / - 물 온도: 93~95°C"
+},
+"why": "코케 상품 페이지의 '이 원두를 직접 볶은 로스터리에서 추천하는 레시피입니다' 칸. 웨이브온 원두끼리 비교하면 이 원두만 이 숫자 조합이다(시그니처는 에스프레소 21g·드립 20g, 디카페인은 20g·18g). 공식몰 그림의 공통값과도 다르다",
+"src": "https://www.koke.kr/products/223"
+},
+{
+"ids": [
+"kr-692"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+90,
+110
+],
+"grind": null,
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 200,
+"label": "붓기"
+},
+{
+"t": null,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"note": "원문의 붓는 양 50, 150, 100ml를 더해 적었다",
+"_ev": "[코케 홈카페에 실린 로스터 추천] 핸드드립 / * 하리오 v60 기준 / - 추출시간: 1분 30초 ~ 1분 50초 / - 물 온도: 93°C / 1. 원두양: 20g / 2. 50ml 30초 뜸들이기 / 3. 1차 추출: 150ml (누적 200) / 4. 2차 추출: 100ml (누적 300)"
+},
+"why": "코케 상품 페이지의 '이 원두를 직접 볶은 로스터리에서 추천하는 레시피입니다' 칸. 웨이브온 원두끼리 비교하면 이 원두만 이 숫자 조합이다(시그니처는 에스프레소 21g·드립 20g, 디카페인은 20g·18g). 공식몰 그림의 공통값과도 다르다. 붓는 물은 50+150+100으로 모두 300ml지만 원문에 합계가 없어 water_g는 비웠다",
+"src": "https://www.koke.kr/products/223"
+},
+{
+"ids": [
+"kr-696"
+],
+"add": {
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 20,
+"water_g": null,
+"yield_g": [
+27,
+30
+],
+"temp_c": [
+93,
+95
+],
+"time_s": [
+30,
+33
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"note": "더블 바스켓 기준",
+"_ev": "[코케 홈카페에 실린 로스터 추천] 에스프레소 머신 / * 더블바스켓 기준 / - 원두양: 20g / - 추출양: 27~30g / - 추출시간: 30~33초 / - 물 온도: 93~95°C"
+},
+"why": "코케 상품 페이지의 '이 원두를 직접 볶은 로스터리에서 추천하는 레시피입니다' 칸. 웨이브온 원두끼리 비교하면 이 원두만 이 숫자 조합이다(시그니처는 에스프레소 21g·드립 20g, 디카페인은 20g·18g). 공식몰 그림의 공통값과도 다르다",
+"src": "https://www.koke.kr/products/226"
+},
+{
+"ids": [
+"kr-696"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+90,
+110
+],
+"grind": null,
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 200,
+"label": "붓기"
+},
+{
+"t": null,
+"to_g": 300,
+"label": "붓기"
+}
+],
+"note": "원문의 붓는 양 50, 150, 100ml를 더해 적었다",
+"_ev": "[코케 홈카페에 실린 로스터 추천] 핸드드립 / * 하리오 v60 기준 / - 추출시간: 1분 30초 ~ 1분 50초 / - 물 온도: 93°C / 1. 원두양: 18g / 2. 50ml 30초 뜸들이기 / 3. 1차 추출: 150ml (누적 200) / 4. 2차 추출: 100ml (누적 300)"
+},
+"why": "코케 상품 페이지의 '이 원두를 직접 볶은 로스터리에서 추천하는 레시피입니다' 칸. 웨이브온 원두끼리 비교하면 이 원두만 이 숫자 조합이다(시그니처는 에스프레소 21g·드립 20g, 디카페인은 20g·18g). 공식몰 그림의 공통값과도 다르다. 붓는 물은 50+150+100으로 모두 300ml지만 원문에 합계가 없어 water_g는 비웠다",
+"src": "https://www.koke.kr/products/226"
+},
+{
+"ids": [
+"kr-846"
+],
+"tool": "하리오 V60",
+"set": {
+"_common": true
+},
+"why": "코케의 보난자 원두 4종에 똑같이 적힌 값이라 로스터 공통이다"
+},
+{
+"ids": [
+"kr-526",
+"kr-530"
+],
+"tool": "에스프레소 머신",
+"set": {
+"_common": true
+},
+"why": "두 원두에 똑같이 적힌 값이라 로스터 공통이다"
+},
+{
+"ids": [
+"kr-827"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+93,
+94
+],
+"time_s": [
+120,
+140
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_common": true,
+"_ev": "핸드드립(하리오v60) / -원두양: 20g / -추출양: 200g (ice), 300g (hot) / -추출시간: 2분~2분 20초 / -물 온도: 93~94°C"
+},
+"why": "원문에 뜨거운 커피 300g도 적혀 있는데 아이스만 있었다"
+},
+{
+"ids": [
+"kr-1085",
+"kr-1086",
+"kr-1088"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 16,
+"water_g": null,
+"yield_g": null,
+"temp_c": [
+98,
+98
+],
+"time_s": [
+220,
+220
+],
+"grind": "EK43 10",
+"ratio": null,
+"steps": [],
+"_common": true,
+"_ev": "[상세 이미지] HAND DRIP 핸드 드립 / EK43(DIAL 10) / HARIO V60 / HOT / 원두 양 16g / 총 추출량 260ml / 물 온도 98℃ / 뜸/추출 횟수 1회/3차 / 총 추출 시간 3분 40초 / 1차, 2차, 3차 추출 사이에 40초-1분 대기 시간을 주세요.",
+"note": "총 추출량 260ml. 뜸을 한 번 들이고 3번 나눠 부으며, 붓는 사이에 40초~1분 기다린다"
+},
+"why": "상세 그림에 드립 추출법도 있는데 에스프레소만 있었다"
+},
+{
+"ids": [
+"kr-1085",
+"kr-1086",
+"kr-1088"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60 (아이스)",
+"dose_g": 18,
+"water_g": null,
+"yield_g": null,
+"temp_c": [
+98,
+98
+],
+"time_s": [
+200,
+200
+],
+"grind": "EK43 10",
+"ratio": null,
+"steps": [],
+"_common": true,
+"_ev": "[상세 이미지] HAND DRIP 핸드 드립 / EK43(DIAL 10) / HARIO V60 / ICE / 원두 양 18g / 총 추출량 180ml / 물 온도 98℃ / 뜸/추출 횟수 1회/3차 / 총 추출 시간 3분 20초 / 1차, 2차, 3차 추출 사이에 40초-1분 대기 시간을 주세요.",
+"note": "총 추출량 180ml. 뜸을 한 번 들이고 3번 나눠 부으며, 붓는 사이에 40초~1분 기다린다"
+},
+"why": "상세 그림에 드립 추출법도 있는데 에스프레소만 있었다"
+},
+{
+"ids": [
+"kr-780",
+"kr-781",
+"kr-782",
+"kr-783"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 19,
+"water_g": 285,
+"yield_g": null,
+"temp_c": [
+93,
+95
+],
+"time_s": [
+150,
+180
+],
+"grind": null,
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 140,
+"label": "붓기"
+},
+{
+"t": 65,
+"to_g": 225,
+"label": "붓기"
+},
+{
+"t": 100,
+"to_g": 285,
+"label": "마지막 붓기"
+}
+],
+"_common": true,
+"_ev": "[상세 이미지] Brewing 하리오 v60 기준 / HOT 19g / 1:15 ratio (물 285g) / 물 온도 93–95℃ / 뜸 들이기 50g (00:00–00:30) / 1차 푸어 90g (00:30–00:50, 누적 140g) / 2차 푸어 85g (01:05–01:20, 누적 225g) / 3차 푸어 60g (01:40–01:50, 누적 285g) / 총 추출시간 2분 30초–3분"
+},
+"why": "상세 그림에 드립 추출법도 있는데 에스프레소만 있었다"
+},
+{
+"ids": [
+"kr-791",
+"kr-990",
+"kr-991"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 270,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": null,
+"grind": "EK43S 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 210,
+"label": "붓기"
+},
+{
+"t": null,
+"to_g": 270,
+"label": "마지막 붓기"
+}
+],
+"_common": true,
+"_ev": "[상세 이미지] Brewing Guide 하리오 V60 기준 / HOT / 분쇄도 12 (말코닉 EK 43S 기준) / 물온도 93℃ / 원두량 18g / 뜸 (30초) 40g / 1차 추출 170g (누적 210g) / 2차 추출 60g / 추출량 270g"
+},
+"why": "상세 그림에 드립 추출법도 있는데 에스프레소만 있었다"
+},
+{
+"ids": [
+"kr-791",
+"kr-990",
+"kr-991"
+],
+"add": {
+"method": "filter",
+"tool": "하리오 V60 (아이스)",
+"dose_g": 20,
+"water_g": 200,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": null,
+"grind": "EK43S 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 140,
+"label": "붓기"
+},
+{
+"t": null,
+"to_g": 200,
+"label": "마지막 붓기"
+}
+],
+"_common": true,
+"_ev": "[상세 이미지] Brewing Guide 하리오 V60 기준 / ICE / 분쇄도 12 (말코닉 EK 43S 기준) / 물온도 93℃ / 원두량 20g / 뜸 (30초) 40g / 1차 추출 100g (누적 140g) / 2차 추출 60g / 추출량 200g"
+},
+"why": "상세 그림에 드립 추출법도 있는데 에스프레소만 있었다"
+},
+{
+"ids": [
+"kr-197",
+"kr-203",
+"kr-810",
+"kr-811",
+"kr-812",
+"kr-813"
+],
+"add": {
+"method": "filter",
+"yield_g": null,
+"grind": "EK43 11~12, 24~26클릭",
+"ratio": null,
+"_common": true,
+"source": {
+"label": "원두반점 공식 사이트(상세 이미지)",
+"url": "https://wondoobj.com/web/upload/img/de/4-2.jpg"
+},
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 280,
+"temp_c": [
+92,
+94
+],
+"time_s": [
+120,
+130
+],
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 120,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 200,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 280,
+"label": "붓기"
+}
+],
+"note": "원두반점은 볶음도에 따라 약배전 94~96℃, 중약배전 93~95℃, 중배전 92~94℃, 중강배전 91~93℃, 강배전 90~92℃를 권한다",
+"_ev": "[상세 이미지] 푸어오버 HOT (핸드드립) / 드리퍼 하리오 V60 / 원두량 18g / 추출 시간 2:00 ~ 2:10 / 물 온도 92°C ~ 94°C / 분쇄도 EK43 11~12 / 24~26 클릭 / 물 40g을 붓고 30초간 뜸을 들입니다. / 80g의 물을 30초 간격으로 세 번 나눠 붓습니다. / 총 280g을 붓고 물이 다 빠지면 드리퍼를 내립니다. ⟨0:30, 1:00, 1:30⟩",
+"_sum": true
+},
+"why": "원두반점 공식 사이트의 브루잉 레시피가 빠져 있었다(모든 원두 공통 안내)"
+},
+{
+"ids": [
+"kr-197",
+"kr-203",
+"kr-810",
+"kr-811",
+"kr-812",
+"kr-813"
+],
+"add": {
+"method": "filter",
+"yield_g": null,
+"grind": "EK43 11~12, 24~26클릭",
+"ratio": null,
+"_common": true,
+"source": {
+"label": "원두반점 공식 사이트(상세 이미지)",
+"url": "https://wondoobj.com/web/upload/img/de/4-2.jpg"
+},
+"tool": "하리오 V60 (아이스)",
+"dose_g": 20,
+"water_g": 240,
+"temp_c": [
+95,
+98
+],
+"time_s": [
+130,
+140
+],
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 55,
+"to_g": 140,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_ev": "[상세 이미지] 푸어오버 ICE (핸드드립) / 드리퍼 하리오 V60 / 원두량 20g / 추출 시간 2:10 ~ 2:20 / 물 온도 95°C ~ 98°C / 분쇄도 EK43 11~12 / 24~26 클릭 / 물 40g을 붓고 30초간 뜸을 들입니다. / 50g의 물을 25초 간격으로 네 번 나눠 붓습니다. / 총 240g을 붓고 물이 다 빠지면 드리퍼를 내립니다. ⟨0:30, 0:55, 1:20, 1:45⟩",
+"_sum": true
+},
+"why": "원두반점 공식 사이트의 브루잉 레시피가 빠져 있었다(모든 원두 공통 안내)"
+}
+]

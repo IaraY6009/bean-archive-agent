@@ -1,0 +1,20 @@
+[project]
+name = "bean-archive"
+version = "1.0.0"
+description = "원두 봉투를 찍으면 로스터 공식 추출법을 찾아 저장하는 AI 에이전트"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "python-multipart",
+  "pydantic>=2",
+  "openai>=2",
+  "pillow",
+  "psycopg[binary]>=3.2",
+]
+[dependency-groups]
+ocr = ["rapidocr", "onnxruntime"]
+dev = ["pytest", "playwright", "httpx"]
+[tool.uv]
+package = false
+default-groups = ["dev", "ocr"]

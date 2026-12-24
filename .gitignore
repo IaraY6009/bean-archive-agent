@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+node_modules/
+web/dist/
+app/build/
+data/shelf.db*
+.pytest_cache/
+.vercel/
+.env.local
+
+.env*

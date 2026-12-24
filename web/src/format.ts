@@ -1,0 +1,36 @@
+import type { Card, Recipe } from "./types";
+export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+export const range = (v: number[] | null, f: (n: number) => string = String) => (!v ? null : v[0] === v[1] ? f(v[0]) : `${f(v[0])}~${f(v[1])}`);
+export const country: Record<string, string> = { US: "미국", CA: "캐나다", GB: "영국", ES: "스페인", AU: "호주", JP: "일본", KR: "한국", DE: "독일", IT: "이탈리아", FR: "프랑스", NL: "네덜란드", CH: "스위스", IE: "아일랜드", CZ: "체코", SK: "슬로바키아", PL: "폴란드", SI: "슬로베니아", IN: "인도", ZA: "남아프리카공화국" };
+export const methodName = (r: { method: string }) => (r.method === "espresso" ? "에스프레소" : "필터");
+/** 도구 단추의 이름. '하리오 V60 (아이스)'는 'V60 아이스'로 줄이고, 같은 도구가 둘이면 로스터가 적은 맛의 방향을 붙인다. */
+export const toolName = (r: Recipe, all: Recipe[] = [r]) => {
+  if (!r.tool || r.tool === "에스프레소 머신") return r.tool ? "에스프레소" + twin(r, all) : methodName(r);
+  const t = twin(r, all), m = r.tool.replaceAll("·", ", ").match(/^(.+?) \((.+)\)$/), name = m ? `${m[1]} ${m[2]}` : r.tool.replaceAll("·", ", "); return (m || t ? name.replace(/^하리오 (?=V60)/, "") : name) + t;
+};
+const twin = (r: Recipe, all: Recipe[]) => { const t = all.filter((x) => x.tool === r.tool); return t.length < 2 ? "" : r.style ? ` ${r.style.replaceAll("·", ", ")}` : ` ${t.indexOf(r) + 1}`; };
+/** 목록의 메모는 '붓는다'로 끝난다. 화면에서는 '붓습니다'로 말한다. */
+export const polite = (s: string) => s.replace(/([가-힣]+)다(?=$|[.,)])/g, (all, w: string) => {
+  if (w.endsWith("는") && w.length > 1) return w.slice(0, -1) + "습니다";
+  const c = w.charCodeAt(w.length - 1) - 0xac00, tail = c % 28; return tail === 0 || tail === 4 ? w.slice(0, -1) + String.fromCharCode(0xac00 + c - tail + 17) + "니다" : w + "습니다"; });
+/** 한 단계에서 할 일. add는 이번에 더 붓는 양, how는 로스터가 따로 적은 방법이다. */
+export const task = (r: Recipe, i: number) => {
+  const s = r.steps[i], add = +(s.to_g - (r.steps[i - 1]?.to_g ?? 0)).toFixed(1), next = r.steps[i + 1], bloom = s.label.includes("뜸"), plain = /^(마지막 |\d+번째 )?붓기$|^뜸 들이기$/.test(s.label);
+  const wait = bloom && s.t != null && next?.t != null ? next.t - s.t : 0;
+  return { add, bloom, how: plain ? "" : s.label, text: add <= 0 ? s.label : bloom ? (wait ? `${add}g 붓고 ${wait}초 기다리기` : `${add}g 붓고 뜸 들이기`) : `${add}g ${i ? "더 " : ""}붓기` };
+};
+export const methods = (c: { methods: string[] }) => c.methods.map((m) => methodName({ method: m })).join(", ");
+/** 물 붓기를 안내할 수 있는 추출법인가. */
+export const canBrew = (r: Recipe) => r.mode !== "source" && !(r.mode === "plain" && !r.time_s);
+// 한국에서 살 수 있는지 먼저 알려 준다
+export const sale = (c: { country: string | null; ended: boolean }) => c.country === "KR" ? (c.ended ? "지금은 품절" : "한국에서 판매 중") : c.country ? `${country[c.country]} 로스터` : "";
+export const day = (t: number) => { const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t * 1000).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? "오늘" : d === 1 ? "어제" : d < 30 ? `${d}일 전` : new Date(t * 1000).toLocaleDateString("ko-KR"); };
+export const date = (s: string) => { const [y, m, d] = s.split("-").map(Number); return `${y}년 ${m}월 ${d}일`; };
+export const facts = (r: Recipe) => [
+  r.dose_g != null && { k: "원두", v: `${r.dose_g}`, u: "g" },
+  r.method === "espresso" ? r.yield_g && { k: "추출량", v: range(r.yield_g)!, u: "g" } : r.water_g != null && { k: "물", v: `${r.water_g}`, u: "g" },
+  (r.dose_g == null || (r.method === "filter" && r.water_g == null)) && r.ratio && { k: "원두와 물", v: r.ratio, u: "" },
+  r.temp_c && { k: "물 온도", v: range(r.temp_c)!, u: "°C" },
+  r.time_s && { k: "추출 시간", v: r.method === "espresso" ? range(r.time_s)! : range(r.time_s, clock)!, u: r.method === "espresso" ? "초" : "" },
+].filter(Boolean) as { k: string; v: string; u: string }[];
+export const trust = (c: Card, r: Recipe) => c.tier === "bag" ? "봉투에 적힌 추출법" : r.scope === "bean" ? "이 원두에 맞춘 추출법" : `${c.bean.roaster_ko}의 공통 추출법`;
