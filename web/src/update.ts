@@ -5,11 +5,15 @@ import { app, demo } from "./device";
 const MINE = import.meta.url.match(/index-[\w-]+\.js/)?.[0];
 type Newest = { web: string | null; apk: { code: number; name: string } | null };
 type Kind = "screen" | "apk";
+/** 안드로이드 브라우저에서만 APK를 받게 한다. 서버에 APK가 없으면 단추도 없다. */
+const phone = !app && !demo && /Android/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches;
+let file = false;
 
 async function newer(): Promise<Kind | undefined> {
   if (demo || !navigator.onLine) return;
   try {
     const n: Newest = await (await fetch("/api/app", { cache: "no-store" })).json();
+    file = phone && !!n.apk;
     if (MINE && n.web && n.web !== MINE && (!app || app.refresh)) return "screen";
     if (app?.update && n.apk && n.apk.code > app.version!()) return "apk";
   } catch { /* 확인하지 못하면 조용히 넘어간다 */ }
@@ -17,16 +21,16 @@ async function newer(): Promise<Kind | undefined> {
 
 /** state: "" 새 버전 없음, ready 있음, doing 받는 중, failed 실패. 켤 때와 돌아올 때 확인하되 10분에 한 번만 묻는다. */
 export function useUpdate() {
-  const [state, set] = useState<"" | "ready" | "doing" | "failed">(""), [kind, setKind] = useState<Kind>("screen");
+  const [state, set] = useState<"" | "ready" | "doing" | "failed">(""), [kind, setKind] = useState<Kind>("screen"), [apk, setApk] = useState(false);
   useEffect(() => {
     app?.ready?.();
-    let at = 0; const look = () => { if (document.hidden || Date.now() - at < 6e5) return; at = Date.now(); newer().then((k) => { if (k) set((s) => { if (s) return s; setKind(k); return "ready"; }); }); };
+    let at = 0; const look = () => { if (document.hidden || Date.now() - at < 6e5) return; at = Date.now(); newer().then((k) => { setApk(file); if (k) set((s) => { if (s) return s; setKind(k); return "ready"; }); }); };
     look(); const id = setInterval(look, 6e5); document.addEventListener("visibilitychange", look);
     (window as { beanUpdate?: (s: string) => void }).beanUpdate = (s) => s === "reload" ? location.reload() : set(s === "ready" ? "ready" : "failed");   // 앱이 부른다. ready는 사용자가 설치를 그만둔 때
     return () => { clearInterval(id); document.removeEventListener("visibilitychange", look); };
   }, []);
   const text = { "": "", ready: kind === "apk" ? "새 앱이 있습니다" : "새 버전이 있습니다", doing: kind === "apk" ? "새 앱을 받는 중입니다. 앱이 닫히면 다시 열어 주세요" : "새 버전을 받는 중입니다", failed: "업데이트하지 못했습니다" }[state];
-  return { state, text, later: () => set(""), go: () => { if (!app) return location.reload(); set("doing"); if (kind === "apk") app.update!(); else app.refresh!(); } };
+  return { state, text, apk, later: () => set(""), go: () => { if (!app) return location.reload(); set("doing"); if (kind === "apk") app.update!(); else app.refresh!(); } };
 }
 
 /** 크롬이 주는 '앱으로 설치'. 구글이 서명한 앱으로 깔리므로 APK를 따로 받지 않는다. 이미 깔았거나 할 수 없는 곳에서는 null. */

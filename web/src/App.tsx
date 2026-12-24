@@ -113,7 +113,7 @@ export function App() {
             if (size || i !== last) return <li key={i.item}><Tile {...me} on={!!size && i === item} /></li>;
             const now = canBrew(r); return (
             <li key={i.item} className="last"><Tile {...me} who={`${b.roaster_ko}, ${day(i.brewed!)} 내림`} /><button className="main now" onClick={() => tap(i, now)} aria-label={now ? `${b.name_ko} 바로 내리기` : undefined}>{now ? "바로 내리기" : "추출법 보기"}</button></li>); })}</ul></>}
-        <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{install && <button className="ag" onClick={install}>앱으로 설치</button>}{!none && !size && <button className="ag" onClick={() => setSheet("log")}>에이전트가 찾은 과정</button>}
+        <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{install && <button className="ag" onClick={install}>앱으로 설치</button>}{up.apk && <a className="ag" href="/app/bean-archive.apk" download>APK 받기</a>}{!none && !size && <button className="ag" onClick={() => setSheet("log")}>에이전트가 찾은 과정</button>}
           {st && <p>로스터 {st.roasters}곳의 원두 {st.beans.toLocaleString()}종에서 찾습니다. 이 중 {st.kr_beans}종은 한국 로스터의 원두입니다.</p>}
           {st && st.ai.length > 0 && <p>봉투 사진은 {st.ai.map((a) => AI[a]).join("나 ")}로 보내 글자를 읽고, 이 서버에는 저장하지 않습니다.{st.ai.includes("gemini") && " 구글이 서비스 개선에 쓸 수 있으니 봉투만 나오게 찍어 주세요."}</p>}
           {iphone && <p>사파리의 공유 단추에서 ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있습니다.</p>}

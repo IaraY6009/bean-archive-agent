@@ -37,10 +37,16 @@ if (demo) {
 }
 export const ready = () => { if (demo) parent.postMessage({ bean: "ready" }, "*"); };
 
+/** 브라우저에 있는 한국어 목소리 중 자연스러운 것을 고른다. 인터넷으로 만드는 목소리는 끊겼을 때 소리가 나지 않으므로 뺀다. 없으면 기본 목소리. */
+function korean() {
+  const all = speechSynthesis.getVoices().filter((v) => /^ko/i.test(v.lang) && (v.localService || navigator.onLine)), rank = (v: SpeechSynthesisVoice) => (/natural|neural|premium/i.test(v.name) ? 0 : /enhanced|google/i.test(v.name) ? 1 : 2);
+  return all.sort((a, b) => rank(a) - rank(b))[0] ?? null;
+}
+if (!app) window.speechSynthesis?.getVoices();   // 목록은 처음 물은 뒤에야 채워진다
 export function say(text: string) {
   if (app) return app.say(text);
   if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.rate = 1.05; speechSynthesis.speak(u);
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.voice = korean(); speechSynthesis.speak(u);
 }
 export const hush = () => (app ? app.hush() : window.speechSynthesis?.cancel());
 

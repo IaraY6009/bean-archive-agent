@@ -3,6 +3,7 @@ import type { Item, Recipe } from "./types";
 import { clock, facts, polite, range, task } from "./format";
 import { gear } from "./gear";
 import { inMine } from "./grind";
+import { CLOSING, DONE, EARLY, heads, pour as pouring, STOP } from "./speech";
 import { box, hush, say, stayAwake, tint } from "./device";
 import { Check, Close, Pause, Play, Sound } from "./icons";
 import { span, until, Water, type Bar } from "./Pour";
@@ -24,7 +25,7 @@ const left = (s: number) => { const n = Math.max(0, Math.ceil(s)), m = Math.floo
 /** stop: 앱의 뒤로 가기도 닫기 버튼과 똑같이 동작하게 App이 부르는 자리. onHome: 다 내린 뒤 원두함으로.
  * 80cm 떨어져 읽는 화면이다. 위에서부터 할 일, 저울 눈금, 다음 차례, 계단. 다음 물이 가까우면 화면 전체가 어두워져 멀리서도 안다. */
 export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item: Item; recipe: Recipe; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: () => void }) {
-  const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), b = item.card.bean;
+  const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), told = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), b = item.card.bean;
   const shot = r.method === "espresso", timed = r.mode === "timed", manual = r.mode === "steps", steps = r.steps, end = r.time_s?.[1] ?? null;
   const cur = timed ? Math.max(0, steps.findLastIndex((x) => x.t! <= t.s)) : n, now = steps[cur], mine = inMine(r, gear().grinder), next = steps[cur + 1], job = now && task(r, cur);
 
@@ -40,12 +41,13 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item:
   useEffect(() => { box.current?.focus(); const k = (e: KeyboardEvent) => e.key === "Escape" && stop.current(); addEventListener("keydown", k); return () => { removeEventListener("keydown", k); hush(); tint(); }; }, []);
   useEffect(() => { if (t.run) return stayAwake(); }, [t.run]);
   useEffect(() => { if (!t.run || !now || said.current === cur) return; said.current = cur;
-    v.say(job.bloom ? `${now.to_g}그램까지 부어 뜸을 들이세요` : job.how ? `${job.how}. ${now.to_g}그램까지` : cur ? `${job.add}그램 더, ${now.to_g}그램까지 부으세요` : `${now.to_g}그램까지 부으세요`); }, [t.run, cur]);
-  useEffect(() => { if (soon) v.say(`곧 ${next.to_g}그램까지 붓습니다`); }, [soon]);
-  useEffect(() => { if (t.run && zone === "in") v.say("지금 멈추세요"); }, [zone, t.run]);
-  const over = !shot && !manual && end != null && t.s >= end, near = last && t.s >= r.time_s![0];
+    v.say(pouring(r, cur, told.current === cur)); }, [t.run, cur]);
+  useEffect(() => { if (soon) { told.current = cur + 1; v.say(heads(r, cur + 1)); } }, [soon]);
+  useEffect(() => { if (t.run && zone === "in") v.say(STOP); }, [zone, t.run]);
+  const over = !shot && !manual && end != null && t.s >= end, near = last && t.s >= r.time_s![0], closing = t.run && near && t.s >= now.t! + 10;   // 마지막 물을 부으라는 말을 자르지 않게 10초는 둔다
+  useEffect(() => { if (closing) v.say(CLOSING); }, [closing]);
   useEffect(() => { if (over && t.run) finish(); }, [over]);
-  function finish() { t.pause(); setAsk(null); if (!done) { setDone(true); v.say("추출이 끝났습니다"); onDone(); } }
+  function finish() { t.pause(); setAsk(null); if (!done) { setDone(true); v.say(r.time_s && t.s < r.time_s[0] - 1 ? EARLY : DONE); onDone(); } }
 
   if (done) {
     // 로스터가 적은 시간과 견주어 있는 그대로 말한다
@@ -69,7 +71,7 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item:
   const bars: Bar[] = steps.length ? steps.map((x, i) => ({ name: `${x.to_g}g`, at: x.t != null ? clock(x.t) : timed ? "" : `${i + 1}번째`, long: gap(i), high: x.to_g / most, is: ready ? "" : i < cur ? "done" : i === cur ? "now" : i === cur + 1 && soon ? "next" : "", fill: !ready && i === cur && timed ? (t.s - x.t!) / gap(i) : undefined }))
     : !r.time_s ? [] : (() => { const [a, z] = r.time_s, f = shot ? (s: number) => `${s}초` : clock, w: Bar = { name: "기다리기", at: f(0), long: a, high: 0.62, is: t.s < a ? "now" : "done", fill: t.s < a ? t.s / a : undefined };
       return a === z ? [{ ...w, end: f(z) }] : [w, { name: shot ? "멈추기" : "끝내기", at: f(a), end: f(z), long: Math.max(z - a, a * 0.44), high: 0.62, is: "goal", fill: t.s >= a ? (t.s - a) / (z - a) : undefined } as Bar]; })();
-  const toggle = <button className={`pz ${one ? "soft" : ""}`} onClick={t.run ? t.pause : t.start} aria-label={t.run ? "일시정지" : "이어서 내리기"}>{t.run ? <Pause /> : <Play />}</button>, again = <button className="main soft" onClick={() => { t.reset(); setN(0); said.current = -1; }}>처음부터</button>;
+  const toggle = <button className={`pz ${one ? "soft" : ""}`} onClick={t.run ? t.pause : t.start} aria-label={t.run ? "일시정지" : "이어서 내리기"}>{t.run ? <Pause /> : <Play />}</button>, again = <button className="main soft" onClick={() => { t.reset(); setN(0); said.current = told.current = -1; }}>처음부터</button>;
 
   return (
     <div className={`brew ${dark ? "soon" : ""} ${shot ? "shot" : ""} ${ready ? "ready" : ""}`} role="dialog" aria-modal="true" aria-label={`${b.name_ko} 추출`} tabIndex={-1} ref={box}>

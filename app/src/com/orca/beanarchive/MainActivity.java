@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -52,7 +53,7 @@ public class MainActivity extends Activity {
         server = Uri.parse(BuildConfig.SERVER);
         screens = new Screens(this);
         PhotoProvider.file(this).delete();
-        tts = new TextToSpeech(this, ok -> voice = ok == TextToSpeech.SUCCESS && tts.setLanguage(Locale.KOREAN) >= TextToSpeech.LANG_AVAILABLE);
+        tts = new TextToSpeech(this, ok -> { voice = ok == TextToSpeech.SUCCESS && tts.setLanguage(Locale.KOREAN) >= TextToSpeech.LANG_AVAILABLE; if (voice) best(); });
 
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.paper));
@@ -80,6 +81,17 @@ public class MainActivity extends Activity {
         });
         Updater.told = how -> runOnUiThread(() -> web.evaluateJavascript("window.beanUpdate && beanUpdate('" + how + "')", null));
         web.loadUrl(server + "/");
+    }
+
+    /** 휴대폰에 깔린 한국어 목소리 중 품질이 가장 좋은 것을 쓴다. 인터넷이 있어야 하는 목소리는 끊기면 소리가 나지 않아 뺀다. */
+    private void best() {
+        try {
+            Voice top = tts.getVoice();
+            for (Voice v : tts.getVoices())
+                if ("ko".equals(v.getLocale().getLanguage()) && !v.isNetworkConnectionRequired() && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+                        && (top == null || top.isNetworkConnectionRequired() || v.getQuality() > top.getQuality())) top = v;
+            if (top != null) tts.setVoice(top);
+        } catch (RuntimeException ignored) { }   // 목소리 목록을 주지 않는 엔진에서는 기본 목소리로 말한다
     }
 
     private static void tall(View v, int h) { v.getLayoutParams().height = h; v.requestLayout(); }
