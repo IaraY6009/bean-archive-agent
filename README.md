@@ -2,9 +2,15 @@
 
 원두 봉투를 찍거나 이름을 입력하면, 로스터가 공개한 공식 추출법을 찾아 저장하고 내리는 순서까지 안내하는 AI 에이전트입니다.
 
-**써 보기: https://bean-archive-beta.vercel.app** (회원가입 없음)
-
 만든 사람: 손성윤
+
+| 한눈에 보기 | |
+|---|---|
+| 써 보기 | https://bean-archive-beta.vercel.app |
+| 안드로이드 앱 | [APK 받기](https://github.com/IaraY6009/bean-archive-agent/releases/latest/download/bean-archive.apk) |
+| 시연 영상 | [demo.webm](https://github.com/IaraY6009/bean-archive-agent/releases/download/showcase-demo/demo.webm) (56초) |
+| 발표자료 | [브라우저로 보기](https://board-psi-cyan.vercel.app/api/v1/posts/19/slides), 파일은 [presentation/slides.html](presentation/slides.html) |
+| 기획 | [docs/plan.md](docs/plan.md) |
 
 ## 하는 일
 
@@ -20,7 +26,7 @@
 
 | 기기 | 방법 |
 |---|---|
-| 안드로이드 (추천) | 크롬에서 위 주소를 열고 첫 화면 아래 **앱으로 설치**. 단추가 없으면 크롬 메뉴의 "홈 화면에 추가" |
+| 안드로이드 (추천) | 크롬에서 서비스 주소를 열고 첫 화면 아래 **앱으로 설치**. 단추가 없으면 크롬 메뉴의 "홈 화면에 추가" |
 | 안드로이드 (APK) | 첫 화면 아래 **APK 받기**, 또는 [깃허브에서 받기](https://github.com/IaraY6009/bean-archive-agent/releases/latest/download/bean-archive.apk). 안드로이드 11 이상 |
 | 아이폰 | 사파리의 공유 단추에서 **홈 화면에 추가** |
 
@@ -70,6 +76,7 @@ uv run --no-dev run.py
 
 ## 더 읽기
 
+- [기획](docs/plan.md): 해결하려는 불편, 원칙, 사용자 흐름
 - [구조와 동작](docs/architecture.md): 파일별 하는 일, AI 연결, 내 장비, 음성, 기기 연결
 - [데이터](docs/data.md): 어디서 어떻게 모으고 검토했는지, 이용 조건
 - [평가](docs/evaluation.md): 시험 방법과 결과, 계획서와 달라진 점

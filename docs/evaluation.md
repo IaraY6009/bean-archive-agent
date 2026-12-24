@@ -2,7 +2,7 @@
 
 [README](../README.md)로 돌아가기
 
-`uv run eval/run_eval.py [봉투 사진 폴더]`로 다시 잴 수 있습니다(약 3분). AI로 읽은 사진까지 재려면 `uv run --env-file .env eval/run_eval.py <폴더>`를 씁니다. 결과는 `eval/results.json`에 있습니다. 사진 16장은 판매처의 사진이라 저장소에 2장만 있고, 폴더를 적지 않으면 지난번 사진 결과를 그대로 둡니다.
+`uv run eval/run_eval.py [봉투 사진 폴더]`로 다시 잴 수 있습니다(약 3분). AI로 읽은 사진까지 재려면 `uv run --env-file .env eval/run_eval.py <폴더>`를 씁니다. 결과는 `eval/results.json`에 있습니다. 사진 16장은 판매처의 사진이라 저장소에 넣지 않았고, 폴더를 적지 않으면 지난번 사진 결과를 그대로 둡니다.
 
 | 시험 | 결과 |
 |---|---|
