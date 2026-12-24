@@ -1,0 +1,42 @@
+import { useEffect, useState } from "react";
+import { app, demo } from "./device";
+
+/** 업데이트. 웹은 새로 고치면 새 화면이 된다. 앱은 새 화면 파일만 받아 바꾸고(screen), 안드로이드 쪽이 바뀐 때만 새 APK를 받아 덮어 깐다(apk). 어느 쪽도 저장한 것을 지우지 않는다. */
+const MINE = import.meta.url.match(/index-[\w-]+\.js/)?.[0];
+type Newest = { web: string | null; apk: { code: number; name: string } | null };
+type Kind = "screen" | "apk";
+
+async function newer(): Promise<Kind | undefined> {
+  if (demo || !navigator.onLine) return;
+  try {
+    const n: Newest = await (await fetch("/api/app", { cache: "no-store" })).json();
+    if (MINE && n.web && n.web !== MINE && (!app || app.refresh)) return "screen";
+    if (app?.update && n.apk && n.apk.code > app.version!()) return "apk";
+  } catch { /* 확인하지 못하면 조용히 넘어간다 */ }
+}
+
+/** state: "" 새 버전 없음, ready 있음, doing 받는 중, failed 실패. 켤 때와 돌아올 때 확인하되 10분에 한 번만 묻는다. */
+export function useUpdate() {
+  const [state, set] = useState<"" | "ready" | "doing" | "failed">(""), [kind, setKind] = useState<Kind>("screen");
+  useEffect(() => {
+    app?.ready?.();
+    let at = 0; const look = () => { if (document.hidden || Date.now() - at < 6e5) return; at = Date.now(); newer().then((k) => { if (k) set((s) => { if (s) return s; setKind(k); return "ready"; }); }); };
+    look(); const id = setInterval(look, 6e5); document.addEventListener("visibilitychange", look);
+    (window as { beanUpdate?: (s: string) => void }).beanUpdate = (s) => s === "reload" ? location.reload() : set(s === "ready" ? "ready" : "failed");   // 앱이 부른다. ready는 사용자가 설치를 그만둔 때
+    return () => { clearInterval(id); document.removeEventListener("visibilitychange", look); };
+  }, []);
+  const text = { "": "", ready: kind === "apk" ? "새 앱이 있습니다" : "새 버전이 있습니다", doing: kind === "apk" ? "새 앱을 받는 중입니다. 앱이 닫히면 다시 열어 주세요" : "새 버전을 받는 중입니다", failed: "업데이트하지 못했습니다" }[state];
+  return { state, text, later: () => set(""), go: () => { if (!app) return location.reload(); set("doing"); if (kind === "apk") app.update!(); else app.refresh!(); } };
+}
+
+/** 크롬이 주는 '앱으로 설치'. 구글이 서명한 앱으로 깔리므로 APK를 따로 받지 않는다. 이미 깔았거나 할 수 없는 곳에서는 null. */
+type Prompt = Event & { prompt(): Promise<unknown> };
+let kept: Prompt | null = null; const tell = new Set<() => void>();
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); kept = e as Prompt; tell.forEach((f) => f()); });
+addEventListener("appinstalled", () => { kept = null; tell.forEach((f) => f()); });
+export function useInstall() {
+  const [, redraw] = useState(0); useEffect(() => { const f = () => redraw((n) => n + 1); tell.add(f); return () => void tell.delete(f); }, []);
+  return kept && !app && !demo ? () => { const p = kept!; kept = null; tell.forEach((f) => f()); p.prompt(); } : null;
+}
+/** 아이폰에는 설치 단추를 띄울 방법이 없어 하는 법을 적는다. */
+export const iphone = !app && !demo && /iPhone|iPad/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches;

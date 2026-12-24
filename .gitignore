@@ -8,4 +8,4 @@ data/shelf.db*
 .pytest_cache/
 .vercel/
 .env.local
-
+web/public/app/

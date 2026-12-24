@@ -1,0 +1,6 @@
+{ "id": "/", "name": "Bean Archive", "short_name": "Bean Archive", "description": "원두 봉투를 찍으면 로스터의 공식 추출법을 찾아 저장합니다.", "lang": "ko", "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any", "background_color": "#ffffff", "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ] }

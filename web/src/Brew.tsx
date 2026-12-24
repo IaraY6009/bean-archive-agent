@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Item, Recipe } from "./types";
 import { clock, facts, polite, range, task } from "./format";
+import { gear } from "./gear";
+import { inMine } from "./grind";
 import { box, hush, say, stayAwake, tint } from "./device";
 import { Check, Close, Pause, Play, Sound } from "./icons";
 import { span, until, Water, type Bar } from "./Pour";
@@ -24,7 +26,7 @@ const left = (s: number) => { const n = Math.max(0, Math.ceil(s)), m = Math.floo
 export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item: Item; recipe: Recipe; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: () => void }) {
   const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), b = item.card.bean;
   const shot = r.method === "espresso", timed = r.mode === "timed", manual = r.mode === "steps", steps = r.steps, end = r.time_s?.[1] ?? null;
-  const cur = timed ? Math.max(0, steps.findLastIndex((x) => x.t! <= t.s)) : n, now = steps[cur], next = steps[cur + 1], job = now && task(r, cur);
+  const cur = timed ? Math.max(0, steps.findLastIndex((x) => x.t! <= t.s)) : n, now = steps[cur], mine = inMine(r, gear().grinder), next = steps[cur + 1], job = now && task(r, cur);
 
   // 내리는 중에는 실수로 눌러도 시간이 사라지지 않게 한 번 묻는다. 묻는 동안에도 물은 빠지므로 시간은 계속 잰다
   stop.current = () => { if (done) onHome(); else if (t.s < 3 || ask) onClose(); else setAsk("leave"); };
@@ -75,7 +77,7 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item:
       <main>
         <h1 aria-live="polite" className={head.length > 10 ? "long" : ""}>{head}</h1>
         {ready ? <ul className="prep">
-          {(r.dose_g != null || r.grind) && <li><b>원두 갈기</b>{r.dose_g != null && <strong>{r.dose_g}<u>g</u></strong>}{r.grind && <span>{r.grind}</span>}</li>}
+          {(r.dose_g != null || r.grind) && <li><b>원두 갈기</b>{r.dose_g != null && <strong>{r.dose_g}<u>g</u></strong>}{r.grind && <span>{r.grind}</span>}{mine && mine.kind !== "maker" && <span>내 그라인더: {mine.name} {mine.set}</span>}</li>}
           {r.temp_c && <li><b>{shot ? "물 온도" : "물 데우기"}</b><strong>{range(r.temp_c)}<u>°C</u></strong></li>}
           {shot ? r.yield_g && <li><b>추출량</b><strong>{range(r.yield_g)}<u>g</u></strong></li> : steps.length ? <li><b>저울 맞추기</b><strong>0<u>g</u></strong><span>원두를 담은 도구를 올리고 맞추세요</span></li> : r.water_g != null && <li><b>물</b><strong>{r.water_g}<u>g</u></strong></li>}
           {r.note && (!steps.length || r.note.includes("얼음")) && <li><span>{polite(r.note)}</span></li>}

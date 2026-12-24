@@ -1,12 +1,18 @@
 /** 안드로이드 앱(app/) 안에서 열렸을 때만 있다. 웹뷰에는 음성과 화면 켜 두기가 없어 앱이 대신 한다. */
-type App = { say(text: string): void; hush(): void; awake(on: boolean): void; tint(top: string, bottom: string): void };
+type App = { version?(): number; update?(): void; refresh?(): void; ready?(): void; get?(k: string): string | null; put?(k: string, v: string | null): void; say(text: string): void; hush(): void; awake(on: boolean): void; tint(top: string, bottom: string): void };
 export const app = (window as { BeanApp?: App }).BeanApp;
 
 /** 발표자료 안에 넣어 시연할 때의 원두함 코드(주소 끝의 #demo=코드). 이 브라우저의 원두함은 건드리지 않는다. */
 export const demo = window.parent === window ? undefined : location.hash.match(/^#demo=([A-Z0-9-]+)$/)?.[1];
 /** 기기에 적어 두는 곳. 시연 중이거나, 다른 사이트의 격리된 틀이라 저장소가 막혀 있으면 창을 닫을 때까지만 기억한다. */
 export const box: Pick<Storage, "getItem" | "setItem" | "removeItem"> = (() => {
-  if (!demo) try { return localStorage; } catch { /* 막혀 있다 */ }
+  if (!demo) try {
+    const s = localStorage; if (!app?.get) return s;
+    // 앱에서는 원두함 코드와 장비를 앱 저장소에도 적는다. 화면의 저장소가 비워지거나 앱을 다시 깔아도 되찾는다. 원두 사본은 서버에서 다시 받고, 보내지 못한 기록은 두 번 보내지 않게 뺀다
+    const both = (k: string) => ["bean.code", "bean.gear", "bean.last", "bean.voice"].includes(k);
+    for (let i = 0; i < s.length; i++) { const k = s.key(i)!; if (both(k)) app.put!(k, s.getItem(k)); }   // 이 기능이 없던 버전에서 올라온 기기
+    return { getItem: (k) => s.getItem(k) ?? (both(k) ? app!.get!(k) : null), setItem: (k, v) => { s.setItem(k, v); if (both(k)) app!.put!(k, v); }, removeItem: (k) => { s.removeItem(k); if (both(k)) app!.put!(k, null); } };
+  } catch { /* 막혀 있다 */ }
   const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) };
 })();
 /** 시연 중에는 발표자료가 봉투 사진이나 이름을 건네고 단추를 대신 누른다. 여기서 누른 쪽 넘김 키는 발표자료에 돌려준다. */

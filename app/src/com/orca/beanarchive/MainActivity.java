@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -29,9 +30,9 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * 웹 화면(web/dist)을 APK 안에 넣어 보여 주는 앱. 화면 파일은 앱에서, /api 요청만 서버에서 받는다.
+ * 웹 화면(web/dist)을 APK 안에 넣어 보여 주는 앱. 화면 파일은 앱에서(새 화면이 나오면 받아 둔 것에서. Screens), /api 요청만 서버에서 받는다.
  * 그래서 서버나 인터넷이 끊겨도 저장한 원두와 추출 타이머가 열린다.
- * 웹뷰가 못 하는 것(음성, 화면 켜 두기, 카메라, 뒤로 가기)만 여기서 한다.
+ * 웹뷰가 못 하는 것(음성, 화면 켜 두기, 카메라, 뒤로 가기, 업데이트)만 여기서 한다.
  */
 public class MainActivity extends Activity {
     private static final int PHOTO = 1;
@@ -42,12 +43,14 @@ public class MainActivity extends Activity {
     private View above, below;   // 상태 표시줄과 제스처 막대 뒤
     private WebView web;
     private TextToSpeech tts;
+    private Screens screens;
     private volatile boolean voice;
     private ValueCallback<Uri[]> picking;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         server = Uri.parse(BuildConfig.SERVER);
+        screens = new Screens(this);
         PhotoProvider.file(this).delete();
         tts = new TextToSpeech(this, ok -> voice = ok == TextToSpeech.SUCCESS && tts.setLanguage(Locale.KOREAN) >= TextToSpeech.LANG_AVAILABLE);
 
@@ -75,12 +78,14 @@ public class MainActivity extends Activity {
             tall(below, i.bottom);
             return WindowInsets.CONSUMED;
         });
+        Updater.told = how -> runOnUiThread(() -> web.evaluateJavascript("window.beanUpdate && beanUpdate('" + how + "')", null));
         web.loadUrl(server + "/");
     }
 
     private static void tall(View v, int h) { v.getLayoutParams().height = h; v.requestLayout(); }
 
     @Override protected void onDestroy() {
+        Updater.told = s -> { };
         tts.shutdown();
         web.destroy();
         super.onDestroy();
@@ -101,7 +106,7 @@ public class MainActivity extends Activity {
             if (path.equals("/")) path = "/index.html";
             try {
                 String type = TYPES.getOrDefault(path.substring(path.lastIndexOf('.') + 1), "application/octet-stream");
-                return new WebResourceResponse(type, "utf-8", getAssets().open("web" + path));
+                return new WebResourceResponse(type, "utf-8", screens.open(path));
             } catch (IOException e) {
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Map.of(), new ByteArrayInputStream(new byte[0]));
             }
@@ -138,6 +143,14 @@ public class MainActivity extends Activity {
 
     /** 웹 화면이 window.BeanApp으로 부르는 것들. */
     private class Bridge {
+        private final SharedPreferences kept = getSharedPreferences("bean", MODE_PRIVATE);
+        /** 원두함 코드와 장비. 웹 저장소가 비워져도 남고 구글 계정에 백업된다(res/xml/backup.xml). */
+        @JavascriptInterface public String get(String k) { return kept.getString(k, null); }
+        @JavascriptInterface public void put(String k, String v) { kept.edit().putString(k, v).apply(); }   // null이면 지운다
+        @JavascriptInterface public int version() { return BuildConfig.CODE; }
+        @JavascriptInterface public void update() { Updater.start(MainActivity.this); }
+        @JavascriptInterface public void refresh() { screens.refresh(how -> Updater.told.tell(how)); }
+        @JavascriptInterface public void ready() { screens.ready(); }
         @JavascriptInterface public void say(String text) { if (voice) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bean"); }
         @JavascriptInterface public void hush() { tts.stop(); }
         /** 상태 표시줄과 제스처 막대 뒤를 화면 위, 아래와 같은 색으로 칠한다. */

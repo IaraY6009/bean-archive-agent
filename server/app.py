@@ -1,5 +1,5 @@
 """웹 서버: 화면과 API를 한 포트에서 제공한다."""
-import json, os, re, time
+import hashlib, json, mimetypes, os, re, time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -11,6 +11,9 @@ from .llm import connect, models
 from .tools import brief, index, store
 
 WEB = Path(__file__).resolve().parent.parent / "web" / "dist"
+
+
+mimetypes.add_type("application/vnd.android.package-archive", ".apk"); mimetypes.add_type("application/manifest+json", ".webmanifest")
 
 
 @asynccontextmanager
@@ -40,6 +43,16 @@ def need(code):
 def status():
     it = index().items
     return {"ai": list(dict.fromkeys(m[0] for m in models())), "beans": len(it), "recipes": sum(len(p["recipes"]) for p in it), "roasters": len({p["roaster"] for p in it}), "countries": len({p["country"] for p in it}), "kr_beans": sum(p["country"] == "KR" for p in it), "kr_roasters": len({p["roaster"] for p in it if p["country"] == "KR"})}
+
+@app.get("/api/app")
+def newest():
+    """지금 받을 수 있는 화면과 앱의 버전. 열어 둔 화면과 설치한 앱이 자기 버전과 견주어 업데이트를 권한다. files는 앱이 받아 바꿀 화면 파일과 그 값이고, apk는 app/build.sh release가 넣는다."""
+    try: web = re.search(r"/assets/(index-[\w-]+\.js)", (WEB / "index.html").read_text(encoding="utf-8"))
+    except OSError: web = None
+    try: apk = json.loads((WEB / "app" / "latest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError): apk = None
+    files = {f.relative_to(WEB).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in [WEB / "index.html", WEB / "icon.svg", *WEB.glob("assets/*")] if f.is_file() and f.suffix != ".woff"}
+    return {"web": web and web[1], "files": files, "apk": apk}
 
 @app.get("/api/suggest")
 def suggest(q: str):

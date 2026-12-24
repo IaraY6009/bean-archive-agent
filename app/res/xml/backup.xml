@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱을 다시 깔거나 휴대폰을 바꿔도 원두함을 되찾게, 원두함 코드와 장비를 적은 bean.xml만 사용자의 구글 계정에 백업한다. 안드로이드 12부터 -->
+<data-extraction-rules>
+    <cloud-backup><include domain="sharedpref" path="bean.xml" /></cloud-backup>
+    <device-transfer><include domain="sharedpref" path="bean.xml" /></device-transfer>
+</data-extraction-rules>

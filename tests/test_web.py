@@ -118,3 +118,13 @@ def test_embedded_page_can_call_api(c):
     """발표자료의 격리된 틀(출처가 null)에서도 화면 파일과 API를 받을 수 있다. 쿠키는 허용하지 않는다."""
     for r in (c.get("/api/status", headers={"Origin": "null"}), c.post("/api/shelf", headers={"Origin": "null"})):
         assert r.status_code == 200 and r.headers["access-control-allow-origin"] == "*" and "access-control-allow-credentials" not in r.headers
+
+
+def test_newest_tells_what_to_fetch(c, tmp_path, monkeypatch):
+    """앱은 여기서 받은 값과 다르면 화면을 바꾸지 않는다. APK를 넣지 않은 서버도 화면 업데이트는 된다."""
+    import hashlib, server.app as a
+    (tmp_path / "assets").mkdir(); (tmp_path / "index.html").write_text('<script src="/assets/index-Ab_1-x.js"></script>'); (tmp_path / "assets" / "index-Ab_1-x.js").write_text("1"); (tmp_path / "assets" / "f.woff").write_text("2")
+    monkeypatch.setattr(a, "WEB", tmp_path); n = c.get("/api/app").json()
+    assert n["web"] == "index-Ab_1-x.js" and n["apk"] is None and set(n["files"]) == {"index.html", "assets/index-Ab_1-x.js"}
+    assert n["files"]["assets/index-Ab_1-x.js"] == hashlib.sha256(b"1").hexdigest()
+    (tmp_path / "app").mkdir(); (tmp_path / "app" / "latest.json").write_text('{"code": 3, "name": "x"}'); assert c.get("/api/app").json()["apk"]["code"] == 3

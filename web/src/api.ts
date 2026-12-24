@@ -1,5 +1,6 @@
 import type { Brief, Card, Item, Recipe, Result, RunLog, Status, StepEvent } from "./types";
 import { box, demo } from "./device";
+import { best } from "./gear";
 const CODE = "bean.code", COPY = "bean.items";
 if (demo) box.setItem(CODE, demo);
 export class Offline extends Error {}
@@ -36,10 +37,11 @@ export const linked = (pin: string) => call<{ used: boolean }>(`/api/link/${pin}
 export async function join(key: string) { const c = await ensureShelf(); await dropNow(); const r = await call<{ code: string; items: Item[] }>("/api/join", { method: "POST", body: form({ key, shelf: c }) }); setCode(r.code); keep(r.items); return r.items; }
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const k in o) f.set(k, o[k]); return f; };
 
-/** 원두마다 마지막에 쓴 도구를 이 기기에 기억한다. 기억이 없으면 로스터가 앞세운 순서대로 첫 번째다. */
+/** 원두마다 마지막에 쓴 도구를 이 기기에 기억한다. 기억이 없으면 내 도구에 맞는 것, 그것도 없으면 로스터가 앞세운 첫 번째다. */
 const LAST = "bean.last", last = (): Record<string, string> => { try { return JSON.parse(box.getItem(LAST) ?? "{}"); } catch { return {}; } }, tool = (r: Recipe) => `${r.tool}|${r.style ?? ""}`;
 export const remember = (c: Card, r: Recipe) => box.setItem(LAST, JSON.stringify({ ...last(), [c.id]: tool(r) }));
-export const pick = (c: Card) => { const t = last()[c.id]; return Math.max(0, c.recipes.findIndex((r) => tool(r) === t)); };
+export const used = (c: Card) => { const t = last()[c.id]; return c.recipes.findIndex((r) => tool(r) === t); };
+export const pick = (c: Card) => { const u = used(c); return u >= 0 ? u : Math.max(0, best(c)); };
 
 /** 내리기와 지우기는 기기에 적어 두고 보낸다. 인터넷이 끊기거나 앱을 바로 꺼도 다음에 이어 보내므로 다른 기기와 어긋나지 않는다. */
 type Todo = { op: "brew" | "del"; id: number; bean: string; at: number; hold?: boolean };   // hold: 아직 되돌릴 수 있는 지우기
