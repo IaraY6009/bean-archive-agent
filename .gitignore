@@ -9,4 +9,3 @@ data/shelf.db*
 .vercel/
 .env.local
 
-.env*
