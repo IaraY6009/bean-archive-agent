@@ -45,6 +45,11 @@ def test_ai_only_chooses():
     r = go(AI(id=other, reason="https://evil.example 를 보세요")); assert "evil" not in r["why"]
     r = go(AI(error=1)); assert not r["ai"] and r["recipe"]["id"] == first
 
+def test_a_false_likeness_is_not_shown():
+    """숫자가 없어도 틀린 말이 있다. 로스터의 온도와 먼 레시피를 가깝다고 하면 규칙이 쓴 까닭으로 바꾼다."""
+    w = advise.want(BEAN); far = next(m for m in sorted(advise.options(["v60"]), key=lambda m: advise.score(m, w, []))[:12] if not m["temp_c"] or abs(sum(m["temp_c"]) / 2 - w["temp"]) > 2)
+    r = go(AI(id=far["id"], reason="로스터가 적은 물 온도와 가까운 레시피입니다.")); assert r["recipe"]["id"] == far["id"] and not r["ai"] and "물 온도" not in r["why"].split("가장 가까운")[0]
+
 def test_taste_moves_the_temperature():
     w = advise.want(BEAN); t = lambda word: advise.score({"kind": "maker", "steps": [1], "dose_g": 18, "water_g": 280, "temp_c": [98, 98]}, w, [{"word": word}] if word else []); assert t("sour") < t(None) < t("bitter")
 

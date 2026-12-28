@@ -65,7 +65,7 @@ def test_link_merges_both_shelves_and_stays_shared(c):
     assert c.post("/api/join", data={"key": web.lower(), "shelf": shelf(c, "다크우드")}).json()["code"] == web        # 보안 코드로도 합친다
     assert c.post("/api/join", data={"key": web, "shelf": app_}).status_code == 400                              # 이미 같은 원두함
 
-KIT = {"grinder": "c40", "tools": ["v60"], "last": {"kr-1": "하리오 V60|"}, "voice": "off", "dose": 15, "basket": None}
+KIT = {"grinder": "c40", "tools": ["v60"], "last": {"kr-1": "하리오 V60|"}, "voice": "off", "dose": 15, "basket": None, "paper": "fast"}
 def move(c, code, kit=KIT): return c.post("/api/move", data={"shelf": code, "kit": json.dumps(kit)})
 
 def test_move_to_a_new_phone(c):

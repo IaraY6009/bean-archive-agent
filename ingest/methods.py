@@ -82,4 +82,7 @@ if __name__ == "__main__":
             if no: why.setdefault(no.split("[")[0][:24], []).append(f"{r['brewer']} / {r['title']}: {no}"); continue
             seen.add(k); n = sum(x["gear"] == m["gear"] for x in out) + 1; out.append({"id": f"{m['gear'][0]}-{n}"} | m)
     (ROOT / "data" / "methods.json").write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in out) + "\n]\n", encoding="utf-8", newline="\n")
+    # 화면이 '맞추기' 단추를 낼지 알 수 있게, 레시피가 있거나 모양이 같은 도구에서 빌릴 수 있는 도구에 표시한다
+    own = {x["gear"][0] for x in out if "아이스" not in x["tool"]}; shapes = {g["shape"] for g in gear if g["shape"] != "own" and g["id"] in own}
+    (ROOT / "data" / "gear.json").write_text("[\n" + ",\n".join(json.dumps(g | {"has": g["id"] in own or g["shape"] in shapes}, ensure_ascii=False) for g in gear) + "\n]\n", encoding="utf-8", newline="\n")
     print("레시피", len(out), "도구", len({x["gear"][0] for x in out})); [print(k, len(v), *v, sep="\n  ") for k, v in why.items()]

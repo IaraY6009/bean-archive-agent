@@ -144,6 +144,7 @@ class Mine(BaseModel):
     dose_g: Num | None = None; water_g: Num | None = None; yield_g: tuple[Num, Num] | None = None; temp_c: tuple[Num, Num] | None = None; time_s: tuple[Num, Num] | None = None
     grind: str | None = Field(None, max_length=120); ratio: str | None = Field(None, max_length=40); note: str | None = Field(None, max_length=600); steps: list[Pour] = Field([], max_length=20)
     source: Source | None = None; why: str | None = Field(None, max_length=400)   # 추천받은 레시피의 출처와 고른 까닭. 사용자가 숫자를 고치면 why는 없다
+    clicks: tuple[Num, Num] | None = None; did: list[Annotated[str, Field(max_length=30)]] | None = Field(None, max_length=12)   # 코만단테 클릭으로 본 분쇄도와, 지금까지 맞춰 온 것(data/tuning.json의 id). 다음 조절이 여기서 이어진다
 
 @app.post("/api/shelf/{code}/mine")
 def mine(code: str, bean: str = Form(), recipes: str = Form(max_length=60_000)):
@@ -154,7 +155,7 @@ def mine(code: str, bean: str = Form(), recipes: str = Form(max_length=60_000)):
     out, known = [], {m["url"] for m in advise.methods()}
     for r in (r.model_dump() for r in rs):
         if not r["source"] or r["source"]["url"] not in known: r["source"] = None   # 자료에 없는 주소는 남기지 않는다
-        r = {k: v for k, v in r.items() if v is not None or k not in ("source", "why")}
+        r = {k: v for k, v in r.items() if v is not None or k not in ("source", "why", "clicks", "did")}
         c = check(r)
         if not c["ok"]: raise HTTPException(422, c["problems"][0])
         out.append(r | {"mode": c["mode"], "scope": "bean", "shared_by": 1, "evidence": ""})
@@ -183,6 +184,18 @@ async def advised(shelf: str = Form(), bean: str = Form("", max_length=60), name
     if not s.get("saved"): raise HTTPException(400, s.get("error") or "저장하지 못했습니다.")
     return r | {"item": s["item"], "existing": s["existing"]}
 
+@app.post("/api/tune")
+async def tuned(shelf: str = Form(), bean: str = Form(max_length=60), recipe: str = Form(max_length=8000), can: str = Form("[]", max_length=1000), tool: str = Form("", max_length=40), grinder: str = Form("", max_length=60), dose: float | None = Form(None, ge=5, le=60)):
+    """보고 있는 레시피를 내 장비와 지난 맛에 맞춰 어떻게 바꿀지 고른다. 숫자는 화면이 자료대로 바꾸고, 저장은 사용자가 보고 나서 한다."""
+    code, t0 = need(shelf), time.time()
+    try: r, ids = Mine.model_validate_json(recipe).model_dump(), TypeAdapter(Annotated[list[Annotated[str, Field(max_length=30)]], Field(max_length=20)]).validate_json(can)
+    except ValidationError: raise HTTPException(422, "레시피의 숫자를 읽지 못했습니다.")
+    item = next((i for i in listed(code) if i["card"]["id"] == bean), None)
+    if not item: raise HTTPException(404, "원두함에 없는 원두입니다.")
+    model = ai(); x = await advise.tune(model, item["card"], r, ids, tool or None, item["tastes"], dose, item["roasted"], grinder or None, r["did"] or [])
+    used = x.pop("tokens"); store().log(shelf=code, brain=model.brain if used[0] else "rules", kind="조절", result=",".join([*([x["way"]["id"]] if x["way"] else []), *x["moves"]])[:200], ms=int((time.time() - t0) * 1000), tools=1, tokens_in=used[0], tokens_out=used[1], steps=[])
+    return x
+
 @app.post("/api/link")
 def link(shelf: str = Form()): pin, left = store().new_pin(need(shelf), LIFE); return {"pin": pin, "seconds": left}
 
@@ -194,6 +207,7 @@ class Kit(BaseModel):
     voice: Literal["on", "off"] | None = None
     dose: float | None = Field(None, ge=5, le=60)
     basket: float | None = Field(None, ge=5, le=60)
+    paper: str | None = Field(None, max_length=20)
 
 def packed(kit):
     try: return Kit.model_validate_json(kit).model_dump_json()

@@ -4,11 +4,12 @@ import { Brew } from "./Brew";
 import { onBack, onGiven, ready, tint } from "./device";
 import { Back, Camera, Check, Close, Device, Out, Photo, Play, Search, Share, Trash } from "./icons";
 import { differs, extra, Plan, Pours, SumChart } from "./Pour";
-import { fits, type Fitted } from "./adapt";
-import { best, COMMON, fit, gear, setGear, TOOLS, type Gear } from "./gear";
+import { fits, follow, regrind, type Fitted } from "./adapt";
+import { best, COMMON, COMMON_GRINDERS, fit, gear, setGear, TOOLS, type Gear } from "./gear";
 import { convertible, GRINDERS, inMine, usual } from "./grind";
 import { videosFor } from "./videos";
 import { inside, iphone, useInstall, useUpdate, useWebBack } from "./update";
+import { moves, PAPERS, pending, plain, tune } from "./tune";
 import { dose, mineOf, mixed, modeOf, start, wrong } from "./mine";
 import { LastTaste, MineSheet, Roasted } from "./Notes";
 import { age, canBrew, country, date, day, facts, methods, polite, sale, toolName, trust } from "./format";
@@ -106,6 +107,20 @@ export function App() {
     note_(i.item, { mine }); api.setMine(i, mine).catch(() => {}); if (!drop) api.remember(card, one); setSel(i.item); setRi(drop ? Math.max(0, card.recipes.findIndex((x) => !x.own && mineOf(x, [...card.recipes, r]) === r)) : card.recipes.indexOf(one)); setSheet(null); setNote(drop ? "나만의 레시피를 지웠습니다" : "나만의 레시피를 저장했습니다");
   }
 
+  // 보고 있는 추출법을 내 장비와 지난 맛에 맞춘다. 무엇을 바꿀지는 AI가 고르고, 닿지 못하면 규칙으로 고른다. 저장은 보고 나서 한다
+  const [fitting, setFitting] = useState("");
+  async function fix(i: Item, r: Recipe, f?: Fitted) {
+    const all = i.card.recipes, x = f?.r ?? start(r, all), can = f?.way ? [] : moves(i, r, x, !f?.to), show = (m: Fitted | null) => { setSel(i.item); setRi(all.indexOf(r)); setMade(m); setSheet("mine"); };
+    if (!f?.way && !can.length) return show(f ?? null);
+    setFitting(f?.label ?? "taste");
+    try {
+      const got = await api.tune(i, f?.way ? start(r, all) : x, can, f?.way ? f.to : null, own).catch(() => null), b = (f?.way && got?.way && follow(r, all, own, f.to!, got.way)) || f, from = b?.r ?? (f ? null : x);
+      if (!from) return setNote("지금은 맞추지 못했습니다. 잠시 뒤 다시 해 주세요");
+      const did = r.did ?? [], y = tune(from, got?.moves ?? plain(can, did), own) ?? tune(from, plain(can, did), own);
+      show({ to: f?.to ?? null, label: "", r: y?.r ?? from, said: [...(b?.said ?? []), ...(y?.said ?? [])], why: got?.why });
+    } finally { setFitting(""); }
+  }
+
   // 내 장비로 내리는 레시피를 추천받아 바로 저장하고 펼친다. 로스터의 추출법은 그대로 두고 그 옆에 붙는다
   const [asking, setAsking] = useState(false);
   async function advise(i: Item) {
@@ -115,6 +130,7 @@ export function App() {
       const old = raw(i.item).mine ?? [], r = await api.advise({ bean: i.card.id, skip: old.flatMap((x) => (x.base?.startsWith("method|") ? [x.base.slice(7)] : [])) }, own), { id, ...x } = r.recipe;
       let one: Recipe = { ...x, own: true, base: `method|${id}`, at: Date.now(), scope: "bean", shared_by: 1, evidence: "", why: r.why };
       if (own.dose && one.dose_g && one.dose_g !== own.dose && one.water_g) { const y = dose(one, own.dose, true, one); if (!wrong(y)) one = { ...y, why: `${r.why} 원두를 ${one.dose_g}g에서 ${own.dose}g으로 바꾸고 물도 같은 비율로 맞췄습니다.` }; }
+      const [z, ground] = one.method === "filter" ? regrind({ ...one, own: undefined, dose_g: r.recipe.dose_g }, one, own, null, r.recipe.dose_g) : [one, null]; if (ground && !wrong(z)) one = { ...z, why: `${one.why} ${ground}.` };
       const got = old.filter((y) => y.why), mine = [...old.filter((y) => !(got.length > 4 && y === got[0])), one], card = mixed({ ...raw(i.item), mine }).card;
       note_(i.item, { mine }); api.setMine(i, mine).catch(() => {}); api.remember(card, one); setSel(i.item); setRi(card.recipes.indexOf(one));
     } catch (e) { setNote((e as Error).message); } finally { setAsking(false); }
@@ -161,11 +177,11 @@ export function App() {
         {(res || busy) && <button className="ic back" onClick={leave} aria-label={busy ? "그만 찾기" : "원두함으로"}>{busy ? <Close /> : <Back />}</button>}
         {busy && <Finding steps={steps} shot={shot} />}
         {res && res.type !== "saved" && <Answer res={res} asking={asking} onAdvise={() => adviseNew(res.type === "none" ? res.query : "")} onChoose={(id) => go({ chosen: id })} onPhoto={snap} onType={() => { const b = side.current; back(); side.current = b; setTimeout(() => document.getElementById("q")?.focus()); }} />}
-        {item && recipe && !busy && <Detail key={item.item} item={item} r={recipe} ri={at} setRi={(n) => { setSel(item.item); setRi(n); }} onBack={leave} onBrew={startBrew} onRemove={() => remove(item)} own={own} onGear={() => setSheet("gear")} asking={asking} onAdvise={() => advise(item)} onRoasted={(d) => setRoasted(item, d)} onFix={(f) => { setSel(item.item); setRi(at); setMade(f ?? null); setSheet("mine"); }} />}
+        {item && recipe && !busy && <Detail key={item.item} item={item} r={recipe} ri={at} setRi={(n) => { setSel(item.item); setRi(n); }} onBack={leave} onBrew={startBrew} onRemove={() => remove(item)} own={own} onGear={() => setSheet("gear")} asking={asking} onAdvise={() => advise(item)} onRoasted={(d) => setRoasted(item, d)} fitting={fitting} onTune={(f) => fix(item, recipe, f)} onFix={() => { setSel(item.item); setRi(at); setMade(null); setSheet("mine"); }} />}
       </section>
 
       {brew && item && recipe && <Brew item={item} recipe={recipe} stop={stop} onClose={() => setBrew(false)} onHome={() => { setBrew(false); back(); scrollTo(0, 0); }} onDone={() => { const t = Date.now() / 1000; setItems((x) => { const n = order(x.map((y) => (y.item === item.item ? { ...y, brewed: t, brews: y.brews + 1 } : y))); api.keep(n); return n; }); api.brewed(item).catch(() => {}); }} onTaste={(at_, w) => setTaste(item, at_, w, toolName(recipe, item.card.recipes))} />}
-      {sheet === "mine" && item && recipe && (() => { const now = made ? undefined : recipe.own ? recipe : mineOf(recipe, item.card.recipes); return <MineSheet item={item} said={made?.said} from={made?.r ?? now ?? start(recipe, item.card.recipes)} onSave={(r) => setMine(item, r)} onDrop={now && (() => setMine(item, now, true))}>{(body) => <Sheet title="나만의 레시피" onClose={() => setSheet(null)}>{body}</Sheet>}</MineSheet>; })()}
+      {sheet === "mine" && item && recipe && (() => { const now = made ? undefined : recipe.own ? recipe : mineOf(recipe, item.card.recipes); return <MineSheet item={item} said={made?.said} why={made?.why} from={made?.r ?? now ?? start(recipe, item.card.recipes)} onSave={(r) => setMine(item, r)} onDrop={now && (() => setMine(item, now, true))}>{(body) => <Sheet title="나만의 레시피" onClose={() => setSheet(null)}>{body}</Sheet>}</MineSheet>; })()}
       {sheet === "link" && <LinkSheet paired={paired} onClose={() => setSheet(null)} onLinked={(r) => { came(r); setNote(r?.moved ? "원두함을 옮겨 왔습니다" : "기기를 연결했습니다"); }} />}
       {sheet === "safe" && <SafeSheet onClose={() => setSheet(null)} onFound={found} />}
       {sheet === "find" && <Sheet title="원두함 되찾기" onClose={() => setSheet(null)}><Recover onDone={found} /></Sheet>}
@@ -231,17 +247,17 @@ function about(b: Item["card"]["bean"], k: "origin" | "process") {
 /** 도구 단추 위의 한 줄. 내 도구에 꼭 맞는 추출법이 아닐 때만 그렇다고 말한다. */
 const WHY = ["추출 도구", "드리퍼 종류가 적혀 있지 않은 추출법입니다", "내 도구와 비슷한 도구의 추출법입니다"];
 
-function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, asking, onAdvise, onGear, onRoasted, onFix }: { asking: boolean; onAdvise: () => void; item: Item; r: Recipe; ri: number; setRi: (n: number) => void; onBack: () => void; onBrew: () => void; onRemove: () => void; own: Gear; onGear: () => void; onRoasted: (d: string) => void; onFix: (f?: Fitted) => void }) {
+function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, asking, fitting, onAdvise, onTune, onGear, onRoasted, onFix }: { fitting: string; onTune: (f?: Fitted) => void; asking: boolean; onAdvise: () => void; item: Item; r: Recipe; ri: number; setRi: (n: number) => void; onBack: () => void; onBrew: () => void; onRemove: () => void; own: Gear; onGear: () => void; onRoasted: (d: string) => void; onFix: () => void }) {
   const { bean: b, source: s, recipes } = item.card, go = canBrew(r), [all, setAll] = useState(false), from = r.source?.url ?? s.url, buy = b.country === "KR" && !(b.ended && b.seen), sum = differs(r), bloom = sum && r.steps[0].label.includes("뜸") && Math.abs(r.steps[r.steps.length - 1].to_g - r.steps[0].to_g - r.water_g!) < 0.5 ? r.steps[0].to_g : 0, esp = r.method === "espresso", drawn = !!r.evidence?.startsWith("[상세 이미지]");
   const right = best(item.card, own), why = !own.tools.length ? WHY[0] : right < 0 ? "내 도구의 추출법은 없습니다" : ri === right ? WHY[fit(r, own)] : WHY[0];
-  const mine = inMine(r, own.grinder), rough = !own.grinder && usual(r), made = fits(r, recipes, own), films = videosFor(item.card, r);
+  const mine = inMine(r, own.grinder), rough = !own.grinder && usual(r), fitted = fits(r, recipes, own), here = fitted.find((f) => !f.to), sour = pending(item, r), ask = !sour && !here && own.tools.length > 0 && fit(r, own) <= 1 && canBrew(r) && moves(item, r, start(r, recipes)).length > 0, films = videosFor(item.card, r);
   const src = r.mode === "source", table = !src && r.steps.length > 0, plain = !src && !table, note = extra(r), few = recipes.length > 6 && !all && ri < 5, len = b.name_ko.length;
   return (
     <article className={`detail ${plain ? "plain" : ""}`}>
       <div className="bar"><button className="ic" onClick={onBack} aria-label="원두함으로"><Back /></button><button className="ic remove" onClick={onRemove} aria-label="원두함에서 지우기" title="원두함에서 지우기"><Trash /></button></div>
       <header className="id"><p className="who">{b.roaster_ko}{b.country && b.country !== "KR" ? `, ${country[b.country]}` : ""}</p><h1 className={len > 16 ? "long" : len > 8 ? "mid" : ""}>{b.name_ko}</h1>{b.origin && <p>{b.origin}</p>}<Roasted on={item.roasted} set={onRoasted} /></header>
       <div className="info">
-        <LastTaste tastes={item.tastes ?? []} r={r} onFix={() => onFix()} />
+        <LastTaste tastes={item.tastes ?? []} busy={fitting === "taste" || !!sour && fitting === here?.label} onTune={sour && r.mode !== "source" ? () => onTune(here) : undefined} />
         {recipes.length > 1 && <><div className="hd"><h2 className="ask-tool">{why}</h2><button className="quiet" onClick={onGear}>내 장비</button></div>
           <div className="tabs" role="group" aria-label="추출 도구">{recipes.map((x, i) => (few && i > 4 ? null : <button key={i} aria-pressed={i === ri} onClick={() => setRi(i)}><span>{toolName(x, recipes)}</span></button>))}{few && <button onClick={() => setAll(true)}><span>더 보기</span></button>}</div></>}
         <div className="hd"><h2>{trust(item.card, r)}</h2>{r.own && !r.why ? <button className="quiet" onClick={() => onFix()}>고치기</button> : from && <a href={from} target="_blank" rel="noreferrer noopener">원문 보기<Out /></a>}</div>
@@ -259,7 +275,8 @@ function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, asking, onA
         {note && <p className={plain ? "txt" : "how"}>{note}</p>}
         {plain && !esp && !note && <p className="hint">나눠 붓는 방법은 적혀 있지 않습니다</p>}
         {go && <div className="go"><button className="main big" onClick={onBrew}>{plain && !esp ? "시간 재기" : "추출 시작"}</button></div>}
-        {made.map((f) => <button key={f.label} className="main big line fit" onClick={() => onFix(f)}>{f.label}</button>)}
+        {fitted.filter((f) => f.to || !sour).map((f) => <button key={f.label} className="main big line fit" disabled={!!fitting} onClick={() => onTune(f)}>{fitting === f.label ? "맞추는 중" : f.label}</button>)}
+        {ask && <button className="main big line fit" disabled={!!fitting} onClick={() => onTune()}>{fitting ? "맞추는 중" : "내 장비에 맞추기"}</button>}
         {r.method === "filter" && <button className="main big line fit" disabled={asking} onClick={onAdvise}>{asking ? "고르는 중" : r.why ? "다른 레시피 추천받기" : "레시피 추천받기"}</button>}
         {(!r.own || r.why) && <button className="quiet fix" onClick={() => onFix()}>{r.why ? "이 레시피 고치기" : mineOf(r, recipes) ? "나만의 레시피 고치기" : "나만의 레시피 만들기"}</button>}
         {films.length > 0 && <section className="films"><h2>공식 추출 영상</h2><ul>{films.map((f) => <li key={f.id}><a href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noreferrer noopener"><Play /><span><b>{f.title}</b><small>{f.by}</small></span><Out /></a></li>)}</ul></section>}
@@ -289,13 +306,18 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
 function GearSheet({ own, set, onClose }: { own: Gear; set: (g: Gear) => void; onClose: () => void }) {
   const flip = (id: string) => set({ ...own, tools: own.tools.includes(id) ? own.tools.filter((t) => t !== id) : [...own.tools, id] });
   const pours = own.tools.some((t) => t !== "esp"), amount = (k: "dose" | "basket", name: string, gs: number[]) => <><h3>{name}</h3><div className="tabs" role="group" aria-label={name}>{[null, ...gs].map((n) => <button key={n ?? 0} aria-pressed={(own[k] ?? null) === n} onClick={() => set({ ...own, [k]: n })}><span>{n ? `${n}g` : "로스터대로"}</span></button>)}</div></>;
-  // 많이 쓰는 도구와 고른 도구만 펼쳐 두고, 나머지는 글자로 찾거나 모두 연다
-  const [word, setWord] = useState(""), [all, setAll] = useState(false), [had] = useState(own.tools), flat = (s: string) => s.replace(/[\s-]/g, "").toLowerCase(), w = flat(word), show = TOOLS.filter((t) => (w ? flat(t.name + t.aka).includes(w) : all || COMMON.includes(t.id) || had.includes(t.id) || own.tools.includes(t.id)));
-  return <Sheet title="내 장비" onClose={onClose}><p>고른 도구의 추출법을 먼저 보여 주고, 그 도구로 내리는 레시피를 추천해 드립니다.</p>
-    <h3>추출 도구</h3><label className="field few"><Search /><span className="sr">도구 검색하기</span><input value={word} onChange={(e) => setWord(e.target.value)} placeholder="도구 검색하기" maxLength={30} autoComplete="off" /></label>
-    <div className="tabs" role="group" aria-label="추출 도구">{show.map((t) => <button key={t.id} aria-pressed={own.tools.includes(t.id)} onClick={() => flip(t.id)}><span>{t.name}</span></button>)}{!w && !all && <button onClick={() => setAll(true)}><span>더 보기</span></button>}</div>{w && !show.length && <p role="status">찾는 도구가 없습니다</p>}
+  const paper = own.tools.some((id) => { const t = TOOLS.find((x) => x.id === id); return t?.pour && ["cone", "flat"].includes(t.shape); });
+  return <Sheet title="내 장비" onClose={onClose}><p>고른 도구의 추출법을 먼저 보여 주고, 레시피를 내 장비에 맞춰 드립니다.</p>
+    <Choose name="추출 도구" word="도구" list={TOOLS} common={COMMON} on={(id) => own.tools.includes(id)} flip={flip} />
     {pours && amount("dose", "한 번에 내리는 원두", [12, 15, 18, 20, 25, 30])}{own.tools.includes("esp") && amount("basket", "에스프레소 바스켓", [14, 16, 18, 20, 22])}
-    <h3>그라인더</h3><div className="tabs" role="group" aria-label="그라인더">{GRINDERS.map((g) => <button key={g.id} aria-pressed={own.grinder === g.id} onClick={() => set({ ...own, grinder: own.grinder === g.id ? null : g.id })}><span>{g.name}</span></button>)}</div></Sheet>;
+    {paper && <><h3>종이 필터</h3><div className="tabs" role="group" aria-label="종이 필터">{[null, ...PAPERS].map((x) => <button key={x?.id ?? ""} aria-pressed={(own.paper ?? null) === (x?.id ?? null)} onClick={() => set({ ...own, paper: x?.id ?? null })}><span>{x?.name ?? "보통 종이"}</span></button>)}</div></>}
+    <Choose name="그라인더" word="그라인더" list={GRINDERS} common={COMMON_GRINDERS} on={(id) => own.grinder === id} flip={(id) => set({ ...own, grinder: own.grinder === id ? null : id })} /></Sheet>;
+}
+/** 많이 쓰는 것과 고른 것만 펼쳐 두고, 나머지는 글자로 찾거나 모두 연다. */
+function Choose({ name, word, list, common, on, flip }: { name: string; word: string; list: { id: string; name: string; aka?: string }[]; common: string[]; on: (id: string) => boolean; flip: (id: string) => void }) {
+  const [q, setQ] = useState(""), [all, setAll] = useState(false), [had] = useState(() => list.filter((t) => on(t.id)).map((t) => t.id)), flat = (s: string) => s.replace(/[\s-]/g, "").toLowerCase(), w = flat(q), show = list.filter((t) => (w ? flat(t.name + (t.aka ?? "")).includes(w) : all || common.includes(t.id) || had.includes(t.id) || on(t.id)));
+  return <><h3>{name}</h3><label className="field few"><Search /><span className="sr">{word} 검색하기</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`${word} 검색하기`} maxLength={30} autoComplete="off" /></label>
+    <div className="tabs" role="group" aria-label={name}>{show.map((t) => <button key={t.id} aria-pressed={on(t.id)} onClick={() => flip(t.id)}><span>{t.name}</span></button>)}{!w && !all && <button onClick={() => setAll(true)}><span>더 보기</span></button>}</div>{w && !show.length && <p role="status">찾는 {word}가 없습니다</p>}</>;
 }
 
 /** 웹과 앱 연결. 번호를 보여 주는 쪽과 넣는 쪽 가운데 어느 쪽이어도 된다. 둘의 원두가 합쳐지고, 그 뒤로는 저절로 맞춰진다. */

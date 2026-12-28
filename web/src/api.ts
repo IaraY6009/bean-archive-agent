@@ -2,6 +2,7 @@ import type { Brief, Card, Item, Recipe, Result, Status, StepEvent, Word } from 
 import { key } from "./mine";
 import { app, box, demo } from "./device";
 import { best, gear, setGear } from "./gear";
+import { GRINDERS } from "./grind";
 const CODE = "bean.code", COPY = "bean.items";
 if (demo) box.setItem(CODE, demo);
 class Offline extends Error {}
@@ -46,7 +47,7 @@ export const join = (key: string) => enter("/api/join", { key });
 async function enter(url: string, how: Record<string, string>) { const c = await ensureShelf(); await dropNow(); const r = await call<{ code: string; items: Item[]; kit?: Kit }>(url, { method: "POST", body: form({ ...how, shelf: c }) }); setCode(r.code); keep(r.items); if (r.kit) unpack(r.kit); return { items: r.items, moved: !!r.kit }; }
 
 /** 새 폰으로 옮기기. 서버에 없고 이 기기에만 있는 것(장비, 마지막에 쓴 도구, 음성)을 번호와 함께 맡긴다. */
-type Kit = { grinder: string | null; tools: string[]; dose?: number | null; basket?: number | null; last: Record<string, string>; voice: string | null };
+type Kit = { grinder: string | null; tools: string[]; dose?: number | null; basket?: number | null; paper?: string | null; last: Record<string, string>; voice: string | null };
 export const VOICE = "bean.voice";
 export async function move() { const c = await ensureShelf(); await dropNow(); return call<{ pin: string; seconds: number }>("/api/move", { method: "POST", body: form({ shelf: c, kit: packed() }) }); }
 const packed = () => JSON.stringify({ ...gear(), last: last(), voice: box.getItem(VOICE) } satisfies Kit), NONE = JSON.stringify({ grinder: null, tools: [], last: {}, voice: null } satisfies Kit);
@@ -62,7 +63,7 @@ export const asked = (n: number) => box.setItem(ASKED, n >= 5 ? "2" : "1");
 export const guard = async (who: string, word: string) => (await call<{ who: string }>("/api/guard", { method: "POST", body: form({ shelf: await ensureShelf(), who, word }) })).who;
 export const recover = async (who: string, word: string) => enter("/api/recover", { who, word });
 function unpack(k: Kit) {
-  if (k.grinder || k.tools.length) setGear({ grinder: k.grinder, tools: k.tools, dose: k.dose, basket: k.basket });
+  if (k.grinder || k.tools.length) setGear({ grinder: k.grinder, tools: k.tools, dose: k.dose, basket: k.basket, paper: k.paper });
   box.setItem(LAST, JSON.stringify({ ...last(), ...k.last })); if (k.voice) box.setItem(VOICE, k.voice);
   box.setItem(SAVED, packed());   // 방금 받은 것을 되돌려 보내지 않는다
 }
@@ -91,6 +92,9 @@ export const setMine = (i: Item, recipes: Recipe[]) => write("mine", i, { recipe
 /** 내 장비로 내리는 레시피를 추천받는다. 원두함에 없는 원두(name)는 추천한 레시피와 함께 담긴다. 이미 받은 것(skip)은 빼고 준다. */
 type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };
 export const advise = async (p: { bean?: string; name?: string; before?: unknown; skip?: string[] }, g = gear()) => call<Advice>("/api/advise", { method: "POST", body: form({ shelf: await ensureShelf(), gear: JSON.stringify(g.tools), skip: JSON.stringify(p.skip ?? []), ...(p.bean && { bean: p.bean }), ...(p.name && { name: p.name.slice(0, 80) }), ...(g.dose && { dose: String(g.dose) }), ...(!!p.before && { before: JSON.stringify(p.before) }) }) });
+/** 보고 있는 레시피를 어떻게 맞출지 묻는다. 무엇을 바꿀지만 오고 숫자는 tune.ts가 셈한다. tool은 방식이 다른 도구로 옮길 때만 보낸다. */
+type Tuned = { way: (Recipe & { id: string }) | null; moves: string[]; why: string | null; ai: boolean };
+export const tune = async (i: Item, r: Recipe, can: string[], tool: string | null, g = gear()) => call<Tuned>("/api/tune", { method: "POST", body: form({ shelf: await ensureShelf(), bean: i.card.id, recipe: JSON.stringify({ ...r, base: r.base || "-", at: r.at || 1, own: true, why: undefined, source: undefined }), can: JSON.stringify(can), ...(tool && { tool }), ...(g.grinder && { grinder: GRINDERS.find((x) => x.id === g.grinder)?.name ?? "" }), ...(g.dose && r.method === "filter" && { dose: String(g.dose) }) }) });
 export function brewed(i: Item) { put([...todo(), { op: "brew", id: i.item, bean: i.card.id, at: Date.now() }]); return flush(); }
 export const drop = (i: Item) => put([...todo(), { op: "del", id: i.item, bean: i.card.id, at: Date.now(), hold: true }]);
 export const undrop = (i: Item) => put(todo().filter((t) => !(t.op === "del" && t.id === i.item)));

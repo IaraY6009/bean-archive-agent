@@ -1,0 +1,296 @@
+{
+ "tools": {
+  "v60": [
+   0,
+   0
+  ],
+  "wave": [
+   2.5,
+   5
+  ],
+  "april": [
+   7.5,
+   7.5
+  ],
+  "orea": [
+   -2.5,
+   -2.5
+  ],
+  "origami": [
+   0,
+   0
+  ],
+  "beehouse": [
+   0,
+   0
+  ],
+  "switch": [
+   0,
+   0
+  ],
+  "clever": [
+   0,
+   0
+  ],
+  "chemex": [
+   0,
+   0
+  ],
+  "kone": [
+   -5,
+   -5
+  ],
+  "aero": [
+   -7.5,
+   -7.5
+  ]
+ },
+ "tools_source": {
+  "label": "프리마 커피 분쇄도 표",
+  "url": "https://prima-coffee.com/hand-grinder-grind-size-guide/",
+  "quote": "Without Red Clix, divide grind setting by two … Hario V60-02 45"
+ },
+ "dose": {
+  "per_g": 0.5,
+  "from": 3,
+  "source": {
+   "label": "프리마 커피 분쇄도 표",
+   "url": "https://prima-coffee.com/hand-grinder-grind-size-guide/",
+   "quote": "Hario V60-01 (15g) 40 Hario V60-02 45 … If your dose increases for pour over methods, your grind size will need to be adjusted coarser."
+  }
+ },
+ "papers": [
+  {
+   "id": "fast",
+   "name": "시바리스트 패스트",
+   "v": -5,
+   "source": {
+    "label": "커피서클",
+    "url": "https://www.coffeecircle.com/en/b/tested-sibarist-paper-filter",
+    "quote": "Grind setting for the Hario filter: Comandante 22 clicks Grind setting for the Sibarist filter: Comandante 17 clicks"
+   }
+  },
+  {
+   "id": "quick",
+   "name": "하리오 메테오, 카펙 아바카",
+   "v": -2,
+   "source": {
+    "label": "프리마 커피",
+    "url": "https://prima-coffee.com/learn/video/overviews/video-overview-Sibarist-fast-filters",
+    "quote": "Because the Sibarist FAST filter is more permeable than the original Hario filters, the flow rate will be roughly 25% to 40% quicker. … You can grind really fine"
+   },
+   "flow": [
+    "https://global.hario.com/product/new/MT.html",
+    "https://cafec-jp.com/products/filterpaper/"
+   ]
+  }
+ ],
+ "temp": {
+  "lo": 80,
+  "hi": 98,
+  "source": {
+   "label": "커피 크로니클러",
+   "url": "https://coffeechronicler.com/hario-v60-recipe-guide/",
+   "quote": "Higher water temperatures (94-98°C) … Lower water temperatures (80-85°C)"
+  }
+ },
+ "moves": [
+  {
+   "id": "sour-grind",
+   "for": "filter",
+   "group": "taste",
+   "kind": "grind",
+   "when": "sour",
+   "v": -2,
+   "does": "더 곱게 갈기",
+   "source": [
+    {
+     "label": "스프러지",
+     "url": "https://sprudge.com/how-to-brew-with-a-hario-v60-coffee-maker-162255.html",
+     "quote": "if a coffee is thin, hollow, grassy, sour, lacks sweetness, it’s not extracted enough. The most effective way to correct this is to make the grind finer and keep everything else the same."
+    },
+    {
+     "label": "바라짜",
+     "url": "https://www.baratza.com/en-us/blog/brew-guides/hario-v60-brew-guide",
+     "quote": "Move one or two grind settings coarser"
+    }
+   ]
+  },
+  {
+   "id": "sour-temp",
+   "for": "filter",
+   "group": "taste",
+   "kind": "temp",
+   "when": "sour",
+   "v": 2,
+   "does": "물을 더 뜨겁게",
+   "source": [
+    {
+     "label": "원지프레소",
+     "url": "https://1zpresso.coffee/pour-over-coffee-how-to-make-a-flavorful-cup-at-home/",
+     "quote": "Sour or weak? → Try a finer grind, hotter water, or slower pouring."
+    },
+    {
+     "label": "어니스트 커피 가이드",
+     "url": "https://honestcoffeeguide.com/best-temperature-to-brew-coffee/",
+     "quote": "make changes no less than 1°C / 2°F … You can make changes of up to 3°C / 5.5°F."
+    }
+   ]
+  },
+  {
+   "id": "bitter-grind",
+   "for": "filter",
+   "group": "taste",
+   "kind": "grind",
+   "when": "bitter",
+   "v": 2,
+   "does": "더 굵게 갈기",
+   "source": [
+    {
+     "label": "스프러지",
+     "url": "https://sprudge.com/how-to-brew-with-a-hario-v60-coffee-maker-162255.html",
+     "quote": "If a brew is bitter, harsh, astringent, it’s over-extracted: next time, try coarsening up the grind."
+    },
+    {
+     "label": "바라짜",
+     "url": "https://www.baratza.com/en-us/blog/brew-guides/hario-v60-brew-guide",
+     "quote": "Move one or two grind settings coarser"
+    }
+   ]
+  },
+  {
+   "id": "bitter-temp",
+   "for": "filter",
+   "group": "taste",
+   "kind": "temp",
+   "when": "bitter",
+   "v": -2,
+   "does": "물을 덜 뜨겁게",
+   "source": [
+    {
+     "label": "원지프레소",
+     "url": "https://1zpresso.coffee/pour-over-coffee-how-to-make-a-flavorful-cup-at-home/",
+     "quote": "Bitter, harsh coffee? → Try a coarser grind, slightly lower water temperature, or shorter brew time."
+    },
+    {
+     "label": "어니스트 커피 가이드",
+     "url": "https://honestcoffeeguide.com/best-temperature-to-brew-coffee/",
+     "quote": "make changes no less than 1°C / 2°F … You can make changes of up to 3°C / 5.5°F."
+    }
+   ]
+  },
+  {
+   "id": "sour-yield",
+   "for": "espresso",
+   "group": "taste",
+   "kind": "yield",
+   "when": "sour",
+   "v": 1.1,
+   "does": "더 길게 뽑기",
+   "source": [
+    {
+     "label": "프리마 커피",
+     "url": "https://prima-coffee.com/learn/article/espresso/how-make-espresso/31702",
+     "quote": "My shot tastes sour. … Increase your brew ratio (if you extracted 40g for example, try 44g) or, grind finer to extend your brew time."
+    }
+   ]
+  },
+  {
+   "id": "sour-shot",
+   "for": "espresso",
+   "group": "taste",
+   "kind": "grind",
+   "when": "sour",
+   "v": -1,
+   "does": "더 곱게 갈기",
+   "source": [
+    {
+     "label": "프리마 커피",
+     "url": "https://prima-coffee.com/learn/article/espresso/how-make-espresso/31702",
+     "quote": "My shot tastes sour. … Increase your brew ratio (if you extracted 40g for example, try 44g) or, grind finer to extend your brew time."
+    }
+   ]
+  },
+  {
+   "id": "bitter-yield",
+   "for": "espresso",
+   "group": "taste",
+   "kind": "yield",
+   "when": "bitter",
+   "v": 0.9,
+   "does": "더 짧게 뽑기",
+   "source": [
+    {
+     "label": "프리마 커피",
+     "url": "https://prima-coffee.com/learn/article/espresso/how-make-espresso/31702",
+     "quote": "My shot tastes bitter. … Reduce your brew ratio (if you extracted 40g of beverage, for example, try 36g) or, Grind coarser to reduce your brew time."
+    }
+   ]
+  },
+  {
+   "id": "bitter-shot",
+   "for": "espresso",
+   "group": "taste",
+   "kind": "grind",
+   "when": "bitter",
+   "v": 1,
+   "does": "더 굵게 갈기",
+   "source": [
+    {
+     "label": "프리마 커피",
+     "url": "https://prima-coffee.com/learn/article/espresso/how-make-espresso/31702",
+     "quote": "My shot tastes bitter. … Reduce your brew ratio (if you extracted 40g of beverage, for example, try 36g) or, Grind coarser to reduce your brew time."
+    }
+   ]
+  },
+  {
+   "id": "fresh-bloom",
+   "for": "filter",
+   "group": "bean",
+   "kind": "bloom",
+   "when": "fresh",
+   "days": 7,
+   "v": 45,
+   "does": "뜸을 더 오래 들이기",
+   "source": [
+    {
+     "label": "원지프레소",
+     "url": "https://1zpresso.coffee/pour-over-coffee-how-to-make-a-flavorful-cup-at-home/",
+     "quote": "Fresher beans (within 5–7 days of roast) tend to release more gas and may benefit from a slightly longer bloom. … bloom time generally should not exceed 45 seconds."
+    }
+   ]
+  },
+  {
+   "id": "decaf-grind",
+   "for": "filter",
+   "group": "bean",
+   "kind": "grind",
+   "when": "디카페인",
+   "v": 1,
+   "does": "조금 굵게 갈기",
+   "source": [
+    {
+     "label": "조나탕 가녜",
+     "url": "https://coffeeadastra.com/2018/11/30/brewing-better-coffee/",
+     "quote": "decaf or darker roasts or more aged (i.e. drier) beans shatter more and thus require a slightly coarser grind size."
+    }
+   ]
+  },
+  {
+   "id": "wild-grind",
+   "for": "filter",
+   "group": "bean",
+   "kind": "grind",
+   "when": "무산소|카보닉|코퍼먼트",
+   "v": 1,
+   "does": "조금 굵게 갈기",
+   "source": [
+    {
+     "label": "커피 크로니클러",
+     "url": "https://coffeechronicler.com/brewing-techniques-for-different-roast-levels/",
+     "quote": "for anaerobic naturals and various natural fermentations, which are becoming increasingly popular, it’s usually better to grind coarser in order to avoid unpleasant acetic acid flavors."
+    }
+   ]
+  }
+ ]
+}

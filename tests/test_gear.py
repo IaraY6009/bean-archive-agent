@@ -9,13 +9,13 @@ G, V, C = load("grinders.json"), load("videos.json"), load("catalog.json")
 
 def test_grinder_tables_never_go_backwards():
     """클릭이 커지면(굵어지면) 환산한 눈금도 커져야 한다. 표는 여러 환산표를 견준 그라인더에만 있다."""
-    assert len({g["id"] for g in G}) == len(G) and sum("c40" in g for g in G) == 7
+    assert len({g["id"] for g in G}) == len(G) and sum("c40" in g for g in G) == 8
     for g in G:
-        for v in g["ranges"].values(): a = [float(x) for x in v.split("~")]; assert a == sorted(a)
+        for v in g["ranges"].values(): a = [float(re.match(r"[\d.]+", x)[0]) for x in v.split("~")]; assert a == sorted(a)
         if g["ranges"]: assert g["source"].startswith("https://")
         if "c40" not in g: continue
         k = [int(x) for x in g["c40"]]; assert k == list(range(k[0], k[-1] + 1)) and len(g["from"]) >= 2
-        lo, hi = ([float(x[i]) for x in g["c40"].values()] for i in (0, 1)); assert lo == sorted(lo) and hi == sorted(hi) and all(a < b for a, b in zip(lo, hi))
+        lo, hi = ([float(x[i]) for x in g["c40"].values()] for i in (0, 1)); assert lo == sorted(lo) and hi == sorted(hi) and all(a < b or g["id"] == "c40red" for a, b in zip(lo, hi))   # 레드 클릭스는 표준 클릭의 꼭 두 배라 폭이 없다
 
 
 def test_videos_point_to_known_beans_and_makers():

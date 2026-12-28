@@ -10,8 +10,8 @@ RUN = """
 import { createServer } from "vite"; import fs from "node:fs";
 const box = {}; globalThis.localStorage = { getItem: (k) => box[k] ?? null, setItem: (k, v) => { box[k] = v; }, removeItem: (k) => { delete box[k]; } }; globalThis.window ??= globalThis; globalThis.location ??= { search: "", hash: "", pathname: "/", href: "http://x/" }; globalThis.document ??= { addEventListener() {}, documentElement: { style: {} } }; globalThis.addEventListener ??= () => {}; globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
 const v = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error", optimizeDeps: { noDiscovery: true } }), { fits } = await v.ssrLoadModule("/src/adapt.ts"), { TOOLS } = await v.ssrLoadModule("/src/gear.ts");
-const cards = JSON.parse(fs.readFileSync(process.argv[2])), out = [], all = TOOLS.map((t) => t.id);
-for (const c of cards) for (const r of c.recipes) for (const g of [{ grinder: "c40", tools: all, dose: 15, basket: 18 }, { grinder: null, tools: ["wave", "press", "chemex"], dose: null, basket: null }]) for (const f of fits(r, c.recipes, g)) out.push({ id: c.id, was: r, gear: g.grinder, ...f });
+const cards = JSON.parse(fs.readFileSync(process.argv[2])), out = [], none = new Set(), all = TOOLS.map((t) => t.id);
+for (const c of cards) for (const r of c.recipes) for (const g of [{ grinder: "c40", tools: all, dose: 15, basket: 18 }, { grinder: null, tools: ["wave", "press", "chemex"], dose: null, basket: null }]) for (const f of fits(r, c.recipes, g)) if (!f.r) none.add(f.to); else out.push({ id: c.id, was: r, gear: g.grinder, ...f });
 fs.writeFileSync(process.argv[3], JSON.stringify(out)); await v.close(); process.exit(0);
 """
 
@@ -35,7 +35,10 @@ def test_pouring_tools_keep_the_roaster_ratio(made):
     for x in made:
         a, b = x["was"], x["r"]; end = (a["steps"][-1:] or [{}])[0].get("to_g") or a["water_g"]   # 로스터가 적은 물의 양과 마지막 붓기가 다르면 붓기를 따른다
         if x["to"] in ("v60", "wave", "kalita", "chemex", "origami") and a["dose_g"] and a["water_g"] and b["dose_g"]: assert abs(end / a["dose_g"] - b["water_g"] / b["dose_g"]) < 0.25
-def test_no_grinder_means_no_grind_number(made): assert not [x for x in made if x["gear"] is None and x["r"]["grind"] and x["r"]["grind"] != x["was"]["grind"]][:3]
+def test_no_grinder_means_no_grind_number(made):
+    """그라인더를 모르면 로스터가 적은 단위(코만단테 클릭)나 글로만 적고, 바꿨으면 바꿨다고 말한다."""
+    for x in made:
+        if x["gear"] is None and x["r"]["grind"] and x["r"]["grind"] != x["was"]["grind"]: assert ("코만단테" in x["r"]["grind"] or x["was"]["grind"] in x["r"]["grind"]) and "분쇄도를" in " ".join(x["said"])
 
 
 def test_middle_values_come_from_enough_roasters():

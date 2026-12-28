@@ -5,7 +5,7 @@ export const key = (r: Recipe) => (r.own ? `mine|${r.base}` : `${r.tool}|${r.sty
 /** 어느 추출법을 고친 것인가. 도구와 맛의 방향이 같은 추출법이 둘이면 순서로 가른다. */
 const baseKey = (r: Recipe, all: Recipe[]) => { const t = all.filter((x) => !x.own && key(x) === key(r)); return t.length > 1 ? `${key(r)}|${t.indexOf(r)}` : key(r); };
 /** 다른 도구에 맞춘 것은 바탕 이름 뒤에 '@도구'를 붙여, 같은 추출법에서 나온 것끼리 서로 덮어쓰지 않게 한다. */
-export const baseOf = (r: Recipe, all: Recipe[]) => all.find((x) => !x.own && baseKey(x, all) === r.base?.replace(/@\w+$/, ""));
+export const baseOf = (r: Recipe, all: Recipe[]) => all.find((x) => !x.own && baseKey(x, all) === r.base?.replace(/@[\w-]+$/, ""));
 export const mineOf = (r: Recipe, all: Recipe[]) => all.find((x) => x.own && x.base === baseKey(r, all));
 /** 화면에 쓰는 원두: 나만의 레시피를 로스터의 추출법 앞에 놓는다. 로스터가 추출법을 고쳐 바탕이 없어졌어도 남긴다. */
 export const mixed = (i: Item): Item => (i.mine?.length ? { ...i, card: { ...i.card, recipes: [...i.mine, ...i.card.recipes] } } : i);

@@ -11,10 +11,10 @@ export function AskTaste({ word, onPick }: { word: Word | ""; onPick: (w: Word |
   return <section className="taste"><h2 id="taste">맛이 어땠나요?</h2><div role="group" aria-labelledby="taste">{WORDS.map(([w, t]) => <button key={w} aria-pressed={w === word} onClick={() => onPick(w === word ? "" : w)}>{t}</button>)}</div>
     <p role="status">{word && (TIP[word] || "적어 두었습니다")}</p></section>;
 }
-/** 추출법 화면의 지난번 맛. 조절하는 법은 로스터의 말이 아니므로 그렇다고 밝힌다. */
-export function LastTaste({ tastes, r, onFix }: { tastes: Taste[]; r: Recipe; onFix: () => void }) {
+/** 추출법 화면의 지난번 맛. 이 레시피로 내린 것이 시거나 썼으면 그 자리에서 조절할 수 있다. */
+export function LastTaste({ tastes, busy, onTune }: { tastes: Taste[]; busy: boolean; onTune?: () => void }) {
   const t = tastes[0]; if (!t) return null; const said = WORDS.find(([w]) => w === t.word)![1];
-  return <div className="tasted"><p><b>{day(t.at / 1000)}</b> {said}<small>{t.tool}</small></p>{TIP[t.word] && <><p className="hint">{TIP[t.word]}. 로스터가 아니라 일반적인 방법입니다.</p>{!r.own && <button className="quiet" onClick={onFix}>나만의 레시피로 고치기</button>}</>}</div>;
+  return <div className="tasted"><p><b>{day(t.at / 1000)}</b> {said}<small>{t.tool}</small></p>{onTune && <button className="main line" disabled={busy} onClick={onTune}>{busy ? "맞추는 중" : "맛에 맞춰 조절하기"}</button>}</div>;
 }
 
 /** 볶은 날. 글자를 누르면 휴대폰의 날짜 고르기가 열린다. */
@@ -34,13 +34,14 @@ function Row({ name, unit, v, by, was, show = String, set }: { name: string; uni
 }
 
 /** 로스터의 추출법을 복사해 숫자만 고친다. 로스터의 것은 바뀌지 않는다. */
-export function MineSheet({ item, from, said, onSave, onDrop, children }: { item: Item; from: Recipe; said?: string[]; onSave: (r: Recipe) => void; onDrop?: () => void; children: (body: ReactNode) => ReactNode }) {
+export function MineSheet({ item, from, said, why, onSave, onDrop, children }: { item: Item; from: Recipe; said?: string[]; why?: string | null; onSave: (r: Recipe) => void; onDrop?: () => void; children: (body: ReactNode) => ReactNode }) {
   const [r, set] = useState(from), [link, setLink] = useState(true), [mark, setMark] = useState(from), base = baseOf(from, item.card.recipes), bad = wrong(r), esp = r.method === "espresso";
   // mark: 비율을 셈하는 바탕. 원두 말고 다른 것을 고치면 그때의 값이 새 바탕이 된다
   const put = (x: Recipe) => { set(x); setMark(x); }, was = (now: unknown, old: unknown, text: string | null | undefined) => (base && text && JSON.stringify(now) !== JSON.stringify(old) ? text : undefined), both = (n: number | null) => [n!, n!];
   return children(<>
-    <p>{from.source && !base ? `${from.source.label.replace(/ ?\(.+\)$/, "")} 레시피를 바탕으로 고칩니다.` : <>{toolName(base ?? { ...r, own: undefined })} 추출법을 {said ? "내 장비에 맞췄습니다" : "바탕으로 고칩니다"}. 로스터의 추출법은 그대로 남습니다.</>}</p>
-    {said && <ul className="why">{said.map((s) => <li key={s}>{s}</li>)}</ul>}
+    <p>{from.source && !base ? `${from.source.label.replace(/ ?\(.+\)$/, "")} 레시피를 바탕으로 고칩니다.` : <>{toolName(base ?? { ...r, own: undefined })} 추출법을 {said ? "맞춰 고쳤습니다" : "바탕으로 고칩니다"}. 로스터의 추출법은 그대로 남습니다.</>}</p>
+    {why && <p className="hint">{why}</p>}
+    {!!said?.length && <ul className="why">{said.map((s) => <li key={s}>{s}</li>)}</ul>}
     <div className="edit">
       {r.dose_g != null && <Row name="원두" unit="g" by={1} v={both(r.dose_g)} was={was(r.dose_g, base?.dose_g, base?.dose_g ? `${base.dose_g}g` : null)} set={([g]) => set(dose(r, g, link, mark))} />}
       {r.dose_g != null && (r.water_g != null || r.yield_g) && <label className="check"><input type="checkbox" checked={link} onChange={(e) => { setLink(e.target.checked); setMark(r); }} />{esp ? "추출량" : "물"}도 같은 비율로 바꾸기</label>}
@@ -48,7 +49,7 @@ export function MineSheet({ item, from, said, onSave, onDrop, children }: { item
       {esp && r.yield_g && <Row name="추출량" unit="g" by={1} v={r.yield_g} was={was(r.yield_g, base?.yield_g, base?.yield_g && `${range(base.yield_g)}g`)} set={(v) => put({ ...r, yield_g: v })} />}
       {r.temp_c && <Row name="물 온도" unit="°C" by={1} v={r.temp_c} was={was(r.temp_c, base?.temp_c, base?.temp_c && `${range(base.temp_c)}°C`)} set={(v) => put({ ...r, temp_c: v })} />}
       {r.time_s && <Row name="추출 시간" unit={esp ? "초" : ""} by={esp ? 1 : 5} v={r.time_s} show={esp ? String : clock} was={was(r.time_s, base?.time_s, base?.time_s && range(base.time_s, esp ? (n) => `${n}초` : clock))} set={(v) => put({ ...r, time_s: v })} />}
-      <label className="line"><span>분쇄{was(r.grind, base?.grind, base?.grind) && <small>로스터 {base!.grind}</small>}</span><input value={r.grind ?? ""} maxLength={100} placeholder="예: 코만단테 22클릭" onChange={(e) => put({ ...r, grind: e.target.value || null })} /></label>
+      <label className="line tall"><span>분쇄{was(r.grind, base?.grind, base?.grind) && <small>로스터 {base!.grind}</small>}</span><input value={r.grind ?? ""} maxLength={100} placeholder="예: 코만단테 22클릭" onChange={(e) => put({ ...r, grind: e.target.value || null, clicks: undefined })} /></label>
     </div>
     {r.steps.length > 0 && <details><summary>물 붓는 순서 고치기</summary><div className="edit">{r.steps.map((s, i) => <div key={i} className="pour"><h3>{i + 1}번째</h3>
       {s.t != null && i > 0 && <Row name="시각" unit="" by={5} v={both(s.t)} show={clock} set={([t]) => put(step(r, i, { t }))} />}<Row name="저울 눈금" unit="g" by={5} v={both(s.to_g)} set={([g]) => put(step(r, i, { to_g: g }))} /></div>)}</div></details>}
