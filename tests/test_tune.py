@@ -111,3 +111,9 @@ def test_tuning_continues_and_takes_turns(made):
     L = [x for x in made["loop"] if x.get("r")]; assert [x["r"]["did"][-1] for x in L[:4]] == ["sour-grind", "sour-temp"] * 2 and not any(x["before"] for x in made["loop"])   # 이미 반영한 맛은 다시 더하지 않는다
     assert L[0]["r"]["grind"] == "코만단테 22클릭" and L[2]["r"]["grind"] == "코만단테 20클릭" and L[1]["r"]["temp_c"] == [95, 95] and L[3]["r"]["temp_c"] == [97, 97]
 def test_grind_follows_tool_dose_and_paper(made): assert made["grind"] == {"same": "코만단테 24클릭", "wave": "코만단테 26~29클릭", "more": "코만단테 29클릭", "little": "코만단테 24클릭", "fast": "코만단테 19클릭", "mine": "코만단테 C40 레드 클릭스 44클릭"}
+
+
+def test_every_data_file_the_server_reads_is_deployed():
+    """서버가 읽는 자료가 배포 목록에서 빠지면 PC에서만 되고 배포한 곳에서는 멈춘다."""
+    used = {n for p in (ROOT / "server").glob("*.py") for n in re.findall(r"[\w-]+\.json", p.read_text(encoding="utf-8")) if (ROOT / "data" / n).exists()}; sent = (ROOT / ".vercelignore").read_text(encoding="utf-8").splitlines()
+    assert "tuning.json" in used and not [n for n in sorted(used) if f"!/data/{n}" not in sent]

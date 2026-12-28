@@ -15,4 +15,5 @@
 !/data/aka.json
 !/data/methods.json
 !/data/gear.json
+!/data/tuning.json
 __pycache__
