@@ -15,9 +15,9 @@ export function inMine(r: Recipe, id: string | null): { kind: "same" | "near" | 
     const said = a === b ? a : `${a}~${b}`;
     if (g.same) return m![0] === r.grind ? null : { kind: "same", name, set: say(said), note: "" };   // 이미 그대로 적혀 있으면 되풀이하지 않는다
     const lo = g.c40?.[a]?.[0], hi = g.c40?.[b]?.[1];
-    if (lo && hi) return { kind: "near", name, set: say(`${lo}~${hi}`), note: `로스터가 적은 코만단테 ${said}클릭을 환산한 시작점입니다. 맛을 보고 조절해 주세요.` };
+    if (lo && hi) return { kind: "near", name, set: say(`${lo}~${hi}`), note: `코만단테 ${said}클릭을 환산한 시작점입니다. 맛을 보고 조절해 주세요.` };
   }
   const [, way, word] = WAY.find(([re]) => re.test(r.tool))!, v = g.ranges[way];
-  return v ? { kind: "maker", name, set: say(v), note: `${g.maker}의 ${word} 권장 범위입니다. 이 추출법에 맞춘 값은 아닙니다.` } : null;
+  return v ? { kind: "maker", name, set: say(v), note: `${g.maker}의 ${word} 권장 범위입니다` } : null;
 }
 export const convertible = (r: Recipe) => C40.test(r.grind ?? "");

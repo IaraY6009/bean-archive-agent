@@ -79,6 +79,15 @@ def test_ai_fixes_the_name(model):
 
 def test_ai_cannot_offer_beans_it_did_not_find(model): SCRIPT[:] = [done("choose")]; r, _, _ = go(model, text=Q); assert r["type"] == "none"
 
+def test_found_beans_survive_a_later_empty_search(model):
+    """맞는 후보를 찾은 뒤 한 번 더 찾아 빈손이어도, 고르게 하겠다고 하면 앞에서 찾은 후보를 보여 준다."""
+    miss = {"tool": "search_bean", "args": {"query": "쿠옵 지직스"}}
+    for end in (done("choose"), done("save", pid("미슬토 에스프레소"))): SCRIPT[:] = [FIX, miss, end]; r, _, c = go(connect(), text=Q); assert found(r) and not store().list(c)
+
+def test_recipe_on_a_bag_keeps_a_clean_name(model):
+    bag = READ | {"roaster": "Zzyzx", "roaster_ko": "지직스", "product": "Qwopp Blend", "product_ko": "쿠옵 블렌드", "process": None, "recipe_on_bag": {"method": "filter", "dose_g": 20, "water_g": 300, "yield_g": None, "temp_c": [93, 93], "time_s": [150, 150]}}
+    SCRIPT[:] = [bag, done("none")]; r, _, _ = go(model, image=photo()); assert r["type"] == "saved" and r["card"]["bean"]["name_ko"] == "지직스 쿠옵 블렌드"
+
 def test_model_cannot_save_by_itself(model):
     """AI가 이름을 바꿔 찾은 원두, 후보 중 마음대로 고른 원두, 지어낸 id는 저장하지 않고 사용자가 고르게 한다."""
     for bad in (pid("미슬토 에스프레소"), pid("파나마 아부 게이샤 필터"), "made-up"):

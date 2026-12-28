@@ -40,12 +40,14 @@ SYSTEM = """너는 원두의 로스터 공식 추출법을 찾는 에이전트�
 class Limit(Exception): pass
 
 
-def top(c): return [x for i, x in enumerate(c) if x["score"] >= c[0]["score"] * (0.6 if i < 3 else 0.97)][:5]   # 넷째부터는 첫째와 거의 같을 때만 보여 준다
+def top(c):
+    """화면에 보여 줄 후보. 이름이 똑같은 것은 모두, 넷째부터는 첫째와 거의 같을 때만 보여 준다."""
+    n = sum(bool(x.get("exact")) for x in c); return [x for i, x in enumerate(c) if x.get("exact") or x["score"] >= c[0]["score"] * (0.6 if i < 3 else 0.97)][:max(5, n and n + 3)]
 
 
 class Run:
     """한 요청의 도구 호출을 세고 기록한다."""
-    def __init__(self): self.brain, self.n, self.t0, self.steps, self.last, self.cards, self.tokens, self.checked = "rules", 0, time.time(), [], {}, {}, [0, 0], []; self.q = asyncio.Queue()
+    def __init__(self): self.brain, self.n, self.t0, self.steps, self.last, self.found, self.cards, self.tokens, self.checked = "rules", 0, time.time(), [], {}, [], {}, [0, 0], []; self.q = asyncio.Queue()
 
     def say(self, text, tool=None, detail=None):
         e = {"type": "step", "text": text, "tool": tool, "detail": detail, "ms": int((time.time() - self.t0) * 1000)}; self.steps.append(e); self.q.put_nowait(e)
@@ -62,6 +64,7 @@ class Run:
         """도구 결과를 화면 문장으로 바꾸고, 나중에 코드가 확인할 수 있게 기억한다."""
         if name == "search_bean":
             c = d["candidates"]; self.last = d
+            if d["verdict"] != "none": self.found.append(d)   # 뒤의 검색이 빈손이어도 앞에서 찾은 후보를 잃지 않는다
             self.say({"confirm": f"목록에서 ‘{c[0]['name_ko']}’ 원두를 찾았습니다" if c else "", "choose": f"비슷한 원두가 {len(top(c))}개 있습니다", "none": "목록에 맞는 원두가 없습니다"}[d["verdict"]], name, d["verdict"])
         elif name == "get_recipe" and d.get("found"):
             self.cards[d["card"]["id"]] = d["card"]; self.say(f"‘{d['card']['bean']['name_ko']}’ 원두의 추출법 {len(d['card']['recipes'])}개를 가져왔습니다", name)
@@ -103,6 +106,7 @@ def guard(run: Run, d: Decision, text: str) -> Decision:
 
     도구가 확정한 원두인지, 그리고 AI가 바꾸기 전의 원래 글자와도 맞는지 본다. AI가 낱말을 빼고 검색해 엉뚱한 원두가 확정되는 일을 막는다.
     """
+    if run.found and d.action != "none": run.last = next((f for f in reversed(run.found) if d.action == "save" and f["candidates"][0]["id"] == d.product_id), run.found[-1])
     c = run.last["candidates"] if run.last["verdict"] != "none" else []
     if d.action == "choose" and not c: return Decision(action="none", reason="맞는 원두가 없습니다.")
     if d.action != "save": return d
@@ -126,13 +130,13 @@ def finish(run: Run, shelf: str, product_id: str) -> dict:
 async def _work(run: Run, shelf, text, image, asked_back, chosen, model):
     photo = image is not None; named = not photo   # 원두 이름을 알고 찾는가
     if chosen: return finish(run, shelf, chosen)
-    bag = None
+    bag, title = None, ""
     if photo:
         if model:
             run.say("봉투 사진을 AI로 읽고 있습니다", "read_bag")
             try:
                 b, u = await vision.read_with_llm(model, image); run.used(u, model); named = bool(b.product or b.product_ko)
-                text = vision.text_of(b); bag = b.recipe_on_bag and {"tool": "봉투에 적힌 방법", "grind": None, "ratio": None, "steps": []} | b.recipe_on_bag.model_dump()
+                text = vision.text_of(b); title = " ".join(x for x in (b.roaster_ko or b.roaster, b.product_ko or b.product) if x); bag = b.recipe_on_bag and {"tool": "봉투에 적힌 방법", "grind": None, "ratio": None, "steps": []} | b.recipe_on_bag.model_dump()
                 run.say(f"봉투에서 ‘{(b.product_ko or b.product or b.roaster or '제품 이름 없음')}’ 글자를 읽었습니다", "read_bag")
                 if b.several_bags: return {"type": "back", "text": "봉투가 여러 개 보입니다. 하나만 보이게 다시 찍어 주세요."}
             except Exception as e: run.say("사진 AI에 연결하지 못해 PC의 글자 인식으로 읽습니다" if vision.has_ocr() else "사진 AI에 연결하지 못했습니다", "read_bag", type(e).__name__); model = None
@@ -150,7 +154,7 @@ async def _work(run: Run, shelf, text, image, asked_back, chosen, model):
         except Exception as e: run.say("AI에 연결하지 못해 여기까지 찾은 결과로 답합니다", "fallback", type(e).__name__); d = guard(run, Decision(action="choose", reason="이름이 비슷한 원두입니다."), text)
     if d.action == "save": return finish(run, shelf, d.product_id)
     if bag:   # 목록에 없어도 봉투 뒷면에 추출법이 적혀 있으면 그것이 공식이다
-        v = run.call("check_recipe", recipe=bag); name = next((l.strip() for l in text.splitlines() if len(l.strip()) > 5), "이름을 모르는 원두")[:60]
+        v = run.call("check_recipe", recipe=bag); name = (title or next((l.strip() for l in text.splitlines() if len(l.strip()) > 5), "이름을 모르는 원두"))[:60]
         c = {"id": "bag-" + hashlib.sha1(text.encode()).hexdigest()[:10], "tier": "bag", "bean": {"roaster": "", "roaster_ko": "봉투에서 읽음", "country": None, "name": name, "name_ko": name, "kind": None, "origin": None, "process": None, "notes": None, "ended": False}, "source": {"url": None, "label": "봉투에 적힌 추출법", "checked": time.strftime("%Y-%m-%d")}, "recipes": [bag | {"scope": "bean", "shared_by": 1, "evidence": text.replace("\n", " / ")[:400], **{k: v[k] for k in ("mode", "problems")}}], "refs": []}
         run.cards = {c["id"]: c}; return finish(run, shelf, c["id"])
     if d.action == "choose": return {"type": "choose", "text": d.reason, "candidates": [x | {"recipe": tools.card(index().by_id[x["id"]])["recipes"][0]} for x in top(run.last["candidates"])]}

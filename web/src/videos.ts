@@ -21,6 +21,6 @@ export function videosFor(c: Card, r: Recipe) {
   const all = ALL.map((v) => ({ v, k: rank(v) })).filter((x) => x.k < 9).sort((a, b) => a.k - b.k || +!!a.v.lang - +!!b.v.lang);
   return all.filter((x, i) => i === all.findIndex((y) => y.k === 5) || x.k < 5).slice(0, 2).map(({ v }) => ({
     id: v.id, title: v.title,
-    by: [v.maker ? `${v.maker} 공식 채널` : `${c.bean.roaster_ko}의 채널`, v.lang && LANG[v.lang], v.maker ? "도구 쓰는 법" : v.bean && v.bean !== c.id && "다른 원두로 내리는 영상"].filter(Boolean).join(", "),
+    by: [v.maker || c.bean.roaster_ko, v.lang && LANG[v.lang], v.maker ? "도구 쓰는 법" : v.bean && v.bean !== c.id && "다른 원두로 내리는 영상"].filter(Boolean).join(", "),
   }));
 }

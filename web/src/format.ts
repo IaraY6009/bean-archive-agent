@@ -23,7 +23,7 @@ export const methods = (c: { methods: string[] }) => c.methods.map((m) => method
 /** 물 붓기를 안내할 수 있는 추출법인가. */
 export const canBrew = (r: Recipe) => r.mode !== "source" && !(r.mode === "plain" && !r.time_s);
 // 한국에서 살 수 있는지 먼저 알려 준다
-export const sale = (c: { country: string | null; ended: boolean }) => c.country === "KR" ? (c.ended ? "지금은 품절" : "한국에서 판매 중") : c.country ? `${country[c.country]} 로스터` : "";
+export const sale = (c: { country: string | null; ended: boolean }) => c.country === "KR" ? (c.ended ? "품절" : "") : c.country ? country[c.country] : "";
 export const day = (t: number) => { const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t * 1000).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? "오늘" : d === 1 ? "어제" : d < 30 ? `${d}일 전` : new Date(t * 1000).toLocaleDateString("ko-KR"); };
 export const date = (s: string) => { const [y, m, d] = s.split("-").map(Number); return `${y}년 ${m}월 ${d}일`; };
 export const facts = (r: Recipe) => [

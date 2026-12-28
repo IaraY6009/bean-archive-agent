@@ -54,7 +54,7 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item:
     const early = r.time_s != null && t.s < r.time_s[0] - 1, late = shot && zone === "over", list = [...facts(r).filter((f) => f.k === "원두" || f.k === "물"), { k: "시간", v: shot ? `${Math.round(t.s)}` : clock(t.s), u: shot ? "초" : "" }, ...(shot && r.time_s ? [{ k: "목표", v: range(r.time_s)!, u: "초" }] : [])];
     return <div className="brew done" role="dialog" aria-modal="true" aria-label={`${b.name_ko} 추출`} tabIndex={-1} ref={box}>
       <div className="hero"><Check /></div>
-      <main><h1 aria-live="polite" className={early || late ? "long" : ""}>{early ? "목표보다 일찍 끝냈습니다" : late ? "목표보다 오래 걸렸습니다" : "다 내렸습니다"}</h1><p className="sv">{b.name_ko}</p><p>{item.brews > 1 ? `${item.brews}번째 기록을 원두함에 저장했습니다` : "첫 기록을 원두함에 저장했습니다"}</p>
+      <main><h1 aria-live="polite" className={early || late ? "long" : ""}>{early ? "목표보다 일찍 끝냈습니다" : late ? "목표보다 오래 걸렸습니다" : "다 내렸습니다"}</h1><p className="sv">{b.name_ko}</p>
         <dl className="facts">{list.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}<u>{f.u}</u></dd></div>)}</dl></main>
       <footer><button className="main big" autoFocus onClick={onHome}>원두함으로</button></footer></div>;
   }
@@ -75,7 +75,7 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item:
 
   return (
     <div className={`brew ${dark ? "soon" : ""} ${shot ? "shot" : ""} ${ready ? "ready" : ""}`} role="dialog" aria-modal="true" aria-label={`${b.name_ko} 추출`} tabIndex={-1} ref={box}>
-      <header><button className="ic" onClick={() => stop.current()} aria-label="닫기"><Close /></button><span>{b.name_ko}</span><button className="voice" onClick={v.toggle} aria-label={v.on ? "음성 끄기" : "음성 켜기"}><Sound on={v.on} />{v.on ? "음성 켜짐" : "음성 꺼짐"}</button></header>
+      <header><button className="ic" onClick={() => stop.current()} aria-label="닫기"><Close /></button><span>{b.name_ko}</span><button className="voice" onClick={v.toggle} aria-label={v.on ? "음성 켜짐, 누르면 끄기" : "음성 꺼짐, 누르면 켜기"}><Sound on={v.on} />{v.on ? "음성 켜짐" : "음성 꺼짐"}</button></header>
       <main>
         <h1 aria-live="polite" className={head.length > 10 ? "long" : ""}>{head}</h1>
         {ready ? <ul className="prep">

@@ -7,5 +7,4 @@ export type Item = { item: number; version: number; saved: number; brewed: numbe
 export type Brief = { id: string; roaster: string; roaster_ko: string; name: string; name_ko: string; origin: string | null; process: string | null; country: string; ended: boolean; methods: string[]; recipe?: Recipe; why?: string[] };
 export type StepEvent = { type: "step"; text: string; tool: string | null; detail: string | null; ms: number };
 export type Result = ({ type: "saved"; existing: boolean } & Item) | { type: "choose"; text: string; candidates: Brief[] } | { type: "back"; text: string } | { type: "none"; text: string; query: string; refs?: Brief[] } | { type: "error"; text: string };
-export type RunLog = { id: number; at: number; brain: string; kind: string; result: string; ms: number; tools: number; tokens_in: number; tokens_out: number; steps: StepEvent[] };
 export type Status = { ai: string[]; beans: number; recipes: number; roasters: number; countries: number; kr_beans: number; kr_roasters: number };

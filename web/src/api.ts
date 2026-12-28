@@ -1,4 +1,4 @@
-import type { Brief, Card, Item, Recipe, Result, RunLog, Status, StepEvent } from "./types";
+import type { Brief, Card, Item, Recipe, Result, Status, StepEvent } from "./types";
 import { box, demo } from "./device";
 import { best } from "./gear";
 const CODE = "bean.code", COPY = "bean.items";
@@ -61,7 +61,6 @@ function flush(): Promise<void> {
     put(todo().filter((x) => !same(x, now))); } })().finally(() => { sending = null; }));
 }
 export const status = () => call<Status>("/api/status");
-export const runs = async () => call<RunLog[]>(`/api/runs/${await ensureShelf()}`);
 export const suggest = (q: string, signal: AbortSignal) => call<Brief[]>(`/api/suggest?q=${encodeURIComponent(q)}`, { signal });
 
 /** 폰 사진은 커서 서버가 받지 못할 수 있다. 글자를 읽는 데 충분한 크기로 줄여 보낸다. 못 줄이면 그대로 보낸다. */

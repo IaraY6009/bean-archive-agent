@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { app, demo } from "./device";
 
 /** 업데이트. 웹은 새로 고치면 새 화면이 된다. 앱은 새 화면 파일만 받아 바꾸고(screen), 안드로이드 쪽이 바뀐 때만 새 APK를 받아 덮어 깐다(apk). 어느 쪽도 저장한 것을 지우지 않는다. */
@@ -31,6 +31,18 @@ export function useUpdate() {
   }, []);
   const text = { "": "", ready: kind === "apk" ? "새 앱이 있습니다" : "새 버전이 있습니다", doing: kind === "apk" ? "새 앱을 받는 중입니다. 앱이 닫히면 다시 열어 주세요" : "새 버전을 받는 중입니다", failed: "업데이트하지 못했습니다" }[state];
   return { state, text, apk, later: () => set(""), go: () => { if (!app) return location.reload(); set("doing"); if (kind === "apk") app.update!(); else app.refresh!(); } };
+}
+
+/** 브라우저의 뒤로 가기도 앱의 뒤로 가기처럼 연 것부터 하나씩 닫는다. 열려 있는 동안만 방문 기록을 하나 더해 두고, 닫을 것이 없으면 그대로 나간다. */
+export function useWebBack(open: boolean) {
+  const now = useRef(open); now.current = open;
+  const mark = () => { if (now.current && !history.state?.bean) history.pushState({ bean: 1 }, ""); };
+  useEffect(() => { if (!app && !demo) mark(); }, [open]);
+  useEffect(() => {
+    if (app || demo) return;
+    const f = (e: PopStateEvent) => { if (e.state?.bean) return; if (!now.current) return history.back(); (window as { beanBack?: () => boolean }).beanBack?.(); setTimeout(mark); };
+    addEventListener("popstate", f); return () => removeEventListener("popstate", f);
+  }, []);
 }
 
 /** 크롬이 주는 '앱으로 설치'. 구글이 서명한 앱으로 깔리므로 APK를 따로 받지 않는다. 이미 깔았거나 할 수 없는 곳에서는 null. */

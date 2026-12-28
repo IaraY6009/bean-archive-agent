@@ -28,7 +28,7 @@ def card(p, refs=None):
 def search_bean(query: str, roaster: str = "", from_photo: bool = False) -> dict:
     """원두 이름(한국어·영어·일본어)으로 목록을 찾는다. verdict는 코드가 정한 판정이다: confirm=확정, choose=후보 중 고르기, none=없음."""
     ix = index(); q = query[:600]; hits = ix.search(q, roaster[:80], k=8, photo=from_photo)
-    return {"verdict": ix.decide(hits, from_photo), "candidates": [brief(ix.by_id[h["id"]]) | {"score": h["score"]} for h in hits], "roasters": sorted(ix.roasters_in(f"{q} {roaster}"))}
+    return {"verdict": ix.decide(hits, from_photo), "candidates": [brief(ix.by_id[h["id"]]) | {"score": h["score"], "exact": h.get("exact", False)} for h in hits], "roasters": sorted(ix.roasters_in(f"{q} {roaster}"))}
 
 
 def get_recipe(product_id: str) -> dict:

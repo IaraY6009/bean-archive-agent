@@ -1,9 +1,11 @@
 import copy, json
 from pathlib import Path
 import pytest
+from server.agent import top
 from server.check import check
-from server.search import Index
+from server.search import Index, squeeze
 from server.store import Store
+from server.tools import search_bean
 from server.vision import clean, recipe_from_text
 
 CAT = json.loads((Path(__file__).parent.parent / "data" / "catalog.json").read_text(encoding="utf-8"))
@@ -40,6 +42,19 @@ def test_unknown_roaster_only_offers(ix): assert ix.decide(ix.search("스타벅�
 
 @pytest.mark.parametrize("q,name", [("킨커피 가쿠유", "Gakuyu"), ("킨 커피 마헴베", "Mahembe"), ("나이보 라트나기리 수박", "Ratnagiri Estate - Culture Naturals Watermelon"), ("더블샷 게르세", "Gerse"), ("가르델리 무쿤가", "Mukunga")])
 def test_new_countries_are_found(ix, q, name): h = ix.search(q); assert ix.by_id[h[0]["id"]]["name"] == name and ix.decide(h) != "none"
+
+@pytest.mark.parametrize("q,name", [("골든에라", "골든 에라"), ("블렌드 N.3", "블렌드 N.3"), ("G블렌드", "G블렌드"), ("딥브루 1번 아로마밸런스", "딥브루 1번 아로마 밸런스")])
+def test_the_exact_name_is_always_found(ix, q, name): h = ix.search(q); assert ix.decide(h) == "confirm" and ix.by_id[h[0]["id"]]["name_ko"] == name   # 흔한 말뿐이거나 붙여 써도 이름이 똑같으면 찾는다
+
+@pytest.mark.parametrize("q", ["에스프레소 블렌드", "숲", "브라질", "디카페인 콜롬비아", "과테말라 워시드"])
+def test_a_plain_exact_name_is_offered_not_confirmed(ix, q):
+    r = search_bean(q); same = {p["id"] for p in ix.items if p["name_ko"] == q}; assert r["verdict"] == "choose" and same and same <= {x["id"] for x in top(r["candidates"])} and same <= set(ix.suggest(q))   # 화면에 보이는 후보 안에 모두 있다
+
+def test_beans_are_found_by_their_own_name(ix):
+    """이름이 짧거나 흔한 말뿐인 원두 전부와 나머지의 일부. 1,329종 전부는 eval/run_eval.py가 잰다."""
+    risky = [p for p in ix.items if ix.plain(squeeze(p["name_ko"])) or len(squeeze(p["name_ko"])) <= 4]; assert len(risky) > 20
+    for p in risky + ix.items[::25]:
+        q = p["name_ko"].replace(" ", ""); h = ix.search(q); assert p["id"] in [x["id"] for x in h] and (ix.decide(h) == "choose" or h[0]["id"] == p["id"]), q
 
 def test_batch_recipe():
     big = OK | {"tool": "커피메이커", "dose_g": 75, "water_g": 1250, "steps": [], "time_s": [240, 300]}

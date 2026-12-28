@@ -10,7 +10,7 @@ const DRIP = /^(?:마지막 )?물이 (?:다|모두) 빠지면 드리퍼를 내�
 export function Pours({ r }: { r: Recipe }) {
   const timed = r.steps.every((s) => s.t != null), drip = DRIP.test(r.note ?? "");
   return <table className="pours"><thead><tr><th>{timed ? "시각" : "순서"}</th><th>저울 눈금</th><th>할 일</th></tr></thead><tbody>
-    {r.steps.map((s, i) => { const k = task(r, i); return <tr key={i}><td>{s.t != null ? clock(s.t) : timed ? "" : i + 1}</td><td>{s.to_g}<small>g까지</small></td><td>{k.text}{k.how && k.how !== k.text && <small>{k.how}</small>}</td></tr>; })}
+    {r.steps.map((s, i) => { const k = task(r, i); return <tr key={i}><td>{s.t != null ? clock(s.t) : `${i + 1}번째`}</td><td>{s.to_g}<small>g까지</small></td><td>{k.text}{k.how && k.how !== k.text && <small>{k.how}</small>}</td></tr>; })}
     {(r.time_s || drip) && <tr className="fin"><td colSpan={2}>{range(r.time_s, clock)}</td><td>{drip ? "물이 빠지면 드리퍼 내리기" : "추출 끝"}</td></tr>}
   </tbody></table>;
 }
@@ -26,7 +26,7 @@ export const span = (r: Recipe, i: number) => { const s = r.steps, end = r.time_
 /** 추출법 화면의 계단. 추출 화면에서 차오를 것과 같은 그림이다. */
 export function Plan({ r }: { r: Recipe }) {
   const s = r.steps, most = Math.max(...s.map((x) => x.to_g), 1);
-  return <div className="plan"><Water say={`물 붓는 순서: ${s.map((x) => `${x.t == null ? "" : clock(x.t) + "에 "}${x.to_g}g까지`).join(", ")}`} bars={s.map((x, i) => ({ name: `${x.to_g}g`, at: x.t != null ? clock(x.t) : "", end: i === s.length - 1 && r.time_s && x.t != null ? clock(r.time_s[1]) : undefined, long: span(r, i), high: x.to_g / most, is: "" }))} /></div>;
+  return <div className="plan"><Water say={`물 붓는 순서: ${s.map((x) => `${x.t == null ? "" : clock(x.t) + "에 "}${x.to_g}g까지`).join(", ")}`} bars={s.map((x, i) => ({ name: `${x.to_g}g`, at: x.t != null ? clock(x.t) : `${i + 1}번째`, end: i === s.length - 1 && r.time_s && x.t != null ? clock(r.time_s[1]) : undefined, long: span(r, i), high: x.to_g / most, is: "" }))} /></div>;
 }
 
 /** 단계를 더한 양이 적힌 총량과 다를 때. 둘 다 로스터가 적은 숫자라 어느 쪽도 고치지 않고 차이만 보여 준다. */

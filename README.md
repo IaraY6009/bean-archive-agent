@@ -49,7 +49,7 @@ uv run --no-dev run.py
 
 주소는 http://127.0.0.1:8100 입니다. 봉투 사진을 AI로 읽으려면 `.env.example`을 `.env`로 복사해 `GEMINI_API_KEY`를 채웁니다. 키가 없어도 이름 찾기와 추출 안내는 됩니다.
 
-시험은 `uv run pytest`입니다(165개).
+시험은 `uv run pytest`입니다(177개).
 
 ## 어떻게 찾나
 
