@@ -156,11 +156,13 @@ def because(r: dict, moves_: list[str], way: dict | None, w: dict, dose, did=())
         size = "한 번에 쓰는 원두 양에 맞는" if dose and abs(d - dose) <= 2 else "한두 잔에 맞는" if d <= 25 else "공개된"
         return f"{near[0] + ' ' if near else ''}{size} 레시피를 골랐습니다."
     m = next((M[i] for i in moves_ if M[i]["group"] == "taste"), None); t = r.get("temp_c"); last = M.get(did[-1]) if did else None
-    if not m or m["for"] == "espresso": return "한 번에 하나만 바꿔야 무엇이 달라졌는지 알 수 있어 하나만 바꿨습니다." if m else None
-    name = {"grind": "분쇄도", "temp": "물 온도"}; other = "temp" if m["kind"] == "grind" else "grind"
-    if m["kind"] == "grind" and t and (m["when"] == "sour" and t[1] >= HOT or m["when"] == "bitter" and t[0] <= COOL): return f"물 온도는 이미 {'높은' if m['when'] == 'sour' else '낮은'} 편이라 그대로 두고 분쇄도를 바꿨습니다."
+    if not m: return None
+    name = {"grind": "분쇄도", "temp": "물 온도", "yield": "추출량"}; only = f"맛에 맞춰서는 {name[m['kind']]} 하나만 바꿨습니다."   # 원두나 장비에 맞춰 함께 바꾼 것이 있어도 맞는 말
+    if m["for"] == "espresso": return only
+    other = "temp" if m["kind"] == "grind" else "grind"
+    if m["kind"] == "grind" and t and not any(M[i]["kind"] == "temp" for i in moves_) and (m["when"] == "sour" and t[1] >= HOT or m["when"] == "bitter" and t[0] <= COOL): return f"물 온도는 이미 {'높은' if m['when'] == 'sour' else '낮은'} 편이라 그대로 두고 분쇄도를 바꿨습니다."
     if last and last["group"] == "taste" and last["kind"] == other: return f"지난번에 {name[other]}를 바꿨으니 이번에는 {name[m['kind']]}를 바꿨습니다."
-    return f"한 번에 하나만 바꿔야 무엇이 달라졌는지 알 수 있어 {name[m['kind']]}만 바꿨습니다."
+    return only
 
 
 async def tune(model, card: dict, r: dict, can: list[str], tool: str | None, tastes: list[dict], dose=None, roasted=None, grinder=None, did=()) -> dict:
@@ -170,7 +172,7 @@ async def tune(model, card: dict, r: dict, can: list[str], tool: str | None, tas
     best, picked, chose, used = c[0] if c else None, rule(can, did), False, (0, 0)
     if model and (len(c) > 1 or len(can) > 1):
         b = card["bean"]; facts = {"원두": {"이름": b["name_ko"], "산지": b.get("origin"), "가공": b.get("process"), "맛": b.get("notes"), "로스팅한_날": roasted}, "지금_레시피": {"도구": r["tool"], "원두_g": r.get("dose_g"), "물_g": r.get("water_g"), "추출량_g": r.get("yield_g"), "물온도_도": r.get("temp_c"), "시간_초": r.get("time_s"), "분쇄도": r.get("grind")},
-             "내_장비": {"도구": tool and gear()[tool]["name"], "그라인더": grinder, "한_번에_쓰는_원두_g": dose}, "지난_맛_기록": [WORD[t["word"]] for t in tastes[:3]], "지난번까지_바꾼_것": [M[i]["does"] for i in did if i in M],
+             "내_장비": {"도구": tool and gear().get(tool, {}).get("name"), "그라인더": grinder, "한_번에_쓰는_원두_g": dose}, "지난_맛_기록": [WORD[t["word"]] for t in tastes[:3]], "지난번까지_바꾼_것": [M[i]["does"] for i in did if i in M],
              "바꿀 수 있는 것": [{"id": i, "갈래": {"taste": "맛", "bean": "원두"}[M[i]["group"]], "하는_일": M[i]["does"]} for i in can], "방법": [say(m) for m in c]}
         text = json.dumps(facts, ensure_ascii=False)
         try:

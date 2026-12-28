@@ -12,9 +12,9 @@ export function AskTaste({ word, onPick }: { word: Word | ""; onPick: (w: Word |
     <p role="status">{word && (TIP[word] || "적어 두었습니다")}</p></section>;
 }
 /** 추출법 화면의 지난번 맛. 이 레시피로 내린 것이 시거나 썼으면 그 자리에서 조절할 수 있다. */
-export function LastTaste({ tastes, busy, onTune }: { tastes: Taste[]; busy: boolean; onTune?: () => void }) {
-  const t = tastes[0]; if (!t) return null; const said = WORDS.find(([w]) => w === t.word)![1];
-  return <div className="tasted"><p><b>{day(t.at / 1000)}</b> {said}<small>{t.tool}</small></p>{onTune && <button className="main line" disabled={busy} onClick={onTune}>{busy ? "맞추는 중" : "맛에 맞춰 조절하기"}</button>}</div>;
+export function LastTaste({ t, busy, onTune }: { t?: Taste; busy: boolean; onTune?: () => void }) {
+  if (!t) return null; const said = WORDS.find(([w]) => w === t.word)![1];
+  return <div className="tasted"><p><b>{day(t.at / 1000)}</b> {said}<small>{t.tool}</small></p>{onTune && <button className="main line" aria-disabled={busy} onClick={onTune}>{busy ? "맞추는 중" : "맛에 맞춰 조절하기"}</button>}</div>;
 }
 
 /** 볶은 날. 글자를 누르면 휴대폰의 날짜 고르기가 열린다. */

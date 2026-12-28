@@ -52,7 +52,7 @@
  },
  "dose": {
   "per_g": 0.5,
-  "from": 3,
+  "from": 3, "max": 5,
   "source": {
    "label": "프리마 커피 분쇄도 표",
    "url": "https://prima-coffee.com/hand-grinder-grind-size-guide/",

@@ -13,6 +13,8 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
   if (!r.ok) throw Object.assign(new Error((await r.json().catch(() => null))?.detail ?? "서버가 응답하지 않습니다. 잠시 뒤 다시 시도해 주세요."), { status: r.status });
   return r.json();
 }
+/** 너무 오래 걸리면 그만 기다린다. 서버는 AI를 8초까지만 기다리므로 그보다 넉넉하게 둔다. */
+const within = (s: number) => { const c = new AbortController(); setTimeout(() => c.abort(), s * 1000); return c.signal; };
 export const code = () => box.getItem(CODE);
 const setCode = (c: string) => box.setItem(CODE, c);
 export const copy = (): Item[] => { try { return JSON.parse(box.getItem(COPY) ?? "[]"); } catch { return []; } };
@@ -91,10 +93,10 @@ export const setTaste = (i: Item, at: number, word: Word | "", tool: string) => 
 export const setMine = (i: Item, recipes: Recipe[]) => write("mine", i, { recipes: JSON.stringify(recipes) });
 /** 내 장비로 내리는 레시피를 추천받는다. 원두함에 없는 원두(name)는 추천한 레시피와 함께 담긴다. 이미 받은 것(skip)은 빼고 준다. */
 type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };
-export const advise = async (p: { bean?: string; name?: string; before?: unknown; skip?: string[] }, g = gear()) => call<Advice>("/api/advise", { method: "POST", body: form({ shelf: await ensureShelf(), gear: JSON.stringify(g.tools), skip: JSON.stringify(p.skip ?? []), ...(p.bean && { bean: p.bean }), ...(p.name && { name: p.name.slice(0, 80) }), ...(g.dose && { dose: String(g.dose) }), ...(!!p.before && { before: JSON.stringify(p.before) }) }) });
+export const advise = async (p: { bean?: string; name?: string; before?: unknown; skip?: string[] }, g = gear()) => call<Advice>("/api/advise", { method: "POST", signal: within(25), body: form({ shelf: await ensureShelf(), gear: JSON.stringify(g.tools), skip: JSON.stringify(p.skip ?? []), ...(p.bean && { bean: p.bean }), ...(p.name && { name: p.name.slice(0, 80) }), ...(g.dose && { dose: String(g.dose) }), ...(!!p.before && { before: JSON.stringify(p.before) }) }) });
 /** 보고 있는 레시피를 어떻게 맞출지 묻는다. 무엇을 바꿀지만 오고 숫자는 tune.ts가 셈한다. tool은 방식이 다른 도구로 옮길 때만 보낸다. */
 type Tuned = { way: (Recipe & { id: string }) | null; moves: string[]; why: string | null; ai: boolean };
-export const tune = async (i: Item, r: Recipe, can: string[], tool: string | null, g = gear()) => call<Tuned>("/api/tune", { method: "POST", body: form({ shelf: await ensureShelf(), bean: i.card.id, recipe: JSON.stringify({ ...r, base: r.base || "-", at: r.at || 1, own: true, why: undefined, source: undefined }), can: JSON.stringify(can), ...(tool && { tool }), ...(g.grinder && { grinder: GRINDERS.find((x) => x.id === g.grinder)?.name ?? "" }), ...(g.dose && r.method === "filter" && { dose: String(g.dose) }) }) });
+export const tune = async (i: Item, r: Recipe, can: string[], tool: string | null, g = gear()) => call<Tuned>("/api/tune", { method: "POST", signal: within(20), body: form({ shelf: await ensureShelf(), bean: i.card.id, recipe: JSON.stringify({ ...r, base: r.base || "-", at: r.at || 1, own: true, why: undefined, source: undefined }), can: JSON.stringify(can), ...(tool && { tool }), ...(g.grinder && { grinder: GRINDERS.find((x) => x.id === g.grinder)?.name ?? "" }), ...(g.dose && r.method === "filter" && { dose: String(g.dose) }) }) });
 export function brewed(i: Item) { put([...todo(), { op: "brew", id: i.item, bean: i.card.id, at: Date.now() }]); return flush(); }
 export const drop = (i: Item) => put([...todo(), { op: "del", id: i.item, bean: i.card.id, at: Date.now(), hold: true }]);
 export const undrop = (i: Item) => put(todo().filter((t) => !(t.op === "del" && t.id === i.item)));

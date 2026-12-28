@@ -1,9 +1,9 @@
 import data from "../../data/tools.json";
 import { canBrew, clock } from "./format";
-import { fit, TOOLS, toolsOf, type Gear } from "./gear";
+import { fit, papered, TOOLS, toolsOf, type Gear } from "./gear";
 import { c40, inMine, usual } from "./grind";
 import { dose, mineOf, start, total, wrong } from "./mine";
-import { between, forDose, PAPERS, shift } from "./tune";
+import { between, floor, forDose, PAPERS, shift } from "./tune";
 import type { Recipe } from "./types";
 
 /** 로스터의 추출법을 내 장비에 맞춘다. 숫자는 자료에서만 온다: 로스터가 이 원두에 적은 값, 그 도구의 공식 추출법들의 가운뎃값(data/tools.json), 분쇄도를 옮기는 폭(data/tuning.json), 방식이 다른 도구는 서버가 골라 준 공개 레시피(follow). 근거가 없으면 그대로 두고 그렇다고 말한다. */
@@ -24,11 +24,13 @@ export function regrind(r: Recipe, x: Recipe, g: Gear, to: string | null, was: n
   const u = usual(r), c = r.clicks ?? c40(r) ?? (u ? [+u.lo, +u.hi] as [number, number] : null), from = toolsOf(r)[0]?.id, id = to ?? from, soak = !!id && !POUR.includes(id), why: string[] = []; let d: [number, number] = [0, 0];
   const add = (v: [number, number] | null | undefined, name: string) => { if (v && (v[0] || v[1])) { d = [d[0] + v[0], d[1] + v[1]]; why.push(name); } };
   add(to ? between(from, to) : null, "도구"); if (!soak && was && x.dose_g) add(forDose(was, x.dose_g), "원두 양");
-  const t = TOOLS.find((y) => y.id === id), p = t && t.pour && ["cone", "flat"].includes(t.shape) && !soak ? PAPERS.find((y) => y.id === g.paper) : null; if (p) add([p.v, p.v], "종이 필터");
+  const t = TOOLS.find((y) => y.id === id), p = t && t.pour && ["cone", "flat"].includes(t.shape) && !soak && papered(g) ? PAPERS.find((y) => y.id === g.paper) : null; if (p) add([p.v, p.v], "종이 필터");
   if (!why.length || !d[0] && !d[1] || !c && !r.grind) return [x, null];
-  const y = shift({ ...x, clicks: c ?? undefined, grind: c ? x.grind : r.grind }, d, g); if (!y || y.grind === r.grind) return [x, null];
+  const over = c && d[0] < 0 ? floor(x) - (c[0] + d[0]) : 0, end = over > 0; if (end) d = [Math.min(0, d[0] + over), Math.min(0, d[1] + over)];   // 끝을 넘으면 끝에서 멈추고 그렇다고 말한다
+  const y = shift({ ...x, clicks: c ?? undefined, grind: c ? x.grind : r.grind }, d, g); if (!y || y.grind === r.grind && !end) return [x, null];
+  if (end && !d[0] && !d[1]) return [y, `${why.join(", ")}에 맞추면 더 곱게 가야 하지만, 드리퍼로 쓸 수 있는 가장 고운 쪽이라 분쇄도는 그대로 두었습니다`];
   const n = [...new Set([Math.min(...d.map(Math.abs)), Math.max(...d.map(Math.abs))])].map((v) => +v.toFixed(1)).join("~");
-  return [y, `분쇄도를 ${c ? `코만단테 ${n}클릭만큼 ` : "조금 "}더 ${d[0] + d[1] < 0 ? "곱게" : "굵게"} 했습니다. ${why.join(", ")}에 맞춘 시작점이니 맛을 보고 조절해 주세요${c && !r.clicks && !c40(r) ? ". 로스터가 분쇄도를 적지 않아 다른 로스터들의 V60 값에서 셈했습니다" : ""}`];
+  return [y, `분쇄도를 ${c ? `코만단테 ${n}클릭만큼 ` : "조금 "}더 ${d[0] + d[1] < 0 ? "곱게" : "굵게"} 했습니다. ${end ? "더 곱게 가면 에스프레소 굵기가 되어 여기서 멈췄습니다. " : ""}${why.join(", ")}에 맞춘 시작점이니 맛을 보고 조절해 주세요${c && !r.clicks && !c40(r) ? ". 로스터가 분쇄도를 적지 않아 다른 로스터들의 V60 값에서 셈했습니다" : ""}`];
 }
 
 function one(r: Recipe, all: Recipe[], g: Gear, to: (typeof TOOLS)[number] | null): Fitted | null {

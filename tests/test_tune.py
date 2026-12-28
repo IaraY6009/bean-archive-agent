@@ -45,6 +45,7 @@ def test_another_kind_of_tool_follows_a_published_recipe():
 def test_the_reason_is_always_true():
     """까닭은 AI의 말이 아니라 실제로 견준 것이다. 온도가 먼 레시피를 골라 놓고 가깝다고 하지 않는다."""
     hot = go(r=V60 | {"temp_c": [97, 97]})["why"]; assert "이미 높은" in hot and "이미" not in go()["why"] and "지난번에 분쇄도를" in go(did=["sour-grind"])["why"] and "이미 낮은" in go(can=["bitter-grind", "bitter-temp"], r=V60 | {"temp_c": [86, 88]})["why"] and go(can=["fresh-bloom"])["why"] is None
+    assert go()["why"] == go(can=["fresh-bloom", *SOUR])["why"] == "맛에 맞춰서는 분쇄도 하나만 바꿨습니다."   # 뜸도 함께 바꿨는데 하나만 바꿨다고 하지 않는다
     for m in advise.options(["aero"]) + advise.options(["press"]):
         for t in (85, 90, 96):
             w = go(AI(way=m["id"], moves=[]), can=[], tool=m["gear"][0], r=V60 | {"temp_c": [t, t]}, dose=15); m, w = next(x for x in advise.methods() if x["id"] == w["way"]["id"]), w["why"]; far = not m["temp_c"] or abs(sum(m["temp_c"]) / 2 - t) > 2
@@ -58,14 +59,14 @@ def test_tune_api():
         s = c.post("/api/shelf").json()["code"]; last = json.loads(c.post("/api/find", data={"shelf": s, "text": "다크우드"}).text.strip().split("\n\n")[-1][6:]); b = last["card"]["id"]; me = V60 | {"base": "하리오 V60|", "at": 5, "own": True}
         ask = lambda **d: c.post("/api/tune", data={"shelf": s, "bean": b, "recipe": json.dumps(me), "can": json.dumps(SOUR)} | d)
         r = ask(); assert r.status_code == 200 and "tokens" not in r.json() and len(r.json()["moves"]) == 1
-        assert ask(bean="kr-없음").status_code == 404 and ask(recipe="{}").status_code == 422 and ask(can="망가짐").status_code == 422
+        assert ask(bean="kr-없음").status_code == 404 and ask(recipe="{}").status_code == 422 and ask(can="망가짐").status_code == 422 and ask(tool="없는것").status_code == 422
         put = c.post(f"/api/shelf/{s}/mine", data={"bean": b, "recipes": json.dumps([me | {"clicks": [22, 22], "did": ["sour-grind"]}, me | {"base": "다른 것"}])}).json()["recipes"]; assert put[0]["clicks"] == [22, 22] and put[0]["did"] == ["sour-grind"] and "clicks" not in put[1] and "did" not in put[1]
 
 
 RUN = """
 import { createServer } from "vite"; import fs from "node:fs";
 const box = {}; globalThis.localStorage = { getItem: (k) => box[k] ?? null, setItem: (k, v) => { box[k] = v; }, removeItem: (k) => { delete box[k]; } }; globalThis.window ??= globalThis; globalThis.location ??= { search: "", hash: "", pathname: "/", href: "http://x/" }; globalThis.document ??= { addEventListener() {}, documentElement: { style: {} }, querySelector: () => null };
-const v = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error", optimizeDeps: { noDiscovery: true } }), { follow, regrind } = await v.ssrLoadModule("/src/adapt.ts"), { tune, moves, plain, pending } = await v.ssrLoadModule("/src/tune.ts"), { start } = await v.ssrLoadModule("/src/mine.ts"), { TOOLS } = await v.ssrLoadModule("/src/gear.ts"), { toolName } = await v.ssrLoadModule("/src/format.ts");
+const v = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error", optimizeDeps: { noDiscovery: true } }), { follow, regrind } = await v.ssrLoadModule("/src/adapt.ts"), { tune, moves, plain, pending } = await v.ssrLoadModule("/src/tune.ts"), { start } = await v.ssrLoadModule("/src/mine.ts"), { TOOLS } = await v.ssrLoadModule("/src/gear.ts"), { toolName } = await v.ssrLoadModule("/src/format.ts"), { inMine } = await v.ssrLoadModule("/src/grind.ts");
 const { cards, ways, ids, one } = JSON.parse(fs.readFileSync(process.argv[2])), out = { moves: [], ways: [], loop: [], grind: {} }, me = { grinder: "jx", tools: [], dose: 15 };
 for (const c of cards) for (const r of c.recipes) { if (r.mode === "source") continue; for (const id of ids) { const x = start(r, c.recipes), y = tune(x, [id], me); if (y) out.moves.push({ id, was: x, r: y.r, said: y.said }); } }
 const bases = cards.flatMap((c) => c.recipes.filter((r) => r.method === "filter" && r.mode !== "source" && r.dose_g).map((r) => [c, r])).filter((_, i) => i % 40 === 0);
@@ -74,7 +75,13 @@ for (const [c, r] of bases) for (const [id, m] of ways) for (const g of [me, { g
 let item = { card: { bean: {}, recipes: [one] }, tastes: [] }, r = one, at = 1000;
 for (let i = 0; i < 6; i++) { const before = pending(item, r); item = { ...item, tastes: [{ at: ++at, word: "sour", tool: toolName(r, item.card.recipes) }, ...item.tastes] }; const x = start(r, item.card.recipes), can = moves(item, r, x), y = tune(x, plain(can, r.did), { grinder: null, tools: [] }); out.loop.push({ before, can, r: y?.r }); if (!y) break; r = { ...y.r, at: ++at }; item.card.recipes = [r, one]; }
 const at15 = (g, x = one) => regrind(one, { ...x }, { grinder: null, tools: [], ...g }, g.to ?? null, one.dose_g)[0].grind;
-out.grind = { same: at15({}), wave: at15({ to: "wave" }), more: at15({}, { ...one, dose_g: 28 }), little: at15({}, { ...one, dose_g: 19 }), fast: at15({ paper: "fast" }), mine: at15({ grinder: "c40red", paper: "quick" }) };
+out.grind = { same: at15({}), wave: at15({ to: "wave" }), more: at15({}, { ...one, dose_g: 28 }), little: at15({}, { ...one, dose_g: 19 }), fast: at15({ paper: "fast", tools: ["v60"] }), mine: at15({ grinder: "c40red", paper: "quick", tools: ["v60"] }), hidden: at15({ paper: "fast" }) };
+const low = { ...one, dose_g: 30, grind: "코만단테 19~20클릭" }, last = { ...low, grind: "코만단테 14클릭" }, to18 = { grinder: null, tools: ["v60"], paper: "fast" }, far = (r) => { const [y, why] = regrind(r, { ...r, dose_g: 18 }, to18, null, 30); return [y.grind, why]; };
+out.low = [far(low), far(last)];
+const mine = { ...start(one, [one]), at: 50, clicks: [22, 22], grind: "원지프레소 J, JX 1.9~2.4바퀴" }, sour = (recipes) => ({ card: { bean: {}, recipes }, tastes: [{ at: 20, word: "sour", tool: toolName(one, [one]) }] });
+out.again = { before: pending(sour([one]), one)?.word ?? null, after: pending(sour([mine, one]), one), own: moves(sour([mine, one]), one, start(one, [mine, one])) };
+const see = (id, grind = mine.grind, clicks = mine.clicks) => inMine({ ...mine, grind, clicks }, id), brief = (m) => m && [m.kind, m.set];
+out.seen = { jx: see("jx"), c40: brief(see("c40")), red: brief(see("c40red")), ku: brief(see("ku")), old: see("jx", "원지프레소 JX 2.1~2.6바퀴", undefined), je: brief(see("je", "원지프레소 JE 플러스 5.4~6.6바퀴", undefined)), red2: brief(see("c40", "코만단테 C40 레드 클릭스 44클릭")) };
 fs.writeFileSync(process.argv[3], JSON.stringify(out)); await v.close(); process.exit(0);
 """
 @pytest.fixture(scope="module")
@@ -110,7 +117,19 @@ def test_tool_names_take_the_right_particle(made):
 def test_tuning_continues_and_takes_turns(made):
     L = [x for x in made["loop"] if x.get("r")]; assert [x["r"]["did"][-1] for x in L[:4]] == ["sour-grind", "sour-temp"] * 2 and not any(x["before"] for x in made["loop"])   # 이미 반영한 맛은 다시 더하지 않는다
     assert L[0]["r"]["grind"] == "코만단테 22클릭" and L[2]["r"]["grind"] == "코만단테 20클릭" and L[1]["r"]["temp_c"] == [95, 95] and L[3]["r"]["temp_c"] == [97, 97]
-def test_grind_follows_tool_dose_and_paper(made): assert made["grind"] == {"same": "코만단테 24클릭", "wave": "코만단테 26~29클릭", "more": "코만단테 29클릭", "little": "코만단테 24클릭", "fast": "코만단테 19클릭", "mine": "코만단테 C40 레드 클릭스 44클릭"}
+def test_grind_follows_tool_dose_and_paper(made): assert made["grind"] == {"same": "코만단테 24클릭", "wave": "코만단테 26~29클릭", "more": "코만단테 29클릭", "little": "코만단테 24클릭", "fast": "코만단테 19클릭", "mine": "코만단테 C40 레드 클릭스 44클릭", "hidden": "코만단테 24클릭"}   # 종이를 고를 도구가 없으면 숨은 종이 설정은 쓰지 않는다
+
+
+def test_grind_stops_before_espresso(made):
+    """원두 양과 종이를 함께 맞춰도 드리퍼의 분쇄도가 에스프레소(7~13클릭)까지 곱아지지 않고, 멈췄으면 그렇다고 말한다."""
+    (a, why), (b, stay) = made["low"]; assert a == "코만단테 14~15클릭" and "멈췄습니다" in why and b == "코만단테 14클릭" and "그대로" in stay
+    assert min(int(m[1]) for p in index().items for r in card(p)["recipes"] if r["method"] == "filter" and (m := re.search(r"코만단테(?: C40| MK\d)? (?:약 )?(\d+)(?:~\d+)?클릭", r["grind"] or ""))) >= 14
+
+def test_a_tuned_recipe_is_not_replaced_from_the_roasters(made): assert made["again"] == {"before": "sour", "after": None, "own": []}
+def test_a_tuned_grind_follows_to_another_grinder(made):
+    x = made["seen"]; assert x["jx"] is None and x["old"] is None and x["c40"] == x["red2"] == ["same", "22클릭"] and x["red"] == ["near", "44클릭"] and x["ku"][0] == "near" and x["je"][0] == "maker"
+def test_a_longer_bloom_moves_the_times_in_the_note(made):
+    x = [m for m in made["moves"] if m["id"] == "fresh-bloom" and "2분 30초 안에" in (m["was"].get("note") or "")]; assert x and all(f"2분 {30 + 45 - m['was']['steps'][1]['t']}초 안에" in m["r"]["note"] for m in x)
 
 
 def test_every_data_file_the_server_reads_is_deployed():

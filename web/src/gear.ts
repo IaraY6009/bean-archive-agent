@@ -11,6 +11,7 @@ export const setGear = (g: Gear) => box.setItem(KEY, JSON.stringify(g));
 /** 고를 수 있는 도구(data/gear.json, 서버의 추천도 같은 파일을 쓴다). re는 로스터가 적은 도구 이름, shape는 물이 빠지는 모양이다. 모양이 같으면 그 도구의 추출법이 없을 때 대신 펼친다. pour는 물을 부어 내리는 도구인가, has는 서버에 그 도구로 내리는 공개 레시피가 있는가. */
 type Tool = { id: string; name: string; aka: string; shape: "cone" | "flat" | "trap" | "bypass" | "own"; pour: boolean; has: boolean; re: RegExp };
 export const TOOLS: Tool[] = data.map((g) => ({ ...g, re: new RegExp(g.re) }) as Tool);
+export const papered = (g: Gear) => TOOLS.some((t) => t.pour && ["cone", "flat"].includes(t.shape) && g.tools.includes(t.id));   // 원뿔이나 바닥이 평평한 종이를 쓰는 도구가 있는가
 /** 처음에 펼쳐 둘 도구. 나머지는 글자로 찾거나 더 보기로 연다. 로스터들의 추출법에 많이 나오는 순서다. */
 export const COMMON = ["v60", "switch", "wave", "kalita", "origami", "clever", "solo", "orea", "chemex", "aero", "press", "moka", "maker", "esp"];
 export const COMMON_GRINDERS = ["c40", "c2", "c3", "jx", "km", "ku", "zp6", "k6", "ode2", "enc"];

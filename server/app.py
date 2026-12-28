@@ -190,6 +190,7 @@ async def tuned(shelf: str = Form(), bean: str = Form(max_length=60), recipe: st
     code, t0 = need(shelf), time.time()
     try: r, ids = Mine.model_validate_json(recipe).model_dump(), TypeAdapter(Annotated[list[Annotated[str, Field(max_length=30)]], Field(max_length=20)]).validate_json(can)
     except ValidationError: raise HTTPException(422, "레시피의 숫자를 읽지 못했습니다.")
+    if tool and tool not in advise.gear(): raise HTTPException(422, "장비를 읽지 못했습니다.")
     item = next((i for i in listed(code) if i["card"]["id"] == bean), None)
     if not item: raise HTTPException(404, "원두함에 없는 원두입니다.")
     model = ai(); x = await advise.tune(model, item["card"], r, ids, tool or None, item["tastes"], dose, item["roasted"], grinder or None, r["did"] or [])

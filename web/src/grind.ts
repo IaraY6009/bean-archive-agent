@@ -3,7 +3,7 @@ import data from "../../data/grinders.json";
 import tools from "../../data/tools.json";
 
 /** 그라인더마다 눈금 적는 법, 제조사가 적은 권장 범위, 코만단테 클릭에서 환산하는 표. 표가 있는 것은 여러 환산표가 서로 맞는 그라인더뿐이다(data/grinders.json). */
-type Grinder = { id: string; name: string; maker: string; pre: string; unit: string; ranges: Record<string, string | undefined>; same?: boolean; c40?: Record<string, string[] | undefined> };
+type Grinder = { id: string; name: string; was?: string[]; maker: string; pre: string; unit: string; ranges: Record<string, string | undefined>; same?: boolean; c40?: Record<string, string[] | undefined> };
 export const GRINDERS = data as unknown as Grinder[];
 const C40 = /코만단테(?: C40| MK\d)? (?:약 )?(\d+)(?:~(\d+))?클릭/;
 const WAY: [RegExp, string, string][] = [[/에스프레소/, "esp", "에스프레소"], [/에어로프레스/, "aero", "에어로프레스"], [/프렌치프레스/, "press", "프렌치프레스"], [/모카포트/, "moka", "모카포트"], [/케멕스/, "chemex", "케멕스"], [/클레버|커피메이커|체즈베|델터|OXO/, "", ""], [/./, "drip", "드립"]];
@@ -14,16 +14,18 @@ function edge(g: Grinder, n: number, side: 0 | 1) {
   const a = +t[k]![side], v = a + (a - +t[k - by]![side]) * away; return v > 0 ? v.toFixed(t[k]![side].split(".")[1]?.length ?? 0) : undefined;
 }
 
+/** 이 그라인더의 눈금으로 적은 글인가. 이름 바로 뒤에 숫자가 와야 해서 "JE"가 "JE 플러스"로 읽히지 않는다. was는 이름을 바꾸기 전에 저장한 레시피에 남은 옛 이름이다. */
+const wrote = (g: Grinder, s: string) => [g.name, ...(g.was ?? [])].some((n) => s.startsWith(`${n} ${g.pre}`) && /^\d/.test(s.slice(n.length + 1 + g.pre.length)));
 /** 이 추출법의 분쇄도를 내 그라인더 눈금으로. kind: same 로스터가 적은 값 그대로, near 환산한 시작점, usual 로스터가 적지 않아 다른 로스터들의 V60 추출법으로 어림한 것, maker 제조사의 일반 범위. 근거가 없으면 null. */
 export function inMine(r: Recipe, id: string | null): { kind: "same" | "near" | "maker" | "usual"; name: string; set: string; note: string } | null {
-  const g = GRINDERS.find((x) => x.id === id); if (!g || r.own && r.grind?.startsWith(g.name)) return null;   // 이미 내 그라인더 눈금으로 적은 것
-  const m = r.grind?.match(C40), a = m?.[1], b = m?.[2] ?? a, name = g.name, say = (v: string) => `${g.pre}${v}${g.unit}`;
+  const g = GRINDERS.find((x) => x.id === id); if (!g || r.own && r.grind && !g.same && wrote(g, r.grind)) return null;   // 이미 내 그라인더 눈금으로 적은 것
+  const m = r.grind?.match(C40), c = r.own && r.clicks, a = c ? `${Math.floor(c[0])}` : m?.[1], b = c ? `${Math.ceil(c[1])}` : m?.[2] ?? a, name = g.name, say = (v: string) => `${g.pre}${v}${g.unit}`;
   if (a && b) {
     const said = a === b ? a : `${a}~${b}`;
-    if (g.same) return m![0] === r.grind ? null : { kind: "same", name, set: say(said), note: "" };   // 이미 그대로 적혀 있으면 되풀이하지 않는다
+    if (g.same) return m?.[0] === r.grind ? null : { kind: "same", name, set: say(said), note: "" };   // 이미 그대로 적혀 있으면 되풀이하지 않는다
     const lo = r.own ? edge(g, +a, 0) : g.c40?.[a]?.[0], hi = r.own ? edge(g, +b, 1) : g.c40?.[b]?.[1];
     if (lo && hi) return { kind: "near", name, set: say(lo === hi ? lo : `${lo}~${hi}`), note: `코만단테 ${said}클릭을 환산한 시작점입니다. 맛을 보고 조절해 주세요.` };
-    if (r.clicks) return null;   // 맞춰 온 분쇄도를 제조사의 넓은 범위로 덮지 않는다
+    if (c && m) return null;   // 맞춰 온 분쇄도를 제조사의 넓은 범위로 덮지 않는다
   }
   const u = usual(r), near = u && !g.same ? [g.c40?.[u.lo]?.[0], g.c40?.[u.hi]?.[1]] : u && [u.lo, u.hi];
   if (u && near?.[0] && near[1]) return { kind: "usual", name, set: say(`${near[0]}~${near[1]}`), note: u.note };
