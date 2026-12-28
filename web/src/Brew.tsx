@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Item, Recipe } from "./types";
+import { VOICE } from "./api";
 import { clock, facts, polite, range, task } from "./format";
 import { gear } from "./gear";
 import { inMine } from "./grind";
@@ -8,7 +9,6 @@ import { box, hush, say, stayAwake, tint } from "./device";
 import { Check, Close, Pause, Play, Sound } from "./icons";
 import { span, until, Water, type Bar } from "./Pour";
 
-const VOICE = "bean.voice";
 function useVoice() {
   const [on, set] = useState(box.getItem(VOICE) !== "off");
   return { on, say: (t: string) => { if (on) say(t); }, toggle: () => { set(!on); box.setItem(VOICE, on ? "off" : "on"); if (on) hush(); } };

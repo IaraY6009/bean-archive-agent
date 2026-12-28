@@ -19,18 +19,18 @@ async function newer(): Promise<Kind | undefined> {
   } catch { /* 확인하지 못하면 조용히 넘어간다 */ }
 }
 
-/** state: "" 새 버전 없음, ready 있음, doing 받는 중, failed 실패. 켤 때와 돌아올 때 확인하되 10분에 한 번만 묻는다. */
+/** state: "" 새 버전 없음, ready 있음, doing 받는 중, failed 실패. 켤 때와 돌아올 때 확인하되 10분에 한 번만 묻는다. 나중에를 누르면 다시 켜거나 하루가 지날 때까지 조용히 있는다. */
 export function useUpdate() {
-  const [state, set] = useState<"" | "ready" | "doing" | "failed">(""), [kind, setKind] = useState<Kind>("screen"), [apk, setApk] = useState(false);
+  const [state, set] = useState<"" | "ready" | "doing" | "failed">(""), [kind, setKind] = useState<Kind>("screen"), [apk, setApk] = useState(false), quiet = useRef(0);
   useEffect(() => {
     app?.ready?.();
-    let at = 0; const look = () => { if (document.hidden || Date.now() - at < 6e5) return; at = Date.now(); newer().then((k) => { setApk(file); if (k) set((s) => { if (s) return s; setKind(k); return "ready"; }); }); };
+    let at = 0; const look = () => { if (document.hidden || Date.now() - at < 6e5) return; at = Date.now(); newer().then((k) => { setApk(file); if (k && Date.now() > quiet.current) set((s) => { if (s) return s; setKind(k); return "ready"; }); }); };
     look(); const id = setInterval(look, 6e5); document.addEventListener("visibilitychange", look);
     (window as { beanUpdate?: (s: string) => void }).beanUpdate = (s) => s === "reload" ? location.reload() : set(s === "ready" ? "ready" : "failed");   // 앱이 부른다. ready는 사용자가 설치를 그만둔 때
     return () => { clearInterval(id); document.removeEventListener("visibilitychange", look); };
   }, []);
   const text = { "": "", ready: kind === "apk" ? "새 앱이 있습니다" : "새 버전이 있습니다", doing: kind === "apk" ? "새 앱을 받는 중입니다. 앱이 닫히면 다시 열어 주세요" : "새 버전을 받는 중입니다", failed: "업데이트하지 못했습니다" }[state];
-  return { state, text, apk, later: () => set(""), go: () => { if (!app) return location.reload(); set("doing"); if (kind === "apk") app.update!(); else app.refresh!(); } };
+  return { state, text, apk, later: () => { quiet.current = Date.now() + 864e5; set(""); }, go: () => { if (!app) return location.reload(); set("doing"); if (kind === "apk") app.update!(); else app.refresh!(); } };
 }
 
 /** 브라우저의 뒤로 가기도 앱의 뒤로 가기처럼 연 것부터 하나씩 닫는다. 열려 있는 동안만 방문 기록을 하나 더해 두고, 닫을 것이 없으면 그대로 나간다. */

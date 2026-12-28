@@ -62,8 +62,71 @@ def test_link_merges_both_shelves_and_stays_shared(c):
     c.delete(f"/api/shelf/{web}/{beans(c, web)['다크우드']['item']}"); assert "다크우드" not in beans(c, app_)
     assert len(c.get(f"/api/runs/{web}").json()) == 5                                                            # 실행 기록도 함께 합쳐진다
     assert c.post("/api/join", data={"key": pin, "shelf": shelf(c)}).status_code == 404                          # 번호는 한 번만 쓴다
-    assert c.post("/api/join", data={"key": web.lower(), "shelf": shelf(c, "다크우드")}).json()["code"] == web        # 보관 코드로도 합친다
+    assert c.post("/api/join", data={"key": web.lower(), "shelf": shelf(c, "다크우드")}).json()["code"] == web        # 보안 코드로도 합친다
     assert c.post("/api/join", data={"key": web, "shelf": app_}).status_code == 400                              # 이미 같은 원두함
+
+KIT = {"grinder": "c40", "tools": ["v60"], "last": {"kr-1": "하리오 V60|"}, "voice": "off"}
+def move(c, code, kit=KIT): return c.post("/api/move", data={"shelf": code, "kit": json.dumps(kit)})
+
+def test_move_to_a_new_phone(c):
+    """새 폰에 번호를 넣으면 원두함과 함께 장비와 설정도 간다. 옛 폰이 지우면 혼자 쓰는 원두함으로 돌아가고, 늦게 온 새 폰의 옛 코드도 계속 열린다."""
+    old, new = shelf(c, "커피리브레 배드블러드", "나무사이로 다크우드"), shelf(c); pin = move(c, old).json()["pin"]
+    r = c.post("/api/join", data={"key": pin, "shelf": new}).json(); assert r["code"] == old and len(r["items"]) == 2 and r["kit"] == KIT
+    assert c.get(f"/api/link/{pin}").json()["used"] and c.get(f"/api/shelf/{old}/linked").json()["linked"]
+    assert c.post("/api/moved", data={"pin": pin, "shelf": shelf(c)}).status_code == 404          # 남의 번호로는 못 한다
+    assert c.post("/api/moved", data={"pin": pin, "shelf": old}).json()["ok"] and not c.get(f"/api/shelf/{old}/linked").json()["linked"]
+    assert len(c.get(f"/api/shelf/{new}").json()) == 2 and c.post("/api/join", data={"key": pin, "shelf": shelf(c)}).status_code == 404
+
+def test_move_keeps_beans_and_links_of_both(c):
+    """새 폰에 이미 저장한 원두와 함께 쓰던 PC는 그대로 이어진다."""
+    old, new, pc = shelf(c, "다크우드"), shelf(c, "배드블러드"), shelf(c)
+    c.post("/api/join", data={"key": c.post("/api/link", data={"shelf": new}).json()["pin"], "shelf": pc}); pin = move(c, old).json()["pin"]
+    assert len(c.post("/api/join", data={"key": pin, "shelf": new}).json()["items"]) == 2; c.post("/api/moved", data={"pin": pin, "shelf": old})
+    assert c.get(f"/api/shelf/{old}/linked").json()["linked"] and len(c.get(f"/api/shelf/{pc}").json()) == 2
+
+def test_move_when_the_backup_already_restored_the_shelf(c):
+    """구글 백업으로 원두함이 먼저 와 있어도 장비는 옮긴다."""
+    old = shelf(c, "다크우드"); pin = move(c, old).json()["pin"]; r = c.post("/api/join", data={"key": pin, "shelf": old}); assert r.status_code == 200 and r.json()["kit"] == KIT and c.get(f"/api/link/{pin}").json()["used"]
+
+def guard(c, code, who, word="coffee-2026"): return c.post("/api/guard", data={"shelf": code, "who": who, "word": word})
+def recover(c, code, who, word="coffee-2026"): return c.post("/api/recover", data={"shelf": code, "who": who, "word": word})
+
+def test_recover_without_the_old_phone(c):
+    """폰을 잃어버려도 아이디와 비밀번호만으로 원두함과 장비가 돌아온다. 비밀번호는 그대로 적어 두지 않는다."""
+    old, new = shelf(c, "배드블러드", "다크우드"), shelf(c); assert c.get(f"/api/shelf/{old}/guard").json()["who"] is None
+    assert c.post(f"/api/shelf/{old}/kit", data={"kit": json.dumps(KIT)}).json()["ok"] and guard(c, old, "Bean 커피").json()["who"] == "bean 커피" and c.get(f"/api/shelf/{old}/guard").json()["who"] == "bean 커피"
+    assert "coffee-2026" not in str([dict(r) for r in store().db.execute("select * from guard")])
+    r = recover(c, new, " BEAN 커피 ").json(); assert r["code"] == old and len(r["items"]) == 2 and r["kit"] == KIT and not c.get(f"/api/shelf/{old}/linked").json()["linked"]
+    assert recover(c, old, "bean 커피").status_code == 200                                           # 이미 돌아와 있어도 오류가 아니다
+    assert c.post("/api/join", data={"key": old, "shelf": shelf(c)}).json()["kit"] == KIT               # 보안 코드로도 장비가 돌아온다
+
+def test_guard_belongs_to_one_shelf(c):
+    a, b = shelf(c, "다크우드"), shelf(c); assert guard(c, a, "gildong").status_code == 200 and guard(c, b, "GilDong").status_code == 409
+    assert guard(c, a, "gildong", "new-word-99").status_code == 200 and recover(c, b, "gildong").status_code == 404   # 비밀번호를 바꾸면 옛것은 안 된다
+    assert guard(c, a, "gildong2").status_code == 200 and guard(c, b, "gildong").status_code == 200                  # 아이디를 바꾸면 옛 아이디는 풀린다
+    for who, word in (("a", "1234"), ("x" * 31, "1234"), ("gildong3", "123"), ("gildong3", "gildong3")): assert guard(c, a, who, word).status_code == 422
+    store().db.execute("delete from miss")
+
+def test_simple_id_and_password(c):
+    a = shelf(c, "다크우드"); assert guard(c, a, "커피", "1234").status_code == 200 and recover(c, shelf(c), "커피", "1234").json()["code"] == a
+
+def test_guard_follows_a_merged_shelf(c):
+    a, b = shelf(c, "다크우드"), shelf(c, "배드블러드"); guard(c, b, "merged"); c.post("/api/join", data={"key": c.post("/api/link", data={"shelf": a}).json()["pin"], "shelf": b})
+    assert c.get(f"/api/shelf/{a}/guard").json()["who"] == "merged" and len(recover(c, shelf(c), "merged").json()["items"]) == 2
+
+def test_recover_guess_limit(c):
+    """한 곳에서 10번 틀리면 10분, 한 아이디에 20번 틀리면 하루 동안 막는다. 쉬운 비밀번호도 되므로 여러 곳에서 나눠 맞혀 보는 것까지 막아야 한다. 없는 아이디와 틀린 비밀번호는 같은 말로 답한다."""
+    clear = lambda: store().db.execute("delete from miss"); clear(); a, b = shelf(c, "다크우드"), shelf(c); guard(c, a, "limit-me")
+    x, y = recover(c, b, "limit-me", "wrong-word"), recover(c, b, "nobody-here", "wrong-word"); assert x.status_code == y.status_code == 404 and x.json() == y.json()
+    assert [recover(c, b, "limit-me", "wrong-word").status_code for _ in range(9)] == [404] * 8 + [429] and recover(c, b, "limit-me").status_code == 429; clear()
+    for _ in range(20): store().miss("id:limit-me")
+    store().db.execute("update miss set at=at-3600"); store().missed("다른 곳", 600); r = recover(c, b, "limit-me"); assert r.status_code == 429 and "보안 코드" in r.json()["detail"]
+    store().db.execute("update miss set at=at-86400"); assert recover(c, b, "limit-me").status_code == 200; clear(); assert recover(c, b, "limit-me").status_code == 200
+
+def test_move_number_and_link_number_do_not_mix(c):
+    a = shelf(c); m = move(c, a).json()["pin"]; n = c.post("/api/link", data={"shelf": a}).json()["pin"]; assert m != n
+    assert "kit" not in c.post("/api/join", data={"key": n, "shelf": shelf(c)}).json()
+    for bad in ({"tools": "v60"}, {"voice": "loud"}, {"last": {"x": "y" * 200000}}): assert move(c, a, KIT | bad).status_code == 422
 
 def test_link_pin_survives_when_both_sides_open_it(c):
     a, b = shelf(c), shelf(c); pin = c.post("/api/link", data={"shelf": a}).json()["pin"]; mine = c.post("/api/link", data={"shelf": b}).json()["pin"]

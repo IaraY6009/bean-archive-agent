@@ -22,13 +22,14 @@ const AI: Record<string, string> = { gemini: "Google Gemini", azure: "Azure Open
 export function App() {
   const [items, setItems] = useState<Item[]>(api.copy()), [sel, setSel] = useState<number | null>(null), [ri, setRi] = useState(0);
   const [text, setText] = useState(""), [sug, setSug] = useState<Brief[]>([]), [steps, setSteps] = useState<StepEvent[]>([]), [busy, setBusy] = useState(false), [res, setRes] = useState<Result | null>(null);
-  const [err, setErr] = useState(""), [brew, setBrew] = useState(false), [sheet, setSheet] = useState<"link" | "gear" | null>(null), [own, setOwn] = useState(gear), [undo, setUndo] = useState<Item | null>(null), [note, setNote] = useState(""), [st, setSt] = useState<Status | null>(null), [shot, setShot] = useState(""), [fresh, setFresh] = useState<number[]>([]), [gone, setGone] = useState(false), [paired, setPaired] = useState(false), [seek, setSeek] = useState(false);
+  const [err, setErr] = useState(""), [brew, setBrew] = useState(false), [sheet, setSheet] = useState<"link" | "gear" | "move" | "safe" | "find" | null>(null), [own, setOwn] = useState(gear), [undo, setUndo] = useState<Item | null>(null), [note, setNote] = useState(""), [st, setSt] = useState<Status | null>(null), [shot, setShot] = useState(""), [fresh, setFresh] = useState<number[]>([]), [gone, setGone] = useState(false), [paired, setPaired] = useState(false), [seek, setSeek] = useState(false);
   const ctl = useRef<AbortController | null>(null), cam = useRef<HTMLInputElement>(null), askedBack = useRef(false), stop = useRef(() => {}), undoTimer = useRef(0), detail = useRef<HTMLElement>(null), asked = useRef("");
   // 지난번에 내린 원두가 맨 앞이다. 넓은 화면에서는 고르지 않아도 그 원두의 추출법을 펼쳐 둔다
   const last = items.reduce<Item | null>((m, i) => (i.brewed && i.brewed > (m?.brewed ?? 0) ? i : m), null), shelf = last ? [last, ...items.filter((i) => i !== last)] : items;
   const up = useUpdate(), install = useInstall();
   const size = useSize(), open_ = items.find((i) => i.item === sel) ?? null, item = open_ ?? (size && !res && !busy ? shelf[0] ?? null : null), at = open_ ? ri : item ? api.pick(item.card) : 0, recipe = item?.card.recipes[Math.min(at, item.card.recipes.length - 1)];
 
+  const came = (r?: Joined) => { if (r) setItems(r.items); else api.loadShelf().then(setItems).catch(() => {}); setOwn(gear()); back(); setSheet(null); setGone(false); checkPair(); }, found = (r: Joined) => { came(r); setNote("원두함을 되찾았습니다"); };
   const checkPair = () => api.isLinked().then(setPaired).catch(() => {});
   useEffect(() => { api.loadShelf().then((i) => { setItems(i); checkPair(); }).catch((e) => (api.lost(e) ? setGone(true) : setErr(e.message))); api.status().then(setSt).catch(() => {}); }, []);
   useEffect(() => { if (text.trim().length < 2 || busy || text === asked.current) {   // 방금 찾은 글자로는 추천을 다시 열지 않는다
@@ -77,8 +78,11 @@ export function App() {
   const shut = () => { setSeek(false); setText(""); (document.activeElement as HTMLElement | null)?.blur?.(); };
   const leave = () => { ctl.current?.abort(); setBusy(false); back(); };
   onGiven((p) => { setBrew(false); setSheet(null); go(p); });
-  onBack(() => { if (brew) stop.current(); else if (sheet) setSheet(null); else if (seek) shut(); else if (open_ || res || busy) leave(); else return false; return true; });
-  useWebBack(!!(brew || sheet || seek || open_ || res || busy));
+  const free = !undo && !note && !brew && !busy && !seek && !sheet, news = !!up.state && free;   // 하던 일을 끊지 않는다
+  const [risk, setRisk] = useState(false), warn = risk && free && !news && !open_ && !res && !gone, later = () => { api.asked(items.length); setRisk(false); };
+  useEffect(() => { api.unsafe(items.length).then(setRisk).catch(() => {}); }, [items.length, paired, sheet]);
+  onBack(() => { if (brew) stop.current(); else if (sheet) setSheet(null); else if (news) up.later(); else if (warn) later(); else if (seek) shut(); else if (open_ || res || busy) leave(); else return false; return true; });
+  useWebBack(!!(brew || sheet || news || warn || seek || open_ || res || busy));
 
   // 지우기는 묻지 않고 바로 하되 6초 동안 되돌릴 수 있다. 화면을 벗어나거나 다른 일을 시작하면 그때 확정한다
   function remove(i: Item) { settle(); api.drop(i); put(items.filter((y) => y.item !== i.item)); setSel(null); setUndo(i); undoTimer.current = window.setTimeout(settle, 6000); }
@@ -113,7 +117,7 @@ export function App() {
             if (size || i !== last) return <li key={i.item}><Tile {...me} on={!!size && i === item} /></li>;
             const now = canBrew(r); return (
             <li key={i.item} className="last"><Tile {...me} who={`${b.roaster_ko}, ${day(i.brewed!)} 내림`} /><button className="main now" onClick={() => tap(i, now)} aria-label={now ? `${b.name_ko} 바로 내리기` : undefined}>{now ? "바로 내리기" : "추출법 보기"}</button></li>); })}</ul></>}
-        <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{install && <button className="ag" onClick={install}>앱으로 설치</button>}{up.apk && <a className="ag" href="/app/bean-archive.apk" download>APK 받기</a>}
+        <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{!none && size !== 2 && <button className="ag" onClick={() => { settle(); setSheet("move"); }}>새 폰으로 옮기기</button>}<button className="ag" onClick={() => { settle(); setRisk(false); setSheet(none ? "find" : "safe"); }}>{none ? "원두함 되찾기" : "분실 대비"}</button>{install && <button className="ag" onClick={install}>앱으로 설치</button>}{up.apk && <a className="ag" href="/app/bean-archive.apk" download>APK 받기</a>}
           {st && st.ai.length > 0 && <p>찍은 사진은 {st.ai.map((a) => AI[a]).join("나 ")}로 보내 읽습니다.{st.ai.includes("gemini") && " 구글이 서비스 개선에 쓸 수 있습니다."}</p>}
           {iphone && <p>앱으로 쓰려면 사파리의 공유 단추에서 ‘홈 화면에 추가’를 누르세요.</p>}
         </footer>
@@ -127,10 +131,14 @@ export function App() {
       </section>
 
       {brew && item && recipe && <Brew item={item} recipe={recipe} stop={stop} onClose={() => setBrew(false)} onHome={() => { setBrew(false); back(); scrollTo(0, 0); }} onDone={() => { const t = Date.now() / 1000; setItems((x) => { const n = order(x.map((y) => (y.item === item.item ? { ...y, brewed: t, brews: y.brews + 1 } : y))); api.keep(n); return n; }); api.brewed(item).catch(() => {}); }} />}
-      {sheet === "link" && <LinkSheet count={paired ? items.length : null} onClose={() => setSheet(null)} onLinked={(i) => { if (i) setItems(i); else api.loadShelf().then(setItems).catch(() => {}); back(); setSheet(null); checkPair(); setNote("기기를 연결했습니다"); }} />}
+      {sheet === "link" && <LinkSheet count={paired ? items.length : null} onClose={() => setSheet(null)} onLinked={(r) => { came(r); setNote(r?.moved ? "원두함을 옮겨 왔습니다" : "기기를 연결했습니다"); }} />}
+      {sheet === "safe" && <SafeSheet onClose={() => setSheet(null)} onFound={found} />}
+      {sheet === "find" && <Sheet title="원두함 되찾기" onClose={() => setSheet(null)}><Recover onDone={found} /></Sheet>}
+      {sheet === "move" && <MoveSheet onClose={() => setSheet(null)} />}
       {sheet === "gear" && <GearSheet own={own} set={(g) => { setGear(g); setOwn(g); }} onClose={() => { setSheet(null); if (open_) setRi(api.pick(open_.card)); }} />}
       {note && !undo && <div className="toast note" role="status">{note}</div>}
-      {up.state && !undo && !note && !brew && !busy && !seek && <div className="toast" role="status"><span>{up.text}</span>{up.state !== "doing" && <><button onClick={up.go}>{up.state === "ready" ? "업데이트" : "다시 하기"}</button><button onClick={up.later}>나중에</button></>}</div>}
+      {news && <Center title={up.text} yes={up.state === "ready" ? "업데이트" : "다시 하기"} onYes={up.go} onLater={up.later} wait={up.state === "doing"}>저장한 원두와 장비는 그대로 남습니다.</Center>}
+      {warn && <Center title="폰이 고장 나도 되찾게 해 둘까요?" yes="정해 두기" onYes={() => { later(); setSheet("safe"); }} onLater={later}>아이디와 비밀번호만 정해 두면 새 폰에서 원두함을 되찾습니다.</Center>}
       {undo && <div className="toast" role="status"><span>‘{undo.card.bean.name_ko}’ 원두를 지웠습니다</span><button onClick={restore}>되돌리기</button></div>}
     </div>
   );
@@ -212,6 +220,13 @@ function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, onGear }: {
   );
 }
 
+/** 놓치면 안 되는 알림(새 버전, 분실 대비). 화면 가운데에 띄우고, 바깥을 잘못 눌러도 닫히지 않는다. */
+function Center({ title, yes, wait = false, onYes, onLater, children }: { title: string; yes: string; wait?: boolean; onYes: () => void; onLater: () => void; children: React.ReactNode }) {
+  const d = useRef<HTMLDialogElement>(null); useEffect(() => { const x = d.current; x?.showModal(); return () => x?.close(); }, []);
+  return <dialog ref={d} className="news" aria-labelledby="news" onCancel={(e) => { e.preventDefault(); onLater(); }}><h2 id="news" role="status">{title}</h2>
+    {!wait && <><p>{children}</p><button className="main big" autoFocus onClick={onYes}>{yes}</button><button onClick={onLater}>나중에</button></>}</dialog>;
+}
+
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const d = useRef<HTMLDialogElement>(null); useEffect(() => { d.current?.showModal(); }, []);
   return <dialog ref={d} className="sheet" onClose={onClose} onClick={(e) => e.target === d.current && d.current?.close()}><div><header><h2>{title}</h2><button className="ic" onClick={() => d.current?.close()} aria-label="닫기"><Close /></button></header>{children}</div></dialog>;
@@ -226,20 +241,51 @@ function GearSheet({ own, set, onClose }: { own: Gear; set: (g: Gear) => void; o
 }
 
 /** 웹과 앱 연결. 번호를 보여 주는 쪽과 넣는 쪽 가운데 어느 쪽이어도 된다. 둘의 원두가 합쳐지고, 그 뒤로는 저절로 맞춰진다. */
-function LinkSheet({ count, onClose, onLinked }: { count: number | null; onClose: () => void; onLinked: (i?: Item[]) => void }) {
-  const [pin, setPin] = useState(""), [e, setE] = useState(""), [n, setN] = useState(0), [m, setM] = useState("");
+type Joined = Awaited<ReturnType<typeof api.join>>;
+/** 이 기기의 번호. 시간이 지나면 새로 받고, 다른 기기에 넣으면 알려 준다. */
+function usePin(ask: typeof api.link, onUsed: () => void) {
+  const [pin, setPin] = useState(""), [e, setE] = useState(""), [n, setN] = useState(0);
   useEffect(() => { let on = true, end = 0; setE("");
-    api.link().then((r) => { if (on) { setPin(r.pin); end = window.setTimeout(() => setN((x) => x + 1), r.seconds * 1000); } }).catch((x) => on && setE(x.message));
+    ask().then((r) => { if (on) { setPin(r.pin); end = window.setTimeout(() => setN((x) => x + 1), r.seconds * 1000); } }).catch((x) => on && setE(x.message));
     return () => { on = false; clearTimeout(end); }; }, [n]);
-  useEffect(() => { if (!pin) return; const id = setInterval(() => api.linked(pin).then((r) => r.used && onLinked()).catch(() => {}), 1500); return () => clearInterval(id); }, [pin]);
+  useEffect(() => { if (!pin) return; const id = setInterval(() => api.linked(pin).then((r) => { if (r.used) { clearInterval(id); onUsed(); } }).catch(() => {}), 1500); return () => clearInterval(id); }, [pin]);
+  return { pin, show: e ? <p role="alert">{e}</p> : <><p className="code" aria-label={`연결 번호 ${pin}`}>{pin ? `${pin.slice(0, 3)} ${pin.slice(3)}` : "··· ···"}</p><p className="hint">10분 동안 쓸 수 있습니다.</p></> };
+}
+/** 폰을 바꿀 때. 새 폰에서 원두가 보이는지 사람이 확인한 뒤에만 옛 폰을 비운다. */
+function MoveSheet({ onClose }: { onClose: () => void }) {
+  const [done, setDone] = useState(false), [e, setE] = useState(""), [busy, setBusy] = useState(false), { pin, show } = usePin(api.move, () => setDone(true));
+  if (done) return <Sheet key="done" title="새 폰으로 옮겼습니다" onClose={onClose}><p>새 폰에 원두가 보이면 이 폰의 원두함은 지워도 됩니다.</p>{e && <p role="alert" className="err">{e}</p>}
+    <button className="main big" disabled={busy} onClick={() => { setBusy(true); setE(""); api.leave(pin).catch((x) => { setE(x.message); setBusy(false); }); }}>이 폰에서 지우기</button><button className="main big line" onClick={onClose}>두 폰에서 함께 쓰기</button></Sheet>;
+  return <Sheet key="pin" title="새 폰으로 옮기기" onClose={onClose}><p>원두함과 내 장비, 설정이 함께 옮겨집니다.</p>
+    <h3>새 폰에 넣을 번호</h3>{show}<p>새 폰에서 Bean Archive를 열고 <b>기기 연결</b>을 누른 뒤 이 번호를 넣으세요.</p></Sheet>;
+}
+function LinkSheet({ count, onClose, onLinked }: { count: number | null; onClose: () => void; onLinked: (r?: Joined) => void }) {
+  const { show } = usePin(api.link, onLinked);
   return <Sheet title="기기 연결" onClose={onClose}>{count != null ? <p>다른 기기와 원두 {count}개를 함께 보고 있습니다.</p> : <p><b>한 기기에서만</b> 번호를 넣으면 두 기기의 원두함이 합쳐집니다.</p>}
     <h3>이 기기의 번호</h3>
-    {e ? <p role="alert">{e}</p> : <><p className="code" aria-label={`연결 번호 ${pin}`}>{pin ? `${pin.slice(0, 3)} ${pin.slice(3)}` : "··· ···"}</p><p className="hint">10분 동안 쓸 수 있습니다.</p></>}
-    <Join id="pin" label="다른 기기의 번호 넣기" size={6} go="연결하기" onDone={onLinked} />
-    <details><summary>기기를 바꾸거나 잃어버릴 때</summary><p>이 코드를 적어 두면 새 기기에서 원두함을 다시 열 수 있습니다. 남에게 보여 주지 마세요.</p><p className="code small">{api.code()}</p><button className="quiet" onClick={() => navigator.clipboard?.writeText(api.code() ?? "").then(() => setM("보관 코드를 복사했습니다"))}>코드 복사</button>{m && <p role="status">{m}</p>}
-      <Join id="key" label="적어 둔 보관 코드 넣기" size={12} go="원두함 열기" onDone={onLinked} /></details></Sheet>;
+    {show}
+    <Join id="pin" label="다른 기기의 번호 넣기" size={6} go="연결하기" onDone={onLinked} /></Sheet>;
 }
-function Join({ id, label, size, go, onDone }: { id: string; label: string; size: 6 | 12; go: string; onDone: (i: Item[]) => void }) {
+/** 폰이 없어도 되찾을 수 있게 미리 해 두는 곳. 비밀번호 칸의 이름을 맞춰 두어 휴대폰의 비밀번호 관리자가 저장하고 새 폰에서 채워 준다. */
+function SafeSheet({ onClose, onFound }: { onClose: () => void; onFound: (r: Joined) => void }) {
+  const [who, setWho] = useState<string | null | undefined>(undefined), [edit, setEdit] = useState(false), [m, setM] = useState("");
+  useEffect(() => { api.guarded().then(setWho).catch(() => setWho(null)); }, []);
+  return <Sheet title="분실 대비" onClose={onClose}>{who && !edit ? <><p>폰을 잃어버리거나 고장 나면 새 폰의 <b>원두함 되찾기</b>에 아이디와 비밀번호를 넣으세요.</p><h3>아이디</h3><p className="code small">{who}</p><button className="quiet" onClick={() => setEdit(true)}>아이디와 비밀번호 바꾸기</button></>
+    : who === undefined ? <p>확인하는 중입니다.</p> : <><p>아이디와 비밀번호를 정해 두면 이 폰이 없어도 새 폰에서 원두함과 장비를 되찾습니다. 비밀번호를 잊으면 알려 드릴 수 없습니다.</p><Secret fresh go="정하기" send={api.guard} onDone={(x) => { setWho(x); setEdit(false); }} /></>}
+    <details><summary>보안 코드</summary><p>아이디 대신 이 코드를 적어 두어도 됩니다. 남에게 보여 주지 마세요.</p><p className="code small">{api.code()}</p><button className="quiet" onClick={() => navigator.clipboard?.writeText(api.code() ?? "").then(() => setM("보안 코드를 복사했습니다"))}>코드 복사</button>{m && <p role="status">{m}</p>}
+</details><details><summary>쓰던 원두함 되찾기</summary><Recover onDone={onFound} /></details></Sheet>;
+}
+function Recover({ onDone }: { onDone: (r: Joined) => void }) {
+  return <><p>쓰던 폰에서 정한 아이디와 비밀번호를 넣으세요.</p><Secret go="되찾기" send={api.recover} onDone={onDone} /><details><summary>보안 코드로 되찾기</summary><Join id="key" label="적어 둔 보안 코드" size={12} go="되찾기" onDone={onDone} /></details></>;
+}
+function Secret<T>({ fresh = false, go, send, onDone }: { fresh?: boolean; go: string; send: (who: string, word: string) => Promise<T>; onDone: (r: T) => void }) {
+  const [who, setWho] = useState(""), [word, setWord] = useState(""), [see, setSee] = useState(false), [e, setE] = useState(""), [busy, setBusy] = useState(false), id = fresh ? "new" : "old";
+  return <form className="secret" onSubmit={(x) => { x.preventDefault(); if (busy) return; setBusy(true); setE(""); send(who, word).then(onDone).catch((y) => { setE((y as Error).message); setBusy(false); }); }}>
+    <label htmlFor={`${id}-who`}>아이디</label><input id={`${id}-who`} name="username" value={who} onChange={(x) => setWho(x.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} minLength={2} maxLength={30} required />
+    <label htmlFor={`${id}-word`}>비밀번호{fresh && " (4자 이상)"}</label><div className="row"><input id={`${id}-word`} name="password" type={see ? "text" : "password"} value={word} onChange={(x) => setWord(x.target.value)} autoComplete={fresh ? "new-password" : "current-password"} minLength={fresh ? 4 : undefined} maxLength={100} required aria-describedby={e ? `${id}-e` : undefined} /><button className="main line" type="button" aria-pressed={see} onClick={() => setSee(!see)}>{see ? "숨기기" : "보기"}</button></div>
+    {e && <p id={`${id}-e`} role="alert" className="err">{e}</p>}<button className="main big" type="submit" disabled={busy}>{busy ? "확인하는 중" : go}</button></form>;
+}
+function Join({ id, label, size, go, onDone }: { id: string; label: string; size: 6 | 12; go: string; onDone: (r: Joined) => void }) {
   const [v, setV] = useState(""), [e, setE] = useState(""), [busy, setBusy] = useState(false), k = v.replace(size === 6 ? /\D/g : /[^A-Za-z0-9]/g, "");
   async function send(key: string) { setBusy(true); setE(""); try { onDone(await api.join(key)); } catch (y) { setE((y as Error).message); setBusy(false); } }
   return <form onSubmit={(x) => { x.preventDefault(); if (k.length === size && !busy) send(k); }}><label htmlFor={id}>{label}</label><div className="row"><input id={id} value={v} onChange={(x) => { const t = x.target.value, d = t.replace(/\D/g, ""); setV(t); setE(""); if (size === 6 && d.length === 6 && d !== k && !busy) send(d); }} inputMode={size === 6 ? "numeric" : "text"} placeholder={size === 6 ? "000 000" : "ABCD-EFGH-JKLM"} autoComplete="off" autoCapitalize="characters" maxLength={size + 3} aria-describedby={e ? `${id}-e` : undefined} /><button className="main" type="submit" disabled={k.length !== size || busy}>{busy ? "연결하는 중" : go}</button></div>{e && <p id={`${id}-e`} role="alert" className="err">{e}</p>}</form>;

@@ -1,11 +1,13 @@
 """웹 서버: 화면과 API를 한 포트에서 제공한다."""
-import hashlib, json, mimetypes, os, re, time
+import hashlib, json, mimetypes, os, re, time, unicodedata
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, ValidationError
 from . import agent, vision
 from .llm import connect, models
 from .tools import brief, index, store
@@ -80,8 +82,67 @@ LIFE = 600   # 번호를 쓸 수 있는 시간(초)
 @app.post("/api/link")
 def link(shelf: str = Form()): pin, left = store().new_pin(need(shelf), LIFE); return {"pin": pin, "seconds": left}
 
+class Kit(BaseModel):
+    """새 폰으로 원두함과 함께 옮기는 것. 기기에만 적어 두던 장비와 설정이다."""
+    grinder: str | None = Field(None, max_length=100)
+    tools: list[str] = Field([], max_length=100)
+    last: dict[str, str] = {}
+    voice: Literal["on", "off"] | None = None
+
+def packed(kit):
+    try: return Kit.model_validate_json(kit).model_dump_json()
+    except ValidationError: raise HTTPException(422, "장비와 설정을 읽지 못했습니다.")
+
+@app.post("/api/move")
+def move(shelf: str = Form(), kit: str = Form(max_length=100_000)):
+    """기기 연결과 같은 번호를 주되, 번호를 넣은 새 폰이 장비와 설정도 받아 간다."""
+    pin, left = store().new_pin(need(shelf), LIFE, packed(kit)); return {"pin": pin, "seconds": left}
+
+@app.post("/api/moved")
+def moved(pin: str = Form(), shelf: str = Form()):
+    """옛 폰이 원두함을 지우고 떠난다. 원두는 그대로이고, 새 폰에 '연결됨'이 남지 않게만 한다."""
+    p, k = store().pin(pin), store().kit(pin)
+    if not p or not k or not p["used"] or store().code(p["code"]) != need(shelf): raise HTTPException(404, "맞는 번호가 없습니다.")
+    if k["old"]: store().moved(k["old"])
+    return {"ok": True}
+
 @app.get("/api/link/{pin}")
 def linked(pin: str): p = store().pin(pin); return {"used": bool(p and p["used"])}
+
+# 폰을 잃어버렸을 때: 미리 정해 둔 아이디와 비밀번호로 되찾는다. 이메일이나 전화번호는 받지 않는다
+def tidy(who): return " ".join(unicodedata.normalize("NFKC", who).split()).casefold()
+
+def got(to, mine=None):
+    """되찾은 원두함. 아이디나 보안 코드로 되찾으면(mine) 장비와 설정도 주고, 옛 기기는 없는 것으로 보아 '연결됨'에서 뺀다."""
+    out = {"code": to, "items": store().list(to)}
+    if mine:
+        if mine != to: store().moved(mine)
+        if k := store().gear(to): out["kit"] = k
+    return out
+
+@app.post("/api/shelf/{code}/kit")
+def keep_kit(code: str, kit: str = Form(max_length=100_000)): store().keep_gear(need(code), packed(kit)); return {"ok": True}
+
+@app.get("/api/shelf/{code}/guard")
+def guarded(code: str): return {"who": store().guarded(need(code))}
+
+@app.post("/api/guard")
+def guard(shelf: str = Form(), who: str = Form(max_length=200), word: str = Form(max_length=200)):
+    code, who = need(shelf), tidy(who)
+    if not 2 <= len(who) <= 30: raise HTTPException(422, "아이디는 2자에서 30자 사이로 정해 주세요.")
+    if len(word) < 4: raise HTTPException(422, "비밀번호는 4자 이상으로 정해 주세요.")
+    if tidy(word) == who: raise HTTPException(422, "비밀번호를 아이디와 다르게 정해 주세요.")
+    if not store().guard(code, who, word): raise HTTPException(409, "이미 쓰고 있는 아이디입니다. 다른 아이디로 정해 주세요.")
+    return {"who": who}
+
+@app.post("/api/recover")
+def recover(request: Request, shelf: str = Form(), who: str = Form(max_length=200), word: str = Form(max_length=200)):
+    mine, who, at = need(shelf), tidy(who), who_is(request)
+    if store().missed(at, LIFE) >= 10: raise HTTPException(429, "여러 번 틀렸습니다. 10분 뒤에 다시 해 주세요.")
+    if store().missed(f"id:{who}", 86400) >= 20: raise HTTPException(429, "이 아이디로 너무 많이 틀렸습니다. 내일 다시 하거나 보안 코드로 되찾아 주세요.")
+    to = store().recover(who, word)
+    if not to: store().miss(at); store().miss(f"id:{who}"); raise HTTPException(404, "아이디나 비밀번호가 맞지 않습니다.")
+    return got(store().join(to, mine), mine)
 
 @app.post("/api/join")
 def join(request: Request, key: str = Form(), shelf: str = Form()):
@@ -91,11 +152,13 @@ def join(request: Request, key: str = Form(), shelf: str = Form()):
     if six: p = store().pin(k); to = p["code"] if p and p["ends"] > time.time() and not p["used"] else None
     else: to = store().code("-".join(k[i:i + 4] for i in range(0, len(k), 4)))
     if to and store().has(store().code(to)):
-        if store().code(to) == mine: raise HTTPException(400, "이미 같은 원두함을 쓰고 있습니다. 번호는 다른 기기에 넣어 주세요.")
+        kit, same = store().kit(k) if six else None, store().code(to) == mine
+        if same and not kit: raise HTTPException(400, "이미 같은 원두함을 쓰고 있습니다. 번호는 다른 기기에 넣어 주세요.")
         if not six or store().use_pin(k):
-            store().drop_pins(mine)   # 합쳐지면 이쪽 기기에 떠 있던 번호는 더 쓰지 못한다
-            to = store().join(to, mine); return {"code": to, "items": store().list(to)}
-    store().miss(who); raise HTTPException(404, "맞는 번호가 없습니다. 다른 기기에 지금 나온 번호를 넣어 주세요." if six else "맞는 보관 코드가 없습니다. 코드를 다시 확인해 주세요.")
+            if kit and not same and not store().linked(mine): store().moving(k, mine)
+            if not same: store().drop_pins(mine)   # 합쳐지면 이쪽 기기에 떠 있던 번호는 더 쓰지 못한다
+            to = store().join(to, mine); return got(to, None if six else mine) | ({"kit": json.loads(kit["data"])} if kit else {})
+    store().miss(who); raise HTTPException(404, "맞는 번호가 없습니다. 다른 기기에 지금 나온 번호를 넣어 주세요." if six else "맞는 보안 코드가 없습니다. 코드를 다시 확인해 주세요.")
 
 @app.post("/api/find")
 async def find(shelf: str = Form(), text: str = Form(""), asked_back: bool = Form(False), chosen: str = Form(""), image: UploadFile | None = File(None)):

@@ -1,6 +1,6 @@
 import type { Brief, Card, Item, Recipe, Result, Status, StepEvent } from "./types";
 import { box, demo } from "./device";
-import { best } from "./gear";
+import { best, gear, setGear } from "./gear";
 const CODE = "bean.code", COPY = "bean.items";
 if (demo) box.setItem(CODE, demo);
 export class Offline extends Error {}
@@ -23,18 +23,46 @@ export async function ensureShelf() {
 }
 /** 서버의 원두함을 읽는다. 아직 보내지 못한 기록이 있으면 먼저 보내고, 지우는 중인 원두는 뺀다. */
 export async function peek() {
-  const c = await ensureShelf(); await flush().catch(() => {}); const all = await call<Item[]>(`/api/shelf/${c}`), off = todo().filter((t) => t.op === "del");
+  const c = await ensureShelf(); await flush().catch(() => {}); backup().catch(() => {}); const all = await call<Item[]>(`/api/shelf/${c}`), off = todo().filter((t) => t.op === "del");
   return all.filter((i) => !off.some((t) => t.id === i.item && t.bean === i.card.id));
 }
 /** 이 기기의 코드가 서버에 없을 때(서버를 새로 깔았을 때) 사용자가 고르면 새 원두함으로 시작한다. 옛 코드는 적어 둔다. */
-export async function renew() { box.setItem("bean.old", code() ?? ""); box.removeItem(CODE); box.removeItem(TODO); return loadShelf(); }
+export async function renew() { box.setItem("bean.old", code() ?? ""); box.removeItem(CODE); box.removeItem(TODO); box.removeItem(SAVED); return loadShelf(); }
 export const lost = (e: unknown) => (e as { status?: number }).status === 404;
 export async function loadShelf() { const items = await peek(); keep(items); return items; }
 export const link = async () => call<{ pin: string; seconds: number }>("/api/link", { method: "POST", body: form({ shelf: await ensureShelf() }) });
 export const isLinked = async () => (await call<{ linked: boolean }>(`/api/shelf/${await ensureShelf()}/linked`)).linked;
 export const linked = (pin: string) => call<{ used: boolean }>(`/api/link/${pin}`);
-/** 다른 기기의 번호(또는 보관 코드)로 두 원두함을 하나로 합친다. */
-export async function join(key: string) { const c = await ensureShelf(); await dropNow(); const r = await call<{ code: string; items: Item[] }>("/api/join", { method: "POST", body: form({ key, shelf: c }) }); setCode(r.code); keep(r.items); return r.items; }
+/** 다른 기기의 번호(또는 보안 코드)로 두 원두함을 하나로 합친다. 새 폰으로 옮기는 번호면 장비와 설정(kit)도 받는다. */
+export const join = (key: string) => enter("/api/join", { key });
+async function enter(url: string, how: Record<string, string>) { const c = await ensureShelf(); await dropNow(); const r = await call<{ code: string; items: Item[]; kit?: Kit }>(url, { method: "POST", body: form({ ...how, shelf: c }) }); setCode(r.code); keep(r.items); if (r.kit) unpack(r.kit); return { items: r.items, moved: !!r.kit }; }
+
+/** 새 폰으로 옮기기. 서버에 없고 이 기기에만 있는 것(장비, 마지막에 쓴 도구, 음성)을 번호와 함께 맡긴다. */
+type Kit = { grinder: string | null; tools: string[]; last: Record<string, string>; voice: string | null };
+export const VOICE = "bean.voice";
+export async function move() { const c = await ensureShelf(); await dropNow(); return call<{ pin: string; seconds: number }>("/api/move", { method: "POST", body: form({ shelf: c, kit: packed() }) }); }
+const packed = () => JSON.stringify({ ...gear(), last: last(), voice: box.getItem(VOICE) } satisfies Kit), NONE = JSON.stringify({ grinder: null, tools: [], last: {}, voice: null } satisfies Kit);
+/** 폰을 잃어버려도 장비와 설정이 돌아오게, 바뀔 때마다 서버에 사본을 둔다. 아무것도 고르지 않은 기기는 보내지 않는다. */
+const SAVED = "bean.saved";
+export async function backup() { const k = packed(); if (k === (box.getItem(SAVED) ?? NONE)) return; await call(`/api/shelf/${await ensureShelf()}/kit`, { method: "POST", body: form({ kit: k }) }); box.setItem(SAVED, k); }
+/** 폰을 잃어버렸을 때를 위한 아이디와 비밀번호. 정하고, 확인하고, 새 폰에서 되찾는다. */
+export const guarded = async () => (await call<{ who: string | null }>(`/api/shelf/${await ensureShelf()}/guard`)).who;
+/** 폰이 고장 나면 되찾을 길이 없는 사람에게만 분실 대비를 권한다. 첫 원두를 저장했을 때와 다섯 개가 넘었을 때, 많아야 두 번이다. */
+const ASKED = "bean.asked", times = () => Number(box.getItem(ASKED) ?? 0);
+export const unsafe = async (n: number) => !demo && n > 0 && times() < (n >= 5 ? 2 : 1) && !(await isLinked()) && !(await guarded());
+export const asked = (n: number) => box.setItem(ASKED, n >= 5 ? "2" : "1");
+export const guard = async (who: string, word: string) => (await call<{ who: string }>("/api/guard", { method: "POST", body: form({ shelf: await ensureShelf(), who, word }) })).who;
+export const recover = async (who: string, word: string) => enter("/api/recover", { who, word });
+function unpack(k: Kit) {
+  if (k.grinder || k.tools.length) setGear({ grinder: k.grinder, tools: k.tools });
+  box.setItem(LAST, JSON.stringify({ ...last(), ...k.last })); if (k.voice) box.setItem(VOICE, k.voice);
+  box.setItem(SAVED, packed());   // 방금 받은 것을 되돌려 보내지 않는다
+}
+/** 옮긴 뒤 옛 폰을 비운다. 서버의 원두는 지우지 않는다. 보내지 못한 기록이 있으면 먼저 보내고, 못 보내면 비우지 않는다. */
+export async function leave(pin: string) {
+  await dropNow(); await call("/api/moved", { method: "POST", body: form({ pin, shelf: await ensureShelf() }) }).catch((e) => { if (e instanceof Offline) throw e; });
+  for (const k of [CODE, COPY, TODO, LAST, VOICE, SAVED, ASKED, "bean.gear", "bean.old"]) box.removeItem(k); location.reload();
+}
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const k in o) f.set(k, o[k]); return f; };
 
 /** 원두마다 마지막에 쓴 도구를 이 기기에 기억한다. 기억이 없으면 내 도구에 맞는 것, 그것도 없으면 로스터가 앞세운 첫 번째다. */
