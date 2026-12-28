@@ -1,5 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "fastapi",
-  "regions": ["sin1"]
+  "regions": [
+    "sin1"
+  ],
+  "schedules": {
+    "sale": {
+      "schedule": "0 18 * * *",
+      "path": "/api/sale",
+      "requestMethod": "GET"
+    }
+  }
 }

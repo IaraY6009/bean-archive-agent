@@ -11,4 +11,8 @@
 !/web/dist
 /data/*
 !/data/catalog.json
+!/data/bags.json
+!/data/aka.json
+!/data/methods.json
+!/data/gear.json
 __pycache__

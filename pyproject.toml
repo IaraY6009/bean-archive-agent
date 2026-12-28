@@ -8,13 +8,14 @@ dependencies = [
   "uvicorn>=0.30",
   "python-multipart",
   "pydantic>=2",
+  "httpx",
   "openai>=2",
   "pillow",
   "psycopg[binary]>=3.2",
 ]
 [dependency-groups]
 ocr = ["rapidocr", "onnxruntime"]
-dev = ["pytest", "playwright", "httpx"]
+dev = ["pytest", "playwright"]
 [tool.uv]
 package = false
 default-groups = ["dev", "ocr"]

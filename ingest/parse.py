@@ -283,8 +283,9 @@ def main(*folders):
     saved = json.loads((HERE / "overseas.json").read_text(encoding="utf-8")); products, extra, dropped = saved["first"], saved["more"], saved["dropped"]
     korea = json.loads((HERE / "korea_all.json").read_text(encoding="utf-8")); where = {u: k for k in korea for u in (k["url"], *k["also"])}; used = set()
     def add_korea(k):
-        used.add((k["url"], k["name"])); products.append(dict({a: b for a, b in k.items() if a != "also"}, id=f"kr-{len(products) + 1:03d}", country="KR", notes=None, checked="2026-12-23", recipes=[dict(r) for r in k["recipes"]]))
+        used.add((k["url"], k["name"])); products.append(dict({a: b for a, b in k.items() if a != "also"}, id=f"kr-{len(products) + 1:03d}", country="KR", notes=None, checked=k.get("checked", "2026-12-23"), recipes=[dict(r) for r in k["recipes"]]))
         products[-1]["_also"] = k["also"]
+        if k["also"]: products[-1]["also"] = k["also"]   # 여러 곳에서 팔면 품절은 모두 보고 정한다
     for old in json.loads((HERE / "korea.json").read_text(encoding="utf-8")):   # 먼저 넣었던 20종은 번호를 지킨다
         add_korea(where[f"https://www.koke.kr/products/{old['koke']}"])
     # 나중에 모은 로스터는 뒤에 붙인다. 앞에 넣으면 이미 저장된 원두 번호가 바뀐다.

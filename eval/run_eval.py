@@ -4,7 +4,7 @@ AI로 읽은 사진도 재려면  uv run --env-file .env eval/run_eval.py <봉�
 import asyncio, json, random, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
-from server import llm, search as S, vision
+from server import agent, llm, search as S, tools, vision
 from server.check import check
 from server.search import Index
 from tests.test_core import BROKEN, OK
@@ -61,10 +61,11 @@ def photos(folder, ai=False):
     rows = []; kr = {p["url"].rsplit("/", 1)[1]: p for p in ix.items if p["country"] == "KR"}; kr["119"] = ix.by_id["kr-198"]   # 119번은 다른 판매처 주소로 실려 있다
     for f in sorted(Path(folder).glob("*.jpg")):
         t = time.time(); data = vision.clean(f.read_bytes()); p = kr.get(f.stem)
-        try: text = vision.text_of(asyncio.run(vision.read_with_llm(llm.connect(), data))[0]) if ai else vision.ocr(data)
+        try: b = asyncio.run(vision.read_with_llm(llm.connect(), data))[0] if ai else None; text = "" if ai else vision.ocr(data)
         except RuntimeError: rows.append(dict(photo=f.stem, bean=p and p["name_ko"], verdict="failed", right=False, offered=False)); continue
-        h = ix.search(text, photo=True); d = ix.decide(h, True)
-        rows.append(dict(photo=f.stem, bean=p and p["name_ko"], verdict=d, right=bool(p) and bool(h) and d == "confirm" and h[0]["id"] == p["id"], offered=bool(p) and d == "choose" and p["id"] in [x["id"] for x in h[:3]], seconds=round(time.time() - t, 2)))
+        if ai: s = tools.search_bag(b); d, h = s["verdict"], agent.top(s["candidates"])   # 화면에 보이는 후보까지만 센다
+        else: h = ix.search(text, photo=True); d = ix.decide(h, True); h = h[:3]
+        rows.append(dict(photo=f.stem, bean=p and p["name_ko"], verdict=d, right=bool(p) and bool(h) and d == "confirm" and h[0]["id"] == p["id"], offered=bool(p) and d == "choose" and p["id"] in [x["id"] for x in h], seconds=round(time.time() - t, 2)))
         if ai: time.sleep(6)   # 무료 사용량은 1분에 몇 번으로 정해져 있다
     return rows
 

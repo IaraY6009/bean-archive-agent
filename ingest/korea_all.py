@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).parent; sys.path[:0] = [str(HERE), str(HERE.parent)]
 import korea, korea_name as N, korea_sites as S, korea_images as I
 from parse import same, text
+from server.sale import buyable, ended
 
 GENERIC = re.compile(r"(?i)^(?:FELT|TERAROSA|듁스커피|보사노바|커피루소|스탠딩커피.*|홈카페의 시작.*|엘카페 커피로스터스 - .*|프릳츠커피컴퍼니.*|\(주\)커피볶는집.*)$")
 flat = lambda s: re.sub(r"\s", "", s)
@@ -22,14 +23,6 @@ def title(raw):
         if "\\u" in t: t = json.loads('"' + t.replace('"', '\\"') + '"')
         if t and not GENERIC.match(t): return re.sub(r"\\(.)", r"\1", t)
     return ""
-
-
-def ended(raw):
-    if re.search(r"is_soldout_icon\s*=\s*'T'|class=\"btn_add_soldout[^>]*disabled", raw): return True   # 카페24 새 화면: '구매 불가' 버튼만 남는다
-    a = re.search(r'availability"?\s*[:=]\s*"?(?:https?:\\?/\\?/schema\.org\\?/)?(\w+)', raw)
-    if a: return a[1] != "InStock"
-    if m := re.search(r'data-productSoldOut="(\w+)"', raw): return m[1] == "soldOut"
-    return bool(re.search(r'ENABLE:\s*"N"|"soldout"\s*:\s*(?:true|"Y")|class="[^"]*btn_?soldout[^"]*"(?![^>]*display:\s*none)', raw))
 
 
 def shows(keys, name, text, ti):
@@ -81,14 +74,6 @@ def own(job):
         ti = re.sub(r"\s*\([^)]*블렌드\)", "", ti)
     if not rs and host in I.COMMON and re.search(I.COMMON[host][0], ti): common = True; rs = [(r | dict(_common=True), "[로스터 공통 안내] " + ev, None) for r, ev in I.COMMON[host][2] if korea.evidence_ok(r, ev)]
     return dict(common=common, blend=blend, host=host, url=url, title=ti, roaster=ko, roaster_en=en, ended=ended(raw), recipes=rs, bad=len(bad), about=t[:3000])
-
-
-def buyable(raw):
-    """선택지마다 지금 살 수 있는지. 상품은 판매 중이어도 원두 하나하나는 품절일 수 있다(카페24의 option_stock_data)."""
-    m = re.search(r"option_stock_data\s*=\s*'((?:[^'\\]|\\.)*)'", raw); out = {}
-    for v in (json.loads(re.sub(r"\\(.)", r"\1", m[1])) if m else {}).values():
-        n = html.unescape(v["option_value_orginal"][0]).strip(); out[n] = out.get(n, False) or v.get("is_selling") == "T" and v.get("is_auto_soldout") != "T"
-    return out
 
 
 def picks(raw, url, ti, rs):

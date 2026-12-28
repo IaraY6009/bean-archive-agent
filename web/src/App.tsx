@@ -1,15 +1,18 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import * as api from "./api";
 import { Brew } from "./Brew";
 import { onBack, onGiven, ready, tint } from "./device";
 import { Back, Camera, Check, Close, Device, Out, Photo, Play, Search, Trash } from "./icons";
 import { differs, extra, Plan, Pours, SumChart } from "./Pour";
-import { best, fit, gear, setGear, TOOLS, type Gear } from "./gear";
-import { convertible, GRINDERS, inMine } from "./grind";
+import { fits, type Fitted } from "./adapt";
+import { best, COMMON, fit, gear, setGear, TOOLS, type Gear } from "./gear";
+import { convertible, GRINDERS, inMine, usual } from "./grind";
 import { videosFor } from "./videos";
 import { iphone, useInstall, useUpdate, useWebBack } from "./update";
-import { canBrew, country, date, day, facts, methods, polite, sale, toolName, trust } from "./format";
-import type { Brief, Item, Recipe, Result, Status, StepEvent } from "./types";
+import { dose, mineOf, mixed, modeOf, start, wrong } from "./mine";
+import { LastTaste, MineSheet, Roasted } from "./Notes";
+import { age, canBrew, country, date, day, facts, methods, polite, sale, toolName, trust } from "./format";
+import type { Brief, Item, Recipe, Result, Status, StepEvent, Word } from "./types";
 
 /** 0 휴대폰, 1 태블릿(원두함과 추출법을 나란히), 2 PC(여백과 글자를 넓게). style.css의 폭과 같다. */
 const SIZE = [matchMedia("(min-width: 700px) and (min-height: 500px)"), matchMedia("(min-width: 1100px) and (min-height: 500px)")];
@@ -20,10 +23,11 @@ const order = (x: Item[]) => [...x].sort((a, b) => (b.brewed ?? b.saved) - (a.br
 const AI: Record<string, string> = { gemini: "Google Gemini", azure: "Azure OpenAI" };
 
 export function App() {
-  const [items, setItems] = useState<Item[]>(api.copy()), [sel, setSel] = useState<number | null>(null), [ri, setRi] = useState(0);
+  const [saved, setItems] = useState<Item[]>(api.copy()), items = useMemo(() => saved.map(mixed), [saved]),   // saved: 서버와 같은 것, items: 나만의 레시피를 끼운 것
+    [sel, setSel] = useState<number | null>(null), [ri, setRi] = useState(0);
   const [text, setText] = useState(""), [sug, setSug] = useState<Brief[]>([]), [steps, setSteps] = useState<StepEvent[]>([]), [busy, setBusy] = useState(false), [res, setRes] = useState<Result | null>(null);
-  const [err, setErr] = useState(""), [brew, setBrew] = useState(false), [sheet, setSheet] = useState<"link" | "gear" | "move" | "safe" | "find" | null>(null), [own, setOwn] = useState(gear), [undo, setUndo] = useState<Item | null>(null), [note, setNote] = useState(""), [st, setSt] = useState<Status | null>(null), [shot, setShot] = useState(""), [fresh, setFresh] = useState<number[]>([]), [gone, setGone] = useState(false), [paired, setPaired] = useState(false), [seek, setSeek] = useState(false);
-  const ctl = useRef<AbortController | null>(null), cam = useRef<HTMLInputElement>(null), askedBack = useRef(false), stop = useRef(() => {}), undoTimer = useRef(0), detail = useRef<HTMLElement>(null), asked = useRef("");
+  const [err, setErr] = useState(""), [brew, setBrew] = useState(false), [sheet, setSheet] = useState<"link" | "gear" | "move" | "safe" | "find" | "mine" | null>(null), [own, setOwn] = useState(gear), [made, setMade] = useState<Fitted | null>(null), [undo, setUndo] = useState<Item | null>(null), [note, setNote] = useState(""), [st, setSt] = useState<Status | null>(null), [shot, setShot] = useState(""), [fresh, setFresh] = useState<number[]>([]), [gone, setGone] = useState(false), [paired, setPaired] = useState(false), [seek, setSeek] = useState(false);
+  const ctl = useRef<AbortController | null>(null), cam = useRef<HTMLInputElement>(null), askedBack = useRef(false), roast = useRef<string>(undefined), side = useRef<unknown>(undefined), stop = useRef(() => {}), undoTimer = useRef(0), detail = useRef<HTMLElement>(null), asked = useRef("");
   // 지난번에 내린 원두가 맨 앞이다. 넓은 화면에서는 고르지 않아도 그 원두의 추출법을 펼쳐 둔다
   const last = items.reduce<Item | null>((m, i) => (i.brewed && i.brewed > (m?.brewed ?? 0) ? i : m), null), shelf = last ? [last, ...items.filter((i) => i !== last)] : items;
   const up = useUpdate(), install = useInstall();
@@ -31,7 +35,7 @@ export function App() {
 
   const came = (r?: Joined) => { if (r) setItems(r.items); else api.loadShelf().then(setItems).catch(() => {}); setOwn(gear()); back(); setSheet(null); setGone(false); checkPair(); }, found = (r: Joined) => { came(r); setNote("원두함을 되찾았습니다"); };
   const checkPair = () => api.isLinked().then(setPaired).catch(() => {});
-  useEffect(() => { api.loadShelf().then((i) => { setItems(i); checkPair(); }).catch((e) => (api.lost(e) ? setGone(true) : setErr(e.message))); api.status().then(setSt).catch(() => {}); }, []);
+  useEffect(() => { api.loadShelf().then((i) => { setItems(i); checkPair(); }).catch((e) => (!api.lost(e) ? setErr(e.message) : api.blank() ? api.renew().then(setItems).catch(() => setGone(true)) : setGone(true))); api.status().then(setSt).catch(() => {}); }, []);
   useEffect(() => { if (text.trim().length < 2 || busy || text === asked.current) {   // 방금 찾은 글자로는 추천을 다시 열지 않는다
      setSug([]); return; } const c = new AbortController(), id = setTimeout(() => api.suggest(text, c.signal).then(setSug).catch(() => {}), 160); return () => { clearTimeout(id); c.abort(); }; }, [text, busy]);
 
@@ -61,19 +65,20 @@ export function App() {
     ctl.current?.abort(); const c = (ctl.current = new AbortController());
     asked.current = p.text ?? ""; setBusy(true); setErr(""); setRes(null); setSteps([]); setSug([]); setSel(null); setSeek(false); (document.activeElement as HTMLElement | null)?.blur?.(); setShot(p.image ? URL.createObjectURL(p.image) : "");
     try {
-      await settle(); const r = await api.find({ ...p, askedBack: askedBack.current }, (s) => setSteps((x) => [...x, s]), c.signal);
-      askedBack.current = r.type === "back";
+      await settle(); const r = await api.find({ ...p, askedBack: askedBack.current, roasted: roast.current, before: side.current }, (s) => setSteps((x) => [...x, s]), c.signal);
+      askedBack.current = r.type === "back"; side.current = r.type === "saved" || r.type === "error" ? undefined : r.read ?? (p.image ? undefined : side.current);   // 사진을 찍고 직접 고르거나 이름을 적어 찾으면 그 봉투의 글을 함께 보낸다
+      roast.current = r.type === "saved" ? undefined : r.roasted ?? roast.current;   // 고르거나 다른 면을 찍는 동안 앞에서 읽은 날짜를 잊지 않는다
       if (r.type === "saved") {
-        setItems(await api.loadShelf()); setText(""); if (c.signal.aborted) return;
+        const now = (await api.loadShelf()); setItems(now); setText(""); if (c.signal.aborted) return;
         if (!r.existing) setNote("원두함에 저장했습니다");
-        open(r.item, r.card);
+        const mine = now.find((i) => i.item === r.item); open(r.item, mine ? mixed(mine).card : r.card);
       } else setRes(r);
     } catch (e) { if (!c.signal.aborted) setErr((e as Error).message); }
     finally { if (ctl.current === c) setBusy(false); }
   }
-  function open(id: number, card = items.find((i) => i.item === id)?.card) { setSel(id); setRi(card ? api.pick(card) : 0); setRes(null); setErr(""); requestAnimationFrame(() => { detail.current?.focus({ preventScroll: true }); if (detail.current) detail.current.scrollTop = 0; if (!wideNow()) scrollTo({ top: 0 }); }); }
+  function open(id: number, card = items.find((i) => i.item === id)?.card) { side.current = undefined; setSel(id); setRi(card ? api.pick(card) : 0); setRes(null); setErr(""); requestAnimationFrame(() => { detail.current?.focus({ preventScroll: true }); if (detail.current) detail.current.scrollTop = 0; if (!wideNow()) scrollTo({ top: 0 }); }); }
   const submit = (e: FormEvent) => { e.preventDefault(); if (text.trim()) go({ text }); };
-  const back = () => { setSel(null); setRes(null); setErr(""); setSteps([]); askedBack.current = false; };
+  const back = () => { setSel(null); setRes(null); setErr(""); setSteps([]); askedBack.current = false; side.current = roast.current = undefined; };
 
   const shut = () => { setSeek(false); setText(""); (document.activeElement as HTMLElement | null)?.blur?.(); };
   const leave = () => { ctl.current?.abort(); setBusy(false); back(); };
@@ -85,11 +90,41 @@ export function App() {
   useWebBack(!!(brew || sheet || news || warn || seek || open_ || res || busy));
 
   // 지우기는 묻지 않고 바로 하되 6초 동안 되돌릴 수 있다. 화면을 벗어나거나 다른 일을 시작하면 그때 확정한다
-  function remove(i: Item) { settle(); api.drop(i); put(items.filter((y) => y.item !== i.item)); setSel(null); setUndo(i); undoTimer.current = window.setTimeout(settle, 6000); }
+  function remove(i: Item) { settle(); api.drop(i); put(saved.filter((y) => y.item !== i.item)); setSel(null); setUndo(saved.find((y) => y.item === i.item) ?? null); undoTimer.current = window.setTimeout(settle, 6000); }
   const put = (x: Item[]) => { api.keep(x); setItems(x); };
   function settle() { clearTimeout(undoTimer.current); setUndo(null); return api.dropNow().catch(() => {}); }
-  function restore() { clearTimeout(undoTimer.current); const u = undo; setUndo(null); if (!u) return; api.undrop(u); put(order([u, ...items.filter((y) => y.item !== u.item)])); }
+  function restore() { clearTimeout(undoTimer.current); const u = undo; setUndo(null); if (!u) return; api.undrop(u); put(order([u, ...saved.filter((y) => y.item !== u.item)])); }
   useEffect(() => { const f = () => { if (document.hidden) settle(); }; document.addEventListener("visibilitychange", f); return () => document.removeEventListener("visibilitychange", f); }, []);
+
+  // 원두마다 남기는 기록. 화면을 먼저 바꾸고, 보내는 일은 기기에 적어 둔 순서대로 한다
+  const note_ = (id: number, v: Partial<Item>) => { turn.current++; setItems((x) => { const n = x.map((y) => (y.item === id ? { ...y, ...v } : y)); api.keep(n); return n; }); };
+  const raw = (id: number) => saved.find((y) => y.item === id)!;
+  function setRoasted(i: Item, on: string) { note_(i.item, { roasted: on || null }); api.setRoasted(i, on).catch(() => {}); }
+  function setTaste(i: Item, at: number, word: Word | "", tool: string) { note_(i.item, { tastes: [...(word ? [{ at, word, tool }] : []), ...(raw(i.item).tastes ?? []).filter((t) => t.at !== at)] }); api.setTaste(i, at, word, tool).catch(() => {}); }
+  function setMine(i: Item, r: Recipe, drop = false) {
+    const old = raw(i.item).mine ?? [], one = { ...r, at: Date.now(), mode: modeOf(r) }, mine = drop ? old.filter((x) => x.base !== r.base) : old.some((x) => x.base === r.base) ? old.map((x) => (x.base === r.base ? one : x)) : [...old, one], card = mixed({ ...raw(i.item), mine }).card;
+    note_(i.item, { mine }); api.setMine(i, mine).catch(() => {}); if (!drop) api.remember(card, one); setSel(i.item); setRi(drop ? Math.max(0, card.recipes.findIndex((x) => !x.own && mineOf(x, [...card.recipes, r]) === r)) : card.recipes.indexOf(one)); setSheet(null); setNote(drop ? "나만의 레시피를 지웠습니다" : "나만의 레시피를 저장했습니다");
+  }
+
+  // 내 장비로 내리는 레시피를 추천받아 바로 저장하고 펼친다. 로스터의 추출법은 그대로 두고 그 옆에 붙는다
+  const [asking, setAsking] = useState(false);
+  async function advise(i: Item) {
+    if (!own.tools.length) return setSheet("gear");
+    setAsking(true); setErr("");
+    try {
+      const old = raw(i.item).mine ?? [], r = await api.advise({ bean: i.card.id, skip: old.flatMap((x) => (x.base?.startsWith("method|") ? [x.base.slice(7)] : [])) }, own), { id, ...x } = r.recipe;
+      let one: Recipe = { ...x, own: true, base: `method|${id}`, at: Date.now(), scope: "bean", shared_by: 1, evidence: "", why: r.why };
+      if (own.dose && one.dose_g && one.dose_g !== own.dose && one.water_g) { const y = dose(one, own.dose, true, one); if (!wrong(y)) one = { ...y, why: `${r.why} 원두를 ${one.dose_g}g에서 ${own.dose}g으로 바꾸고 물도 같은 비율로 맞췄습니다.` }; }
+      const got = old.filter((y) => y.why), mine = [...old.filter((y) => !(got.length > 4 && y === got[0])), one], card = mixed({ ...raw(i.item), mine }).card;
+      note_(i.item, { mine }); api.setMine(i, mine).catch(() => {}); api.remember(card, one); setSel(i.item); setRi(card.recipes.indexOf(one));
+    } catch (e) { setNote((e as Error).message); } finally { setAsking(false); }
+  }
+  async function adviseNew(name: string) {
+    if (!own.tools.length) return setSheet("gear");
+    setAsking(true); setErr("");
+    try { const r = await api.advise({ name, before: side.current }, own), now = await api.loadShelf(); setItems(now); setText(""); setNote("원두함에 저장했습니다"); open(r.item!, now.find((i) => i.item === r.item)?.card); }
+    catch (e) { setNote((e as Error).message); } finally { setAsking(false); }
+  }
 
   const tap = (i: Item, brewNow = false) => { ctl.current?.abort(); setBusy(false); open(i.item); if (brewNow) setBrew(true); };
   const startBrew = () => { if (!item || !recipe) return; api.remember(item.card, recipe); setSel(item.item); setRi(at); setBrew(true); };
@@ -113,12 +148,12 @@ export function App() {
         </div>
         {err && !open_ && <p className="err" role="alert">{err}</p>}
         {gone && <div className="err" role="alert">이 기기의 원두함을 서버에서 찾을 수 없습니다.<button className="quiet" onClick={() => api.renew().then((i) => { setItems(i); setGone(false); setErr(""); }).catch((e) => setErr(e.message))}>새 원두함으로 시작</button></div>}
-        {!none && <>{!!size && <h2 className="mine">내 원두함 <span>{items.length}</span></h2>}<ul className="shelf">{shelf.map((i) => { const b = i.card.bean, r = i.card.recipes[api.pick(i.card)], me = { name: b.name_ko, who: b.roaster_ko, how: brief(r), fresh: fresh.includes(i.item), onClick: () => tap(i) };
+        {!none && <>{!!size && <h2 className="mine">내 원두함 <span>{items.length}</span></h2>}<ul className="shelf">{shelf.map((i) => { const b = i.card.bean, r = i.card.recipes[api.pick(i.card)], me = { name: b.name_ko, who: [b.roaster_ko, i.roasted && age(i.roasted)].filter(Boolean).join(", "), how: brief(r), fresh: fresh.includes(i.item), onClick: () => tap(i) };
             if (size || i !== last) return <li key={i.item}><Tile {...me} on={!!size && i === item} /></li>;
             const now = canBrew(r); return (
-            <li key={i.item} className="last"><Tile {...me} who={`${b.roaster_ko}, ${day(i.brewed!)} 내림`} /><button className="main now" onClick={() => tap(i, now)} aria-label={now ? `${b.name_ko} 바로 내리기` : undefined}>{now ? "바로 내리기" : "추출법 보기"}</button></li>); })}</ul></>}
+            <li key={i.item} className="last"><Tile {...me} who={[b.roaster_ko, i.roasted && age(i.roasted), `${day(i.brewed!)} 내림`].filter(Boolean).join(", ")} /><button className="main now" onClick={() => tap(i, now)} aria-label={now ? `${b.name_ko} 바로 내리기` : undefined}>{now ? "바로 내리기" : "추출법 보기"}</button></li>); })}</ul></>}
         <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{!none && size !== 2 && <button className="ag" onClick={() => { settle(); setSheet("move"); }}>새 폰으로 옮기기</button>}<button className="ag" onClick={() => { settle(); setRisk(false); setSheet(none ? "find" : "safe"); }}>{none ? "원두함 되찾기" : "분실 대비"}</button>{install && <button className="ag" onClick={install}>앱으로 설치</button>}{up.apk && <a className="ag" href="/app/bean-archive.apk" download>APK 받기</a>}
-          {st && st.ai.length > 0 && <p>찍은 사진은 {st.ai.map((a) => AI[a]).join("나 ")}로 보내 읽습니다.{st.ai.includes("gemini") && " 구글이 서비스 개선에 쓸 수 있습니다."}</p>}
+          {st && st.ai.length > 0 && <p>찍은 사진과 추천에 쓰는 맛 기록은 {st.ai.map((a) => AI[a]).join("나 ")}로 보냅니다.{st.ai.includes("gemini") && " 구글이 서비스 개선에 쓸 수 있습니다."}</p>}
           {iphone && <p>앱으로 쓰려면 사파리의 공유 단추에서 ‘홈 화면에 추가’를 누르세요.</p>}
         </footer>
       </section>
@@ -126,11 +161,12 @@ export function App() {
       <section className="right" ref={detail} tabIndex={-1} aria-live="polite">
         {(res || busy) && <button className="ic back" onClick={leave} aria-label={busy ? "그만 찾기" : "원두함으로"}>{busy ? <Close /> : <Back />}</button>}
         {busy && <Finding steps={steps} shot={shot} />}
-        {res && res.type !== "saved" && <Answer res={res} onChoose={(id) => go({ chosen: id })} onPhoto={snap} onType={() => { back(); setTimeout(() => document.getElementById("q")?.focus()); }} />}
-        {item && recipe && !busy && <Detail key={item.item} item={item} r={recipe} ri={at} setRi={(n) => { setSel(item.item); setRi(n); }} onBack={leave} onBrew={startBrew} onRemove={() => remove(item)} own={own} onGear={() => setSheet("gear")} />}
+        {res && res.type !== "saved" && <Answer res={res} asking={asking} onAdvise={() => adviseNew(res.type === "none" ? res.query : "")} onChoose={(id) => go({ chosen: id })} onPhoto={snap} onType={() => { const b = side.current; back(); side.current = b; setTimeout(() => document.getElementById("q")?.focus()); }} />}
+        {item && recipe && !busy && <Detail key={item.item} item={item} r={recipe} ri={at} setRi={(n) => { setSel(item.item); setRi(n); }} onBack={leave} onBrew={startBrew} onRemove={() => remove(item)} own={own} onGear={() => setSheet("gear")} asking={asking} onAdvise={() => advise(item)} onRoasted={(d) => setRoasted(item, d)} onFix={(f) => { setSel(item.item); setRi(at); setMade(f ?? null); setSheet("mine"); }} />}
       </section>
 
-      {brew && item && recipe && <Brew item={item} recipe={recipe} stop={stop} onClose={() => setBrew(false)} onHome={() => { setBrew(false); back(); scrollTo(0, 0); }} onDone={() => { const t = Date.now() / 1000; setItems((x) => { const n = order(x.map((y) => (y.item === item.item ? { ...y, brewed: t, brews: y.brews + 1 } : y))); api.keep(n); return n; }); api.brewed(item).catch(() => {}); }} />}
+      {brew && item && recipe && <Brew item={item} recipe={recipe} stop={stop} onClose={() => setBrew(false)} onHome={() => { setBrew(false); back(); scrollTo(0, 0); }} onDone={() => { const t = Date.now() / 1000; setItems((x) => { const n = order(x.map((y) => (y.item === item.item ? { ...y, brewed: t, brews: y.brews + 1 } : y))); api.keep(n); return n; }); api.brewed(item).catch(() => {}); }} onTaste={(at_, w) => setTaste(item, at_, w, toolName(recipe, item.card.recipes))} />}
+      {sheet === "mine" && item && recipe && (() => { const now = made ? undefined : recipe.own ? recipe : mineOf(recipe, item.card.recipes); return <MineSheet item={item} said={made?.said} from={made?.r ?? now ?? start(recipe, item.card.recipes)} onSave={(r) => setMine(item, r)} onDrop={now && (() => setMine(item, now, true))}>{(body) => <Sheet title="나만의 레시피" onClose={() => setSheet(null)}>{body}</Sheet>}</MineSheet>; })()}
       {sheet === "link" && <LinkSheet count={paired ? items.length : null} onClose={() => setSheet(null)} onLinked={(r) => { came(r); setNote(r?.moved ? "원두함을 옮겨 왔습니다" : "기기를 연결했습니다"); }} />}
       {sheet === "safe" && <SafeSheet onClose={() => setSheet(null)} onFound={found} />}
       {sheet === "find" && <Sheet title="원두함 되찾기" onClose={() => setSheet(null)}><Recover onDone={found} /></Sheet>}
@@ -163,13 +199,24 @@ function Finding({ steps, shot }: { steps: StepEvent[]; shot: string }) {
     <ol>{plan.map(([doing, did, todo], i) => <li key={i} className={i < at ? "ok" : i === at ? "now" : ""}>{i < at ? <Check /> : <i className={i === at ? "spin" : "dot"} />}<div><b>{i < at ? did : i === at ? doing : todo}</b>{said[i] && i < 2 && said[i] !== "봉투 사진을 AI로 읽고 있습니다" && <small>{said[i].replace(/^숫자를 검산했습니다\. /, "")}</small>}</div></li>)}</ol></div>;
 }
 
-function Answer({ res, onChoose, onPhoto, onType }: { res: Exclude<Result, { type: "saved" }>; onChoose: (id: string) => void; onPhoto: () => void; onType: () => void }) {
-  if (res.type === "choose") return <div className="answer"><h2>{res.candidates.length === 1 ? "이 원두가 맞나요?" : "어떤 원두인가요?"}</h2><ul className="pick">{res.candidates.map((c) => <li key={c.id}><Tile name={c.name_ko} who={c.roaster_ko} how={[c.process, sale(c)].filter(Boolean).join(", ")} onClick={() => onChoose(c.id)} /></li>)}</ul><button className="quiet" onClick={onType}>다른 이름으로 찾기</button></div>;
-  if (res.type === "back") return <div className="answer"><h2>{res.text}</h2><div className="do"><button className="main" onClick={onPhoto}>이름 있는 면 찍기</button><button className="quiet" onClick={onType}>이름으로 찾기</button></div></div>;
+/** 고를 원두. 나머지는 '더 보기'에 접어 두고, 펼친 뒤에는 글자로 거른다. 거른 목록에 없으면 전체 목록에서 이어 찾는다. */
+function Pick({ list, onChoose }: { list: Brief[]; onChoose: (id: string) => void }) {
+  const [all, setAll] = useState(false), [word, setWord] = useState(""), [far, setFar] = useState<Brief[]>([]), first = list.filter((c) => !c.more), more = list.filter((c) => c.more), flat = (s: string) => s.replace(/\s/g, "").toLowerCase(), w = flat(word);
+  const here = (all ? list : first).filter((c) => !w || flat(`${c.name_ko}${c.name}${c.roaster_ko}${c.origin ?? ""}${c.process ?? ""}`).includes(w)), few = w.length > 1 && here.length < 4, show = few ? [...here, ...far.filter((c) => !here.some((h) => h.id === c.id))] : here;
+  useEffect(() => { setFar([]); if (!few) return; const c = new AbortController(), id = setTimeout(() => api.suggest(word, c.signal).then(setFar).catch(() => {}), 160); return () => { clearTimeout(id); c.abort(); }; }, [word, few]);
+  return <>{all && <label className="field few"><Search /><span className="sr">글자로 거르기</span><input value={word} onChange={(e) => setWord(e.target.value)} placeholder="이름, 로스터, 산지로 거르기" maxLength={40} /></label>}
+    {show.length > 0 && <ul className="pick">{show.map((c) => <li key={c.id}><Tile name={c.name_ko} who={c.roaster_ko} how={[c.process, sale(c)].filter(Boolean).join(", ")} onClick={() => onChoose(c.id)} /></li>)}</ul>}{all && !show.length && <p role="status">맞는 원두가 없습니다</p>}
+    {!all && more.length > 0 && <button className="main big line" onClick={() => setAll(true)}>{!first.length ? "비슷한 원두 " : new Set(more.map((c) => c.roaster_ko)).size === 1 ? `${more[0].roaster_ko} 원두 ` : "다른 원두 "}{more.length}개 {first.length ? "더 " : ""}보기</button>}</>;
+}
+
+function Answer({ res, asking, onAdvise, onChoose, onPhoto, onType }: { asking: boolean; onAdvise: () => void; res: Exclude<Result, { type: "saved" }>; onChoose: (id: string) => void; onPhoto: () => void; onType: () => void }) {
+  if (res.type === "choose") return <div className="answer"><h2>{res.candidates.length === 1 ? "이 원두가 맞나요?" : "어떤 원두인가요?"}</h2><Pick list={res.candidates} onChoose={onChoose} /><button className="quiet" onClick={onType}>다른 이름으로 찾기</button></div>;
+  if (res.type === "back") return <div className="answer"><h2>{res.text}</h2><div className="do"><button className="main" onClick={onPhoto}>이름 있는 면 찍기</button><button className="quiet" onClick={onType}>이름으로 찾기</button></div>{!!res.candidates?.length && <Pick list={res.candidates} onChoose={onChoose} />}</div>;
   if (res.type === "none") {
     const q = res.query.length > 24 ? res.query.slice(0, 24) + "…" : res.query, refs = res.refs ?? [], same = new Set(refs.map((c) => c.why?.join(", "))).size === 1 && refs[0].why?.join(", ");
     return <div className="answer"><h2>{!refs.length ? res.text : q ? `‘${q}’ 원두의 공식 추출법을 찾지 못했습니다` : "이 원두의 공식 추출법을 찾지 못했습니다"}</h2>
-      <div className="do"><button className="main" onClick={onPhoto}>봉투 뒷면의 추출법 찍기</button><button className="quiet" onClick={onType}>다른 이름으로 찾기</button></div>
+      <div className="do"><button className="main" onClick={onPhoto}>봉투 뒷면의 추출법 찍기</button><button className="quiet" onClick={onType}>다른 이름으로 찾기</button></div>{!!res.candidates?.length && <Pick list={res.candidates} onChoose={onChoose} />}
+      <button className="main big line" disabled={asking} onClick={onAdvise}>{asking ? "고르는 중" : "내 장비로 내리는 레시피 추천받기"}</button>
       {refs.length > 0 && <><h3>비슷한 원두는 이렇게 내립니다</h3><p>이 원두의 공식 추출법은 아닙니다.</p>
         <ul className="refs">{refs.map((c) => <li key={c.id}><div><b>{c.name_ko}</b><span>{c.roaster_ko}{!same && c.why?.length ? `. 같은 점: ${c.why.join(", ")}` : ""}</span>{c.recipe && <><strong>{toolName(c.recipe)}</strong><span className="nums">{facts(c.recipe).map((f) => `${f.k} ${f.v}${f.u}`).join(", ")}</span>{c.recipe.note && <span>{polite(c.recipe.note)}</span>}</>}</div></li>)}</ul></>}</div>;
   }
@@ -184,36 +231,42 @@ function about(b: Item["card"]["bean"], k: "origin" | "process") {
 /** 도구 단추 위의 한 줄. 내 도구에 꼭 맞는 추출법이 아닐 때만 그렇다고 말한다. */
 const WHY = ["추출 도구", "드리퍼 종류가 적혀 있지 않은 추출법입니다", "내 도구와 비슷한 도구의 추출법입니다"];
 
-function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, onGear }: { item: Item; r: Recipe; ri: number; setRi: (n: number) => void; onBack: () => void; onBrew: () => void; onRemove: () => void; own: Gear; onGear: () => void }) {
-  const { bean: b, source: s, recipes } = item.card, go = canBrew(r), [all, setAll] = useState(false), from = r.source?.url ?? s.url, buy = b.country === "KR" && !b.ended, sum = differs(r), bloom = sum && r.steps[0].label.includes("뜸") && Math.abs(r.steps[r.steps.length - 1].to_g - r.steps[0].to_g - r.water_g!) < 0.5 ? r.steps[0].to_g : 0, esp = r.method === "espresso", drawn = !!r.evidence?.startsWith("[상세 이미지]");
+function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, asking, onAdvise, onGear, onRoasted, onFix }: { asking: boolean; onAdvise: () => void; item: Item; r: Recipe; ri: number; setRi: (n: number) => void; onBack: () => void; onBrew: () => void; onRemove: () => void; own: Gear; onGear: () => void; onRoasted: (d: string) => void; onFix: (f?: Fitted) => void }) {
+  const { bean: b, source: s, recipes } = item.card, go = canBrew(r), [all, setAll] = useState(false), from = r.source?.url ?? s.url, buy = b.country === "KR" && !(b.ended && b.seen), sum = differs(r), bloom = sum && r.steps[0].label.includes("뜸") && Math.abs(r.steps[r.steps.length - 1].to_g - r.steps[0].to_g - r.water_g!) < 0.5 ? r.steps[0].to_g : 0, esp = r.method === "espresso", drawn = !!r.evidence?.startsWith("[상세 이미지]");
   const right = best(item.card, own), why = !own.tools.length ? WHY[0] : right < 0 ? "내 도구의 추출법은 없습니다" : ri === right ? WHY[fit(r, own)] : WHY[0];
-  const mine = inMine(r, own.grinder), films = videosFor(item.card, r);
+  const mine = inMine(r, own.grinder), rough = !own.grinder && usual(r), made = fits(r, recipes, own), films = videosFor(item.card, r);
   const src = r.mode === "source", table = !src && r.steps.length > 0, plain = !src && !table, note = extra(r), few = recipes.length > 6 && !all && ri < 5, len = b.name_ko.length;
   return (
     <article className={`detail ${plain ? "plain" : ""}`}>
       <div className="bar"><button className="ic" onClick={onBack} aria-label="원두함으로"><Back /></button><button className="ic remove" onClick={onRemove} aria-label="원두함에서 지우기" title="원두함에서 지우기"><Trash /></button></div>
-      <header className="id"><p className="who">{b.roaster_ko}{b.country && b.country !== "KR" ? `, ${country[b.country]}` : ""}</p><h1 className={len > 16 ? "long" : len > 8 ? "mid" : ""}>{b.name_ko}</h1>{b.origin && <p>{b.origin}</p>}</header>
+      <header className="id"><p className="who">{b.roaster_ko}{b.country && b.country !== "KR" ? `, ${country[b.country]}` : ""}</p><h1 className={len > 16 ? "long" : len > 8 ? "mid" : ""}>{b.name_ko}</h1>{b.origin && <p>{b.origin}</p>}<Roasted on={item.roasted} set={onRoasted} /></header>
       <div className="info">
+        <LastTaste tastes={item.tastes ?? []} r={r} onFix={() => onFix()} />
         {recipes.length > 1 && <><div className="hd"><h2 className="ask-tool">{why}</h2><button className="quiet" onClick={onGear}>내 장비</button></div>
           <div className="tabs" role="group" aria-label="추출 도구">{recipes.map((x, i) => (few && i > 4 ? null : <button key={i} aria-pressed={i === ri} onClick={() => setRi(i)}><span>{toolName(x, recipes)}</span></button>))}{few && <button onClick={() => setAll(true)}><span>도구 {recipes.length - 5}개 더</span></button>}</div></>}
-        <div className="hd"><h2>{trust(item.card, r)}</h2>{from && <a href={from} target="_blank" rel="noreferrer noopener">원문 보기<Out /></a>}</div>
+        <div className="hd"><h2>{trust(item.card, r)}</h2>{r.own && !r.why ? <button className="quiet" onClick={() => onFix()}>고치기</button> : from && <a href={from} target="_blank" rel="noreferrer noopener">원문 보기<Out /></a>}</div>
+        {r.why && <p className="hint">{r.why}</p>}
         {src && <div className="conflict"><h3>{bloom ? `총량에 뜸 ${bloom}g이 들어가는지 적혀 있지 않습니다` : sum ? "로스터가 적은 물의 양이 서로 다릅니다" : r.problems?.[0]?.includes("범위") ? "로스터 원문에 보통과 다른 숫자가 있습니다" : "로스터 원문의 숫자가 서로 다릅니다"}</h3><p>{bloom ? `뜸을 빼고 더하면 ${r.water_g}g, 넣으면 ${r.steps[r.steps.length - 1].to_g}g입니다. 그래서 물 붓기는 안내하지 않습니다.` : sum ? "어느 쪽이 맞는지 알 수 없어 물 붓기는 안내하지 않습니다." : `${r.problems?.[0]} 그래서 ${esp ? "시간은 재 드리지" : "물 붓기는 안내하지"} 않습니다.`} {drawn ? "‘원문 보기’에서 로스터의 그림을 확인해 주세요." : "아래 원문을 보고 내려 주세요."}</p></div>}
         <dl className={`facts ${facts(r).length > 3 ? "four" : ""}`}>{facts(r).map((f) => <div key={f.k}><dt>{sum && f.k === "물" ? "물(적힌 총량)" : f.k}</dt><dd>{f.v}<u>{f.u}</u></dd></div>)}</dl>
         {recipes.length === 1 && r.tool && <p className="grind"><span>도구</span>{toolName(r)}</p>}
         {recipes.length === 1 && own.tools.length > 0 && right < 0 && <p className="hint in">내 도구의 추출법은 없습니다</p>}
         {r.grind && <p className="grind"><span>분쇄</span>{r.grind}</p>}
         {mine && <><p className="grind"><span>내 그라인더</span>{mine.name}: {mine.set}</p>{mine.note && <p className="hint in">{mine.note}</p>}</>}
-        {!own.grinder && convertible(r) && <button className="quiet in" onClick={onGear}>내 그라인더 눈금으로 보기</button>}
+        {rough && <><p className="grind"><span>분쇄 참고</span>코만단테 {rough.lo}~{rough.hi}클릭</p><p className="hint in">{rough.note}</p></>}
+        {!own.grinder && (convertible(r) || rough) && <button className="quiet in" onClick={onGear}>내 그라인더 눈금으로 보기</button>}
         {src && <>{sum && <SumChart r={r} bloom={!!bloom} />}<figure className="said"><figcaption>{drawn ? "로스터 그림에서 옮긴 글" : "로스터 원문"}</figcaption><blockquote>{r.evidence?.replace("[상세 이미지] ", "").split(" / ").filter((l, i, x) => l !== x[i - 1]).join("\n")}</blockquote></figure></>}
         {table && <><Plan r={r} /><Pours r={r} /></>}
         {note && <p className={plain ? "txt" : "how"}>{note}</p>}
         {plain && !esp && !note && <p className="hint">나눠 붓는 방법은 적혀 있지 않습니다</p>}
         {go && <div className="go"><button className="main big" onClick={onBrew}>{plain && !esp ? "시간 재기" : "추출 시작"}</button></div>}
+        {made.map((f) => <button key={f.label} className="main big line fit" onClick={() => onFix(f)}>{f.label}</button>)}
+        {r.method === "filter" && <button className="main big line fit" disabled={asking} onClick={onAdvise}>{asking ? "고르는 중" : own.tools.length ? r.why ? "내 장비로 다른 레시피 추천받기" : "내 장비 레시피 추천받기" : "내 장비 고르고 레시피 추천받기"}</button>}
+        {(!r.own || r.why) && <button className="quiet fix" onClick={() => onFix()}>{r.why ? "이 레시피 고치기" : mineOf(r, recipes) ? "나만의 레시피 고치기" : "나만의 레시피 만들기"}</button>}
         {films.length > 0 && <section className="films"><h2>공식 추출 영상</h2><ul>{films.map((f) => <li key={f.id}><a href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noreferrer noopener"><Play /><span><b>{f.title}</b><small>{f.by}</small></span><Out /></a></li>)}</ul></section>}
         <dl className="more">
           {b.name !== b.name_ko && <div><dt>원래 이름</dt><dd lang="en">{b.name}</dd></div>}{b.kind && <div><dt>종류</dt><dd>{b.kind}</dd></div>}{b.process && !about(b, "process") && <div><dt>가공</dt><dd>{b.process}</dd></div>}{(["origin", "process"] as const).map((k) => about(b, k) && <div key={k}><dt>{k === "origin" ? "산지" : "가공"}</dt><dd>{about(b, k)}</dd></div>)}{b.notes && <div><dt>맛</dt><dd>{b.notes}</dd></div>}
         </dl>
-        <div className="trust"><p>출처: {[...new Set([r.source?.label, s.label].map((x) => x?.replace(/\(.+\)$/, "")).filter(Boolean))].join(", ")} ({date(s.checked)} 확인){b.ended && <><br />지금은 품절이거나 판매가 끝났습니다</>}</p>
+        <div className="trust"><p>출처: {r.why ? r.source?.label : `${[...new Set([r.source?.label, s.label].map((x) => x?.replace(/\(.+\)$/, "")).filter(Boolean))].join(", ")} (${date(s.checked)} 확인)`}{b.ended && b.seen && <><br />{date(b.seen)}에 확인했을 때 품절이거나 판매가 끝났습니다</>}</p>
           {s.url && (buy || s.url !== from) && <p><a className="main line" href={s.url} target="_blank" rel="noreferrer noopener">{buy ? "파는 곳에서 보기" : "원두 정보 보기"}<Out /></a></p>}</div>
       </div>
     </article>
@@ -235,8 +288,13 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
 /** 내 장비. 누르는 대로 저장한다. 그라인더는 하나, 도구는 여러 개. */
 function GearSheet({ own, set, onClose }: { own: Gear; set: (g: Gear) => void; onClose: () => void }) {
   const flip = (id: string) => set({ ...own, tools: own.tools.includes(id) ? own.tools.filter((t) => t !== id) : [...own.tools, id] });
-  return <Sheet title="내 장비" onClose={onClose}><p>고른 도구의 추출법을 먼저 보여 줍니다.</p>
-    <h3>추출 도구</h3><div className="tabs" role="group" aria-label="추출 도구">{TOOLS.map((t) => <button key={t.id} aria-pressed={own.tools.includes(t.id)} onClick={() => flip(t.id)}><span>{t.name}</span></button>)}</div>
+  const pours = own.tools.some((t) => t !== "esp"), amount = (k: "dose" | "basket", name: string, gs: number[]) => <><h3>{name}</h3><div className="tabs" role="group" aria-label={name}>{[null, ...gs].map((n) => <button key={n ?? 0} aria-pressed={(own[k] ?? null) === n} onClick={() => set({ ...own, [k]: n })}><span>{n ? `${n}g` : "로스터대로"}</span></button>)}</div></>;
+  // 많이 쓰는 도구와 고른 도구만 펼쳐 두고, 나머지는 글자로 찾거나 모두 연다
+  const [word, setWord] = useState(""), [all, setAll] = useState(false), [had] = useState(own.tools), flat = (s: string) => s.replace(/[\s-]/g, "").toLowerCase(), w = flat(word), show = TOOLS.filter((t) => (w ? flat(t.name + t.aka).includes(w) : all || COMMON.includes(t.id) || had.includes(t.id) || own.tools.includes(t.id)));
+  return <Sheet title="내 장비" onClose={onClose}><p>고른 도구의 추출법을 먼저 보여 주고, 그 도구로 내리는 레시피를 추천해 드립니다.</p>
+    <h3>추출 도구</h3><label className="field few"><Search /><span className="sr">도구 이름으로 찾기</span><input value={word} onChange={(e) => setWord(e.target.value)} placeholder={`도구 ${TOOLS.length}종에서 찾기`} maxLength={30} autoComplete="off" /></label>
+    <div className="tabs" role="group" aria-label="추출 도구">{show.map((t) => <button key={t.id} aria-pressed={own.tools.includes(t.id)} onClick={() => flip(t.id)}><span>{t.name}</span></button>)}{!w && !all && <button onClick={() => setAll(true)}><span>도구 {TOOLS.length - show.length}개 더</span></button>}</div>{w && !show.length && <p role="status">찾는 도구가 없습니다</p>}
+    {pours && amount("dose", "한 번에 내리는 원두", [12, 15, 18, 20, 25, 30])}{own.tools.includes("esp") && amount("basket", "에스프레소 바스켓", [14, 16, 18, 20, 22])}
     <h3>그라인더</h3><div className="tabs" role="group" aria-label="그라인더">{GRINDERS.map((g) => <button key={g.id} aria-pressed={own.grinder === g.id} onClick={() => set({ ...own, grinder: own.grinder === g.id ? null : g.id })}><span>{g.name}</span></button>)}</div></Sheet>;
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import type { Item, Recipe } from "./types";
+import type { Item, Recipe, Word } from "./types";
+import { AskTaste } from "./Notes";
 import { VOICE } from "./api";
 import { clock, facts, polite, range, task } from "./format";
 import { gear } from "./gear";
@@ -24,8 +25,8 @@ const left = (s: number) => { const n = Math.max(0, Math.ceil(s)), m = Math.floo
 
 /** stop: 앱의 뒤로 가기도 닫기 버튼과 똑같이 동작하게 App이 부르는 자리. onHome: 다 내린 뒤 원두함으로.
  * 80cm 떨어져 읽는 화면이다. 위에서부터 할 일, 저울 눈금, 다음 차례, 계단. 다음 물이 가까우면 화면 전체가 어두워져 멀리서도 안다. */
-export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item: Item; recipe: Recipe; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: () => void }) {
-  const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), told = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), b = item.card.bean;
+export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onTaste }: { item: Item; recipe: Recipe; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: () => void; onTaste: (at: number, w: Word | "") => void }) {
+  const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), told = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), [word, setWord] = useState<Word | "">(""), at = useRef(0), b = item.card.bean;
   const shot = r.method === "espresso", timed = r.mode === "timed", manual = r.mode === "steps", steps = r.steps, end = r.time_s?.[1] ?? null;
   const cur = timed ? Math.max(0, steps.findLastIndex((x) => x.t! <= t.s)) : n, now = steps[cur], mine = inMine(r, gear().grinder), next = steps[cur + 1], job = now && task(r, cur);
 
@@ -47,7 +48,7 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item:
   const over = !shot && !manual && end != null && t.s >= end, near = last && t.s >= r.time_s![0], closing = t.run && near && t.s >= now.t! + 10;   // 마지막 물을 부으라는 말을 자르지 않게 10초는 둔다
   useEffect(() => { if (closing) v.say(CLOSING); }, [closing]);
   useEffect(() => { if (over && t.run) finish(); }, [over]);
-  function finish() { t.pause(); setAsk(null); if (!done) { setDone(true); v.say(r.time_s && t.s < r.time_s[0] - 1 ? EARLY : DONE); onDone(); } }
+  function finish() { t.pause(); setAsk(null); if (!done) { at.current = Date.now(); setDone(true); v.say(r.time_s && t.s < r.time_s[0] - 1 ? EARLY : DONE); onDone(); } }
 
   if (done) {
     // 로스터가 적은 시간과 견주어 있는 그대로 말한다
@@ -55,7 +56,8 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone }: { item:
     return <div className="brew done" role="dialog" aria-modal="true" aria-label={`${b.name_ko} 추출`} tabIndex={-1} ref={box}>
       <div className="hero"><Check /></div>
       <main><h1 aria-live="polite" className={early || late ? "long" : ""}>{early ? "목표보다 일찍 끝냈습니다" : late ? "목표보다 오래 걸렸습니다" : "다 내렸습니다"}</h1><p className="sv">{b.name_ko}</p>
-        <dl className="facts">{list.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}<u>{f.u}</u></dd></div>)}</dl></main>
+        <dl className="facts">{list.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}<u>{f.u}</u></dd></div>)}</dl>
+        <AskTaste word={word} onPick={(w) => { setWord(w); onTaste(at.current, w); }} /></main>
       <footer><button className="main big" autoFocus onClick={onHome}>원두함으로</button></footer></div>;
   }
 

@@ -1,4 +1,5 @@
-import type { Brief, Card, Item, Recipe, Result, Status, StepEvent } from "./types";
+import type { Brief, Card, Item, Recipe, Result, Status, StepEvent, Word } from "./types";
+import { key } from "./mine";
 import { box, demo } from "./device";
 import { best, gear, setGear } from "./gear";
 const CODE = "bean.code", COPY = "bean.items";
@@ -28,6 +29,8 @@ export async function peek() {
 }
 /** 이 기기의 코드가 서버에 없을 때(서버를 새로 깔았을 때) 사용자가 고르면 새 원두함으로 시작한다. 옛 코드는 적어 둔다. */
 export async function renew() { box.setItem("bean.old", code() ?? ""); box.removeItem(CODE); box.removeItem(TODO); box.removeItem(SAVED); return loadShelf(); }
+/** 이 기기에 저장한 원두도, 아직 보내지 못한 기록도 없는가. 오래 비어 있던 원두함은 서버가 정리하므로(server/store.py의 tidy) 이때는 묻지 않고 새로 만든다. */
+export const blank = () => !copy().length && !todo().length;
 export const lost = (e: unknown) => (e as { status?: number }).status === 404;
 export async function loadShelf() { const items = await peek(); keep(items); return items; }
 export const link = async () => call<{ pin: string; seconds: number }>("/api/link", { method: "POST", body: form({ shelf: await ensureShelf() }) });
@@ -38,7 +41,7 @@ export const join = (key: string) => enter("/api/join", { key });
 async function enter(url: string, how: Record<string, string>) { const c = await ensureShelf(); await dropNow(); const r = await call<{ code: string; items: Item[]; kit?: Kit }>(url, { method: "POST", body: form({ ...how, shelf: c }) }); setCode(r.code); keep(r.items); if (r.kit) unpack(r.kit); return { items: r.items, moved: !!r.kit }; }
 
 /** 새 폰으로 옮기기. 서버에 없고 이 기기에만 있는 것(장비, 마지막에 쓴 도구, 음성)을 번호와 함께 맡긴다. */
-type Kit = { grinder: string | null; tools: string[]; last: Record<string, string>; voice: string | null };
+type Kit = { grinder: string | null; tools: string[]; dose?: number | null; basket?: number | null; last: Record<string, string>; voice: string | null };
 export const VOICE = "bean.voice";
 export async function move() { const c = await ensureShelf(); await dropNow(); return call<{ pin: string; seconds: number }>("/api/move", { method: "POST", body: form({ shelf: c, kit: packed() }) }); }
 const packed = () => JSON.stringify({ ...gear(), last: last(), voice: box.getItem(VOICE) } satisfies Kit), NONE = JSON.stringify({ grinder: null, tools: [], last: {}, voice: null } satisfies Kit);
@@ -54,7 +57,7 @@ export const asked = (n: number) => box.setItem(ASKED, n >= 5 ? "2" : "1");
 export const guard = async (who: string, word: string) => (await call<{ who: string }>("/api/guard", { method: "POST", body: form({ shelf: await ensureShelf(), who, word }) })).who;
 export const recover = async (who: string, word: string) => enter("/api/recover", { who, word });
 function unpack(k: Kit) {
-  if (k.grinder || k.tools.length) setGear({ grinder: k.grinder, tools: k.tools });
+  if (k.grinder || k.tools.length) setGear({ grinder: k.grinder, tools: k.tools, dose: k.dose, basket: k.basket });
   box.setItem(LAST, JSON.stringify({ ...last(), ...k.last })); if (k.voice) box.setItem(VOICE, k.voice);
   box.setItem(SAVED, packed());   // 방금 받은 것을 되돌려 보내지 않는다
 }
@@ -66,15 +69,23 @@ export async function leave(pin: string) {
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const k in o) f.set(k, o[k]); return f; };
 
 /** 원두마다 마지막에 쓴 도구를 이 기기에 기억한다. 기억이 없으면 내 도구에 맞는 것, 그것도 없으면 로스터가 앞세운 첫 번째다. */
-const LAST = "bean.last", last = (): Record<string, string> => { try { return JSON.parse(box.getItem(LAST) ?? "{}"); } catch { return {}; } }, tool = (r: Recipe) => `${r.tool}|${r.style ?? ""}`;
-export const remember = (c: Card, r: Recipe) => box.setItem(LAST, JSON.stringify({ ...last(), [c.id]: tool(r) }));
-export const used = (c: Card) => { const t = last()[c.id]; return c.recipes.findIndex((r) => tool(r) === t); };
+const LAST = "bean.last", last = (): Record<string, string> => { try { return JSON.parse(box.getItem(LAST) ?? "{}"); } catch { return {}; } };
+export const remember = (c: Card, r: Recipe) => box.setItem(LAST, JSON.stringify({ ...last(), [c.id]: key(r) }));
+export const used = (c: Card) => { const t = last()[c.id]; return c.recipes.findIndex((r) => key(r) === t); };
 export const pick = (c: Card) => { const u = used(c); return u >= 0 ? u : Math.max(0, best(c)); };
 
 /** 내리기와 지우기는 기기에 적어 두고 보낸다. 인터넷이 끊기거나 앱을 바로 꺼도 다음에 이어 보내므로 다른 기기와 어긋나지 않는다. */
-type Todo = { op: "brew" | "del"; id: number; bean: string; at: number; hold?: boolean };   // hold: 아직 되돌릴 수 있는 지우기
+type Todo = { op: "brew" | "del" | "roasted" | "taste" | "mine"; id: number; bean: string; at: number; hold?: boolean; say?: Record<string, string> };   // hold: 아직 되돌릴 수 있는 지우기, say: 서버에 보낼 내용
 const TODO = "bean.todo", todo = (): Todo[] => { try { return JSON.parse(box.getItem(TODO) ?? "[]"); } catch { return []; } }, put = (t: Todo[]) => box.setItem(TODO, JSON.stringify(t));
-const same = (a: Todo, b: Todo) => a.op === b.op && a.id === b.id && a.at === b.at;
+const same = (a: Todo, b: Todo) => a.op === b.op && a.id === b.id && a.at === b.at && JSON.stringify(a.say) === JSON.stringify(b.say);
+const write = (op: "roasted" | "taste" | "mine", i: Item, say: Record<string, string>) => { put([...todo(), { op, id: i.item, bean: i.card.id, at: Date.now(), say }]); return flush(); };
+export const setRoasted = (i: Item, on: string) => write("roasted", i, { on });
+/** at은 내린 시각. 같은 시각으로 다시 보내면 앞의 것을 바꾼다. */
+export const setTaste = (i: Item, at: number, word: Word | "", tool: string) => write("taste", i, { at: String(at), word, tool });
+export const setMine = (i: Item, recipes: Recipe[]) => write("mine", i, { recipes: JSON.stringify(recipes) });
+/** 내 장비로 내리는 레시피를 추천받는다. 원두함에 없는 원두(name)는 추천한 레시피와 함께 담긴다. 이미 받은 것(skip)은 빼고 준다. */
+export type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };
+export const advise = async (p: { bean?: string; name?: string; before?: unknown; skip?: string[] }, g = gear()) => call<Advice>("/api/advise", { method: "POST", body: form({ shelf: await ensureShelf(), gear: JSON.stringify(g.tools), skip: JSON.stringify(p.skip ?? []), ...(p.bean && { bean: p.bean }), ...(p.name && { name: p.name.slice(0, 80) }), ...(g.dose && { dose: String(g.dose) }), ...(!!p.before && { before: JSON.stringify(p.before) }) }) });
 export function brewed(i: Item) { put([...todo(), { op: "brew", id: i.item, bean: i.card.id, at: Date.now() }]); return flush(); }
 export const drop = (i: Item) => put([...todo(), { op: "del", id: i.item, bean: i.card.id, at: Date.now(), hold: true }]);
 export const undrop = (i: Item) => put(todo().filter((t) => !(t.op === "del" && t.id === i.item)));
@@ -84,7 +95,7 @@ let sending: Promise<void> | null = null;
 function flush(): Promise<void> {
   return (sending ??= (async () => { for (let t; (t = todo().find((x) => !x.hold)); ) {
     const at = `/api/shelf/${await ensureShelf()}/${t.id}`, now = t;
-    try { await (t.op === "del" ? call(`${at}?bean=${encodeURIComponent(t.bean)}`, { method: "DELETE" }) : call(`${at}/brewed?ago=${Math.round((Date.now() - t.at) / 1000)}`, { method: "POST" })); }
+    try { await (t.say ? call(`/api/shelf/${await ensureShelf()}/${t.op}`, { method: "POST", body: form({ bean: t.bean, ...t.say }) }) : t.op === "del" ? call(`${at}?bean=${encodeURIComponent(t.bean)}`, { method: "DELETE" }) : call(`${at}/brewed?ago=${Math.round((Date.now() - t.at) / 1000)}`, { method: "POST" })); }
     catch (e) { const s = (e as { status?: number }).status; if (!s || s >= 500 || s === 429) throw e; }   // 잠깐의 문제면 남겨 두고 다음에 다시 보낸다
     put(todo().filter((x) => !same(x, now))); } })().finally(() => { sending = null; }));
 }
@@ -102,9 +113,9 @@ async function small(f: File): Promise<Blob> {
 }
 
 /** 찾는 과정을 한 줄씩 받다가 마지막 결과를 돌려준다. */
-export async function find(p: { text?: string; image?: File; askedBack?: boolean; chosen?: string }, onStep: (s: StepEvent) => void, signal: AbortSignal): Promise<Result> {
+export async function find(p: { text?: string; image?: File; askedBack?: boolean; chosen?: string; roasted?: string; before?: unknown }, onStep: (s: StepEvent) => void, signal: AbortSignal): Promise<Result> {
   const f = new FormData(); f.set("shelf", await ensureShelf());
-  if (p.text) f.set("text", p.text); if (p.image) f.set("image", await small(p.image), "bag.jpg"); if (p.askedBack) f.set("asked_back", "true"); if (p.chosen) f.set("chosen", p.chosen);
+  if (p.text) f.set("text", p.text); if (p.image) f.set("image", await small(p.image), "bag.jpg"); if (p.askedBack) f.set("asked_back", "true"); if (p.chosen) f.set("chosen", p.chosen); if (p.roasted) f.set("roasted", p.roasted); if (p.before) f.set("before", JSON.stringify(p.before));
   let r: Response;
   try { r = await fetch("/api/find", { method: "POST", body: f, signal }); } catch (e) { if (signal.aborted) throw e; throw new Offline("인터넷이 끊겨 새 원두를 찾을 수 없습니다. 저장한 원두는 그대로 볼 수 있습니다."); }
   if (!r.ok || !r.body) throw new Error((await r.json().catch(() => null))?.detail ?? "서버가 응답하지 않습니다. 잠시 뒤 다시 시도해 주세요.");

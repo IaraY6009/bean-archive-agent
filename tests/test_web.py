@@ -65,7 +65,7 @@ def test_link_merges_both_shelves_and_stays_shared(c):
     assert c.post("/api/join", data={"key": web.lower(), "shelf": shelf(c, "다크우드")}).json()["code"] == web        # 보안 코드로도 합친다
     assert c.post("/api/join", data={"key": web, "shelf": app_}).status_code == 400                              # 이미 같은 원두함
 
-KIT = {"grinder": "c40", "tools": ["v60"], "last": {"kr-1": "하리오 V60|"}, "voice": "off"}
+KIT = {"grinder": "c40", "tools": ["v60"], "last": {"kr-1": "하리오 V60|"}, "voice": "off", "dose": 15, "basket": None}
 def move(c, code, kit=KIT): return c.post("/api/move", data={"shelf": code, "kit": json.dumps(kit)})
 
 def test_move_to_a_new_phone(c):
@@ -126,7 +126,7 @@ def test_recover_guess_limit(c):
 def test_move_number_and_link_number_do_not_mix(c):
     a = shelf(c); m = move(c, a).json()["pin"]; n = c.post("/api/link", data={"shelf": a}).json()["pin"]; assert m != n
     assert "kit" not in c.post("/api/join", data={"key": n, "shelf": shelf(c)}).json()
-    for bad in ({"tools": "v60"}, {"voice": "loud"}, {"last": {"x": "y" * 200000}}): assert move(c, a, KIT | bad).status_code == 422
+    for bad in ({"tools": "v60"}, {"voice": "loud"}, {"dose": 500}, {"basket": "크게"}, {"last": {"x": "y" * 200000}}): assert move(c, a, KIT | bad).status_code == 422
 
 def test_link_pin_survives_when_both_sides_open_it(c):
     a, b = shelf(c), shelf(c); pin = c.post("/api/link", data={"shelf": a}).json()["pin"]; mine = c.post("/api/link", data={"shelf": b}).json()["pin"]

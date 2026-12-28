@@ -1,8 +1,19 @@
 """원두 목록 검색. 글자 검색(FTS5 trigram)으로 후보를 모은 뒤, 이름이 실제로 겹치는 정도로 다시 줄 세운다."""
 import difflib, json, math, re, sqlite3, unicodedata
-from functools import lru_cache
+from functools import cache, cached_property, lru_cache
 from pathlib import Path
 
+NOTES = set("chocolate milk caramel berry berries floral orange citrus almond nut nuts nutty vanilla cherry plum grape brown sugar sweet acidity body aroma cup 초콜릿 초콜렛 밀크 카라멜 캐러멜 베리 플로럴 오렌지 시트러스 아몬드 견과류 바닐라 체리 자두 포도 흑설탕 단맛 산미 바디".split())   # 봉투의 컵노트. 원두 이름으로 보지 않는다
+FIRM = {"company", "컴퍼니", "커피컴퍼니", "co", "cafe", "카페"}
+WIDE = 80   # 로스터만 아는 봉투에서 보여 줄 원두의 수. 화면에서 글자를 쳐 줄일 수 있다
+KIN = 60   # 이름으로 못 찾았을 때 '더 보기'에 붙이는, 산지와 가공이 같은 원두의 수
+SHOW, LONG = 8, 20   # 바로 보여 줄 후보와, '더 보기'까지 합친 후보의 수
+FEW = 3   # 이만큼 적은 로스터의 봉투에만 있는 낱말이 하나는 맞아야 로스터를 짐작한다('SINGLE ORIGIN'만으로는 하지 않는다)
+SIGN, LEAD = 0.35, 1.15   # 봉투 글자로 로스터를 짐작할 때: 겹치는 정도와, 둘째 로스터보다 앞서야 하는 비율
+# 봉투에 적힌 나라 이름. 목록의 산지(origin)와 견준다
+LANDS = {"에티오피아": "ethiopia", "콜롬비아": "colombia kolumbien kolumbia", "과테말라": "guatemala", "케냐": "kenya", "코스타리카": "costarica", "브라질": "brazil brasil", "파나마": "panama", "온두라스": "honduras", "인도": "india", "페루": "peru", "인도네시아": "indonesia sumatra 수마트라 java 자바 sulawesi 술라웨시", "르완다": "rwanda", "엘살바도르": "elsalvador", "니카라과": "nicaragua",
+         "볼리비아": "bolivia", "에콰도르": "ecuador", "멕시코": "mexico", "부룬디": "burundi", "탄자니아": "tanzania", "우간다": "uganda", "예멘": "yemen", "콩고": "congo", "베트남": "vietnam", "중국": "china yunnan 윈난 운남", "파푸아뉴기니": "papuanewguinea", "하와이": "hawaii", "자메이카": "jamaica", "미얀마": "myanmar", "태국": "thailand", "도미니카": "dominican", "동티모르": "timorleste easttimor"}
+WAYS = ("디카페인", "내추럴", "워시드", "허니", "무산소")   # tokens()가 여러 말을 이 다섯으로 모은다
 DATA = Path(__file__).resolve().parent.parent / "data"
 # 어느 봉투에나 있는 말. 제품을 가려내는 데 쓰지 않는다.
 COMMON = set("coffee roasters roaster roastery roasted roast coffees beans bean whole filter espresso specialty net wt weight single origin blend the of and de la el lab 커피 원두 로스터스 로스터리 커피랩 에스프레소 필터 블렌드 싱글오리진 홀빈 스페셜티 레시피 추출법".split())
@@ -18,6 +29,8 @@ ABSENT = re.compile(r"(?<![a-z가-힣])(?:스타벅스|starbucks|이디야|ediya
 
 
 def norm(s: str) -> str:
+    s = re.sub(r"(?<=[A-Za-z가-힣]) ?\+(?![\w+])", " 플러스", s or "")   # 'Classic Espresso +'는 '클래식 플러스'다
+    s = re.sub(r"(\d+) ?°(?= ?(?:blend|블렌드))", r"\1도", s, flags=re.I)   # '44° BLEND'는 '44도 블렌드'다
     s = "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c))
     return unicodedata.normalize("NFC", s).lower().replace("스윗", "스위트")
 
@@ -26,8 +39,13 @@ def tokens(s: str) -> list[str]:
     s = re.sub(r"(?i)\b(lote?|로테|로트) ([a-z]|\d{1,2})\b", lambda m: f"lote{'abcdefghij'[int(m[2]) % 10] if m[2].isdigit() else m[2]}", s or "")   # '로테 B'처럼 한 글자로 갈리는 이름
     s = re.sub(r"(?<![가-힣])([가-힣])~? (?=커피|블렌드)", r"\1", s)   # '킨 커피'와 '킨커피', '어 블렌드'와 '어블렌드'를 같은 말로 본다(한 글자 낱말은 아래에서 버려지기 때문)
     s = re.sub(r"([가-힣]{2,})커피(?![가-힣])", r"\1 커피", s)   # '펠트커피'와 '펠트'
-    out = [SAME.get(t, t) for t in re.findall(r"[a-z]+|[가-힣]+|\d{3,}|[぀-ヿ一-鿿]+", norm(s))]
+    out = [SAME.get(t, t) for t in re.findall(r"\d+도(?= ?(?:blend|블렌드))|[a-z]+|[가-힣]+|\d{3,}|[぀-ヿ一-鿿]+", norm(s))]
     return list(dict.fromkeys(t for t in out if len(t) > 1))
+
+
+def printed(s: str) -> set[str]:
+    """봉투에 인쇄된 낱말. 'Single Origin'처럼 흔한 말도 남긴다. 흔한 정도는 견줄 때 셈한다."""
+    return {w for w in re.findall(r"[a-z]{2,}|[가-힣]{2,}|\d+[a-z가-힣]+", norm(s)) if w not in ("www", "co", "kr", "com", "http", "https")}
 
 
 def squeeze(s: str) -> str: return re.sub(r"[^a-z가-힣0-9぀-ヿ一-鿿]", "", norm(s))
@@ -40,6 +58,7 @@ def sound(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, unicodedata.normalize("NFD", a), unicodedata.normalize("NFD", b)).ratio()
 
 
+@lru_cache(1 << 17)   # 봉투 글은 길어서 같은 낱말끼리 100만 번쯤 견준다
 def like(a: str, b: str) -> float:
     if a == b: return 1.0
     if (r := sound(a, b)) >= 0.75: return max(0.8 * r, _like(a, b))   # 소리만 비슷하면 점수를 깎아 확정보다 후보 제시로 가게 한다
@@ -55,8 +74,12 @@ def _like(a: str, b: str) -> float:
 
 
 class Index:
-    def __init__(self, path=DATA / "catalog.json"):
+    def __init__(self, path=DATA / "catalog.json", bags=None):
+        f = DATA / "bags.json"; self.base = self.bags = json.loads(f.read_text(encoding="utf-8")) if bags is None and f.exists() else bags or []
         self.items = json.loads(Path(path).read_text(encoding="utf-8")); self.by_id = {p["id"]: p for p in self.items}
+        aka = json.loads((DATA / "aka.json").read_text(encoding="utf-8"))   # 봉투에는 영어로 적힌 외래어 이름(싸우스폴 → South Pole). 찾을 때만 쓴다
+        for p in self.items:
+            if n := aka.get(f"{p['roaster_ko']} {p['name_ko']}"): p["aka"] = [*(p.get("aka") or []), n]
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.execute("create virtual table f using fts5(id unindexed, body, tokenize='trigram')")
         self.tok, self.sq, self.sp, df = {}, {}, {}, {}
@@ -169,6 +192,104 @@ class Index:
         if a["overlap"]["query"] >= 0.5: return "choose"
         # 로스터나 원두 이름 하나는 분명히 맞았으면 없다고 하지 않고 후보로 보여 준다
         return "choose" if a["overlap"]["query"] >= 0.3 and (a["overlap"]["roaster"] >= 0.75 or a["overlap"]["name"] >= 0.95) else "none"
+
+    @staticmethod
+    @lru_cache(4096)
+    def core(s: str) -> str: return "".join(t for t in re.findall(r"[a-z]+|[가-힣]+", norm(re.sub(r"(?<=[가-힣]{2})(?:커피|로스터스|로스터리|로스터즈|커피랩|컴퍼니)+(?![가-힣])|(?<![가-힣])카페(?=[가-힣]{2})", " ", s or ""))) if t not in COMMON | FIRM)
+
+    def maker(self, roaster: str, exact=False) -> set[str]:
+        """봉투의 로스터 칸에 적힌 로스터가 누구인가. '서가 커피 로스터리'와 '서가로스터리'처럼 업종을 뺀 이름이 같은 것도 찾는다."""
+        who, z = [t for t in tokens(roaster) if t not in FIRM], squeeze(re.sub(r"(?i)company|컴퍼니", " ", roaster)); core = self.core; names = {core(x) for x in (roaster, " ".join(re.findall(r"[가-힣]+", roaster)), " ".join(re.findall(r"[A-Za-z]+", roaster)))}; out = set()
+        for p in self.items:
+            if p["roaster"] in out: continue
+            if any(len(n) > 1 and n in (core(p["roaster_ko"]), core(p.get("roaster_en") or p["roaster"])) for n in names) or not exact and who and self.overlap(who, p["id"], z)["roaster"] >= 0.8: out.add(p["roaster"])
+        return out
+
+    @cached_property
+    def _stuck(self) -> dict[str, set[str]]:
+        """블렌드 이름을 띄어쓰기 없이 붙인 것. 3자가 안 되거나 컵노트와 같은 말은 넣지 않는다."""
+        cut = lambda x: {squeeze(x), squeeze(re.sub(r"블렌드|블렌딩|blend", "", x, flags=re.I))} if len(x) > 4 else set(); return {p["id"]: {n for x in (p["name_ko"], p["name"], *(p.get("aka") or [])) if x for n in cut(x) if len(n) > 2 and n not in NOTES} if p["kind"] == "블렌드" else set() for p in self.items}
+    def stuck(self, i): return self._stuck[i]
+
+    @cached_property
+    def vocab(self) -> set[str]:
+        """목록과 봉투에 나온 낱말. 사용자의 사진에서는 이 안의 낱말만 기억한다."""
+        return set().union(*(printed(self._all(p)) for p in self.items), *(b["words"] for b in self.base))
+
+    def learn(self, seen: list[dict]):
+        """사용자가 사진을 찍고 직접 고른 원두의 봉투 글(store.seen)을 모아 둔 봉투 글에 보탠다."""
+        self.bags = [*self.base, *(b for b in seen if b["id"] in self.by_id)]; [self.__dict__.pop(k, None) for k in ("_rare", "_who", "_new")]
+
+    def kin(self, words: list[str], text: str) -> dict[str, float]:
+        """봉투에 적힌 산지와 가공방식이 맞는 원두와 그 정도. 이름을 못 읽었을 때 고를 거리로만 쓴다."""
+        z = squeeze(text); land = {k for k, v in LANDS.items() if any(n in z for n in (k, *v.split()))} - ({"인도"} if "인도네시아" in z and "인도" not in z.replace("인도네시아", "") else set()); way = {w for w in WAYS if w in words}; out = {}
+        if "decaf" in z or "디카페인" in z: way.add("디카페인")
+        for p in self.items:
+            o = set(re.split(r"[,/ ]+", p["origin"] or "")); w = set(tokens(f"{p['process'] or ''} {p['name_ko'] or ''}")) & set(WAYS)
+            a, b = len(land & o) / len(land | o) if land and p["origin"] else 0, len(way & w) / len(way | w) if way and w else 0
+            if ("디카페인" in way) != ("디카페인" in w): a, b = a / 2, b / 2   # 디카페인은 봉투에 꼭 적는다
+            if a or b: out[p["id"]] = round(a + b, 2)
+        return out
+
+    def signs(self, text: str) -> tuple[str | None, dict[str, float], dict[str, float]]:
+        """봉투 글자만 보고 짐작한 로스터와, 원두마다 그리고 로스터마다 봉투 글자가 겹치는 정도. 같은 로스터의 봉투는 도안과 글자가 비슷하다.
+        짐작일 뿐이라 고를 원두를 보여 줄 때만 쓰고, 확정에는 쓰지 않는다."""
+        w = printed(text); by = lambda b: self.by_id[b["id"]]["roaster"]; bags = [b for b in self.bags if b["id"] in self.by_id]
+        if not w or not bags: return None, {}, {}
+        if not hasattr(self, "_rare"):
+            who = {}
+            for b in bags: [who.setdefault(x, set()).add(by(b)) for x in b["words"]]
+            n = len({by(b) for b in bags}); self._rare = {x: math.log(1 + n / len(r)) for x, r in who.items()}; self._new = 0.6 * math.log(1 + n); self._who = who
+        rare = lambda x: self._rare.get(x, self._new); near = {x: {y for y in self._rare if y == x or min(len(x), len(y)) > 3 and abs(len(x) - len(y)) < 3 and like(x, y) >= 0.75} for x in w}; mine = sum(map(rare, w)); each, best = {}, {}
+        for b in bags:
+            v = set(b["words"]); s = sum(rare(x) for x in w if near[x] & v) / math.sqrt(mine * sum(map(rare, v))); each[b["id"]] = max(each.get(b["id"], 0), s); best[by(b)] = max(best.get(by(b), 0), s)
+        top = sorted(best.items(), key=lambda x: -x[1])[:2]; ok = set().union(*(r for y in near.values() if (r := set().union(*(self._who[z] for z in y))) and len(r) <= FEW)); best = {r: s for r, s in best.items() if r in ok}
+        return (top[0][0] if top[0][0] in ok and top[0][1] >= SIGN and (len(top) < 2 or top[0][1] >= LEAD * top[1][1]) else None), each, best
+
+    def bag(self, roaster: str, name: str, raw: str, k=8) -> tuple[str, list[dict]]:
+        """AI가 칸을 나눠 읽은 봉투를 찾는다. 확정은 로스터 칸이 그 원두의 로스터와 맞고, 이름 칸을 읽었고, '플러스'나 '다크'처럼 제품을 가르는 말도 서로 맞을 때만 한다. 봉투에 원두 이름을 여럿 인쇄해 두고 표시하는 로스터가 있어, 이름 칸이 비면 고르게 한다."""
+        known = self.maker(roaster) or self.maker(name, exact=True); mine = lambda i: self.by_id[i]["roaster"] in known
+        note = lambda s: [t for t in tokens(s) if t not in NOTES]; title, words = tokens(f"{roaster} {name}"), note(f"{roaster} {name} {raw}"); mark = {VARIANT.get(t, t) for t in tokens(name)} & set(VARIANT.values())
+        # '어느 푸른 저녁'과 '어느푸른저녁'처럼 띄어쓰기만 다른 이름. 짧은 이름은 다른 말 속에 우연히 들기 쉬워 보지 않는다
+        stuck, every = squeeze(f"{roaster} {name}"), squeeze(f"{roaster} {name} {raw}"); one_word = self.stuck
+        near = cache(lambda t, titled: any(like(t, a) >= 0.75 or sound(t, a) >= 0.8 for a in (title if titled else words)))
+        @cache
+        def said(i, titled=False):
+            """로스터 이름과 흔한 말을 뺀 원두 이름이 봉투에 얼마나 적혀 있는가."""
+            if any(n in (stuck if titled else every) for n in one_word(i)): return 1.0
+            names, ro = self.tok[i]; rest = [x for x in ([t for t in n if t not in ro and t not in COMMON] for n in names) if x]
+            if not rest: return 0.8 * (mine(i) and any(n and all(near(t, titled) for t in n) for n in names))   # '리밀 블렌드'처럼 로스터 이름이 곧 원두 이름일 때
+            return max((sum(near(t, titled) for t in x) / len(x) for x in rest), default=0)
+        kinds = lambda i: {VARIANT.get(t, t) for n in self.tok[i][0] for t in n} & set(VARIANT.values()); seen = {VARIANT.get(t, t) for t in tokens(raw)}
+        # 이름 칸에는 '와이칸'만 읽혔어도 봉투에 '다크'가 있고 같은 로스터에 '와이칸 다크'가 있으면 어느 쪽인지 모른다
+        twin = lambda i: any(j != i and self.by_id[j]["roaster"] == self.by_id[i]["roaster"] and (kinds(j) - kinds(i)) & seen and said(j) >= min(1, said(i)) for j in self.by_id)
+        out = {}
+        rest = " ".join([w for w in dict.fromkeys(note(raw)) if not w.isdigit()][:25])
+        for q in dict.fromkeys((f"{roaster} {name}", f"{roaster} {rest}", name)):   # 이름 칸이나 로스터 칸을 잘못 읽었어도 나머지 글자로 찾는다
+            h = self.search(q, k=40, photo=True) if q.strip() else []; v = self.decide(h, True)
+            if v == "confirm" and name.strip() and mine(i := h[0]["id"]) and not h[0]["overlap"]["variant"] and mark <= kinds(i) and not twin(i): return "confirm", h[:k]
+            if v != "none": out |= {x["id"]: x for x in h if x["id"] not in out and said(x["id"]) >= 0.5}
+        out |= {i: {"id": i, "score": 0.5, "overlap": self.overlap(words, i)} for i in self.by_id if i not in out and (mine(i) and said(i) >= 0.5 or any(n in every for n in one_word(i)))}   # 로스터를 알면 그 로스터의 원두는 모두 견준다
+        home = lambda i: (self.by_id[i]["country"] != "KR", self.by_id[i]["ended"])
+        sign, each, ros = self.signs(f"{roaster} {name} {raw}"); known = known or ({sign} if sign else set())   # 여기서부터는 고르는 화면이라 짐작한 로스터도 쓴다
+        out |= {i: {"id": i, "score": 0.5, "overlap": self.overlap(words, i)} for i in self.by_id if i not in out and (mine(i) and said(i) >= 0.5 or said(i, True) == 1)}   # 이름을 로스터 칸에 읽었거나 소리만 비슷한 것
+        fit = lambda i: round(said(i, True) + 0.5 * mine(i) + (0.5 if each.get(i, 0) >= 0.7 else 0), 1)
+        best = sorted(out.values(), key=lambda x: (-fit(x["id"]), not mine(x["id"]), -round(said(x["id"]), 1), home(x["id"])[0], -round(self.overlap(words, x["id"])["query"], 2), home(x["id"])[1]))
+        # 로스터를 알면 그 로스터의 원두를 모두 준다. 비슷한 이름, 봉투 글자가 겹치는 것, 블렌드인지 적혀 있으면 그쪽을 먼저 둔다
+        one, mix = "single origin" in norm(raw), "blend" in norm(raw) or "블렌드" in raw; kind = "싱글오리진" if one and not mix else "블렌드" if mix and not one else None
+        kin = self.kin(words, f"{roaster} {name} {raw}")
+        near_by = lambda i: (-round(said(i, True), 1), -round(said(i), 1), -round(each.get(i, 0), 1), -kin.get(i, 0), bool(kind) and self.by_id[i]["kind"] != kind, home(i), self.by_id[i]["name_ko"])
+        wide = sorted((i for i in self.by_id if mine(i)), key=near_by)[:WIDE]; sure = {x["id"] for x in best if said(x["id"], True) == 1}
+        if not wide:   # 로스터를 짐작도 못 했으면, 글자가 조금이라도 겹치는 로스터 두 곳의 원두 가운데 비슷한 것을 뒤에 붙인다
+            weak = sorted((r for r in ros if ros[r] >= 0.2), key=lambda r: -ros[r])[:2]; ids = [x["id"] for x in best[:5]]; hint = [i for i in sorted((i for i in self.by_id if self.by_id[i]["roaster"] in weak and i not in ids and (said(i) > 0 or each.get(i, 0) >= 0.2)), key=near_by)][:3]
+            order = ids + hint + [x["id"] for x in best[5:LONG] if x["id"] not in hint]
+        elif best and best[0]["id"] in sure and mine(best[0]["id"]): order = [x["id"] for x in best[:SHOW]] + wide
+        else: order = wide[:5] + ([x["id"] for x in best if not mine(x["id"]) and said(x["id"], True) >= 0.5][:3] if name.strip() or not sign else []) + wide[5:]   # 짐작이 틀렸을 때를 위해 이름이 비슷한 다른 로스터의 원두도 조금 둔다
+        order = list(dict.fromkeys(order)); v = "choose" if order and (best or wide or not name.strip()) else "none"   # 이름을 읽었는데 글자가 조금 겹치는 것뿐이면 못 찾은 것이다. 비슷한 것은 그 아래에 보여 준다
+        # 이름과 로스터가 함께 맞은 것이 없으면, 산지와 가공이 같은 원두를 맨 뒤에 붙인다. 하나도 못 찾았어도 여기서 고를 수 있다
+        ro = set() if wide else self.roasters_in(raw)   # 로스터 이름이 다른 칸이나 작은 글씨에만 있을 때
+        far = [] if any(mine(i) and i in sure for i in order) else sorted((i for i in self.by_id if i not in order and (i in kin or self.by_id[i]["roaster"] in ro)), key=lambda i: (self.by_id[i]["roaster"] not in ro, -round(said(i), 1), -kin.get(i, 0), bool(kind) and self.by_id[i]["kind"] != kind, home(i), self.by_id[i]["name_ko"]))[:KIN]
+        return v, [{"id": i, "score": max(0.3, fit(i) / 1.5), "overlap": self.overlap(words, i), "more": n >= SHOW or i in far, "sure": bool(wide) or i in sure} for n, i in enumerate(order + far)]
 
     def suggest(self, q: str, k=5) -> list[str]:
         """입력하는 동안 보여 줄 후보. 덜 친 낱말도 찾는다."""

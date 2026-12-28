@@ -1,16 +1,18 @@
 """웹 서버: 화면과 API를 한 포트에서 제공한다."""
-import hashlib, json, mimetypes, os, re, time, unicodedata
+import datetime, hashlib, json, mimetypes, os, re, secrets, time, unicodedata
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ValidationError
-from . import agent, vision
+from pydantic import BaseModel, Field, TypeAdapter, ValidationError
+from . import advise, agent, vision
+from .check import check
 from .llm import connect, models
-from .tools import brief, index, store
+from .sale import nightly
+from .tools import brief, fresh_sale, index, now_on_sale, save_to_shelf, store
 
 WEB = Path(__file__).resolve().parent.parent / "web" / "dist"
 
@@ -19,7 +21,12 @@ mimetypes.add_type("application/vnd.android.package-archive", ".apk"); mimetypes
 
 
 @asynccontextmanager
-async def life(app): index(); store(); yield
+async def life(app):
+    index(); store()
+    if not os.environ.get("VERCEL"):   # PC에는 밤마다 불러 주는 것이 없으므로 켤 때 정리한다
+        try: store().tidy(index().items)
+        except Exception as e: print("정리하지 못함:", type(e).__name__, flush=True)
+    fresh_sale(); yield
 
 
 app = FastAPI(title="Bean Archive", lifespan=life)
@@ -59,13 +66,28 @@ def newest():
 @app.get("/api/suggest")
 def suggest(q: str):
     if len(q.strip()) < 2: return []
+    fresh_sale()
     return [brief(index().by_id[i]) for i in index().suggest(q[:80])]
 
+def listed(code): fresh_sale(); return [i | {"card": now_on_sale(i["card"])} for i in store().list(code)]
+
+@app.get("/api/sale")
+def check_sale(request: Request):
+    """Vercel이 밤마다 부른다(vercel.json의 schedules). 판매 페이지를 다시 확인해 품절 여부를 고친다. 비밀값이 맞을 때만 움직인다."""
+    key = os.environ.get("CRON_SECRET")
+    if not key or not secrets.compare_digest(request.headers.get("authorization", "").encode(), f"Bearer {key}".encode()): raise HTTPException(401, "허용되지 않은 요청입니다.")
+    try: kept = store().tidy(index().items)
+    except Exception as e: kept = {"error": type(e).__name__}   # 정리가 안 돼도 판매 확인은 한다
+    r = {"tidy": kept} | nightly(store(), index().items); print("품절 확인", r, flush=True); return r
+
 @app.post("/api/shelf")
-def new_shelf(): return {"code": store().new_shelf()}
+def new_shelf(request: Request):
+    who = f"new:{who_is(request)}"
+    if store().missed(who, 86400) >= 300: raise HTTPException(429, "원두함을 너무 많이 만들었습니다. 내일 다시 해 주세요.")   # 누가 되풀이해 만들어 DB를 채우지 못하게 한다
+    store().miss(who); return {"code": store().new_shelf()}
 
 @app.get("/api/shelf/{code}")
-def shelf(code: str): return store().list(need(code))
+def shelf(code: str): return listed(need(code))
 
 @app.get("/api/shelf/{code}/linked")
 def is_linked(code: str): return {"linked": store().linked(need(code))}
@@ -76,8 +98,74 @@ def remove(code: str, item: int, bean: str = ""): return {"removed": store().rem
 @app.post("/api/shelf/{code}/{item}/brewed")
 def brewed(code: str, item: int, ago: float = 0): store().brewed(need(code), item, min(max(ago, 0), 90 * 86400)); return {"ok": True}
 
+# 원두마다 사용자가 남기는 것. 화면이 기기에 적어 두었다가 보내므로 같은 요청이 두 번 와도 결과가 같다
+def day(s: str) -> str | None:
+    """YYYY-MM-DD이고 앞날이 아니면 그대로, 아니면 None. 한국이 세계 표준시보다 앞서므로 하루를 봐 준다."""
+    try: d = datetime.date.fromisoformat(s) if len(s) == 10 else None
+    except ValueError: d = None
+    return s if d and datetime.date(2015, 1, 1) <= d <= datetime.date.today() + datetime.timedelta(1) else None
+
+def mine_of(code, bean):
+    if not store().owns(code := need(code), bean): raise HTTPException(404, "원두함에 없는 원두입니다.")
+    return code
+
+@app.post("/api/shelf/{code}/roasted")
+def roasted(code: str, bean: str = Form(), on: str = Form("")):
+    if on and not day(on): raise HTTPException(422, "로스팅 날짜를 다시 확인해 주세요. 앞날은 적을 수 없습니다.")
+    store().roast(mine_of(code, bean), bean, on or None); return {"ok": True}
+
+@app.post("/api/shelf/{code}/taste")
+def taste(code: str, bean: str = Form(), at: int = Form(gt=0, lt=2**53), word: Literal["good", "sour", "bitter", ""] = Form(""), tool: str = Form("", max_length=120)):
+    store().taste(mine_of(code, bean), bean, at, word, tool); return {"ok": True}
+
+Num = Annotated[float, Field(gt=0, le=2000)]
+class Pour(BaseModel): t: int | None = Field(None, ge=0, le=3600); to_g: Num; label: str = Field(max_length=200)
+class Source(BaseModel): label: str = Field(max_length=200); url: str = Field(max_length=400)
+class Mine(BaseModel):
+    """로스터의 추출법을 사용자가 고친 것. base는 어느 추출법을 고쳤는지, at은 고친 시각이다."""
+    base: str = Field(min_length=1, max_length=200); at: int = Field(gt=0, lt=2**53); own: Literal[True] = True
+    method: Literal["filter", "espresso"]; tool: str = Field(max_length=120); style: str | None = Field(None, max_length=60)
+    dose_g: Num | None = None; water_g: Num | None = None; yield_g: tuple[Num, Num] | None = None; temp_c: tuple[Num, Num] | None = None; time_s: tuple[Num, Num] | None = None
+    grind: str | None = Field(None, max_length=120); ratio: str | None = Field(None, max_length=40); note: str | None = Field(None, max_length=600); steps: list[Pour] = Field([], max_length=20)
+    source: Source | None = None; why: str | None = Field(None, max_length=400)   # 추천받은 레시피의 출처와 고른 까닭. 사용자가 숫자를 고치면 why는 없다
+
+@app.post("/api/shelf/{code}/mine")
+def mine(code: str, bean: str = Form(), recipes: str = Form(max_length=60_000)):
+    """이 원두의 나만의 레시피 전부. 로스터의 추출법과 같은 검산을 거친 것만 둔다."""
+    code = mine_of(code, bean)
+    try: rs = TypeAdapter(Annotated[list[Mine], Field(max_length=12)]).validate_json(recipes)
+    except ValidationError: raise HTTPException(422, "레시피의 숫자를 읽지 못했습니다.")
+    out, known = [], {m["url"] for m in advise.methods()}
+    for r in (r.model_dump() for r in rs):
+        if not r["source"] or r["source"]["url"] not in known: r["source"] = None   # 자료에 없는 주소는 남기지 않는다
+        r = {k: v for k, v in r.items() if v is not None or k not in ("source", "why")}
+        c = check(r)
+        if not c["ok"]: raise HTTPException(422, c["problems"][0])
+        out.append(r | {"mode": c["mode"], "scope": "bean", "shared_by": 1, "evidence": ""})
+    store().own(code, bean, out); return {"recipes": out}
+
 # 웹과 앱 연결: 한 기기에 나온 6자리 번호를 다른 기기에 넣으면 두 원두함이 하나가 된다
 LIFE = 600   # 번호를 쓸 수 있는 시간(초)
+
+@app.post("/api/advise")
+async def advised(shelf: str = Form(), bean: str = Form("", max_length=60), name: str = Form("", max_length=80), gear: str = Form(max_length=2000), skip: str = Form("[]", max_length=4000), dose: float | None = Form(None, ge=5, le=60), before: str = Form("", max_length=8000)):
+    """내 장비로 이 원두를 내리는 레시피 하나를 추천한다. 목록에 없는 원두(name)는 추천한 레시피와 함께 원두함에 담는다."""
+    code, t0 = need(shelf), time.time(); ids = TypeAdapter(Annotated[list[Annotated[str, Field(max_length=60)]], Field(max_length=60)])
+    try: tools, seen = ids.validate_json(gear), ids.validate_json(skip)
+    except ValidationError: raise HTTPException(422, "장비를 읽지 못했습니다.")
+    try: b = vision.BagReading.model_validate_json(before) if before else None
+    except ValidationError: b = None
+    item = next((i for i in listed(code) if i["card"]["id"] == bean), None) if bean else None
+    if bean and not item: raise HTTPException(404, "원두함에 없는 원두입니다.")
+    title = " ".join((name or b and " ".join(filter(None, (b.roaster_ko or b.roaster, b.product_ko or b.product))) or "이름을 모르는 원두").split())[:60]
+    card = item["card"] if item else {"id": "my-" + hashlib.sha1(title.encode()).hexdigest()[:10], "tier": "bag", "bean": {"roaster": "", "roaster_ko": "", "country": None, "name": title, "name_ko": title, "kind": None, "origin": None, "process": (b.process or "")[:40] or None if b else None, "notes": None, "ended": False}, "source": {"url": None, "label": "직접 넣은 원두", "checked": datetime.date.today().isoformat()}, "recipes": [], "refs": []}
+    model = ai(); r = await advise.advise(model, card, tools, item["tastes"] if item else [], seen, dose, item and item["roasted"])
+    if not r: raise HTTPException(404, "이 장비로 더 추천할 레시피가 없습니다.")
+    used = r.pop("tokens"); store().log(shelf=code, brain=model.brain if used[0] else "rules", kind="추천", result=r["recipe"]["id"], ms=int((time.time() - t0) * 1000), tools=1, tokens_in=used[0], tokens_out=used[1], steps=[])
+    if item: return r
+    s = save_to_shelf(code, card | {"recipes": [r["recipe"] | {"scope": "roaster", "shared_by": 1, "evidence": "", "why": r["why"]}]})
+    if not s.get("saved"): raise HTTPException(400, s.get("error") or "저장하지 못했습니다.")
+    return r | {"item": s["item"], "existing": s["existing"]}
 
 @app.post("/api/link")
 def link(shelf: str = Form()): pin, left = store().new_pin(need(shelf), LIFE); return {"pin": pin, "seconds": left}
@@ -85,9 +173,11 @@ def link(shelf: str = Form()): pin, left = store().new_pin(need(shelf), LIFE); r
 class Kit(BaseModel):
     """새 폰으로 원두함과 함께 옮기는 것. 기기에만 적어 두던 장비와 설정이다."""
     grinder: str | None = Field(None, max_length=100)
-    tools: list[str] = Field([], max_length=100)
-    last: dict[str, str] = {}
+    tools: list[Annotated[str, Field(max_length=40)]] = Field([], max_length=100)
+    last: dict[Annotated[str, Field(max_length=40)], Annotated[str, Field(max_length=120)]] = Field({}, max_length=2000)
     voice: Literal["on", "off"] | None = None
+    dose: float | None = Field(None, ge=5, le=60)
+    basket: float | None = Field(None, ge=5, le=60)
 
 def packed(kit):
     try: return Kit.model_validate_json(kit).model_dump_json()
@@ -114,7 +204,7 @@ def tidy(who): return " ".join(unicodedata.normalize("NFKC", who).split()).casef
 
 def got(to, mine=None):
     """되찾은 원두함. 아이디나 보안 코드로 되찾으면(mine) 장비와 설정도 주고, 옛 기기는 없는 것으로 보아 '연결됨'에서 뺀다."""
-    out = {"code": to, "items": store().list(to)}
+    out = {"code": to, "items": listed(to)}
     if mine:
         if mine != to: store().moved(mine)
         if k := store().gear(to): out["kit"] = k
@@ -161,14 +251,17 @@ def join(request: Request, key: str = Form(), shelf: str = Form()):
     store().miss(who); raise HTTPException(404, "맞는 번호가 없습니다. 다른 기기에 지금 나온 번호를 넣어 주세요." if six else "맞는 보안 코드가 없습니다. 코드를 다시 확인해 주세요.")
 
 @app.post("/api/find")
-async def find(shelf: str = Form(), text: str = Form(""), asked_back: bool = Form(False), chosen: str = Form(""), image: UploadFile | None = File(None)):
+async def find(shelf: str = Form(), text: str = Form(""), asked_back: bool = Form(False), chosen: str = Form(""), roasted: str = Form(""), before: str = Form("", max_length=8000), image: UploadFile | None = File(None)):
     shelf, data = need(shelf), None
     if image:
         try: data = vision.clean(await image.read(vision.MAX_BYTES + 1))
         except ValueError as e: raise HTTPException(400, str(e))
     if not (data or text.strip() or chosen): raise HTTPException(400, "원두 이름을 입력하거나 봉투 사진을 올려 주세요.")
+    try: other = vision.BagReading.model_validate_json(before) if before else None   # 앞서 찍은 사진에서 읽은 것
+    except ValidationError: other = None
+    fresh_sale()
     async def stream():
-        async for e in agent.find(shelf, text.strip()[:120], data, asked_back, chosen or None, ai()): yield f"data: {json.dumps(e, ensure_ascii=False)}\n\n"
+        async for e in agent.find(shelf, text.strip()[:120], data, asked_back, chosen or None, ai(), day(roasted), other): yield f"data: {json.dumps(e, ensure_ascii=False)}\n\n"
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
 
 @app.get("/api/runs/{code}")
