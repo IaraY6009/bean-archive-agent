@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { app, demo } from "./device";
+import { app, apple, demo } from "./device";
 
 /** 업데이트. 웹은 새로 고치면 새 화면이 된다. 앱은 새 화면 파일만 받아 바꾸고(screen), 안드로이드 쪽이 바뀐 때만 새 APK를 받아 덮어 깐다(apk). 어느 쪽도 저장한 것을 지우지 않는다. */
 const MINE = import.meta.url.match(/index-[\w-]+\.js/)?.[0];
@@ -54,5 +54,6 @@ export function useInstall() {
   const [, redraw] = useState(0); useEffect(() => { const f = () => redraw((n) => n + 1); tell.add(f); return () => void tell.delete(f); }, []);
   return kept && !app && !demo ? () => { const p = kept!; kept = null; tell.forEach((f) => f()); p.prompt(); } : null;
 }
-/** 아이폰에는 설치 단추를 띄울 방법이 없어 하는 법을 적는다. */
-export const iphone = !app && !demo && /iPhone|iPad/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches;
+/** 아이폰에는 설치 창을 띄울 방법이 없어, 단추를 누르면 하는 법을 보여 준다. inside: 카카오톡 같은 앱 안의 브라우저. 여기서는 홈 화면에 추가할 수 없다. */
+export const iphone = apple && !app && !demo && !matchMedia("(display-mode: standalone)").matches && !(navigator as { standalone?: boolean }).standalone;
+export const inside = /KAKAOTALK|NAVER|Instagram|FBA[NV]|Line\/|DaumApps|Threads/i.test(navigator.userAgent);

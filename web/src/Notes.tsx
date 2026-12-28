@@ -5,7 +5,7 @@ import { baseOf, dose, step, total, wrong } from "./mine";
 import { Close } from "./icons";
 
 /** 내린 뒤의 맛. 한 번 누르면 적히고, 다시 누르면 지운다. */
-export const WORDS: [Word, string][] = [["good", "좋았어요"], ["sour", "시었어요"], ["bitter", "썼어요"]];
+const WORDS: [Word, string][] = [["good", "좋았어요"], ["sour", "시었어요"], ["bitter", "썼어요"]];
 const TIP: Record<Word, string> = { good: "", sour: "너무 시면 더 곱게 갈거나 물을 더 뜨겁게 해 보세요", bitter: "너무 쓰면 더 굵게 갈거나 물을 덜 뜨겁게 해 보세요" };
 export function AskTaste({ word, onPick }: { word: Word | ""; onPick: (w: Word | "") => void }) {
   return <section className="taste"><h2 id="taste">맛이 어땠나요?</h2><div role="group" aria-labelledby="taste">{WORDS.map(([w, t]) => <button key={w} aria-pressed={w === word} onClick={() => onPick(w === word ? "" : w)}>{t}</button>)}</div>
@@ -39,7 +39,7 @@ export function MineSheet({ item, from, said, onSave, onDrop, children }: { item
   // mark: 비율을 셈하는 바탕. 원두 말고 다른 것을 고치면 그때의 값이 새 바탕이 된다
   const put = (x: Recipe) => { set(x); setMark(x); }, was = (now: unknown, old: unknown, text: string | null | undefined) => (base && text && JSON.stringify(now) !== JSON.stringify(old) ? text : undefined), both = (n: number | null) => [n!, n!];
   return children(<>
-    <p>{from.source && !base ? `${from.source.label} 레시피를 바탕으로 고칩니다.` : <>{toolName(base ?? { ...r, own: undefined })} 추출법을 {said ? "내 장비에 맞췄습니다" : "바탕으로 고칩니다"}. 로스터의 추출법은 그대로 남습니다.</>}</p>
+    <p>{from.source && !base ? `${from.source.label.replace(/ ?\(.+\)$/, "")} 레시피를 바탕으로 고칩니다.` : <>{toolName(base ?? { ...r, own: undefined })} 추출법을 {said ? "내 장비에 맞췄습니다" : "바탕으로 고칩니다"}. 로스터의 추출법은 그대로 남습니다.</>}</p>
     {said && <ul className="why">{said.map((s) => <li key={s}>{s}</li>)}</ul>}
     <div className="edit">
       {r.dose_g != null && <Row name="원두" unit="g" by={1} v={both(r.dose_g)} was={was(r.dose_g, base?.dose_g, base?.dose_g ? `${base.dose_g}g` : null)} set={([g]) => set(dose(r, g, link, mark))} />}

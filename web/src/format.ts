@@ -2,7 +2,7 @@ import type { Card, Recipe } from "./types";
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 export const range = (v: number[] | null, f: (n: number) => string = String) => (!v ? null : v[0] === v[1] ? f(v[0]) : `${f(v[0])}~${f(v[1])}`);
 export const country: Record<string, string> = { US: "미국", CA: "캐나다", GB: "영국", ES: "스페인", AU: "호주", JP: "일본", KR: "한국", DE: "독일", IT: "이탈리아", FR: "프랑스", NL: "네덜란드", CH: "스위스", IE: "아일랜드", CZ: "체코", SK: "슬로바키아", PL: "폴란드", SI: "슬로베니아", IN: "인도", ZA: "남아프리카공화국" };
-export const methodName = (r: { method: string }) => (r.method === "espresso" ? "에스프레소" : "필터");
+const methodName = (r: { method: string }) => (r.method === "espresso" ? "에스프레소" : "필터");
 /** 도구 단추의 이름. '하리오 V60 (아이스)'는 'V60 아이스'로 줄이고, 같은 도구가 둘이면 로스터가 적은 맛의 방향을 붙인다. */
 export const toolName = (r: Recipe, all: Recipe[] = [r]): string => {
   if (r.own) { const { own, ...x } = r, same = all.filter((y) => y.own && !y.why === !r.why && y.tool === r.tool && (y.style ?? null) === (r.style ?? null)); return `${r.why ? "추천" : "나만의"} ${toolName(x, [x, ...all.filter((y) => !y.own && y.tool === r.tool && (y.style ?? null) !== (r.style ?? null))])}${same.length > 1 ? ` ${same.indexOf(r) + 1}` : ""}`; }
@@ -16,7 +16,7 @@ export const polite = (s: string) => s.replace(/([가-힣]+)다(?=$|[.,)])/g, (a
   const c = w.charCodeAt(w.length - 1) - 0xac00, tail = c % 28; return tail === 0 || tail === 4 ? w.slice(0, -1) + String.fromCharCode(0xac00 + c - tail + 17) + "니다" : w + "습니다"; });
 /** 한 단계에서 할 일. add는 이번에 더 붓는 양, how는 로스터가 따로 적은 방법이다. */
 export const task = (r: Recipe, i: number) => {
-  const s = r.steps[i], add = +(s.to_g - (r.steps[i - 1]?.to_g ?? 0)).toFixed(1), next = r.steps[i + 1], bloom = s.label.includes("뜸"), plain = /^(마지막 |\d+번째 )?붓기$|^뜸 들이기$/.test(s.label);
+  const s = r.steps[i], add = +(s.to_g - (r.steps[i - 1]?.to_g ?? 0)).toFixed(1), next = r.steps[i + 1], bloom = s.label.includes("뜸"), plain = /^(마지막 |\d+번째 )?붓기$|^뜸 들이기$|^\d+g (붓고 )?뜸(들이기)?$/.test(s.label);
   const wait = bloom && s.t != null && next?.t != null ? next.t - s.t : 0;
   return { add, bloom, how: plain ? "" : s.label, text: add <= 0 ? s.label : bloom ? (wait ? `${add}g 붓고 ${wait}초 기다리기` : `${add}g 붓고 뜸 들이기`) : `${add}g ${i ? "더 " : ""}붓기` };
 };

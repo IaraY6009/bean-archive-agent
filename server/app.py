@@ -3,7 +3,7 @@ import datetime, hashlib, json, mimetypes, os, re, secrets, time, unicodedata
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -30,7 +30,7 @@ async def life(app):
 
 
 app = FastAPI(title="Bean Archive", lifespan=life)
-# 발표자료처럼 다른 곳에 넣은 화면에서도 열리게 한다. 쿠키를 쓰지 않고 원두함은 코드를 아는 쪽만 열 수 있어 출처를 가리지 않는다
+# 발표자료처럼 다른 곳에 넣은 화면에서도 열리게 한다. 원두함은 코드를 아는 쪽만 열 수 있어 출처를 가리지 않는다. 코드를 담은 쿠키(/api/keep)는 이 주소에서 연 화면에만 오간다
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"])
 
 
@@ -50,8 +50,8 @@ def need(code):
 
 @app.get("/api/status")
 def status():
-    it = index().items
-    return {"ai": list(dict.fromkeys(m[0] for m in models())), "beans": len(it), "recipes": sum(len(p["recipes"]) for p in it), "roasters": len({p["roaster"] for p in it}), "countries": len({p["country"] for p in it}), "kr_beans": sum(p["country"] == "KR" for p in it), "kr_roasters": len({p["roaster"] for p in it if p["country"] == "KR"})}
+    """화면이 켜질 때 묻는다. 목록의 크기는 밝히지 않는다. beans는 업데이트하지 않은 앱이 "원두 …종에서"에 쓰는 자리라 숫자 대신 글자를 준다."""
+    return {"ai": list(dict.fromkeys(m[0] for m in models())), "beans": "여러 "}
 
 @app.get("/api/app")
 def newest():
@@ -85,6 +85,22 @@ def new_shelf(request: Request):
     who = f"new:{who_is(request)}"
     if store().missed(who, 86400) >= 300: raise HTTPException(429, "원두함을 너무 많이 만들었습니다. 내일 다시 해 주세요.")   # 누가 되풀이해 만들어 DB를 채우지 못하게 한다
     store().miss(who); return {"code": store().new_shelf()}
+
+# 사파리는 이레 동안 안 연 사이트가 스스로 적은 것을 지울 수 있다. 서버가 주는 쿠키는 남으므로 원두함 코드를 한 벌 맡겨 둔다. 스크립트가 쿠키를 읽지는 못한다
+KEEP = "bean_code"
+def ours(r: Request):
+    if r.headers.get("sec-fetch-site", "same-origin") != "same-origin": raise HTTPException(403, "허용되지 않은 요청입니다.")
+
+@app.post("/api/keep")
+def keep(request: Request, response: Response, shelf: str = Form()):
+    ours(request); response.set_cookie(KEEP, need(shelf), max_age=400 * 86400, path="/api/keep", httponly=True, samesite="strict", secure=request.url.scheme == "https" or bool(os.environ.get("VERCEL"))); return {"ok": True}
+
+@app.get("/api/keep")
+def kept(request: Request, response: Response):
+    ours(request); response.headers["Cache-Control"] = "no-store"; c = request.cookies.get(KEEP); c = c and store().code(c); return {"code": c if c and store().has(c) else None}
+
+@app.delete("/api/keep")
+def forget(request: Request, response: Response): ours(request); response.delete_cookie(KEEP, path="/api/keep"); return {"ok": True}
 
 @app.get("/api/shelf/{code}")
 def shelf(code: str): return listed(need(code))
@@ -263,9 +279,6 @@ async def find(shelf: str = Form(), text: str = Form(""), asked_back: bool = For
     async def stream():
         async for e in agent.find(shelf, text.strip()[:120], data, asked_back, chosen or None, ai(), day(roasted), other): yield f"data: {json.dumps(e, ensure_ascii=False)}\n\n"
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
-
-@app.get("/api/runs/{code}")
-def runs(code: str): return store().runs(need(code))
 
 
 if WEB.exists():

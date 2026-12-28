@@ -1,5 +1,5 @@
 export type Step = { t: number | null; to_g: number; label: string };
-export type Mode = "timed" | "steps" | "shot" | "plain" | "source";
+type Mode = "timed" | "steps" | "shot" | "plain" | "source";
 export type Recipe = { method: "filter" | "espresso"; tool: string; dose_g: number | null; water_g: number | null; yield_g: number[] | null; temp_c: number[] | null; time_s: number[] | null; grind: string | null; ratio: string | null; note?: string | null; style?: string | null; steps: Step[]; scope: "bean" | "roaster"; shared_by: number; mode: Mode; evidence: string; source?: { label: string; url: string }; problems?: string[]; own?: true; base?: string; at?: number; why?: string };   // own: 사용자가 고친 것. base는 바탕이 된 추출법
 export type Word = "good" | "sour" | "bitter";
 export type Taste = { at: number; word: Word; tool: string };
@@ -9,4 +9,4 @@ export type Item = { item: number; version: number; saved: number; brewed: numbe
 export type Brief = { id: string; roaster: string; roaster_ko: string; name: string; name_ko: string; origin: string | null; process: string | null; country: string; ended: boolean; methods: string[]; recipe?: Recipe; why?: string[]; more?: boolean };
 export type StepEvent = { type: "step"; text: string; tool: string | null; detail: string | null; ms: number };
 export type Result = { roasted?: string } & (({ type: "saved"; existing: boolean } & Item) | { type: "choose"; text: string; candidates: Brief[]; read?: unknown } | { type: "back"; text: string; read?: unknown; candidates?: Brief[] } | { type: "none"; text: string; query: string; refs?: Brief[]; read?: unknown; candidates?: Brief[] } | { type: "error"; text: string });
-export type Status = { ai: string[]; beans: number; recipes: number; roasters: number; countries: number; kr_beans: number; kr_roasters: number };
+export type Status = { ai: string[] };

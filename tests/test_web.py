@@ -30,7 +30,7 @@ def test_many_devices_ask_for_a_number_together(c):
 
 def test_every_recipe_is_counted_when_checked(c):
     """추출법이 여럿이면 첫 번째만 보고 이상 없다고 하지 않는다. 기록에는 원두 이름이 남는다."""
-    code = shelf(c, "커피리브레 배드블러드", "나무사이로 다크우드"); say = [" ".join(s["text"] for s in r["steps"]) for r in c.get(f"/api/runs/{code}").json()]
+    code = shelf(c, "커피리브레 배드블러드", "나무사이로 다크우드"); say = [" ".join(s["text"] for s in r["steps"]) for r in store().runs(code)]
     assert "추출법 5개를 검산했습니다. 이상 없습니다" in say[0] and "1개는 숫자가 맞지 않아 원문만 보여 줍니다" in say[1] and "‘배드블러드’ 원두의 추출법 5개" in say[1]
 
 def test_candidates_carry_a_recipe(c):
@@ -60,7 +60,7 @@ def test_link_merges_both_shelves_and_stays_shared(c):
     assert beans(c, app_) == beans(c, web)                                                                      # 옛 코드로도 같은 원두함이 열린다
     c.post("/api/find", data={"shelf": app_, "text": "보사노바 안목블렌드"}); assert "안목블렌드" in beans(c, web)          # 한쪽에서 저장하면 다른 쪽에도 있다
     c.delete(f"/api/shelf/{web}/{beans(c, web)['다크우드']['item']}"); assert "다크우드" not in beans(c, app_)
-    assert len(c.get(f"/api/runs/{web}").json()) == 5                                                            # 실행 기록도 함께 합쳐진다
+    assert len(store().runs(web)) == 5                                                            # 실행 기록도 함께 합쳐진다
     assert c.post("/api/join", data={"key": pin, "shelf": shelf(c)}).status_code == 404                          # 번호는 한 번만 쓴다
     assert c.post("/api/join", data={"key": web.lower(), "shelf": shelf(c, "다크우드")}).json()["code"] == web        # 보안 코드로도 합친다
     assert c.post("/api/join", data={"key": web, "shelf": app_}).status_code == 400                              # 이미 같은 원두함
@@ -137,7 +137,7 @@ def test_link_pin_survives_when_both_sides_open_it(c):
 def test_save_while_linking_and_late_delete(c):
     from server.tools import store
     a, b = shelf(c, "다크우드"), shelf(c); card = c.get(f"/api/shelf/{a}").json()[0]["card"]; store().join(a, b)
-    assert store().save(b, card)["existing"] and store().log(shelf=b, brain="rules", kind="이름", result="saved", ms=1, tools=1, steps=[]) is None and len(c.get(f"/api/runs/{a}").json()) == 2
+    assert store().save(b, card)["existing"] and store().log(shelf=b, brain="rules", kind="이름", result="saved", ms=1, tools=1, steps=[]) is None and len(store().runs(a)) == 2
     i = c.get(f"/api/shelf/{a}").json()[0]["item"]
     assert not c.delete(f"/api/shelf/{a}/{i}", params={"bean": "다른-원두"}).json()["removed"] and c.delete(f"/api/shelf/{a}/{i}", params={"bean": card["id"]}).json()["removed"]
 
@@ -152,7 +152,7 @@ def test_many_requests_at_once(c):
 def test_link_guess_limit_and_private_log(c):
     clear = lambda: store().db.execute("delete from miss")
     clear(); mine = shelf(c, "다크우드"); pin = c.post("/api/link", data={"shelf": mine}).json()["pin"]; bad = f"{(int(pin) + 1) % 10**6:06}"; other = shelf(c)
-    assert c.get(f"/api/runs/{other}").json() == []                                                              # 남의 실행 기록은 보이지 않는다
+    assert store().runs(other) == []                                                              # 남의 실행 기록은 보이지 않는다
     assert [c.post("/api/join", data={"key": bad, "shelf": other}).status_code for _ in range(11)] == [404] * 10 + [429]
     assert c.post("/api/join", data={"key": pin, "shelf": other}).status_code == 429; clear()
     store().db.execute("update pin set ends=1 where pin=?", (pin,)); assert c.post("/api/join", data={"key": pin, "shelf": other}).status_code == 404; clear()   # 10분이 지난 번호
@@ -191,3 +191,18 @@ def test_newest_tells_what_to_fetch(c, tmp_path, monkeypatch):
     assert n["web"] == "index-Ab_1-x.js" and n["apk"] is None and set(n["files"]) == {"index.html", "assets/index-Ab_1-x.js"}
     assert n["files"]["assets/index-Ab_1-x.js"] == hashlib.sha256(b"1").hexdigest()
     (tmp_path / "app").mkdir(); (tmp_path / "app" / "latest.json").write_text('{"code": 3, "name": "x"}'); assert c.get("/api/app").json()["apk"]["code"] == 3
+
+def test_shelf_survives_when_the_browser_forgets(c):
+    """사파리가 저장소를 비워도 서버가 준 쿠키로 원두함을 되찾고, 옛 폰을 비우면 쿠키도 지운다. 다른 사이트에서는 읽거나 바꾸지 못한다."""
+    c.cookies.clear(); code = c.post("/api/shelf").json()["code"]; assert c.get("/api/keep").json() == {"code": None}
+    r = c.post("/api/keep", data={"shelf": code}); said = r.headers["set-cookie"].lower(); assert "httponly" in said and "samesite=strict" in said and code.lower() in said
+    r = c.get("/api/keep"); assert r.json() == {"code": code} and r.headers["cache-control"] == "no-store"
+    for f in (c.get, c.delete): assert f("/api/keep", headers={"sec-fetch-site": "cross-site"}).status_code == 403
+    assert c.post("/api/keep", data={"shelf": code}, headers={"sec-fetch-site": "same-site"}).status_code == 403 and c.post("/api/keep", data={"shelf": "NOPE"}).status_code == 404
+    new = c.post("/api/shelf").json()["code"]; pin = c.post("/api/link", data={"shelf": new}).json()["pin"]; to = c.post("/api/join", data={"key": pin, "shelf": code}).json()["code"]
+    assert c.get("/api/keep").json() == {"code": to}   # 합쳐진 뒤에는 합쳐진 원두함을 준다
+    c.delete("/api/keep"); assert c.get("/api/keep").json() == {"code": None}
+
+def test_catalog_size_is_not_told(c):
+    """원두가 몇 개인지 화면에도 응답에도 밝히지 않는다."""
+    assert not [v for v in c.get("/api/status").json().values() if isinstance(v, (int, float))]

@@ -14,8 +14,11 @@ export function Pours({ r }: { r: Recipe }) {
     {(r.time_s || drip) && <tr className="fin"><td colSpan={2}>{range(r.time_s, clock)}</td><td>{drip ? "물이 빠지면 드리퍼 내리기" : "추출 끝"}</td></tr>}
   </tbody></table>;
 }
-/** 표에 다 담기지 않은 로스터의 말. */
-export const extra = (r: Recipe) => (r.note && !(r.steps.length && DRIP.test(r.note)) ? polite(r.note) : "");
+/** 표에 다 담기지 않은 로스터의 말. '3분 안에 끝낸다'는 표의 마지막 줄과 같은 시각이면 되풀이하지 않는다. */
+export const extra = (r: Recipe) => {
+  if (!r.note || (r.steps.length && DRIP.test(r.note))) return "";
+  return polite(!r.steps.length ? r.note : r.note.replace(/(?:^|\. )(\d+)분(?: (\d+)초)? 안에 끝낸다$/, (all, m, s) => (+m * 60 + +(s ?? 0) === r.time_s?.[1] ? "" : all)));
+};
 
 /** 추출 화면의 계단. 가로는 시간, 높이는 저울 눈금이다. 물이 실제로 얼마나 부어졌는지는 앱이 모르므로 색은 지난 시간만큼만 찬다. */
 export type Bar = { name: string; at: string; end?: string; long: number; high: number; is: "done" | "now" | "next" | "goal" | "" ; fill?: number };

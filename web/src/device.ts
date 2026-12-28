@@ -37,6 +37,9 @@ if (demo) {
 }
 export const ready = () => { if (demo) parent.postMessage({ bean: "ready" }, "*"); };
 
+/** 아이폰과 아이패드. 아이패드의 사파리는 맥이라고 말하므로 손가락을 받는지도 본다. */
+export const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
 /** 브라우저에 있는 한국어 목소리 중 자연스러운 것을 고른다. 인터넷으로 만드는 목소리는 끊겼을 때 소리가 나지 않으므로 뺀다. 없으면 기본 목소리. */
 function korean() {
   const all = speechSynthesis.getVoices().filter((v) => /^ko/i.test(v.lang) && (v.localService || navigator.onLine)), rank = (v: SpeechSynthesisVoice) => (/natural|neural|premium/i.test(v.name) ? 0 : /enhanced|google/i.test(v.name) ? 1 : 2);
@@ -46,20 +49,25 @@ if (!app) window.speechSynthesis?.getVoices();   // 목록은 처음 물은 뒤�
 export function say(text: string) {
   if (app) return app.say(text);
   if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.voice = korean(); speechSynthesis.speak(u);
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();   // 사파리는 조용할 때 cancel을 부르면 바로 뒤의 말을 삼키기도 한다
+  const u = (now = new SpeechSynthesisUtterance(text)); u.lang = "ko-KR"; u.voice = korean(); speechSynthesis.speak(u);
 }
+let now: SpeechSynthesisUtterance | null = null, open = false;   // now: 말하는 동안 치워지지 않게 붙잡아 둔다
+/** 아이폰은 손가락으로 누른 그 순간에 한 번 말해야 그 뒤의 말도 소리가 난다. 시작 단추가 부른다. */
+export function warm() { if (app || !apple || open || !("speechSynthesis" in window)) return; open = true; const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
 export const hush = () => (app ? app.hush() : window.speechSynthesis?.cancel());
 
 /** 추출하는 동안 화면이 꺼지지 않게 한다. 돌려주는 함수를 부르면 풀린다. */
 export function stayAwake() {
   if (app) { app.awake(true); return () => app!.awake(false); }
   let lock: { release(): Promise<void> } | undefined, over = false;
-  (navigator as any).wakeLock?.request("screen").then((l: any) => { lock = l; if (over) l.release(); }).catch(() => {});
-  return () => { over = true; lock?.release().catch(() => {}); };
+  const ask = () => { if (!document.hidden && !over) (navigator as any).wakeLock?.request("screen").then((l: any) => { lock = l; if (over) l.release(); }).catch(() => {}); };
+  ask(); document.addEventListener("visibilitychange", ask);   // 다른 앱에 갔다 오면 브라우저가 풀어 버리므로 다시 청한다
+  return () => { over = true; document.removeEventListener("visibilitychange", ask); lock?.release().catch(() => {}); };
 }
 
 /** 휴대폰의 상태 표시줄(위)과 앱의 제스처 막대(아래)까지 화면과 같은 색으로 맞춘다. */
-export const PAPER = "#ffffff";
+const PAPER = "#ffffff";
 export function tint(top = PAPER, bottom = PAPER) { document.querySelector('meta[name="theme-color"]')?.setAttribute("content", top); app?.tint(top, bottom); }
 
 /** 앱의 뒤로 가기 버튼이 부른다. 처리했으면 true, 더 닫을 것이 없으면 false(앱을 나간다). */

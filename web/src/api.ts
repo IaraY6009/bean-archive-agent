@@ -1,10 +1,10 @@
 import type { Brief, Card, Item, Recipe, Result, Status, StepEvent, Word } from "./types";
 import { key } from "./mine";
-import { box, demo } from "./device";
+import { app, box, demo } from "./device";
 import { best, gear, setGear } from "./gear";
 const CODE = "bean.code", COPY = "bean.items";
 if (demo) box.setItem(CODE, demo);
-export class Offline extends Error {}
+class Offline extends Error {}
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   let r: Response;
@@ -13,22 +13,27 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
   return r.json();
 }
 export const code = () => box.getItem(CODE);
-export const setCode = (c: string) => box.setItem(CODE, c);
+const setCode = (c: string) => box.setItem(CODE, c);
 export const copy = (): Item[] => { try { return JSON.parse(box.getItem(COPY) ?? "[]"); } catch { return []; } };
 export const keep = (items: Item[]) => box.setItem(COPY, JSON.stringify(items));
+/** 사파리는 한동안 안 연 사이트의 저장소를 지운다. 서버가 준 쿠키에 코드를 한 벌 두고, 저장소가 비었으면 거기서 되찾는다. 앱과 시연은 쓰지 않는다. */
+const web = !app && !demo; let kept = "";
+const hold = async () => { const c = code(); if (!web || !c || kept === c) return; await call("/api/keep", { method: "POST", body: form({ shelf: c }) }); kept = c; };
+const found = async () => { if (!web) return null; const r = await call<{ code: string | null }>("/api/keep").catch((e) => { if (e instanceof Offline) throw e; return null; }); return r?.code ? { code: r.code } : null; };
+const forget = async () => { kept = ""; if (web) await call("/api/keep", { method: "DELETE" }).catch(() => {}); };
 let making: Promise<string> | null = null;   // 첫 화면과 첫 검색이 동시에 원두함을 두 개 만들지 않게 한 요청을 함께 기다린다
-export async function ensureShelf() {
+async function ensureShelf() {
   const c = code(); if (c) return c;
-  making ??= call<{ code: string }>("/api/shelf", { method: "POST" }).then((r) => { const now = code() ?? r.code; setCode(now); return now; }).finally(() => { making = null; });
+  making ??= found().then((k) => k ?? call<{ code: string }>("/api/shelf", { method: "POST" })).then((r) => { const now = code() ?? r.code; setCode(now); return now; }).finally(() => { making = null; });
   return making;
 }
 /** 서버의 원두함을 읽는다. 아직 보내지 못한 기록이 있으면 먼저 보내고, 지우는 중인 원두는 뺀다. */
 export async function peek() {
-  const c = await ensureShelf(); await flush().catch(() => {}); backup().catch(() => {}); const all = await call<Item[]>(`/api/shelf/${c}`), off = todo().filter((t) => t.op === "del");
+  const c = await ensureShelf(); await flush().catch(() => {}); backup().catch(() => {}); hold().catch(() => {}); const all = await call<Item[]>(`/api/shelf/${c}`), off = todo().filter((t) => t.op === "del");
   return all.filter((i) => !off.some((t) => t.id === i.item && t.bean === i.card.id));
 }
 /** 이 기기의 코드가 서버에 없을 때(서버를 새로 깔았을 때) 사용자가 고르면 새 원두함으로 시작한다. 옛 코드는 적어 둔다. */
-export async function renew() { box.setItem("bean.old", code() ?? ""); box.removeItem(CODE); box.removeItem(TODO); box.removeItem(SAVED); return loadShelf(); }
+export async function renew() { await forget(); box.setItem("bean.old", code() ?? ""); box.removeItem(CODE); box.removeItem(TODO); box.removeItem(SAVED); return loadShelf(); }
 /** 이 기기에 저장한 원두도, 아직 보내지 못한 기록도 없는가. 오래 비어 있던 원두함은 서버가 정리하므로(server/store.py의 tidy) 이때는 묻지 않고 새로 만든다. */
 export const blank = () => !copy().length && !todo().length;
 export const lost = (e: unknown) => (e as { status?: number }).status === 404;
@@ -47,7 +52,7 @@ export async function move() { const c = await ensureShelf(); await dropNow(); r
 const packed = () => JSON.stringify({ ...gear(), last: last(), voice: box.getItem(VOICE) } satisfies Kit), NONE = JSON.stringify({ grinder: null, tools: [], last: {}, voice: null } satisfies Kit);
 /** 폰을 잃어버려도 장비와 설정이 돌아오게, 바뀔 때마다 서버에 사본을 둔다. 아무것도 고르지 않은 기기는 보내지 않는다. */
 const SAVED = "bean.saved";
-export async function backup() { const k = packed(); if (k === (box.getItem(SAVED) ?? NONE)) return; await call(`/api/shelf/${await ensureShelf()}/kit`, { method: "POST", body: form({ kit: k }) }); box.setItem(SAVED, k); }
+async function backup() { const k = packed(); if (k === (box.getItem(SAVED) ?? NONE)) return; await call(`/api/shelf/${await ensureShelf()}/kit`, { method: "POST", body: form({ kit: k }) }); box.setItem(SAVED, k); }
 /** 폰을 잃어버렸을 때를 위한 아이디와 비밀번호. 정하고, 확인하고, 새 폰에서 되찾는다. */
 export const guarded = async () => (await call<{ who: string | null }>(`/api/shelf/${await ensureShelf()}/guard`)).who;
 /** 폰이 고장 나면 되찾을 길이 없는 사람에게만 분실 대비를 권한다. 첫 원두를 저장했을 때와 다섯 개가 넘었을 때, 많아야 두 번이다. */
@@ -64,7 +69,7 @@ function unpack(k: Kit) {
 /** 옮긴 뒤 옛 폰을 비운다. 서버의 원두는 지우지 않는다. 보내지 못한 기록이 있으면 먼저 보내고, 못 보내면 비우지 않는다. */
 export async function leave(pin: string) {
   await dropNow(); await call("/api/moved", { method: "POST", body: form({ pin, shelf: await ensureShelf() }) }).catch((e) => { if (e instanceof Offline) throw e; });
-  for (const k of [CODE, COPY, TODO, LAST, VOICE, SAVED, ASKED, "bean.gear", "bean.old"]) box.removeItem(k); location.reload();
+  for (const k of [CODE, COPY, TODO, LAST, VOICE, SAVED, ASKED, "bean.gear", "bean.old"]) box.removeItem(k); await forget(); location.reload();
 }
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const k in o) f.set(k, o[k]); return f; };
 
@@ -84,7 +89,7 @@ export const setRoasted = (i: Item, on: string) => write("roasted", i, { on });
 export const setTaste = (i: Item, at: number, word: Word | "", tool: string) => write("taste", i, { at: String(at), word, tool });
 export const setMine = (i: Item, recipes: Recipe[]) => write("mine", i, { recipes: JSON.stringify(recipes) });
 /** 내 장비로 내리는 레시피를 추천받는다. 원두함에 없는 원두(name)는 추천한 레시피와 함께 담긴다. 이미 받은 것(skip)은 빼고 준다. */
-export type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };
+type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };
 export const advise = async (p: { bean?: string; name?: string; before?: unknown; skip?: string[] }, g = gear()) => call<Advice>("/api/advise", { method: "POST", body: form({ shelf: await ensureShelf(), gear: JSON.stringify(g.tools), skip: JSON.stringify(p.skip ?? []), ...(p.bean && { bean: p.bean }), ...(p.name && { name: p.name.slice(0, 80) }), ...(g.dose && { dose: String(g.dose) }), ...(!!p.before && { before: JSON.stringify(p.before) }) }) });
 export function brewed(i: Item) { put([...todo(), { op: "brew", id: i.item, bean: i.card.id, at: Date.now() }]); return flush(); }
 export const drop = (i: Item) => put([...todo(), { op: "del", id: i.item, bean: i.card.id, at: Date.now(), hold: true }]);
@@ -102,12 +107,14 @@ function flush(): Promise<void> {
 export const status = () => call<Status>("/api/status");
 export const suggest = (q: string, signal: AbortSignal) => call<Brief[]>(`/api/suggest?q=${encodeURIComponent(q)}`, { signal });
 
+/** 파일을 바로 풀지 못하는 브라우저에서는 그림으로 띄워 푼다. */
+async function drawn(f: File) { const im = new Image(), u = URL.createObjectURL(f); im.src = u; try { await im.decode(); return im; } finally { URL.revokeObjectURL(u); } }
 /** 폰 사진은 커서 서버가 받지 못할 수 있다. 글자를 읽는 데 충분한 크기로 줄여 보낸다. 못 줄이면 그대로 보낸다. */
 async function small(f: File): Promise<Blob> {
-  if (f.size < 1e6) return f;
+  if (f.size < 1e6 && /jpe?g|png|webp/.test(f.type)) return f;   // 아이폰의 HEIC는 작아도 JPEG로 바꾼다
   try {
-    const im = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
-    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d")!.drawImage(im, 0, 0, c.width, c.height); im.close();
+    const im = await createImageBitmap(f).catch(() => drawn(f)), k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d")!.drawImage(im, 0, 0, c.width, c.height); if ("close" in im) im.close();
     return (await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/jpeg", 0.9))) ?? f;
   } catch { return f; }
 }

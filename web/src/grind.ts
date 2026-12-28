@@ -27,6 +27,6 @@ export function inMine(r: Recipe, id: string | null): { kind: "same" | "near" | 
 export function usual(r: Recipe) {
   if (r.grind || r.method !== "filter" || !/^하리오 V60/.test(r.tool)) return null;
   const c = tools[r.tool.includes("아이스") ? "v60-ice" : "v60"].click;
-  return { lo: String(Math.round(c.lo)), hi: String(Math.round(c.hi)), note: `로스터가 분쇄도를 적지 않아, 다른 로스터 ${c.roasters}곳의 ${r.tool.includes("아이스") ? "아이스 " : ""}V60 추출법으로 어림한 시작점입니다` };
+  return { lo: String(Math.round(c.lo)), hi: String(Math.round(c.hi)), note: `로스터가 분쇄도를 적지 않아, 다른 로스터들의 ${r.tool.includes("아이스") ? "아이스 " : ""}V60 추출법으로 어림한 시작점입니다` };
 }
 export const convertible = (r: Recipe) => C40.test(r.grind ?? "");

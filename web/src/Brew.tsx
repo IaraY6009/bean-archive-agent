@@ -6,20 +6,20 @@ import { clock, facts, polite, range, task } from "./format";
 import { gear } from "./gear";
 import { inMine } from "./grind";
 import { CLOSING, DONE, EARLY, heads, pour as pouring, STOP } from "./speech";
-import { box, hush, say, stayAwake, tint } from "./device";
+import { box, hush, say, stayAwake, tint, warm } from "./device";
 import { Check, Close, Pause, Play, Sound } from "./icons";
 import { span, until, Water, type Bar } from "./Pour";
 
 function useVoice() {
   const [on, set] = useState(box.getItem(VOICE) !== "off");
-  return { on, say: (t: string) => { if (on) say(t); }, toggle: () => { set(!on); box.setItem(VOICE, on ? "off" : "on"); if (on) hush(); } };
+  return { on, say: (t: string) => { if (on) say(t); }, toggle: () => { set(!on); box.setItem(VOICE, on ? "off" : "on"); if (on) hush(); else warm(); } };
 }
 
 /** 실제 시각을 기준으로 재서 탭이 잠시 멈춰도 시간이 밀리지 않는다. */
 function useTimer() {
   const [ms, set] = useState(0), [run, setRun] = useState(false), from = useRef(0);
   useEffect(() => { if (!run) return; from.current = performance.now() - ms; const id = setInterval(() => set(performance.now() - from.current), 100); return () => clearInterval(id); }, [run]);
-  return { s: ms / 1000, run, start: () => setRun(true), pause: () => setRun(false), reset: () => { setRun(false); set(0); } };
+  return { s: ms / 1000, run, start: () => { warm(); setRun(true); }, pause: () => setRun(false), reset: () => { setRun(false); set(0); } };
 }
 const left = (s: number) => { const n = Math.max(0, Math.ceil(s)), m = Math.floor(n / 60); return `${m ? `${m}분 ` : ""}${m && !(n % 60) ? "" : `${n % 60}초 `}남음`; };
 
