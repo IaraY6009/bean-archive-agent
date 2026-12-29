@@ -1,4 +1,4 @@
-import type { Brief, Card, Item, Recipe, Result, Status, StepEvent, Word } from "./types";
+import type { Brief, Card, Item, Log, Look, Recipe, Result, Status, StepEvent, Word } from "./types";
 import { key } from "./mine";
 import { app, box, demo } from "./device";
 import { best, gear, setGear } from "./gear";
@@ -83,13 +83,19 @@ export const used = (c: Card) => { const t = last()[c.id]; return c.recipes.find
 export const pick = (c: Card) => { const u = used(c); return u >= 0 ? u : Math.max(0, best(c)); };
 
 /** 내리기와 지우기는 기기에 적어 두고 보낸다. 인터넷이 끊기거나 앱을 바로 꺼도 다음에 이어 보내므로 다른 기기와 어긋나지 않는다. */
-type Todo = { op: "brew" | "del" | "roasted" | "taste" | "mine"; id: number; bean: string; at: number; hold?: boolean; say?: Record<string, string> };   // hold: 아직 되돌릴 수 있는 지우기, say: 서버에 보낼 내용
+type Todo = { op: "brew" | "del" | "roasted" | "left" | "taste" | "log" | "mine"; id: number; bean: string; at: number; dose?: number; hold?: boolean; say?: Record<string, string> };   // dose: 내리는 데 쓴 원두, hold: 아직 되돌릴 수 있는 지우기, say: 서버에 보낼 내용
 const TODO = "bean.todo", todo = (): Todo[] => { try { return JSON.parse(box.getItem(TODO) ?? "[]"); } catch { return []; } }, put = (t: Todo[]) => box.setItem(TODO, JSON.stringify(t));
 const same = (a: Todo, b: Todo) => a.op === b.op && a.id === b.id && a.at === b.at && JSON.stringify(a.say) === JSON.stringify(b.say);
-const write = (op: "roasted" | "taste" | "mine", i: Item, say: Record<string, string>) => { put([...todo(), { op, id: i.item, bean: i.card.id, at: Date.now(), say }]); return flush(); };
+const write = (op: "roasted" | "left" | "taste" | "log" | "mine", i: Item, say: Record<string, string>) => { put([...todo(), { op, id: i.item, bean: i.card.id, at: Date.now(), say }]); return flush(); };
 export const setRoasted = (i: Item, on: string) => write("roasted", i, { on });
+/** 남은 원두(g). null이면 지운다. */
+export const setLeft = (i: Item, g: number | null) => write("left", i, { g: g == null ? "" : String(g) });
 /** at은 내린 시각. 같은 시각으로 다시 보내면 앞의 것을 바꾼다. */
 export const setTaste = (i: Item, at: number, word: Word | "", tool: string) => write("taste", i, { at: String(at), word, tool });
+/** 한 번 내린 기록. 맛과 같은 시각으로 보내 하나로 묶는다. */
+export const setLog = (i: Item, { at, ...data }: Log) => write("log", i, { at: String(at), data: JSON.stringify(data) });
+/** 간 원두나 다 내린 뒤의 가루 사진을 읽는다. 사진은 서버에 남지 않는다. */
+export const look = async (f: File) => { const b = new FormData(); b.set("shelf", await ensureShelf()); b.set("image", await small(f), "look.jpg"); const { kind, sharp, ...look } = await call<{ kind: "ground" | "bed" | "other"; sharp: boolean } & Look>("/api/look", { method: "POST", body: b, signal: within(40) }); return { kind, sharp, look: look as Look }; };
 export const setMine = (i: Item, recipes: Recipe[]) => write("mine", i, { recipes: JSON.stringify(recipes) });
 /** 내 장비로 내리는 레시피를 추천받는다. 원두함에 없는 원두(name)는 추천한 레시피와 함께 담긴다. 이미 받은 것(skip)은 빼고 준다. */
 type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };
@@ -97,7 +103,7 @@ export const advise = async (p: { bean?: string; name?: string; before?: unknown
 /** 보고 있는 레시피를 어떻게 맞출지 묻는다. 무엇을 바꿀지만 오고 숫자는 tune.ts가 셈한다. tool은 방식이 다른 도구로 옮길 때만 보낸다. */
 type Tuned = { way: (Recipe & { id: string }) | null; moves: string[]; why: string | null; ai: boolean };
 export const tune = async (i: Item, r: Recipe, can: string[], tool: string | null, g = gear()) => call<Tuned>("/api/tune", { method: "POST", signal: within(20), body: form({ shelf: await ensureShelf(), bean: i.card.id, recipe: JSON.stringify({ ...r, base: r.base || "-", at: r.at || 1, own: true, why: undefined, source: undefined }), can: JSON.stringify(can), ...(tool && { tool }), ...(g.grinder && { grinder: GRINDERS.find((x) => x.id === g.grinder)?.name ?? "" }), ...(g.dose && r.method === "filter" && { dose: String(g.dose) }) }) });
-export function brewed(i: Item) { put([...todo(), { op: "brew", id: i.item, bean: i.card.id, at: Date.now() }]); return flush(); }
+export function brewed(i: Item, dose: number | null) { put([...todo(), { op: "brew", id: i.item, bean: i.card.id, at: Date.now(), ...(dose && { dose }) }]); return flush(); }
 export const drop = (i: Item) => put([...todo(), { op: "del", id: i.item, bean: i.card.id, at: Date.now(), hold: true }]);
 export const undrop = (i: Item) => put(todo().filter((t) => !(t.op === "del" && t.id === i.item)));
 export function dropNow() { put(todo().map(({ hold, ...t }) => t)); return flush(); }
@@ -106,7 +112,7 @@ let sending: Promise<void> | null = null;
 function flush(): Promise<void> {
   return (sending ??= (async () => { for (let t; (t = todo().find((x) => !x.hold)); ) {
     const at = `/api/shelf/${await ensureShelf()}/${t.id}`, now = t;
-    try { await (t.say ? call(`/api/shelf/${await ensureShelf()}/${t.op}`, { method: "POST", body: form({ bean: t.bean, ...t.say }) }) : t.op === "del" ? call(`${at}?bean=${encodeURIComponent(t.bean)}`, { method: "DELETE" }) : call(`${at}/brewed?ago=${Math.round((Date.now() - t.at) / 1000)}`, { method: "POST" })); }
+    try { await (t.say ? call(`/api/shelf/${await ensureShelf()}/${t.op}`, { method: "POST", body: form({ bean: t.bean, ...t.say }) }) : t.op === "del" ? call(`${at}?bean=${encodeURIComponent(t.bean)}`, { method: "DELETE" }) : call(`${at}/brewed?ago=${Math.round((Date.now() - t.at) / 1000)}&dose=${t.dose ?? 0}`, { method: "POST" })); }
     catch (e) { const s = (e as { status?: number }).status; if (!s || s >= 500 || s === 429) throw e; }   // 잠깐의 문제면 남겨 두고 다음에 다시 보낸다
     put(todo().filter((x) => !same(x, now))); } })().finally(() => { sending = null; }));
 }

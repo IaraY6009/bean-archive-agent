@@ -1853,5 +1853,20 @@
 {"id": "kr-1375", "field": "url", "was": "https://unspecialty.com/product/12%EC%9B%94-%EC%BB%A4%ED%94%BC-%EC%9B%94%ED%94%BD-1211231-%ED%81%B4%EB%9D%BC%EB%A6%AC%EB%A9%98%ED%86%A0/1148/", "to": "https://unspecialty.com/product/detail.html?product_no=1148", "why": "행사 이름이 든 주소는 행사가 끝나면 바뀔 수 있어 상품 번호 주소로 바꿈"},
 {"id": "kr-1376", "field": "url", "was": "https://unspecialty.com/product/12%EC%9B%94-%EC%BB%A4%ED%94%BC-%EC%9B%94%ED%94%BD-1211231-%ED%81%B4%EB%9D%BC%EB%A6%AC%EB%A9%98%ED%86%A0/1148/", "to": "https://unspecialty.com/product/detail.html?product_no=1148", "why": "행사 이름이 든 주소는 행사가 끝나면 바뀔 수 있어 상품 번호 주소로 바꿈"},
 {"id": "kr-1377", "field": "url", "was": "https://unspecialty.com/product/12%EC%9B%94-%EC%BB%A4%ED%94%BC-%EC%9B%94%ED%94%BD-1211231-%ED%81%B4%EB%9D%BC%EB%A6%AC%EB%A9%98%ED%86%A0/1148/", "to": "https://unspecialty.com/product/detail.html?product_no=1148", "why": "행사 이름이 든 주소는 행사가 끝나면 바뀔 수 있어 상품 번호 주소로 바꿈"},
-{"id": "kr-1378", "field": "url", "was": "https://unspecialty.com/product/12%EC%9B%94-%EC%BB%A4%ED%94%BC-%EC%9B%94%ED%94%BD-1211231-%ED%81%B4%EB%9D%BC%EB%A6%AC%EB%A9%98%ED%86%A0/1148/", "to": "https://unspecialty.com/product/detail.html?product_no=1148", "why": "행사 이름이 든 주소는 행사가 끝나면 바뀔 수 있어 상품 번호 주소로 바꿈"}
+{"id": "kr-1378", "field": "url", "was": "https://unspecialty.com/product/12%EC%9B%94-%EC%BB%A4%ED%94%BC-%EC%9B%94%ED%94%BD-1211231-%ED%81%B4%EB%9D%BC%EB%A6%AC%EB%A9%98%ED%86%A0/1148/", "to": "https://unspecialty.com/product/detail.html?product_no=1148", "why": "행사 이름이 든 주소는 행사가 끝나면 바뀔 수 있어 상품 번호 주소로 바꿈"},
+{"id": "kr-1395", "field": "process", "was": null, "to": "내추럴, 워시드", "why": "판매 페이지의 구성 원두마다 PROCESSING METHOD로 적혀 있음"},
+{"id": "kr-1396", "field": "process", "was": null, "to": "워시드, 코퍼먼트", "why": "판매 페이지의 구성 원두마다 PROCESSING METHOD로 적혀 있음"},
+{"id": "kr-1397", "field": "process", "was": null, "to": "워시드, 내추럴, 허니, 코퍼먼트", "why": "판매 페이지의 구성 원두마다 PROCESSING METHOD로 적혀 있음. 콜롬비아는 Honey Coconut Mosto CO Fermented"},
+{"id": "kr-1398", "field": "origin", "was": null, "to": "에티오피아", "why": "상품 설명 그림의 Info 칸에서 읽음(2026-12-29)"},
+{"id": "kr-1398", "field": "process", "was": null, "to": "워시드, 내추럴", "why": "상품 설명 그림의 Info 칸에서 읽음(2026-12-29)"},
+{"id": "kr-1399", "field": "origin", "was": null, "to": "콜롬비아, 에티오피아", "why": "상품 설명 그림의 Info 칸에서 읽음(2026-12-29)"},
+{"id": "kr-1400", "field": "origin", "was": null, "to": "브라질, 콜롬비아, 에티오피아", "why": "상품 설명 그림의 Info 칸에서 읽음(2026-12-29)"},
+{"id": "kr-1401", "field": "origin", "was": null, "to": "브라질, 인도, 콜롬비아", "why": "상품 설명 그림의 Info 칸에서 읽음(2026-12-29)"},
+{"id": "kr-1402", "field": "origin", "was": null, "to": "에티오피아, 인도", "why": "상품 설명 그림의 Info 칸에서 읽음(2026-12-29)"},
+{"id": "kr-1399", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상품 설명 그림까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1400", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상품 설명 그림까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1401", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상품 설명 그림까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1402", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상품 설명 그림까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1409", "field": "process", "was": null, "to": "내추럴", "why": "판매 페이지에 Ethiopia Shantawene G1 Natural + Panama Geisha로 적혀 있음"},
+{"id": "kr-1409", "field": "partial", "was": null, "to": ["process"], "why": "블렌드 구성 가운데 일부만 적혀 있음. 파나마 게이샤 가공 안 적힘"}
 ]

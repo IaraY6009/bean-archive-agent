@@ -52,7 +52,8 @@
  },
  "dose": {
   "per_g": 0.5,
-  "from": 3, "max": 5,
+  "from": 3,
+  "max": 5,
   "source": {
    "label": "프리마 커피 분쇄도 표",
    "url": "https://prima-coffee.com/hand-grinder-grind-size-guide/",
@@ -180,6 +181,43 @@
    ]
   },
   {
+   "id": "slow-grind",
+   "for": "filter",
+   "group": "taste",
+   "kind": "grind",
+   "when": "slow",
+   "v": 2,
+   "does": "더 굵게 갈기",
+   "source": [
+    {
+     "label": "브루드 바리스타",
+     "url": "https://www.brewedbarista.com/guides/pour-over-takes-too-long-fix",
+     "quote": "Coarsen your grind one or two steps."
+    },
+    {
+     "label": "시애틀 커피 기어",
+     "url": "https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over",
+     "quote": "two or three clicks is a meaningful change"
+    }
+   ]
+  },
+  {
+   "id": "fast-grind",
+   "for": "filter",
+   "group": "taste",
+   "kind": "grind",
+   "when": "fast",
+   "v": -2,
+   "does": "더 곱게 갈기",
+   "source": [
+    {
+     "label": "시애틀 커피 기어",
+     "url": "https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over",
+     "quote": "Draining much faster than expected means water is moving through too easily, so grind finer. … two or three clicks is a meaningful change"
+    }
+   ]
+  },
+  {
    "id": "sour-yield",
    "for": "espresso",
    "group": "taste",
@@ -292,5 +330,60 @@
     }
    ]
   }
- ]
+ ],
+ "signs": {
+  "crater": {
+   "see": "가운데가 파였습니다",
+   "do": "한곳에 붓지 말고 가운데에서 바깥으로 천천히 원을 그리며 부으세요",
+   "source": {
+    "label": "시애틀 커피 기어",
+    "url": "https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over",
+    "quote": "A deep crater in the middle or coffee stranded up the sides means the pour was uneven."
+   }
+  },
+  "slope": {
+   "see": "가루가 한쪽으로 쏠렸습니다",
+   "do": "뜸 들인 뒤 드리퍼를 살짝 돌려 평평하게 하세요",
+   "source": {
+    "label": "서드 스페이스 커피",
+    "url": "https://blog.thirdspacecoffee.com/improve-pour-over-coffee-extraction",
+    "quote": "Give the dripper a gentle swirl or a single soft tap after the bloom to flatten the bed."
+   }
+  },
+  "wall": {
+   "see": "벽에 가루가 많이 남았습니다",
+   "do": "종이에 바로 붓지 말고 가장자리 안쪽까지만 부으세요",
+   "source": {
+    "label": "시애틀 커피 기어",
+    "url": "https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over",
+    "quote": "leaves grounds stranded high on the wall"
+   }
+  },
+  "mud": {
+   "see": "가루가 진흙처럼 가라앉았습니다",
+   "do": "쓴맛이 나면 더 굵게 가세요",
+   "source": {
+    "label": "브루드 바리스타",
+    "url": "https://www.brewedbarista.com/guides/pour-over-takes-too-long-fix",
+    "quote": "If the grounds are muddy and flat like silt, your grind is too fine."
+   }
+  },
+  "dust": {
+   "see": "고운 가루가 많이 보입니다",
+   "do": "물이 막히기 쉬우니 주전자를 낮추고 살살 부으세요",
+   "source": {
+    "label": "커피범퍼",
+    "url": "https://coffeebumper.com/info/why-does-my-pour-over-keeps-clogging/",
+    "quote": "In bad cases the fines form a mud-colored dam across the bottom of the bed."
+   }
+  }
+ },
+ "pace": {
+  "off": 30,
+  "source": {
+   "label": "서드 스페이스 커피",
+   "url": "https://blog.thirdspacecoffee.com/improve-pour-over-coffee-extraction",
+   "quote": "If your drawdown time swings by more than about 30 seconds from one brew to the next using the same coffee and the same setting, suspect grinder inconsistency or channeling before you suspect your recipe."
+  }
+ }
 }

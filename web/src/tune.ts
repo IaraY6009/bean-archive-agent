@@ -1,4 +1,5 @@
 import data from "../../data/tuning.json";
+import { history, plan, telling } from "./coach";
 import { toolName } from "./format";
 import type { Gear } from "./gear";
 import { c40, inMine, usual } from "./grind";
@@ -32,23 +33,29 @@ export const between = (from: string | undefined, to: string): Two | null => { c
 export const forDose = (was: number, now: number): Two | null => { const n = now - was; const v = Math.sign(n) * Math.min(data.dose.max, Math.abs(n) * data.dose.per_g); return Math.abs(n) < data.dose.from ? null : [v, v]; };
 
 const days = (on: string) => (Date.now() - Date.parse(`${on}T00:00`)) / 864e5;
-/** 아직 반영하지 않은 지난번 맛. 이 레시피로 내린 것만 보고, 레시피를 고친 뒤에는 새로 내려야 다시 센다. 로스터의 추출법에서 만든 나만의 레시피가 있으면 거기서 이어 가므로, 로스터의 것에서는 묻지 않는다. 맞춰 온 것을 덮어쓰지 않게. */
-export const pending = (i: Item, r: Recipe) => { const all = i.card.recipes, name = toolName(r, all), t = i.tastes?.find((x) => x.tool === name); return t && t.word !== "good" && t.at > (r.own ? r.at ?? 0 : 0) && (r.own || !mineOf(r, all)) ? t : null; };
+/** 아직 반영하지 않은 지난번 맛이나 물 빠짐. 이 레시피로 내린 것만 보고, 레시피를 고친 뒤에는 새로 내려야 다시 센다. 로스터의 추출법에서 만든 나만의 레시피가 있으면 거기서 이어 가므로, 로스터의 것에서는 묻지 않는다. 맞춰 온 것을 덮어쓰지 않게. */
+export const pending = (i: Item, r: Recipe) => { const all = i.card.recipes, name = toolName(r, all), t = history(i).find((x) => x.tool === name && telling(x)); return t && plan(t) && t.at > (r.own ? r.at ?? 0 : 0) && (r.own || !mineOf(r, all)) ? t : null; };
 const bloomed = (r: Recipe) => r.steps.length > 1 && r.steps[0].label.includes("뜸") && r.steps.every((s) => s.t != null) ? r.steps[1].t! : 0;
 
 /** 지금 이 레시피에서 바꿔 볼 만한 것들. r은 화면에 보이는 레시피, x는 고치기 시작하는 값이다. 로스터가 이 원두에 맞춰 적은 추출법은 가공방식까지 보고 적은 것이라 다시 손대지 않는다. */
 export function moves(i: Item, r: Recipe, x: Recipe, taste = true): string[] {
-  const word = taste && pending(i, r)?.word, b = i.card.bean, did = r.did ?? [], open = r.scope === "roaster" && !r.own;
-  return MOVES.filter((m) => m.for === r.method && (m.group === "taste" ? m.when === word : !did.includes(m.id) && (m.when === "fresh" ? !!i.roasted && days(i.roasted) <= m.days! : open && new RegExp(m.when).test(b.process ?? "") && !b.process!.includes(",")))
+  const last = taste ? pending(i, r) : null, p = last && plan(last), b = i.card.bean, did = r.did ?? [], open = r.scope === "roaster" && !r.own;
+  return MOVES.filter((m) => m.for === r.method && (m.group === "taste" ? !!p && m.when === p.when && (!p.only || (m.kind === "grind") === (p.only === "grind")) : !did.includes(m.id) && (m.when === "fresh" ? !!i.roasted && days(i.roasted) <= m.days! : open && new RegExp(m.when).test(b.process ?? "") && !b.process!.includes(",")))
     && (m.kind !== "grind" || m.group === "taste" || !!clicksOf(x) || !!x.grind) && !!tune(x, [m.id], NONE)).filter((m, _, all) => m.group !== "taste" || m.kind !== "grind" || !!clicksOf(x) || !!x.grind || !all.some((y) => y.group === "taste" && y.kind !== "grind")).map((m) => m.id);   // 분쇄도를 모르면 셈할 수 있는 것(물 온도, 추출량)을 바꾼다
 }
+const WHEN: Record<string, string> = { sour: "지난번에 시어서", bitter: "지난번에 써서", slow: "지난번에 물이 느리게 빠져서", fast: "지난번에 물이 빨리 빠져서" };
 const NONE: Gear = { grinder: null, tools: [] };
+
+/** 코만단테 클릭 하나를 내 그라인더 눈금으로 부른다. */
+export const called = (r: Recipe, n: number, g: Gear) => named({ ...r, own: true, clicks: [n, n], grind: `코만단테 ${span([n, n])}클릭` }, g).grind!;
+/** 내 기록에서 찾은 분쇄도로 맞춘다. */
+export const toGrind = (r: Recipe, n: number, g: Gear): Recipe | null => { const x = { ...r, clicks: [n, n] as Two, grind: `코만단테 ${span([n, n])}클릭` }; return n < floor(r) || n > TOP ? null : named(x, g); };
 
 /** 고른 것을 셈해서 옮긴다. 옮길 수 없는 것이 하나라도 있으면 null. */
 export function tune(r: Recipe, ids: string[], g: Gear): { r: Recipe; said: string[] } | null {
   let x = r; const said: string[] = [];
   for (const m of ids.map((id) => MOVES.find((y) => y.id === id))) {
-    if (!m) return null; const by = `(${m.source.map((s) => s.label).join(", ")} 안내)`, why = m.group === "taste" ? (m.when === "sour" ? "지난번에 시어서" : "지난번에 써서") : m.when === "fresh" ? "볶은 지 얼마 안 되어" : `${/디카페인/.test(m.when) ? "디카페인" : "발효한 원두"}라서`;
+    if (!m) return null; const by = `(${m.source.map((s) => s.label).join(", ")} 안내)`, why = m.group === "taste" ? WHEN[m.when] : m.when === "fresh" ? "볶은 지 얼마 안 되어" : `${/디카페인/.test(m.when) ? "디카페인" : "발효한 원두"}라서`;
     if (m.kind === "grind") { const c = clicksOf(x), y = shift(x, [m.v, m.v], g); if (!y) return null; said.push(`${why} ${c ? `코만단테 ${Math.abs(m.v)}클릭만큼 ` : "조금 "}더 ${m.v < 0 ? "곱게" : "굵게"} 갑니다 ${by}`); x = y; }
     else if (m.kind === "temp") { const t = x.temp_c?.map((v) => Math.min(SPAN.hi, Math.max(SPAN.lo, v + m.v))) as Two | undefined; if (!t || (m.v > 0 ? t[1] <= x.temp_c![1] : t[0] >= x.temp_c![0]) || t.some((v, k) => (v - x.temp_c![k]) * m.v < 0)) return null; const n = Math.abs(m.v > 0 ? t[1] - x.temp_c![1] : t[0] - x.temp_c![0]); said.push(`${why} 물을 ${+n.toFixed(1)}도 ${m.v > 0 ? "더" : "덜"} 뜨겁게 합니다 ${by}`); x = { ...x, temp_c: t }; }
     else if (m.kind === "yield") { if (!x.yield_g) return null; const y = x.yield_g.map((v) => Math.round(v * m.v)) as Two; said.push(`${why} 추출량을 10분의 1쯤 ${m.v > 1 ? "늘립니다" : "줄입니다"} ${by}`); x = { ...x, yield_g: y }; }

@@ -20,7 +20,9 @@ def buyable(raw):
     """선택지마다 지금 살 수 있는지. 상품은 판매 중이어도 원두 하나하나는 품절일 수 있다(카페24의 option_stock_data)."""
     m = re.search(r"option_stock_data\s*=\s*'((?:[^'\\]|\\.)*)'", raw); out = {}
     for v in (json.loads(re.sub(r"\\(.)", r"\1", m[1])) if m else {}).values():
-        n = html.unescape(v["option_value_orginal"][0]).strip(); out[n] = out.get(n, False) or v.get("is_selling") == "T" and v.get("is_auto_soldout") != "T"
+        name = v.get("option_value_orginal")
+        if not isinstance(name, list) or not name: continue   # 세트 상품은 이름 자리에 false가 온다
+        n = html.unescape(name[0]).strip(); out[n] = out.get(n, False) or v.get("is_selling") == "T" and v.get("is_auto_soldout") != "T"
     return out
 
 

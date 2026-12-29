@@ -1,9 +1,10 @@
 """사용자가 원두마다 남기는 것(로스팅 날짜, 맛, 나만의 레시피)과 사진 판정, 목록 갱신 도구."""
-import datetime, json, sys, time
+import datetime, io, json, sys, time
 from pathlib import Path
 import pytest
+from PIL import Image
 from fastapi.testclient import TestClient
-from server import agent, tools, vision
+from server import agent, look, tools, vision
 from server.app import app
 from server.store import Store
 from server.tools import index, store
@@ -179,3 +180,76 @@ def test_nearly_full_db_stops_extras_but_still_saves(tmp_path, monkeypatch):
 
 def test_shelves_cannot_be_made_without_end(c, monkeypatch):
     monkeypatch.setattr(store(), "missed", lambda who, life: 300 if who.startswith("new:") else 0); assert c.post("/api/shelf").status_code == 429
+
+# 남은 원두
+@pytest.mark.parametrize("text,g", [("200g", 200), ("NET WT 12oz(340g)", 340), ("12 OZ", 340), ("1kg", 1000), ("1,000 g", 1000), ("0.5kg / 500g", 500), ("내용량 250그램", 250), ("200g / 500g", None), ("20g", None), ("9000g", None), ("", None), (None, None), ("200", None)])
+def test_bag_weight_is_never_guessed(text, g): assert vision.weighs(text) == g
+
+def test_weight_from_plain_text_needs_a_label():
+    assert vision.weight_in("다크우드\n내용량 200g\n원두 20g 물 300g") == 200 and vision.weight_in("NET WT. 12OZ") == 340 and vision.weight_in("원두 20g 물 300g") is None
+
+def test_beans_left_go_down_with_each_brew(c):
+    code = new(c, "다크우드"); x = first(c, code); b, at = x["card"]["id"], f"/api/shelf/{code}/{x['item']}/brewed"; assert x["left"] is None
+    c.post(at, params={"dose": 15}); assert first(c, code)["left"] is None   # 적어 두지 않았으면 만들지 않는다
+    assert put(c, code, "left", bean=b, g="40").status_code == 200; c.post(at, params={"dose": 15}); assert first(c, code)["left"] == 25
+    c.post(at); c.post(at, params={"dose": 9999}); y = first(c, code); assert y["left"] == 25 and y["brews"] == 4   # 옛 화면은 쓴 양을 보내지 않는다
+    c.post(at, params={"dose": 15}); c.post(at, params={"dose": 15}); assert first(c, code)["left"] == 0
+    for bad in ("-1", "99999", "nan", "많이"): assert put(c, code, "left", bean=b, g=bad).status_code == 422
+    put(c, code, "left", bean=b, g=""); assert first(c, code)["left"] is None and put(c, code, "left", bean="kr-999999", g="200").status_code == 404
+    put(c, code, "left", bean=b, g="200"); c.delete(f"/api/shelf/{code}/{x['item']}"); last(c.post("/api/find", data={"shelf": code, "text": "다크우드"})); assert first(c, code)["left"] is None
+
+def test_same_bag_photographed_again_does_not_refill(c):
+    code = new(c, "다크우드"); b = first(c, code)["card"]["id"]; s = store(); left = lambda: first(c, code)["left"]
+    s.filled(code, b, 200, "2026-12-01"); s.roast(code, b, "2026-12-01"); assert left() == 200
+    s.left(code, b, 80); s.filled(code, b, 200, "2026-12-01"); s.filled(code, b, 200, None); assert left() == 80
+    s.filled(code, b, 250, "2026-12-20"); assert left() == 250   # 더 나중에 볶은 새 봉투
+    s.roast(code, b, "2026-12-20"); s.left(code, b, 5); s.filled(code, b, 200, "2026-12-20"); assert left() == 5
+    s.filled(code, b, 200, None); assert left() == 200   # 다 마신 뒤에 찍은 봉투
+
+def test_weight_read_from_a_photo_survives_choosing(c):
+    code = c.post("/api/shelf").json()["code"]; r = last(c.post("/api/find", data={"shelf": code, "text": "파나마 게이샤"})); go = lambda **k: last(c.post("/api/find", data={"shelf": code, "chosen": r["candidates"][0]["id"], "before": json.dumps({"several_bags": False, "raw": "x", "weight": "200g"} | k)}))
+    go(several_bags=True); assert first(c, code)["left"] is None   # 여러 봉투 가운데 어느 것의 무게인지 모른다
+    go(); assert first(c, code)["left"] == 200
+
+def test_joining_keeps_the_later_amount(c):
+    a, b = new(c, "다크우드"), new(c, "다크우드"); d = first(c, a)["card"]["id"]; put(c, a, "left", bean=d, g="100"); put(c, b, "left", bean=d, g="180")
+    pin = c.post("/api/link", data={"shelf": a}).json()["pin"]; assert c.post("/api/join", data={"key": pin, "shelf": b}).status_code == 200; assert first(c, a)["left"] == 180
+
+# 내린 기록: 걸린 시간, 물 빠짐, 분쇄도, 사진에서 본 것
+def log(c, code, b, at, **d): return put(c, code, "log", bean=b, at=at, data=json.dumps(d))
+def test_a_brew_is_logged_once_and_corrected(c):
+    code = new(c, "다크우드"); b = first(c, code)["card"]["id"]; assert first(c, code).get("logs", []) == []
+    assert log(c, code, b, 1000, tool="디셈버 드리퍼", s=181, flow="slow").status_code == 200; log(c, code, b, 1000, tool="디셈버 드리퍼", s=181, flow="ok", look={"surface": "mud"})
+    got = first(c, code)["logs"]; assert len(got) == 1 and got[0] | {"at": 0} == {"at": 0, "tool": "디셈버 드리퍼", "s": 181, "flow": "ok", "look": {"surface": "mud"}}
+    for i in range(8): log(c, code, b, 2000 + i, tool="디셈버 드리퍼", s=100 + i)
+    assert [x["s"] for x in first(c, code)["logs"]] == [107, 106, 105, 104, 103]   # 화면에는 최근 다섯 번
+def test_a_broken_log_is_refused(c):
+    code = new(c, "다크우드"); b = first(c, code)["card"]["id"]
+    for bad in ({"tool": "x", "s": 0}, {"tool": "x", "s": 99999}, {"tool": "x", "flow": "많이"}, {"tool": "x", "look": {"surface": "지어낸 말"}}, {"s": 5}): assert log(c, code, b, 5, **bad).status_code == 422
+    assert put(c, code, "log", bean=b, at=5, data="망가짐").status_code == 422 and log(c, code, "kr-999999", 5, tool="x").status_code == 404 and not first(c, code).get("logs")
+def test_logs_go_with_the_bean_and_move_with_the_shelf(c):
+    a, z = new(c, "다크우드"), new(c, "다크우드"); x = first(c, a); b = x["card"]["id"]; log(c, a, b, 1000, tool="하리오 V60", s=100); log(c, z, b, 2000, tool="하리오 V60", s=200)
+    pin = c.post("/api/link", data={"shelf": a}).json()["pin"]; assert c.post("/api/join", data={"key": pin, "shelf": z}).status_code == 200; assert [l["s"] for l in first(c, a)["logs"]] == [200, 100]
+    c.delete(f"/api/shelf/{a}/{x['item']}"); last(c.post("/api/find", data={"shelf": a, "text": "다크우드"})); assert not first(c, a).get("logs")
+
+# 가루 사진: 두 번 읽어 답이 같은 것만
+def seen(kind="bed", **k): return look.Look(**{"seen": "", "kind": kind, "sharp": True, "dust": "unknown", "surface": "unknown", "shape": "unknown", "wall": "unknown", "water": "no"} | k)
+def test_only_what_both_readings_agree_on_is_kept():
+    t = look.tidy; assert t([seen(surface="mud", shape="crater", wall="much")] * 2) == {"kind": "bed", "sharp": True, "surface": "mud", "shape": "crater", "wall": "much"}
+    assert t([seen(surface="mud", shape="crater"), seen(surface="mud", shape="flat")]) == {"kind": "bed", "sharp": True, "surface": "mud"}
+    assert t([seen("ground", dust="many")] * 2)["dust"] == "many" and "dust" not in t([seen("ground", dust="many"), seen("ground", dust="few")])
+    assert t([seen(), seen("other")]) == {"kind": "other", "sharp": True}
+def test_a_blurry_or_wet_photo_says_nothing_about_the_grounds():
+    t = look.tidy; assert t([seen(surface="mud", sharp=False), seen(surface="mud")]) == {"kind": "bed", "sharp": False}
+    assert t([seen(surface="mud", shape="flat", water="yes")] * 2) == {"kind": "bed", "sharp": True, "water": "yes"}
+    assert t([seen(surface="grain", shape="crater", water="yes"), seen(surface="grain", shape="crater")]) == {"kind": "bed", "sharp": True, "surface": "grain"}
+    assert t([seen(surface="grain", shape="crater", wall="much")]) == {"kind": "bed", "sharp": True, "surface": "grain"}   # 한 번밖에 읽지 못했을 때
+    assert t([seen("ground", dust="many", surface="mud", shape="flat")] * 2) == {"kind": "ground", "sharp": True, "dust": "many"}
+def test_photo_of_grounds_api(c, monkeypatch):
+    code = new(c); b = io.BytesIO(); Image.new("RGB", (300, 300), "#432").save(b, "JPEG"); send = lambda data=b.getvalue(), s=code: c.post("/api/look", data={"shelf": s}, files={"image": ("a.jpg", data, "image/jpeg")})
+    async def read(ai, data): return {"kind": "ground", "sharp": True, "dust": "many"}, (1, 1)
+    async def fail(ai, data): raise RuntimeError("끊김")
+    monkeypatch.setattr("server.app.ai", lambda: type("AI", (), {"brain": "gemini"})()); monkeypatch.setattr(look, "look", read); r = send(); assert r.status_code == 200 and r.json()["dust"] == "many"
+    assert send(b"not a photo").status_code == 400 and send(s="없는원두함").status_code in (404, 422)
+    monkeypatch.setattr(look, "look", fail); assert send().status_code == 503
+    monkeypatch.setattr("server.app.ai", lambda: None); assert send().status_code == 503

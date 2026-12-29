@@ -26,4 +26,4 @@ export function pour(r: Recipe, i: number, told: boolean) {
   if (way) return `${i ? "" : "시작할게요. "}${way}. ${g}그램까지요${then}`;
   return (told ? `자, 부어 주세요. ${g}그램까지요` : i ? `${final(r, i) ? "마지막이에요. " : "이번엔 "}${g}그램까지 부어 주세요` : `시작할게요. ${g}그램까지 부어 주세요`) + then;
 }
-export const CLOSING = "거의 다 됐어요. 물이 다 빠지면 끝이에요", STOP = "지금 멈춰 주세요", DONE = "다 내렸어요. 맛있게 드세요", EARLY = "여기서 마칠게요";
+export const CLOSING = "거의 다 됐어요. 물이 다 빠지면 추출 끝을 눌러 주세요", STOP = "지금 멈춰 주세요", DONE = "다 내렸어요. 맛있게 드세요", EARLY = "여기서 마칠게요";

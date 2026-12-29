@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import type { Item, Recipe, Word } from "./types";
-import { AskTaste } from "./Notes";
+import type { Item, Log, Look, Recipe, Word } from "./types";
+import { drains, ground, next as advice, paced, signs } from "./coach";
+import { AskFlow, AskTaste, LookAt } from "./Notes";
 import { VOICE } from "./api";
-import { clock, facts, polite, range, task } from "./format";
+import { clock, facts, polite, range, task, toolName } from "./format";
 import { gear } from "./gear";
 import { inMine } from "./grind";
 import { CLOSING, DONE, EARLY, heads, pour as pouring, STOP } from "./speech";
-import { box, hush, say, stayAwake, tint, warm } from "./device";
+import { box, floats, hush, onTiny, say, stayAwake, tint, warm } from "./device";
 import { Check, Close, Pause, Play, Sound } from "./icons";
 import { span, until, Water, type Bar } from "./Pour";
 
@@ -25,8 +26,8 @@ const left = (s: number) => { const n = Math.max(0, Math.ceil(s)), m = Math.floo
 
 /** stop: 앱의 뒤로 가기도 닫기 버튼과 똑같이 동작하게 App이 부르는 자리. onHome: 다 내린 뒤 원두함으로.
  * 80cm 떨어져 읽는 화면이다. 위에서부터 할 일, 저울 눈금, 다음 차례, 계단. 다음 물이 가까우면 화면 전체가 어두워져 멀리서도 안다. */
-export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onTaste }: { item: Item; recipe: Recipe; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: () => void; onTaste: (at: number, w: Word | "") => void }) {
-  const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), told = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), [word, setWord] = useState<Word | "">(""), at = useRef(0), b = item.card.bean;
+export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onLog, onTaste }: { item: Item; recipe: Recipe; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: (l: Log) => void; onLog: (l: Log) => void; onTaste: (at: number, w: Word | "") => void }) {
+  const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), told = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), [word, setWord] = useState<Word | "">(""), [log, setLog] = useState<Log | null>(null), [dry, setDry] = useState<Look>(), b = item.card.bean;
   const shot = r.method === "espresso", timed = r.mode === "timed", manual = r.mode === "steps", steps = r.steps, end = r.time_s?.[1] ?? null;
   const cur = timed ? Math.max(0, steps.findLastIndex((x) => x.t! <= t.s)) : n, now = steps[cur], mine = inMine(r, gear().grinder), next = steps[cur + 1], job = now && task(r, cur);
 
@@ -41,32 +42,51 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onTaste }
   useEffect(() => { tint(dark ? "#0f1613" : undefined, dark ? "#0f1613" : undefined); }, [dark]);
   useEffect(() => { box.current?.focus(); const k = (e: KeyboardEvent) => e.key === "Escape" && stop.current(); addEventListener("keydown", k); return () => { removeEventListener("keydown", k); hush(); tint(); }; }, []);
   useEffect(() => { if (t.run) return stayAwake(); }, [t.run]);
+  const [tiny, setTiny] = useState(false);   // 다른 앱 위에 떠 있는 작은 창
+  useEffect(() => { onTiny(setTiny); return () => onTiny(() => {}); }, []);
+  useEffect(() => { if (t.run) { floats(true); return () => { floats(false); }; } }, [t.run]);
   useEffect(() => { if (!t.run || !now || said.current === cur) return; said.current = cur;
     v.say(pouring(r, cur, told.current === cur)); }, [t.run, cur]);
   useEffect(() => { if (soon) { told.current = cur + 1; v.say(heads(r, cur + 1)); } }, [soon]);
   useEffect(() => { if (t.run && zone === "in") v.say(STOP); }, [zone, t.run]);
-  const over = !shot && !manual && end != null && t.s >= end, near = last && t.s >= r.time_s![0], closing = t.run && near && t.s >= now.t! + 10;   // 마지막 물을 부으라는 말을 자르지 않게 10초는 둔다
+  const over = !shot && !manual && end != null && t.s >= end, near = last && t.s >= r.time_s![0], closing = t.run && (near ? t.s >= now.t! + 10 : over);   // 마지막 물을 부으라는 말을 자르지 않게 10초는 둔다
   useEffect(() => { if (closing) v.say(CLOSING); }, [closing]);
-  useEffect(() => { if (over && t.run) finish(); }, [over]);
-  function finish() { t.pause(); setAsk(null); if (!done) { at.current = Date.now(); setDone(true); v.say(r.time_s && t.s < r.time_s[0] - 1 ? EARLY : DONE); onDone(); } }
+  // 목표 시간이 지나도 물이 남아 있을 수 있어 사람이 끝낼 때까지 잰다. 그래야 느리게 빠진 것을 안다. 3분이 넘도록 누르지 않으면 끝내고, 그 시간은 적지 않는다
+  const gone = !shot && !manual && end != null && t.s >= end + 180;
+  useEffect(() => { if (gone && t.run) finish(false); }, [gone]);
+  function finish(seen = true) {
+    t.pause(); setAsk(null); if (done) return;   // 물을 다 붓기 전에 그만둔 것은 물 빠짐으로 세지 않는다
+    const full = !timed || t.s >= steps[steps.length - 1].t!, s = seen && full ? Math.round(t.s) : null, g = gear().grinder;
+    const l: Log = { at: Date.now(), tool: toolName(r, item.card.recipes), ...(s && { s }), ...((drains(r) || shot) && full && { flow: paced(r, s) }), ...(ground(r) && { clicks: ground(r) }), ...(g && { grinder: g }), ...(dry && { look: dry }) };
+    setLog(l); setDone(true); v.say(r.time_s && t.s < r.time_s[0] - 1 ? EARLY : DONE); onDone(l);
+  }
+  const more = (p: Partial<Log>) => { const l = { ...log!, ...p }; setLog(l); onLog(l); };
 
-  if (done) {
+  if (done && tiny) return <div className="brew tiny" role="dialog" aria-label={`${b.name_ko} 추출`} ref={box}><h1>다 내렸습니다</h1></div>;
+  if (done && log) {
     // 로스터가 적은 시간과 견주어 있는 그대로 말한다
-    const early = r.time_s != null && t.s < r.time_s[0] - 1, late = shot && zone === "over", list = [...facts(r).filter((f) => f.k === "원두" || f.k === "물"), { k: "시간", v: shot ? `${Math.round(t.s)}` : clock(t.s), u: shot ? "초" : "" }, ...(shot && r.time_s ? [{ k: "목표", v: range(r.time_s)!, u: "초" }] : [])];
+    const early = r.time_s != null && t.s < r.time_s[0] - 1, late = shot && zone === "over", list = [...facts(r).filter((f) => f.k === "원두" || f.k === "물"), { k: "시간", v: shot ? `${Math.round(t.s)}` : clock(t.s), u: shot ? "초" : "" }, ...(r.time_s && (shot || log.flow === "slow" || log.flow === "fast") ? [{ k: "목표", v: range(r.time_s, shot ? String : clock)!, u: shot ? "초" : "" }] : [])].filter((f) => f.k !== "시간" || log.s);
+    const brewed = { at: log.at, tool: log.tool, word: word || undefined, log }, say = [advice(brewed, r), ...signs(brewed)].filter(Boolean), bed = log.look && (log.look.surface || log.look.shape || log.look.wall) ? log.look : undefined;
     return <div className="brew done" role="dialog" aria-modal="true" aria-label={`${b.name_ko} 추출`} tabIndex={-1} ref={box}>
       <div className="hero"><Check /></div>
-      <main><h1 aria-live="polite" className={early || late ? "long" : ""}>{early ? "목표보다 일찍 끝냈습니다" : late ? "목표보다 오래 걸렸습니다" : "다 내렸습니다"}</h1><p className="sv">{b.name_ko}</p>
+      <main><h1 aria-live="polite" className={early || late ? "long" : ""}>{early ? "목표보다 일찍 끝냈습니다" : late ? "목표보다 오래 걸렸습니다" : "다 내렸습니다"}</h1><p className="sv">{b.name_ko}</p>{item.left != null && <p>원두 {Math.round(item.left)}g 남음</p>}
         <dl className="facts">{list.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}<u>{f.u}</u></dd></div>)}</dl>
-        <AskTaste word={word} onPick={(w) => { setWord(w); onTaste(at.current, w); }} /></main>
+        <AskTaste word={word} onPick={(w) => { setWord(w); onTaste(log.at, w); }} />
+        {drains(r) && <><AskFlow flow={log.flow} onPick={(flow) => more({ flow })} /><LookAt label="남은 가루 찍고 조언받기" want="bed" had={bed} onSeen={(l) => more({ look: { ...(dry ?? {}), ...l } })} /></>}
+        {say.length > 0 && <section className="coach" role="status"><h2>다음에는</h2>{say.map((s) => <p key={s}>{s}</p>)}</section>}</main>
       <footer><button className="main big" autoFocus onClick={onHome}>원두함으로</button></footer></div>;
   }
 
   const head = ready ? "준비됐나요?" : ask ? (ask === "leave" ? "그만 내릴까요?" : "여기서 끝낼까요?") : !t.run ? "멈췄습니다" : shot ? (zone === "in" ? "지금 멈추세요" : zone === "over" ? "목표 시간을 지났습니다" : r.yield_g ? `저울이 ${range(r.yield_g)}g이면 멈추세요` : "추출하는 중입니다")
-    : soon ? `${Math.ceil(wait!)}초 뒤 부으세요` : poured ? "물이 빠지기를 기다리세요" : near ? "물이 다 빠지면 끝내세요" : !now ? (r.water_g != null ? `물 ${r.water_g}g을 부으세요` : "물을 부으세요") : job.add > 0 ? `${job.add}g ${cur ? "더 " : ""}부으세요` : job.text;
+    : soon ? `${Math.ceil(wait!)}초 뒤 부으세요` : near || over ? "물이 다 빠지면 끝내세요" : poured ? "물이 빠지기를 기다리세요" : !now ? (r.water_g != null ? `물 ${r.water_g}g을 부으세요` : "물을 부으세요") : job.add > 0 ? `${job.add}g ${cur ? "더 " : ""}부으세요` : job.text;
   const num = shot ? [`${Math.floor(t.s)}`, "초"] : !now ? [clock(t.s), ""] : [`${(soon ? next : now).to_g}`, "g까지"], cap = shot || !now ? "지난 시간" : "저울 눈금";
-  const then = shot ? (r.time_s ? `${range(r.time_s)}초에 끝냅니다` : "") : !now ? (r.time_s ? `${range(r.time_s, clock)}에 끝냅니다` : "") : soon ? (task(r, cur + 1).add > 0 ? `${task(r, cur + 1).add}g을 더 붓습니다` : "") : timed ? (next ? `${Math.ceil(wait!)}초 뒤 ${next.to_g}g까지` : end ? `${clock(end)}에 끝납니다` : "마지막 물입니다") : next ? `다음은 ${next.to_g}g까지` : "마지막 물입니다";
+  const then = shot ? (r.time_s ? `${range(r.time_s)}초에 끝냅니다` : "") : over ? `목표 시간 ${clock(end!)}이 지났습니다` : !now ? (r.time_s ? `${range(r.time_s, clock)}에 끝냅니다` : "") : soon ? (task(r, cur + 1).add > 0 ? `${task(r, cur + 1).add}g을 더 붓습니다` : "") : timed ? (next ? `${Math.ceil(wait!)}초 뒤 ${next.to_g}g까지` : end ? `${clock(end)}에 끝납니다` : "마지막 물입니다") : next ? `다음은 ${next.to_g}g까지` : "마지막 물입니다";
   const one = manual || shot || !now || near || (timed && !next && !end);   // 큰 단추 하나로 넘기거나 끝내는 때
-  const small = shot ? [r.dose_g != null && `원두 ${r.dose_g}g`, r.temp_c && `물 ${range(r.temp_c)}°C`].filter(Boolean).join(", ") : soon ? task(r, cur + 1).how : [job?.how, one && now && `지난 시간 ${clock(t.s)}`].filter(Boolean).join(", ");
+  // 로스터가 '1분까지 붓기'처럼 언제까지 부을지 적은 단계에서만 지금쯤의 눈금을 알려 준다. 적지 않은 것은 짐작하지 않는다
+  const was = steps[cur - 1]?.to_g ?? 0, by = t.run && timed && now && pour != null && pour > now.t! && t.s < pour && job.add > 0 ? Math.round(was + (job.add * (t.s - now.t!)) / (pour - now.t!)) : null;
+  const small = shot ? [r.dose_g != null && `원두 ${r.dose_g}g`, r.temp_c && `물 ${range(r.temp_c)}°C`].filter(Boolean).join(", ") : soon ? task(r, cur + 1).how : [!near && !over && job?.how, by != null && `지금 저울이 ${by}g쯤이면 알맞습니다`, one && now && `지난 시간 ${clock(t.s)}`].filter(Boolean).join(", ");
+
+  if (tiny) return <div className={`brew tiny ${dark ? "soon" : ""}`} role="dialog" aria-label={`${b.name_ko} 추출`} ref={box}><h1>{head}</h1><div className="num"><b>{num[0]}</b><span>{num[1]}</span></div>{!shot && now && <p>{clock(t.s)}{wait != null && !soon && `, ${Math.ceil(wait)}초 뒤 ${next.to_g}g`}</p>}</div>;
 
   // 계단: 나눠 붓는 추출법은 단계마다 한 칸, 나머지는 기다리는 칸과 끝내는 칸
   const most = Math.max(...steps.map((x) => x.to_g), 1), gap = (i: number) => (timed ? span(r, i) : 1);
@@ -81,7 +101,7 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onTaste }
       <main>
         <h1 aria-live="polite" className={head.length > 10 ? "long" : ""}>{head}</h1>
         {ready ? <ul className="prep">
-          {(r.dose_g != null || r.grind) && <li><b>원두 갈기</b>{r.dose_g != null && <strong>{r.dose_g}<u>g</u></strong>}{r.grind && <span>{r.grind}</span>}{mine && mine.kind !== "maker" && <span>내 그라인더: {mine.name} {mine.set}</span>}</li>}
+          {(r.dose_g != null || r.grind) && <li><b>원두 갈기</b>{r.dose_g != null && <strong>{r.dose_g}<u>g</u></strong>}{r.grind && <span>{r.grind}</span>}{mine && mine.kind !== "maker" && <span>내 그라인더: {mine.name} {mine.set}</span>}{drains(r) && <LookAt label="간 원두 찍어 보기" want="ground" had={dry} onSeen={setDry} />}</li>}
           {r.temp_c && <li><b>{shot ? "물 온도" : "물 데우기"}</b><strong>{range(r.temp_c)}<u>°C</u></strong></li>}
           {shot ? r.yield_g && <li><b>추출량</b><strong>{range(r.yield_g)}<u>g</u></strong></li> : steps.length ? <li><b>저울 맞추기</b><strong>0<u>g</u></strong><span>원두를 담은 도구를 올리고 맞추세요</span></li> : r.water_g != null && <li><b>물</b><strong>{r.water_g}<u>g</u></strong></li>}
           {r.note && (!steps.length || r.note.includes("얼음")) && <li><span>{polite(r.note)}</span></li>}
@@ -90,8 +110,8 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onTaste }
       {bars.length > 0 && <Water bars={bars} say={steps.length ? "붓는 순서: " + steps.map((x) => `${x.t == null ? "" : clock(x.t) + "에 "}${x.to_g}g까지`).join(", ") : `목표 시간 ${range(r.time_s, shot ? (s) => `${s}초` : clock)}`} />}
       <footer>
         {ready ? <button className="main big" autoFocus onClick={t.start}>시작</button>
-          : ask ? <><button className="main stop" autoFocus onClick={() => setAsk(null)}>계속 내리기</button><button className="main stop soft" onClick={ask === "leave" ? onClose : finish}>{ask === "leave" ? "그만두기" : "끝내기"}</button></>
-          : one ? <>{toggle}{!t.run ? again : null}{manual && next ? <button className="main stop" onClick={() => setN(n + 1)}>다음 물 붓기</button> : <button className="main stop" onClick={finish}>추출 끝</button>}</>
+          : ask ? <><button className="main stop" autoFocus onClick={() => setAsk(null)}>계속 내리기</button><button className="main stop soft" onClick={ask === "leave" ? onClose : () => finish()}>{ask === "leave" ? "그만두기" : "끝내기"}</button></>
+          : one ? <>{toggle}{!t.run ? again : null}{manual && next ? <button className="main stop" onClick={() => setN(n + 1)}>다음 물 붓기</button> : <button className="main stop" onClick={() => finish()}>추출 끝</button>}</>
           : <>{toggle}<div><b>{clock(t.s)}</b>{end && <small>{left(end - t.s)}</small>}</div>{t.run ? <button className="main soft" onClick={() => (last ? finish() : setAsk("end"))}>끝내기</button> : again}</>}
       </footer>
     </div>

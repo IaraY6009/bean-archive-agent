@@ -131,10 +131,10 @@
  ],
  "korea": {
   "n": 99,
-  "confirmed": 86,
+  "confirmed": 87,
   "wrong": 0,
   "in_top3": 12,
-  "missed": 1,
+  "missed": 0,
   "first": 94,
   "first_original_text": 65
  },
@@ -173,38 +173,38 @@
  },
  "names": {
   "한국어 이름 + 로스터": {
-   "n": 1329,
-   "confirmed": 1221,
+   "n": 1360,
+   "confirmed": 1255,
    "wrong": 0,
-   "in_top3": 104,
-   "missed": 4
+   "in_top3": 103,
+   "missed": 2
   },
   "원래 이름 + 로스터": {
-   "n": 1329,
-   "confirmed": 1229,
+   "n": 1360,
+   "confirmed": 1262,
    "wrong": 0,
    "in_top3": 96,
-   "missed": 4
+   "missed": 2
   },
   "한국어 이름만": {
-   "n": 1329,
-   "confirmed": 1049,
+   "n": 1360,
+   "confirmed": 1077,
    "wrong": 0,
-   "in_top3": 249,
+   "in_top3": 252,
    "missed": 31
   },
   "한국어 이름에서 한 글자 빠짐": {
-   "n": 1329,
-   "confirmed": 1110,
+   "n": 1360,
+   "confirmed": 1140,
    "wrong": 0,
-   "in_top3": 215,
-   "missed": 4
+   "in_top3": 218,
+   "missed": 2
   }
  },
  "methods": {
   "n": 469,
   "original_text": 24,
-  "combined": 420
+  "combined": 410
  },
  "unknown": {
   "n": 40,

@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
-from . import advise, agent, vision
+from . import advise, agent, look, vision
 from .check import check
 from .llm import connect, models
 from .sale import nightly
@@ -112,7 +112,7 @@ def is_linked(code: str): return {"linked": store().linked(need(code))}
 def remove(code: str, item: int, bean: str = ""): return {"removed": store().remove(need(code), item, bean)}
 
 @app.post("/api/shelf/{code}/{item}/brewed")
-def brewed(code: str, item: int, ago: float = 0): store().brewed(need(code), item, min(max(ago, 0), 90 * 86400)); return {"ok": True}
+def brewed(code: str, item: int, ago: float = 0, dose: float = 0): store().brewed(need(code), item, min(max(ago, 0), 90 * 86400), dose if 0 < dose <= 200 else 0); return {"ok": True}
 
 # 원두마다 사용자가 남기는 것. 화면이 기기에 적어 두었다가 보내므로 같은 요청이 두 번 와도 결과가 같다
 def day(s: str) -> str | None:
@@ -130,11 +130,39 @@ def roasted(code: str, bean: str = Form(), on: str = Form("")):
     if on and not day(on): raise HTTPException(422, "로스팅 날짜를 다시 확인해 주세요. 앞날은 적을 수 없습니다.")
     store().roast(mine_of(code, bean), bean, on or None); return {"ok": True}
 
+@app.post("/api/shelf/{code}/left")
+def left(code: str, bean: str = Form(), g: float | None = Form(None, ge=0, le=5000)): store().left(mine_of(code, bean), bean, g); return {"ok": True}
+
 @app.post("/api/shelf/{code}/taste")
 def taste(code: str, bean: str = Form(), at: int = Form(gt=0, lt=2**53), word: Literal["good", "sour", "bitter", ""] = Form(""), tool: str = Form("", max_length=120)):
     store().taste(mine_of(code, bean), bean, at, word, tool); return {"ok": True}
 
 Num = Annotated[float, Field(gt=0, le=2000)]
+class Seen(BaseModel):
+    """사진에서 본 것(server/look.py). 사진은 남기지 않는다."""
+    dust: Literal["many", "few"] | None = None; surface: Literal["mud", "grain"] | None = None; shape: Literal["flat", "crater", "slope"] | None = None; wall: Literal["much", "little"] | None = None; water: Literal["yes"] | None = None
+class Log(BaseModel):
+    """한 번 내린 기록. s는 사람이 끝낸 때까지 잰 시간이고, 재지 못했으면 없다. clicks는 그때 레시피의 코만단테 클릭이다."""
+    tool: str = Field(max_length=120); s: int | None = Field(None, ge=1, le=3600); flow: Literal["fast", "ok", "slow"] | None = None; clicks: tuple[Num, Num] | None = None; grinder: str | None = Field(None, max_length=60); look: Seen | None = None
+
+@app.post("/api/shelf/{code}/log")
+def logged(code: str, bean: str = Form(), at: int = Form(gt=0, lt=2**53), data: str = Form(max_length=2000)):
+    try: d = Log.model_validate_json(data).model_dump(exclude_none=True)
+    except ValidationError: raise HTTPException(422, "추출 기록을 읽지 못했습니다.")
+    store().logged(mine_of(code, bean), bean, at, d); return {"ok": True}
+
+@app.post("/api/look")
+async def looked(shelf: str = Form(), image: UploadFile = File()):
+    """간 원두나 다 내린 뒤의 가루 사진에서 보이는 것을 읽는다. 무엇을 바꿀지는 화면(web/src/coach.ts)이 정한다. 사진은 저장하지 않는다."""
+    code, t0 = need(shelf), time.time()
+    try: data = vision.clean(await image.read(vision.MAX_BYTES + 1))
+    except ValueError as e: raise HTTPException(400, str(e))
+    model = ai()
+    if not model: raise HTTPException(503, "지금은 사진을 볼 수 없습니다. 잠시 뒤 다시 해 주세요.")
+    try: r, used = await look.look(model, data)
+    except Exception as e: print("가루 사진:", type(e).__name__, flush=True); raise HTTPException(503, "지금은 사진을 볼 수 없습니다. 잠시 뒤 다시 해 주세요.")
+    store().log(shelf=code, brain=model.brain, kind="가루", result=r["kind"], ms=int((time.time() - t0) * 1000), tools=1, tokens_in=used[0], tokens_out=used[1], steps=[]); return r
+
 class Pour(BaseModel): t: int | None = Field(None, ge=0, le=3600); to_g: Num; label: str = Field(max_length=200)
 class Source(BaseModel): label: str = Field(max_length=200); url: str = Field(max_length=400)
 class Mine(BaseModel):

@@ -53,3 +53,7 @@ def test_only_the_scheduler_can_start_it(monkeypatch):
         monkeypatch.delenv("CRON_SECRET", raising=False); assert c.get("/api/sale").status_code == 401 and c.get("/api/sale", headers={"Authorization": "Bearer "}).status_code == 401
         monkeypatch.setenv("CRON_SECRET", "k" * 20); assert c.get("/api/sale", headers={"Authorization": "Bearer 틀림".encode()}).status_code == 401 and not ran
         assert c.get("/api/sale", headers={"Authorization": "Bearer " + "k" * 20}).status_code == 200 and ran == [1]
+
+def test_a_set_product_without_an_option_name_is_skipped():
+    raw = "option_stock_data = '" + __import__("json").dumps({"a": {"option_value_orginal": False, "is_selling": "T"}, "b": {"option_value_orginal": ["하나"], "is_selling": "T", "is_auto_soldout": "F"}}, ensure_ascii=False) + "'"
+    assert sale.buyable(raw) == {"하나": True}

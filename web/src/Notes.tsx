@@ -1,20 +1,43 @@
-import { useState, type ReactNode } from "react";
-import type { Item, Recipe, Taste, Word } from "./types";
-import { age, clock, date, day, range, toolName } from "./format";
+import { useRef, useState, type ReactNode } from "react";
+import * as api from "./api";
+import { flowOf, sees, type Best, type Brewed } from "./coach";
+import type { Item, Log, Look, Recipe, Word } from "./types";
+import { age, clock, cups, date, day, range, toolName } from "./format";
 import { baseOf, dose, step, total, wrong } from "./mine";
-import { Close } from "./icons";
+import { Camera, Close } from "./icons";
 
 /** 내린 뒤의 맛. 한 번 누르면 적히고, 다시 누르면 지운다. */
 const WORDS: [Word, string][] = [["good", "좋았어요"], ["sour", "시었어요"], ["bitter", "썼어요"]];
-const TIP: Record<Word, string> = { good: "", sour: "너무 시면 더 곱게 갈거나 물을 더 뜨겁게 해 보세요", bitter: "너무 쓰면 더 굵게 갈거나 물을 덜 뜨겁게 해 보세요" };
 export function AskTaste({ word, onPick }: { word: Word | ""; onPick: (w: Word | "") => void }) {
   return <section className="taste"><h2 id="taste">맛이 어땠나요?</h2><div role="group" aria-labelledby="taste">{WORDS.map(([w, t]) => <button key={w} aria-pressed={w === word} onClick={() => onPick(w === word ? "" : w)}>{t}</button>)}</div>
-    <p role="status">{word && (TIP[word] || "적어 두었습니다")}</p></section>;
+  </section>;
 }
-/** 추출법 화면의 지난번 맛. 이 레시피로 내린 것이 시거나 썼으면 그 자리에서 조절할 수 있다. */
-export function LastTaste({ t, busy, onTune }: { t?: Taste; busy: boolean; onTune?: () => void }) {
-  if (!t) return null; const said = WORDS.find(([w]) => w === t.word)![1];
-  return <div className="tasted"><p><b>{day(t.at / 1000)}</b> {said}<small>{t.tool}</small></p>{onTune && <button className="main line" aria-disabled={busy} onClick={onTune}>{busy ? "맞추는 중" : "맛에 맞춰 조절하기"}</button>}</div>;
+/** 물이 빠진 빠르기. 사람이 끝낸 시간으로 미리 골라 두고, 다르면 고친다. */
+const FLOWS: [NonNullable<Log["flow"]>, string][] = [["fast", "빨랐어요"], ["ok", "알맞았어요"], ["slow", "느렸어요"]];
+export function AskFlow({ flow, onPick }: { flow?: Log["flow"]; onPick: (f: Log["flow"]) => void }) {
+  return <section className="taste flow"><h2 id="flow">물이 어떻게 빠졌나요?</h2><div role="group" aria-labelledby="flow">{FLOWS.map(([f, t]) => <button key={f} aria-pressed={f === flow} onClick={() => onPick(f === flow ? undefined : f)}>{t}</button>)}</div></section>;
+}
+/** 간 원두나 다 내린 뒤의 가루를 찍어 본다. 사진은 남기지 않고 본 것만 돌려준다. */
+export function LookAt({ label, want, had, onSeen }: { label: string; want: "ground" | "bed"; had?: Look; onSeen: (l: Look) => void }) {
+  const pick = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(false), [m, setM] = useState("");
+  async function see(f: File) {
+    setBusy(true); setM("");
+    try { const r = await api.look(f); if (r.kind === want && r.sharp && r.look.water) setM("물이 아직 남아 있습니다. 다 빠진 뒤에 찍어 주세요"); else if (r.kind === want && r.sharp) onSeen(r.look); else setM(r.kind === "other" ? "커피 가루가 보이지 않습니다. 가루가 가운데 오게 다시 찍어 주세요" : r.kind !== want ? (want === "bed" ? "다 내린 뒤 필터에 남은 가루를 찍어 주세요" : "물을 붓기 전의 간 원두를 찍어 주세요") : "흐릿해서 알 수 없습니다. 밝은 곳에서 가까이 찍어 주세요"); }
+    catch (e) { setM((e as Error).message); } finally { setBusy(false); }
+  }
+  return <div className="look"><button className={want === "bed" ? "main line" : "quiet"} aria-disabled={busy} onClick={() => !busy && pick.current?.click()}><Camera />{busy ? "사진을 보는 중" : had ? "다시 찍기" : label}</button>
+    <input ref={pick} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) see(f); }} />{(m || had) && <p role="status">{m || sees(had!)}</p>}</div>;
+}
+/** 추출법 화면의 지난번. 이 레시피로 내린 것이 시거나 썼거나 물이 빠르거나 느렸으면, 다음에 할 일(say)을 말하고 그 자리에서 조절할 수 있다. */
+export function LastTaste({ t, say, busy, onTune }: { t?: Brewed; say: string[]; busy: boolean; onTune?: () => void }) {
+  if (!t) return null; const f = flowOf(t.log), said = [WORDS.find(([w]) => w === t.word)?.[1], f && f !== "ok" && (f === "slow" ? "물이 느리게 빠졌어요" : "물이 빨리 빠졌어요")].filter(Boolean).join(", ");
+  return <div className="tasted"><p><b>{day(t.at / 1000)}</b> {said}<small>{[t.tool, t.log?.s && clock(t.log.s)].filter(Boolean).join(", ")}</small></p>{say.map((s) => <p key={s} className="hint">{s}</p>)}{onTune && <button className="main line" aria-disabled={busy} onClick={onTune}>{busy ? "맞추는 중" : "맛에 맞춰 조절하기"}</button>}</div>;
+}
+
+/** 내 기록에서 찾은 나에게 맞는 분쇄도. */
+export function MyGrind({ b, name, at, onUse }: { b: Best; name: (n: number) => string; at: number | null; onUse: () => void }) {
+  return <><p className="grind"><span>내게 맞는 분쇄도</span>{name(b.clicks)}</p><p className="hint in">{b.how === "good" ? (b.n > 1 ? `이 원두로 좋았던 ${b.n}번의 가운데 값입니다` : "이 원두로 좋았던 값입니다") : b.how === "between" ? "곱다고 느낀 값과 굵다고 느낀 값의 사이입니다" : `다른 원두로 좋았던 ${b.n}번의 가운데 값입니다`}</p>
+    {(at == null || Math.abs(at - b.clicks) >= 1) && <button className="quiet in" onClick={onUse}>이 분쇄도로 맞추기</button>}</>;
 }
 
 /** 볶은 날. 글자를 누르면 휴대폰의 날짜 고르기가 열린다. */
@@ -23,6 +46,19 @@ export function Roasted({ on, set }: { on: string | null | undefined; set: (d: s
   return <div className="roasted"><label><span>{on ? <><b>{age(on)}</b><small>{date(on)}</small></> : "로스팅 날짜 적기"}</span>
     <input type="date" aria-label="로스팅 날짜" value={on ?? ""} max={today} min="2015-01-01" onClick={(e) => { try { e.currentTarget.showPicker(); } catch { /* 오래된 브라우저는 칸을 누르면 스스로 연다 */ } }} onChange={(e) => { const v = e.target.value; if (!v || (v >= "2015-01-01" && v <= today)) set(v); }} /></label>
     {on && <button className="ic" aria-label="로스팅 날짜 지우기" onClick={() => set("")}><Close /></button>}</div>;
+}
+
+/** 남은 원두. 봉투 사진에서 무게를 읽었으면 이미 적혀 있고, 내릴 때마다 줄어든다. */
+export function Left({ left, dose, onOpen }: { left: number | null | undefined; dose: number | null; onOpen: () => void }) {
+  const n = cups(left, dose);
+  return <button className="left-g" onClick={onOpen}>{left == null ? "남은 양 적기" : left <= 0 ? <b>다 마셨습니다</b> : <><b>{Math.round(left)}g 남음</b>{n != null && <small>{n ? `${n}번 더` : "한 번 내리기에 모자랍니다"}</small>}</>}</button>;
+}
+const BAGS = [100, 200, 250, 500, 1000];
+export function LeftForm({ left, set }: { left: number | null | undefined; set: (g: number | null) => void }) {
+  const [g, setG] = useState(left ? String(Math.round(left)) : ""), ok = +g > 0 && +g <= 5000;
+  return <><p>내릴 때마다 쓴 만큼 줄어듭니다.</p><h3>새 봉투</h3><div className="tabs" role="group" aria-label="새 봉투">{BAGS.map((n) => <button key={n} onClick={() => set(n)}><span>{n < 1000 ? `${n}g` : `${n / 1000}kg`}</span></button>)}</div>
+    <h3>직접 적기</h3><form className="grams" onSubmit={(e) => { e.preventDefault(); if (ok) set(+g); }}><label><span className="sr">남은 원두(g)</span><input inputMode="numeric" value={g} maxLength={4} autoComplete="off" onFocus={(e) => e.target.select()} onChange={(e) => setG(e.target.value.replace(/\D/g, ""))} /><u>g</u></label><button className="main" disabled={!ok}>저장</button></form>
+    {left != null && <div className="do">{left > 0 && <button className="quiet" onClick={() => set(0)}>다 마셨어요</button>}<button className="quiet" onClick={() => set(null)}>적지 않기</button></div>}</>;
 }
 
 /** 숫자 한 줄. 단추로 조금씩, 또는 숫자를 눌러 바로 적는다. 범위로 적힌 값은 폭을 지킨 채 함께 옮긴다. */

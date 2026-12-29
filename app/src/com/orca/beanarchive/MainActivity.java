@@ -1,17 +1,22 @@
 package com.orca.beanarchive;
 
 import android.app.Activity;
+import android.app.PictureInPictureParams;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
+import android.util.Rational;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -46,6 +51,7 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private Screens screens;
     private volatile boolean voice;
+    private boolean brewing;
     private ValueCallback<Uri[]> picking;
 
     @Override protected void onCreate(Bundle state) {
@@ -108,6 +114,25 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("!!(window.beanBack && window.beanBack())", done -> { if (!"true".equals(done)) moveTaskToBack(true); });   // 끝내지 않고 뒤로 보내야 방금 지운 것이 서버로 간다
     }
 
+    /** 내리는 중에 다른 앱으로 나가면 작은 창으로 떠 있게 한다. 안드로이드 12부터는 미리 정해 두면 저절로 되고, 11에서는 나가는 순간에 바꾼다. */
+    private void brewing(boolean on) {
+        if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return;
+        brewing = on;
+        if (Build.VERSION.SDK_INT >= 31) try { setPictureInPictureParams(small().setAutoEnterEnabled(on).setSeamlessResizeEnabled(false).build()); } catch (RuntimeException ignored) { }   // 작은 창을 막아 둔 기기
+    }
+
+    private static PictureInPictureParams.Builder small() { return new PictureInPictureParams.Builder().setAspectRatio(new Rational(1, 1)); }
+
+    @Override protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (brewing && Build.VERSION.SDK_INT < 31) try { enterPictureInPictureMode(small().build()); } catch (RuntimeException ignored) { }
+    }
+
+    @Override public void onPictureInPictureModeChanged(boolean in, Configuration c) {
+        super.onPictureInPictureModeChanged(in, c);
+        web.evaluateJavascript("window.beanTiny && beanTiny(" + in + ")", null);
+    }
+
     private boolean ours(Uri u) { return server.getScheme().equals(u.getScheme()) && server.getAuthority().equals(u.getAuthority()); }
 
     private class Client extends WebViewClient {
@@ -165,6 +190,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void ready() { screens.ready(); }
         @JavascriptInterface public void say(String text) { if (voice) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bean"); }
         @JavascriptInterface public void hush() { tts.stop(); }
+        @JavascriptInterface public void brewing(boolean on) { runOnUiThread(() -> MainActivity.this.brewing(on)); }
         /** 상태 표시줄과 제스처 막대 뒤를 화면 위, 아래와 같은 색으로 칠한다. */
         @JavascriptInterface public void tint(String top, String bottom) {
             runOnUiThread(() -> {

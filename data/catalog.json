@@ -124328,5 +124328,2233 @@
   "id": "kr-1094",
   "country": "KR",
   "notes": null
+ },
+ {
+  "roaster": "브라운체리",
+  "roaster_ko": "브라운체리",
+  "roaster_en": "Brown Cherry",
+  "name": "에티오피아 페이셜 압도쉬 무산소 내추럴",
+  "name_ko": "에티오피아 페이셜 압도쉬 무산소 내추럴",
+  "name_en": "Ethiopia Faysel Abdosh Anaerobic Natural",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "무산소, 내추럴",
+  "ended": false,
+  "url": "https://browncherry.co.kr/product/에티오피아-페이셜-압도쉬-무산소-내추럴-산미좋은-원두/149/category/24/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 288,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     150,
+     170
+    ],
+    "grind": null,
+    "ratio": "1:16",
+    "steps": [],
+    "note": "원두는 15~18g 범위",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "핸드드립 15~18g · 물 94°C · 1:16 · 2분 30초~2분 50초 추출"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1383",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "브라운체리",
+  "roaster_ko": "브라운체리",
+  "roaster_en": "Brown Cherry",
+  "name": "에티오피아 알로 타미루 미니 무산소 허니",
+  "name_ko": "에티오피아 알로 타미루 미니 무산소 허니",
+  "name_en": "Ethiopia Alo Tamiru Mini Anaerobic Honey",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "무산소, 허니",
+  "ended": false,
+  "url": "https://browncherry.co.kr/product/에티오피아-알로-타미루-미니-무산소-허니-산미좋은-원두/147/category/24/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 288,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     150,
+     170
+    ],
+    "grind": null,
+    "ratio": "1:16",
+    "steps": [],
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "핸드드립 18g · 물 94°C · 1:16(총 약 288g) · 2분 30초~2분 50초 추출"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1384",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "브라운체리",
+  "roaster_ko": "브라운체리",
+  "roaster_en": "Brown Cherry",
+  "name": "에티오피아 타미루 칠라카 내추럴",
+  "name_ko": "에티오피아 타미루 칠라카 내추럴",
+  "name_en": "Ethiopia Tamiru Chilaka Natural",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://browncherry.co.kr/product/에티오피아-타미루-칠라카-내추럴-산미좋은-원두/136/category/24/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 306,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     150,
+     170
+    ],
+    "grind": null,
+    "ratio": "1:17",
+    "steps": [],
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "plain",
+    "evidence": "핸드드립 18g · 물 94°C · 1:17(총 약 306g) · 2분 30초~2분 50초 추출"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1385",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "브라운체리",
+  "roaster_ko": "브라운체리",
+  "roaster_en": "Brown Cherry",
+  "name": "에티오피아 칠라카 타미루 클래식 허니",
+  "name_ko": "에티오피아 칠라카 타미루 클래식 허니",
+  "name_en": "Ethiopia Chilaka Tamiru Classic Honey",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "허니",
+  "ended": false,
+  "url": "https://browncherry.co.kr/product/에티오피아-칠라카-타미루-클래식-허니-산미좋은-원두/133/category/24/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 306,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     150,
+     170
+    ],
+    "grind": null,
+    "ratio": "1:17",
+    "steps": [],
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "plain",
+    "evidence": "핸드드립 18g · 물 94°C · 1:17(총 약 306g) · 2분 30초~2분 50초 추출"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1386",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "브라운체리",
+  "roaster_ko": "브라운체리",
+  "roaster_en": "Brown Cherry",
+  "name": "에티오피아 단체 워시드",
+  "name_ko": "에티오피아 단체 워시드",
+  "name_en": "Ethiopia Danche Washed",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://browncherry.co.kr/product/에티오피아-단체-워시드-산미좋은-원두/145/category/24/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 19,
+    "water_g": 304,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     150,
+     170
+    ],
+    "grind": null,
+    "ratio": "1:16",
+    "steps": [],
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "핸드드립 19g · 물 94°C · 1:16 · 2분 30초~2분 50초 추출"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1387",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "브라운체리",
+  "roaster_ko": "브라운체리",
+  "roaster_en": "Brown Cherry",
+  "name": "에티오피아 예가체프 코케 허니",
+  "name_ko": "에티오피아 예가체프 코케 허니",
+  "name_en": "Ethiopia Yirgacheffe Koke Honey",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "허니",
+  "ended": false,
+  "url": "https://browncherry.co.kr/product/에티오피아-예가체프-코케-허니-산미좋은-원두/28/category/24/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 306,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     150,
+     170
+    ],
+    "grind": null,
+    "ratio": "1:17",
+    "steps": [],
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "plain",
+    "evidence": "핸드드립 18g · 물 94°C · 1:17(총 약 306g) · 2분 30초~2분 50초 추출"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1388",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "브라운체리",
+  "roaster_ko": "브라운체리",
+  "roaster_en": "Brown Cherry",
+  "name": "에티오피아 게이샤 빌리지 수르마 내추럴",
+  "name_ko": "에티오피아 게이샤 빌리지 수르마 내추럴",
+  "name_en": "Ethiopia Gesha Village Surma Natural",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "내추럴",
+  "ended": true,
+  "url": "https://browncherry.co.kr/product/7%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90-%EC%8A%A4%ED%8E%99%EC%85%9C-4%EC%9B%94-%EC%9B%94%EA%B0%84%EB%B8%8C%EC%B2%B4/99/category/1/display/2/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 306,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     150,
+     170
+    ],
+    "grind": null,
+    "ratio": "1:17",
+    "steps": [],
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "plain",
+    "evidence": "핸드드립 18g · 물 94°C · 1:17(총 약 306g) · 2분 30초~2분 50초 추출"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1389",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "벨라 알레한드리아 게이샤 무산소 워시드",
+  "name_ko": "벨라 알레한드리아 게이샤 무산소 워시드",
+  "name_en": "Colombia Bella Alejandria Geisha Anaerobic Washed",
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "무산소, 워시드",
+  "ended": false,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-벨라-알레한드리아-게이샤-무산소-워시드-콜롬비아-100g-원두-커피/559/category/7/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 네오",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     130,
+     145
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "추출량은 245~255g(원문 표기 EXTRACT)",
+    "scope": "bean",
+    "shared_by": 2,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 22g / EXTRACT TIME / 2분 10초~2분 25초 / 2분 00초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   },
+   {
+    "method": "filter",
+    "tool": "하리오 네오 (아이스)",
+    "dose_g": 22,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     120,
+     155
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음 60g을 담아 놓고 추출한다",
+    "scope": "bean",
+    "shared_by": 2,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 22g / EXTRACT TIME / 2분 10초~2분 25초 / 2분 00초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1390",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "엘 인헤르또 게이샤 워시드",
+  "name_ko": "엘 인헤르또 게이샤 워시드",
+  "name_en": "Guatemala El Injerto Geisha Washed",
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-엘-인헤르또-게이샤-워시드-과테말라-100g-원두-커피/560/category/7/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 네오",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     130,
+     150
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "추출량은 245~255g(원문 표기 EXTRACT)",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICED / TOOL / Hario Neo / BEAN / 18 / 22g / EXTRACT TIME / 2분 10초~2분 30초 / 2분 00초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   },
+   {
+    "method": "filter",
+    "tool": "하리오 네오 (아이스)",
+    "dose_g": 22,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     120,
+     155
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음 60g을 담아 놓고 추출한다",
+    "scope": "bean",
+    "shared_by": 2,
+    "mode": "plain",
+    "evidence": "HOT / ICED / TOOL / Hario Neo / BEAN / 18 / 22g / EXTRACT TIME / 2분 10초~2분 30초 / 2분 00초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1391",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "파젠다 몬테 알토 내추럴",
+  "name_ko": "파젠다 몬테 알토 내추럴",
+  "name_en": "Brazil Fazenda Monte Alto Natural",
+  "kind": "싱글오리진",
+  "origin": "브라질",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-파젠다-몬테-알토-내추럴-브라질-원두-커피/445/category/7/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 네오",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     92
+    ],
+    "time_s": [
+     130,
+     150
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "추출량은 245~255g(원문 표기 EXTRACT)",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18g / 24g / EXTRACT TIME / 2분 10초~2분 30초 / TEMPERATURE / 90~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   },
+   {
+    "method": "filter",
+    "tool": "하리오 네오 (아이스)",
+    "dose_g": 24,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     92
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음 60g을 담아 놓고 추출한다",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18g / 24g / EXTRACT TIME / 2분 10초~2분 30초 / TEMPERATURE / 90~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1392",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "디카페인 E.A 슈가케인 마니살레스",
+  "name_ko": "디카페인 E.A 슈가케인 마니살레스",
+  "name_en": "Colombia Manizales E.A Sugarcane Decaf",
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-디카페인-ea-슈가케인-마니살레스-콜롬비아-원두-커피/506/category/7/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 네오",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     160,
+     190
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "추출량은 245~255g(원문 표기 EXTRACT)",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 24g / EXTRACT TIME / 2분 40초~3분 10초 / 2분 00초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   },
+   {
+    "method": "filter",
+    "tool": "하리오 네오 (아이스)",
+    "dose_g": 24,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     120,
+     155
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음 60g을 담아 놓고 추출한다",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 24g / EXTRACT TIME / 2분 40초~3분 10초 / 2분 00초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1393",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "정글에스프레소",
+  "name_ko": "정글에스프레소",
+  "name_en": "Jungle Espresso",
+  "kind": "블렌드",
+  "origin": "브라질, 에티오피아, 과테말라",
+  "process": "펄프드 내추럴, 내추럴, 워시드",
+  "ended": false,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-정글에스프레소jungle-espresso-블렌드-원두-커피/138/category/12/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": [
+     28,
+     40
+    ],
+    "temp_c": [
+     91.5,
+     92.5
+    ],
+    "time_s": [
+     27,
+     32
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "shot",
+    "evidence": "DOSING / About 20g / EXTRACT TIME / 27~32s / TEMPERATURE / 91.5~92.5°C / EXTRACT / 28~40g"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1394",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "메리제인",
+  "name_ko": "메리제인",
+  "name_en": "Mary Jane",
+  "kind": "블렌드",
+  "origin": "에티오피아, 코스타리카, 콜롬비아",
+  "process": "내추럴, 워시드",
+  "ended": false,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-메리제인mary-jane-블렌드-원두-커피/140/category/12/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": [
+     32,
+     42
+    ],
+    "temp_c": [
+     92.0,
+     93.0
+    ],
+    "time_s": [
+     26,
+     29
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "shot",
+    "evidence": "DOSING / About 20g / EXTRACT TIME / 26~29s / TEMPERATURE / 92~93°C / EXTRACT / 32~42g"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1395",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "오아시스",
+  "name_ko": "오아시스",
+  "name_en": "Oasis",
+  "kind": "블렌드",
+  "origin": "케냐, 에티오피아, 콜롬비아",
+  "process": "워시드, 코퍼먼트",
+  "ended": true,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-오아시스oasis-200g-블렌드-원두-커피/556/category/12/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 네오",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     92
+    ],
+    "time_s": [
+     170,
+     180
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "추출량은 245~255g(원문 표기 EXTRACT)",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 24g / EXTRACT TIME / 2분 50초~3분 00초 / 2분 00초~2분 10초 / TEMPERATURE / 90~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   },
+   {
+    "method": "filter",
+    "tool": "하리오 네오 (아이스)",
+    "dose_g": 24,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     92
+    ],
+    "time_s": [
+     120,
+     130
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음 60g을 담아 놓고 추출한다",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 24g / EXTRACT TIME / 2분 50초~3분 00초 / 2분 00초~2분 10초 / TEMPERATURE / 90~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1396",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "알레그리아",
+  "roaster_ko": "알레그리아",
+  "roaster_en": "Alegria Coffee Roasters",
+  "name": "2026 크리스마스 블렌드",
+  "name_ko": "2026 크리스마스 블렌드",
+  "name_en": "2026 Christmas Blend",
+  "kind": "블렌드",
+  "origin": "케냐, 에티오피아, 콜롬비아",
+  "process": "워시드, 내추럴, 허니, 코퍼먼트",
+  "ended": false,
+  "url": "https://alegriacoffee.co.kr/product/acr-알레그리아-커피-2026-크리스마스-블렌드-200g-원두-커피/580/category/12/display/1/",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 네오",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     130,
+     145
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "추출량은 245~255g(원문 표기 EXTRACT)",
+    "scope": "bean",
+    "shared_by": 2,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 24g / EXTRACT TIME / 2분 10초~2분 25초 / 2분 10초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   },
+   {
+    "method": "filter",
+    "tool": "하리오 네오 (아이스)",
+    "dose_g": 24,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     91,
+     92
+    ],
+    "time_s": [
+     130,
+     155
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음 60g을 담아 놓고 추출한다",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "HOT / ICE / TOOL / Hario Neo / BEAN / 18 / 24g / EXTRACT TIME / 2분 10초~2분 25초 / 2분 10초~2분 35초 / TEMPERATURE / 91~92°C / EXTRACT / 245~255g / +60g ICE in server"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1397",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "더킹 블렌드",
+  "name_ko": "더킹 블렌드",
+  "name_en": "The King Blend",
+  "kind": "블렌드",
+  "origin": "에티오피아",
+  "process": "워시드, 내추럴",
+  "ended": false,
+  "url": "https://toldastory.com/product/톨드어스토리-더킹-블렌드/73/category/32/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1398",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "조커 마일드 블렌드",
+  "name_ko": "조커 마일드 블렌드",
+  "name_en": "Joker Mild Blend",
+  "kind": "블렌드",
+  "origin": "콜롬비아, 에티오피아",
+  "process": null,
+  "ended": false,
+  "url": "https://toldastory.com/product/톨드어스토리-조커-마일드-블렌드/2/category/32/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1399",
+  "country": "KR",
+  "notes": null,
+  "unstated": [
+   "process"
+  ]
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "고릴라 다크 블렌드",
+  "name_ko": "고릴라 다크 블렌드",
+  "name_en": "Gorilla Dark Blend",
+  "kind": "블렌드",
+  "origin": "브라질, 콜롬비아, 에티오피아",
+  "process": null,
+  "ended": false,
+  "url": "https://toldastory.com/product/톨드어스토리-고릴라-다크-블렌드/44/category/32/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1400",
+  "country": "KR",
+  "notes": null,
+  "unstated": [
+   "process"
+  ]
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "보란듯이 블렌드",
+  "name_ko": "보란듯이 블렌드",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "브라질, 인도, 콜롬비아",
+  "process": null,
+  "ended": false,
+  "url": "https://toldastory.com/product/톨드어스토리-보란듯이-블렌드/74/category/32/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1401",
+  "country": "KR",
+  "notes": null,
+  "unstated": [
+   "process"
+  ]
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "후크 다크 블렌드",
+  "name_ko": "후크 다크 블렌드",
+  "name_en": "Hook Dark Blend",
+  "kind": "블렌드",
+  "origin": "에티오피아, 인도",
+  "process": null,
+  "ended": false,
+  "url": "https://toldastory.com/product/톨드어스토리-후크-다크-블렌드/56/category/32/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1402",
+  "country": "KR",
+  "notes": null,
+  "unstated": [
+   "process"
+  ]
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "베트남 푼 엑셀사 무산소 내추럴",
+  "name_ko": "베트남 푼 엑셀사 무산소 내추럴",
+  "name_en": "Vietnam Pun Excelsa Anaerobic Natural",
+  "kind": "싱글오리진",
+  "origin": "베트남",
+  "process": "무산소, 내추럴",
+  "ended": false,
+  "url": "https://toldastory.com/product/베트남-푼-엑셀사-무산소-내추럴/150/category/33/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1403",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "에티오피아 시다모 벤사 보데 바샤 베켈레 내추럴",
+  "name_ko": "에티오피아 시다모 벤사 보데 바샤 베켈레 내추럴",
+  "name_en": "Ethiopia Sidamo Bensa Bode Basha Bekele Natural",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://toldastory.com/product/에티오피아-시다모-벤사-보데-바샤-베켈레-내추럴/147/category/33/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1404",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "에티오피아 예가체프 게뎁 초르소",
+  "name_ko": "에티오피아 예가체프 게뎁 초르소",
+  "name_en": "Ethiopia Yirgacheffe Gedeb Chorso",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://toldastory.com/product/에티오피아-예가체프-게뎁-초르소/146/category/33/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1405",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "톨드어스토리",
+  "roaster_ko": "톨드어스토리",
+  "roaster_en": "Told a Story",
+  "name": "콜롬비아 후일라 디카페인",
+  "name_ko": "콜롬비아 후일라 디카페인",
+  "name_en": "Colombia Huila Decaf",
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://toldastory.com/product/콜롬비아-후일라-디카페인/96/category/54/display/1/",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 V60",
+    "dose_g": 15,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     93
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 80,
+      "label": "40초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 180,
+      "label": "30초 뒤에 굵게 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 280,
+      "label": "20초 뒤에 굵게 붓기"
+     }
+    ],
+    "note": "약하게 볶은 원두에 권한다. 추출량이 200g쯤 되면 드리퍼를 내린다. 아이스는 원두 18~20g",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 / HOT 15g · ICED 18~20g / 추출량 / 200g / 물 온도 / 90~93℃ / 추출 순서 / 준비 / 필터 헹구기 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹군 뒤, 분쇄한 원두를 담고 흔들어 평평하게 만듭니다. / 불림 / 30g / 중앙에서 바깥으로 원을 그리며 고르게 붓고 약 40초 기다립니다. / 1차 / 50g / 가늘고 천천히, 중앙에 가장 많이 붓고 30초 정도 기다립니다. / 2차 / 100g /"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 25,
+    "water_g": 250,
+    "yield_g": null,
+    "temp_c": [
+     87,
+     90
+    ],
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 50,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": null,
+      "to_g": 150,
+      "label": "가장 높이 부풀었을 때 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 220,
+      "label": "20초 뒤에 붓기"
+     },
+     {
+      "t": null,
+      "to_g": 250,
+      "label": "20초 뒤에 굵고 천천히 붓기"
+     }
+    ],
+    "note": "중간보다 강하게 볶은 원두에 권한다. 도자기 드리퍼. 원두는 25~30g, 뜸 물은 40~50g 범위. 추출량이 120~150g이 되면 드리퍼를 내린다",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "steps",
+    "evidence": "[로스터 공통 안내] 원두량 (HOT · ICED) / 25~30g / 추출량 / 120~150g / 물 온도 / 87~90℃ / 추출 순서 / 준비 / 원두를 담아 평평하게 / 필터를 드리퍼에 놓고 뜨거운 물로 충분히 헹궈 주세요. / 불림 / 40~50g / 중앙에서 바깥으로 원을 그리며 빠르게 붓습니다. / 1차 / 100g / 원두가 가장 높이 부풀었을 때 중앙에서 바깥으로 원을 그리며 붓습니다. / 2차 / 70g / 부푼 원두가 가라앉아 평평해지기 전"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     50
+    ],
+    "temp_c": [
+     91,
+     93
+    ],
+    "time_s": [
+     27,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위. 기본은 1:2 비율",
+    "scope": "roaster",
+    "shared_by": 9,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 도징량 / 18~20g / 추출량 / 30~50g / 추출 시간 / 27~30초 / 추출 온도 / 91~93℃ / 추출수 유량 / 8~10g/초 /"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1406",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "블랙로드커피",
+  "roaster_ko": "블랙로드커피",
+  "roaster_en": "Blackroad Coffee",
+  "name": "내추럴 커피",
+  "name_ko": "내추럴 커피",
+  "name_en": "Ethiopia Shantawene G1 Natural",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://blackroad.kr/shop/?idx=620",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     40,
+     40
+    ],
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "아메리카노는 뜨거운 물 230g, 아이스는 물 180g에 더한다",
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "Dosing / 18g / Extraction / 40g / Hot / Water 230ml / Ice / Water 180ml"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1407",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "블랙로드커피",
+  "roaster_ko": "블랙로드커피",
+  "roaster_en": "Blackroad Coffee",
+  "name": "깨끗한 커피",
+  "name_ko": "깨끗한 커피",
+  "name_en": "Ethiopia Guji Haro Wachu G1 Washed",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://blackroad.kr/shop/?idx=630",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     40,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     24
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "아메리카노는 뜨거운 물 180g, 아이스는 물 140g에 더한다",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "shot",
+    "evidence": "Dosing / 18g / Extraction / 40g · 20~24초 / Hot / Water 180g / Ice / Water 140g"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1408",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "블랙로드커피",
+  "roaster_ko": "블랙로드커피",
+  "roaster_en": "Blackroad Coffee",
+  "name": "게이샤 커피",
+  "name_ko": "게이샤 커피",
+  "name_en": "Geisha Blending",
+  "kind": "블렌드",
+  "origin": "에티오피아, 파나마",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://blackroad.kr/shop/?idx=108",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     40,
+     40
+    ],
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "아메리카노는 뜨거운 물 230g, 아이스는 물 180g에 더한다",
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "Dosing / 18g / Extraction / 40g / Hot / Water 230ml / Ice / Water 180ml"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1409",
+  "country": "KR",
+  "notes": null,
+  "partial": [
+   "process"
+  ]
+ },
+ {
+  "roaster": "블랙로드커피",
+  "roaster_ko": "블랙로드커피",
+  "roaster_en": "Blackroad Coffee",
+  "name": "달콤한 커피",
+  "name_ko": "달콤한 커피",
+  "name_en": "Colombia Guatemala Washed Blend",
+  "kind": "블렌드",
+  "origin": "콜롬비아, 과테말라",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://blackroad.kr/shop/?idx=1211",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     36,
+     36
+    ],
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "아메리카노는 뜨거운 물 230g, 아이스는 물 180g에 더한다",
+    "scope": "bean",
+    "shared_by": 1,
+    "mode": "shot",
+    "evidence": "Dosing / 18g / Extraction / 36g / Hot / Water 230ml / Ice / Water 180ml"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1410",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "블랙로드커피",
+  "roaster_ko": "블랙로드커피",
+  "roaster_en": "Blackroad Coffee",
+  "name": "고소한 커피",
+  "name_ko": "고소한 커피",
+  "name_en": "Brazil BLASER Natural",
+  "kind": "싱글오리진",
+  "origin": "브라질",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://blackroad.kr/shop/?idx=476",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     30
+    ],
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "아메리카노는 뜨거운 물 230g, 아이스는 물 180g에 더한다",
+    "scope": "bean",
+    "shared_by": 2,
+    "mode": "shot",
+    "evidence": "Dosing / 18g / Extraction / 30g / Hot / Water 230ml / Ice / Water 180ml"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1411",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "블랙로드커피",
+  "roaster_ko": "블랙로드커피",
+  "roaster_en": "Blackroad Coffee",
+  "name": "디카프 커피",
+  "name_ko": "디카프 커피",
+  "name_en": "Colombia La Cristalina Sugar Cane EA Decaf",
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://blackroad.kr/shop/?idx=557",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     30,
+     30
+    ],
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "아메리카노는 뜨거운 물 230g, 아이스는 물 180g에 더한다",
+    "scope": "bean",
+    "shared_by": 2,
+    "mode": "shot",
+    "evidence": "Dosing / 18g / Extraction / 30g / Hot / Water 230ml / Ice / Water 180ml"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1412",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "블랙로드커피",
+  "roaster_ko": "블랙로드커피",
+  "roaster_en": "Blackroad Coffee",
+  "name": "건강한 커피",
+  "name_ko": "건강한 커피",
+  "name_en": "Ethiopia Guji Haro Wachu G1 Washed Medium Roast",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://blackroad.kr/shop/?idx=77",
+  "channel": "로스터 공식 사이트",
+  "recipes": [
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     40,
+     40
+    ],
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "아메리카노는 뜨거운 물 230g, 아이스는 물 180g에 더한다",
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "Dosing / 18g / Extraction / 40g / Hot / Water 230ml / Ice / Water 180ml"
+   }
+  ],
+  "checked": "2026-12-29",
+  "id": "kr-1413",
+  "country": "KR",
+  "notes": null
  }
 ]

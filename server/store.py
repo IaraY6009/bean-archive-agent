@@ -3,9 +3,9 @@ import functools, hashlib, json, os, secrets, sqlite3, threading, time
 from pathlib import Path
 
 PATH = Path(os.environ.get("BEAN_DB") or Path(__file__).resolve().parent.parent / "data" / "shelf.db")
-TASTES = 5   # 화면에 보내는 최근 맛 기록의 수
+TASTES = 5   # 화면에 보내는 최근 맛과 추출 기록의 수
 # 쌓이는 자료의 한도. tidy()가 밤마다 이만큼만 남긴다. 사용자가 저장한 원두, 레시피, 날짜는 지우지 않는다
-RUN_DAYS, RUNS, WANTS, TASTED, SEEN = 30, 20_000, 2_000, 30, 3   # 실행 기록(일, 줄), 못 찾은 이름, 원두마다 맛 기록, 원두마다 봉투 글
+RUN_DAYS, RUNS, WANTS, TASTED, SEEN = 30, 20_000, 2_000, 30, 3   # 실행 기록(일, 줄), 못 찾은 이름, 원두마다 맛과 추출 기록, 원두마다 봉투 글
 EMPTY_DAYS, ITEMS = 90, 2_000   # 아무것도 저장하지 않은 원두함을 두는 날, 원두함 하나에 담는 원두
 FULL = int(os.environ.get("DB_MB") or 400) << 20   # DB가 이 크기를 넘으면 없어도 되는 기록을 멈춘다(무료 Neon은 512MB)
 ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # 헷갈리는 0·O·1·I는 뺐다
@@ -30,7 +30,9 @@ create table if not exists gear(shelf text primary key, data text);
 create table if not exists guard(who text primary key, shelf text, word text);
 create table if not exists miss(who text, at double precision);
 create table if not exists memo(shelf text, bean text, roasted text, mine text, primary key(shelf, bean));
+create table if not exists bag(shelf text, bean text, g double precision, at double precision, primary key(shelf, bean));
 create table if not exists taste(shelf text, bean text, at bigint, word text, tool text, primary key(shelf, bean, at));
+create table if not exists brew(shelf text, bean text, at bigint, data text, primary key(shelf, bean, at));
 create table if not exists wanted(name text primary key, n integer, at double precision);
 create table if not exists seen(bean text, words text, at double precision, primary key(bean, words));
 create table if not exists sale(url text primary key, ended integer, opts text, at double precision, tried double precision)"""
@@ -87,15 +89,16 @@ class Store:
                 self.db.execute("delete from item where shelf=? and bean=?", (mine, a["card"]["id"]))
             self._blend(to, mine)
             if self.db.execute("select 1 from gear where shelf=?", (to,)).fetchone(): self.db.execute("delete from gear where shelf=?", (mine,))
-            for t in ("item", "run", "gear", "guard", "memo", "taste"): self.db.execute(f"update {t} set shelf=? where shelf=?", (to, mine))
+            for t in ("item", "run", "gear", "guard", "memo", "bag", "taste", "brew"): self.db.execute(f"update {t} set shelf=? where shelf=?", (to, mine))
             self.db.execute("update alias set code=? where code=?", (to, mine)); self.db.execute("insert into alias values(?,?)", (mine, to)); self.db.execute("delete from shelf where code=?", (mine,))
             self.db.execute("commit")
         except BaseException: self.db.execute("rollback"); raise
         return to
 
     def _blend(self, to, mine):
-        """두 원두함에 모두 있는 원두의 기록을 합친다. 로스팅 날짜는 나중 것, 나만의 레시피는 도구마다 나중에 고친 것을 남긴다."""
-        self.db.execute("delete from taste where shelf=? and exists(select 1 from taste b where b.shelf=? and b.bean=taste.bean and b.at=taste.at)", (mine, to))
+        """두 원두함에 모두 있는 원두의 기록을 합친다. 로스팅 날짜는 나중 것, 나만의 레시피는 도구마다 나중에 고친 것, 남은 양은 나중에 적은 것을 남긴다."""
+        for a in self.db.execute("select a.bean, a.at, b.at bat from bag a join bag b on a.bean=b.bean where a.shelf=? and b.shelf=?", (mine, to)).fetchall(): self.db.execute("delete from bag where shelf=? and bean=?", (to if a["at"] > a["bat"] else mine, a["bean"]))
+        for t in ("taste", "brew"): self.db.execute(f"delete from {t} where shelf=? and exists(select 1 from {t} b where b.shelf=? and b.bean={t}.bean and b.at={t}.at)", (mine, to))
         for a in self.db.execute("select a.bean, a.roasted, a.mine, b.roasted broasted, b.mine bmine from memo a join memo b on a.bean=b.bean where a.shelf=? and b.shelf=?", (mine, to)).fetchall():
             own = {}
             for r in sorted(json.loads(a["mine"] or "[]") + json.loads(a["bmine"] or "[]"), key=lambda r: r["at"]): own[r["base"]] = r
@@ -125,9 +128,11 @@ class Store:
         rows = self.db.execute("select * from item where shelf=? order by coalesce(brewed, saved) desc", (code,)).fetchall(); seen, out = set(), []
         for r in sorted(rows, key=lambda r: -r["version"]):
             if r["bean"] not in seen: seen.add(r["bean"]); out.append(self._row(r))
-        memo = {m["bean"]: m for m in self.db.execute("select * from memo where shelf=?", (code,)).fetchall()}; said = {}
+        memo = {m["bean"]: m for m in self.db.execute("select * from memo where shelf=?", (code,)).fetchall()}; said = {}; bag = {b["bean"]: b["g"] for b in self.db.execute("select bean, g from bag where shelf=?", (code,)).fetchall()}
         for t in self.db.execute("select * from taste where shelf=? order by at desc", (code,)).fetchall(): said.setdefault(t["bean"], []).append({"at": t["at"], "word": t["word"], "tool": t["tool"]})
-        for x in out: m = memo.get(x["card"]["id"]); x |= {"roasted": m and m["roasted"], "mine": json.loads(m["mine"] or "[]") if m else [], "tastes": said.get(x["card"]["id"], [])[:TASTES]}
+        logs = {}
+        for t in self.db.execute("select * from brew where shelf=? order by at desc", (code,)).fetchall(): logs.setdefault(t["bean"], []).append(json.loads(t["data"]) | {"at": t["at"]})
+        for x in out: m = memo.get(x["card"]["id"]); x |= {"roasted": m and m["roasted"], "mine": json.loads(m["mine"] or "[]") if m else [], "left": bag.get(x["card"]["id"]), "tastes": said.get(x["card"]["id"], [])[:TASTES], "logs": logs.get(x["card"]["id"], [])[:TASTES]}
         return sorted(out, key=lambda x: -(x["brewed"] or x["saved"]))
 
     @alone
@@ -135,14 +140,17 @@ class Store:
         r = self.db.execute("select * from item where shelf=? and bean=? order by version desc limit 1", (code, bean)).fetchone(); return self._row(r) if r else None
 
     @alone
-    def brewed(self, code, item, ago=0): at = time.time() - ago; self.db.execute("update item set brewed=case when coalesce(brewed,0)>? then brewed else ? end, brews=brews+1 where id=? and shelf=?", (at, at, item, code))
+    def brewed(self, code, item, ago=0, dose=0):
+        """dose: 이번에 쓴 원두(g). 남은 양을 적어 둔 원두면 그만큼 줄인다."""
+        at = time.time() - ago; self.db.execute("update item set brewed=case when coalesce(brewed,0)>? then brewed else ? end, brews=brews+1 where id=? and shelf=?", (at, at, item, code))
+        if dose: self.db.execute("update bag set g=case when g>? then g-? else 0 end where shelf=? and bean=(select bean from item where id=? and shelf=?)", (dose, dose, code, item, code))
     @alone
     def remove(self, code, item, bean=None):
         """지운 번호는 새 원두에 다시 쓰일 수 있어, 늦게 온 지우기는 원두까지 같을 때만 지운다."""
         r = self.db.execute("select bean from item where id=? and shelf=?", (item, code)).fetchone()
         if r and bean and r["bean"] != bean: return False
         if r:
-            for t in ("item", "memo", "taste"): self.db.execute(f"delete from {t} where shelf=? and bean=?", (code, r["bean"]))
+            for t in ("item", "memo", "bag", "taste", "brew"): self.db.execute(f"delete from {t} where shelf=? and bean=?", (code, r["bean"]))
         return bool(r)
 
     # 원두마다 사용자가 남긴 것: 로스팅 날짜, 나만의 레시피, 내린 뒤의 맛
@@ -151,12 +159,27 @@ class Store:
     @alone
     def roast(self, code, bean, day): code = self.code(code); self.db.execute("insert into memo values(?,?,?,null) on conflict(shelf, bean) do update set roasted=excluded.roasted", (code, bean, day))
     @alone
+    def left(self, code, bean, g):
+        """남은 원두(g). None이면 지운다."""
+        if g is None: self.db.execute("delete from bag where shelf=? and bean=?", (code, bean))
+        else: self.db.execute("insert into bag values(?,?,?,?) on conflict(shelf, bean) do update set g=excluded.g, at=excluded.at", (code, bean, g, time.time()))
+    @alone
+    def filled(self, code, bean, g, roasted):
+        """봉투 사진에서 읽은 무게. 같은 봉투를 다시 찍은 것일 수 있어, 처음이거나 더 나중에 볶은 봉투거나 앞의 봉투를 다 마셨을 때만 새로 적는다. 로스팅 날짜를 고치기 전에 부른다."""
+        code = self.code(code); old = self.db.execute("select g from bag where shelf=? and bean=?", (code, bean)).fetchone(); m = self.db.execute("select roasted from memo where shelf=? and bean=?", (code, bean)).fetchone(); was = m and m["roasted"]
+        if not old or (roasted and was and roasted > was) or (old["g"] < 10 and not (roasted and roasted == was)): self.left(code, bean, g)
+    @alone
     def own(self, code, bean, recipes): self.db.execute("insert into memo values(?,?,null,?) on conflict(shelf, bean) do update set mine=excluded.mine", (code, bean, json.dumps(recipes, ensure_ascii=False) if recipes else None))
     @alone
     def taste(self, code, bean, at, word, tool):
         """at은 내린 시각이라, 같은 기록이 두 번 오거나 마음을 바꿔 다시 눌러도 하나만 남는다. word가 비면 지운다."""
         if word: self.db.execute("insert into taste values(?,?,?,?,?) on conflict(shelf, bean, at) do update set word=excluded.word", (code, bean, at, word, tool))
         else: self.db.execute("delete from taste where shelf=? and bean=? and at=?", (code, bean, at))
+
+    @alone
+    def logged(self, code, bean, at, data):
+        """한 번 내린 기록: 걸린 시간, 물 빠짐, 분쇄도, 사진에서 본 것. at은 맛 기록과 같은 내린 시각이다."""
+        self.db.execute("insert into brew values(?,?,?,?) on conflict(shelf, bean, at) do update set data=excluded.data", (code, bean, at, json.dumps(data, ensure_ascii=False)))
 
     # 찾지 못한 원두 이름. 누가 찾았는지는 적지 않고 이름마다 횟수만 센다
     @alone
@@ -192,7 +215,7 @@ class Store:
         kept = {r["bean"] for r in self.db.execute("select distinct bean from seen").fetchall()}; [cut("seen", "delete from seen where bean=?", b) for b in kept - set(beans)]
         cut("run", "delete from run where at<?", now - (3 if full else RUN_DAYS) * day); cut("run", "delete from run where at<? and id<=(select coalesce(max(id),0) from run)-?", now - day, RUNS // 10 if full else RUNS)   # 하루치는 AI 사용량을 세는 데 쓴다
         cut("wanted", "delete from wanted where n=1 and at<?", now - 180 * day); cut("wanted", "delete from wanted where name not in (select name from wanted order by n desc, at desc limit ?)", WANTS)
-        cut("taste", "delete from taste where exists(select 1 from (select shelf, bean, at, row_number() over (partition by shelf, bean order by at desc) k from taste) t where t.k>? and t.shelf=taste.shelf and t.bean=taste.bean and t.at=taste.at)", TASTED)
+        for t in ("taste", "brew"): cut(t, f"delete from {t} where exists(select 1 from (select shelf, bean, at, row_number() over (partition by shelf, bean order by at desc) k from {t}) x where x.k>? and x.shelf={t}.shelf and x.bean={t}.bean and x.at={t}.at)", TASTED)
         cut("miss", "delete from miss where at<?", now - day); cut("pin", "delete from pin where ends<?", now - day); cut("kit", "delete from kit where pin not in (select pin from pin)")
         for r in self.db.execute("select shelf, bean, max(version) v, sum(brews) n, max(brewed) at from item group by shelf, bean having count(*)>1").fetchall():   # 예전에 새 줄로 쌓인 판. 내린 기록은 남는 줄에 모은다
             self.db.execute("update item set brews=?, brewed=? where shelf=? and bean=? and version=?", (r["n"], r["at"], r["shelf"], r["bean"], r["v"])); cut("item", "delete from item where shelf=? and bean=? and version<?", r["shelf"], r["bean"], r["v"])

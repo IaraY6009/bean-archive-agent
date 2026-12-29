@@ -29,6 +29,8 @@ export const day = (t: number) => { const d = Math.floor((new Date().setHours(0,
 /** 볶은 지 며칠. 볶은 날은 한국 날짜이므로 시각 없이 날짜끼리만 뺀다. */
 export const age = (s: string) => { const n = Math.round((new Date(new Date().toDateString()).getTime() - new Date(`${s}T00:00`).getTime()) / 864e5); return n <= 0 ? "오늘 볶음" : `볶은 지 ${n}일`; };
 export const date = (s: string) => { const [y, m, d] = s.split("-").map(Number); return `${y}년 ${m}월 ${d}일`; };
+/** 남은 원두로 몇 번 더 내릴 수 있나. 적어 두지 않았거나 한 번에 쓰는 양을 모르면 null. */
+export const cups = (left: number | null | undefined, dose: number | null | undefined) => (left == null ? null : left <= 0 ? 0 : dose ? Math.floor(left / dose + 0.05) : null);
 export const facts = (r: Recipe) => [
   r.dose_g != null && { k: "원두", v: `${r.dose_g}`, u: "g" },
   r.method === "espresso" ? r.yield_g && { k: "추출량", v: range(r.yield_g)!, u: "g" } : r.water_g != null && { k: "물", v: `${r.water_g}`, u: "g" },

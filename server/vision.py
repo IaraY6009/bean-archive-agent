@@ -28,6 +28,7 @@ class BagReading(BaseModel):
     recipe_on_bag: Optional[BagRecipe] = Field(None, description="봉투에 추출법이 적혀 있을 때만")
     roast_label: Optional[str] = Field(None, description="로스팅한 날짜 바로 옆에 적힌 말 그대로. 예: 로스팅 일자, 볶은 날, Roasted on. 소비기한, 유통기한, 제조일은 로스팅 날짜가 아니다")
     roast_date: Optional[str] = Field(None, description="로스팅한 날짜를 봉투에 적힌 글자 그대로. 순서를 바꾸거나 연도를 보태지 않는다. 예: 26.12.20")
+    weight: Optional[str] = Field(None, description="봉투에 든 원두의 무게를 적힌 글자 그대로. 예: 200g, NET WT 12oz(340g). 한 번 내릴 때 쓰는 양이나 물의 양은 아니다")
     several_bags: bool = Field(description="서로 다른 원두 봉투가 둘 이상 보이면 true")
     raw: str = Field(description="읽은 글자 전체")
 
@@ -105,11 +106,26 @@ def roasted_in(text: str) -> str | None:
     m = re.search(ROAST + r"[^\d\n]{0,14}\n?\s*((?:20)?\d\d\s?[.\-/년]\s?\d{1,2}\s?[.\-/월]\s?\d{1,2}|\d{1,2}\s?[./월]\s?\d{1,2})(?!\d)", text, re.I); return roasted_on(m[0][:len(m[0]) - len(m[1])], m[1]) if m else None
 
 
+def weighs(text: str | None) -> float | None:
+    """봉투에 적힌 무게를 g으로. 무게가 여럿이거나(고르는 칸) 봉투로 보기 어려운 크기면 None이다."""
+    n = lambda u: {float(m) for m in re.findall(rf"(?i)(?<![\d.])(\d+(?:\.\d+)?)\s?(?:{u})(?![a-z가-힣])", (text or "").replace(",", ""))}
+    got = {round(x) for x in n("g|gr|gram|grams|그램")} | {round(x * 1000) for x in n("kg|킬로|킬로그램")} or {round(x * 28.35) for x in n("oz|ounces?")} | {round(x * 453.6) for x in n("lbs?")}
+    return float(min(got)) if len(got) == 1 and 50 <= min(got) <= 5000 else None
+
+
+def weight_of(b: BagReading | None) -> float | None: return weighs(b.weight) if b and not b.several_bags else None
+
+
+def weight_in(text: str) -> float | None:
+    """글자 인식으로 읽은 글에서 '내용량'이나 'NET WT' 바로 뒤의 무게."""
+    m = re.search(r"(?i)(?:내용량|중량|용량|net\s?(?:wt|weight)?)[^\d\n]{0,10}\n?\s*(\d[\d.,]*\s?(?:kg|g|oz)\b)", text); return weighs(m[1]) if m else None
+
+
 def joined(a: BagReading, b: BagReading | None) -> BagReading:
     """같은 봉투를 두 번 읽은 것을 합친다. a에 있는 칸은 a를 쓰고 빈 칸만 b로 채운다. 로스터와 로스터의 한글 표기, 이름과 이름의 한글 표기는 짝이라 함께 옮긴다."""
     if not b: return a
     x = a.model_dump()
-    for ks in (("roaster", "roaster_ko"), ("product", "product_ko"), ("process",), ("recipe_on_bag",), ("roast_label", "roast_date")):
+    for ks in (("roaster", "roaster_ko"), ("product", "product_ko"), ("process",), ("recipe_on_bag",), ("roast_label", "roast_date"), ("weight",)):
         if not any(x[k] for k in ks): x |= {k: getattr(b, k) for k in ks}
     return BagReading(**x | {"raw": f"{a.raw}\n{b.raw}"[:2000]})
 

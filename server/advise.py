@@ -111,7 +111,7 @@ async def advise(model, card: dict, tools: list[str], tastes: list[dict], skip=(
         text = json.dumps(facts, ensure_ascii=False)
         try:
             m, used = await asyncio.wait_for(model.ask([{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}], Pick), WAIT); p = m.parsed; hit = p and next((x for x in c if x["id"] == p.id), None)
-            if hit: best = hit; r = " ".join(p.reason.split())[:200]; reason = r if true(r, text) and honest(r, hit, w) and hit["id"] not in r else None
+            if hit: best = hit; r = re.sub(r"브이\s?육십", "V60", " ".join(p.reason.split()))[:200]; reason = r if true(r, text) and honest(r, hit, w) and hit["id"] not in r else None
         except Exception as e: print("추천 AI:", type(e).__name__, flush=True)
     return {"recipe": give(best), "why": (reason or why(best, w, tastes)) + (f" {best['like']} 전용으로 공개된 레시피를 찾지 못해, 모양이 같은 {best['tool']}의 것을 골랐습니다." if best.get("like") else ""), "ai": bool(reason), "left": len(options(tools, skip, ice)) - 1, "tokens": used}
 
@@ -157,6 +157,7 @@ def because(r: dict, moves_: list[str], way: dict | None, w: dict, dose, did=())
         return f"{near[0] + ' ' if near else ''}{size} 레시피를 골랐습니다."
     m = next((M[i] for i in moves_ if M[i]["group"] == "taste"), None); t = r.get("temp_c"); last = M.get(did[-1]) if did else None
     if not m: return None
+    if m["when"] in ("slow", "fast"): return f"물이 {'느리게' if m['when'] == 'slow' else '빨리'} 빠져서 분쇄도 하나만 바꿨습니다."
     name = {"grind": "분쇄도", "temp": "물 온도", "yield": "추출량"}; only = f"맛에 맞춰서는 {name[m['kind']]} 하나만 바꿨습니다."   # 원두나 장비에 맞춰 함께 바꾼 것이 있어도 맞는 말
     if m["for"] == "espresso": return only
     other = "temp" if m["kind"] == "grind" else "grind"

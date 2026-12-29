@@ -252,6 +252,7 @@ class Index:
         note = lambda s: [t for t in tokens(s) if t not in NOTES]; title, words = tokens(f"{roaster} {name}"), note(f"{roaster} {name} {raw}"); mark = {VARIANT.get(t, t) for t in tokens(name)} & set(VARIANT.values())
         # '어느 푸른 저녁'과 '어느푸른저녁'처럼 띄어쓰기만 다른 이름. 짧은 이름은 다른 말 속에 우연히 들기 쉬워 보지 않는다
         stuck, every = squeeze(f"{roaster} {name}"), squeeze(f"{roaster} {name} {raw}"); one_word = self.stuck
+        only = {*WAYS, "natural", "washed", "honey", "decaf", "디카프", "게이샤", "geisha", "gesha"}
         near = cache(lambda t, titled: any(like(t, a) >= 0.75 or sound(t, a) >= 0.8 for a in (title if titled else words)))
         @cache
         def said(i, titled=False):
@@ -259,6 +260,7 @@ class Index:
             if any(n in (stuck if titled else every) for n in one_word(i)): return 1.0
             names, ro = self.tok[i]; rest = [x for x in ([t for t in n if t not in ro and t not in COMMON] for n in names) if x]
             if not rest: return 0.8 * (mine(i) and any(n and all(near(t, titled) for t in n) for n in names))   # '리밀 블렌드'처럼 로스터 이름이 곧 원두 이름일 때
+            if not mine(i): rest = [x for x in rest if len(x) > 1 or x[0] not in only]   # '내추럴 커피'처럼 가공이나 품종뿐인 이름은 어느 봉투에나 적힌 말이라, 로스터가 맞을 때만 센다
             return max((sum(near(t, titled) for t in x) / len(x) for x in rest), default=0)
         kinds = lambda i: {VARIANT.get(t, t) for n in self.tok[i][0] for t in n} & set(VARIANT.values()); seen = {VARIANT.get(t, t) for t in tokens(raw)}
         # 이름 칸에는 '와이칸'만 읽혔어도 봉투에 '다크'가 있고 같은 로스터에 '와이칸 다크'가 있으면 어느 쪽인지 모른다

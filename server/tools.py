@@ -2,8 +2,8 @@
 import re, time
 from functools import lru_cache
 from .check import check, BATCH_TOOLS
-from . import sale
-from .search import Index, printed
+from . import sale, taste
+from .search import Index, printed, squeeze
 from .store import Store
 
 
@@ -58,6 +58,22 @@ def search_bean(query: str, roaster: str = "", from_photo: bool = False) -> dict
     """원두 이름(한국어·영어·일본어)으로 목록을 찾는다. verdict는 코드가 정한 판정이다: confirm=확정, choose=후보 중 고르기, none=없음."""
     ix = index(); q = query[:600]; hits = ix.search(q, roaster[:80], k=8, photo=from_photo)
     return {"verdict": ix.decide(hits, from_photo), "candidates": [brief(ix.by_id[h["id"]]) | {"score": h["score"], "exact": h.get("exact", False)} for h in hits], "roasters": sorted(ix.roasters_in(f"{q} {roaster}"))}
+
+
+def search_taste(query: str) -> dict:
+    """'고소하고 산미 없는 원두'처럼 맛으로 찾는다. 판매자가 적은 맛 설명만 보고 코드가 고른다. 산지나 가공, 로스터를 함께 말하면 그 안에서 찾는다. 맛으로 찾는 말이 아니면 verdict가 none이다."""
+    ix, w = index(), taste.wish(query[:120]); none = {"verdict": "none", "candidates": [], "roasters": []}
+    if not w or ix.same.get(squeeze(query)) and not re.search(r"(?:커피|원두)$", query.strip()): return none   # '다크초콜릿 블렌드'처럼 그대로 원두 이름이면 이름으로 찾는다
+    if w["rest"] and ix.decide(ix.search(query[:120], k=8)) == "confirm": return none
+    own = lambda p: {squeeze(x) for k in ("origin", "process", "kind") for x in (p[k] or "").split(", ")} | {squeeze(p["roaster_ko"]), squeeze(p["roaster"])} | {t for n in ix.tok[p["id"]][0] for t in n if t in ix.weak}   # 게이샤처럼 여러 로스터가 이름에 쓰는 말
+    kin = [p for p in ix.items if all(any(squeeze(x) in o for o in own(p)) for x in w["rest"])]   # 원두 이름을 말한 것이면 여기서 하나도 남지 않는다
+    got = sorted(((f, p) for p in kin if (t := taste.notes().get(p["id"])) and (f := taste.fits(w, t)) is not None), key=lambda x: (x[1]["country"] != "KR", x[1]["ended"], len((x[1]["origin"] or "").split(", ")) if w["rest"] else 0, -round(x[0], 1), not taste.notes()[x[1]["id"]]["notes"], x[1]["id"]))
+    if not got: return none
+    front, back, n = [], [], {}
+    for f, p in got:   # 한 로스터가 앞자리를 다 차지하지 않게 하나씩
+        n[p["roaster"]] = n.get(p["roaster"], 0) + 1; (front if n[p["roaster"]] == 1 and len(front) < 5 else back).append((f, p))
+    same = [(9, ix.by_id[i]) for i in ix.same.get(squeeze(query), [])]; rows = same + [x for x in front + back if x[1]["id"] not in {p["id"] for _, p in same}]   # '고소한 커피'라는 이름의 원두도 있다
+    return {"verdict": "choose", "candidates": [brief(p) | {"score": round(f, 2), "exact": False, "sure": False, "more": i >= 5, "taste": taste.told(taste.notes().get(p["id"]) or {"notes": [], "kinds": []}, w)} for i, (f, p) in enumerate(rows[:20])], "roasters": []}
 
 
 def search_bag(b) -> dict:

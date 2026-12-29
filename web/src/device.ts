@@ -1,5 +1,5 @@
 /** 안드로이드 앱(app/) 안에서 열렸을 때만 있다. 웹뷰에는 음성과 화면 켜 두기가 없어 앱이 대신 한다. */
-type App = { version?(): number; update?(): void; refresh?(): void; ready?(): void; get?(k: string): string | null; put?(k: string, v: string | null): void; say(text: string): void; hush(): void; awake(on: boolean): void; tint(top: string, bottom: string): void };
+type App = { version?(): number; update?(): void; refresh?(): void; ready?(): void; get?(k: string): string | null; put?(k: string, v: string | null): void; say(text: string): void; hush(): void; awake(on: boolean): void; tint(top: string, bottom: string): void; brewing?(on: boolean): void };
 export const app = (window as { BeanApp?: App }).BeanApp;
 
 /** 발표자료 안에 넣어 시연할 때의 원두함 코드(주소 끝의 #demo=코드). 이 브라우저의 원두함은 건드리지 않는다. */
@@ -65,6 +65,11 @@ export function stayAwake() {
   ask(); document.addEventListener("visibilitychange", ask);   // 다른 앱에 갔다 오면 브라우저가 풀어 버리므로 다시 청한다
   return () => { over = true; document.removeEventListener("visibilitychange", ask); lock?.release().catch(() => {}); };
 }
+
+/** 내리는 중에 다른 앱으로 나가면 앱이 작은 창으로 바뀌어 떠 있다. 앱에서만 되고, 이 기능이 없던 앱에서는 아무 일도 없다. */
+export const floats = (on: boolean) => app?.brewing?.(on);
+/** 작은 창이 되거나 돌아올 때 앱이 알려 준다. */
+export const onTiny = (f: (tiny: boolean) => void) => { (window as { beanTiny?: typeof f }).beanTiny = f; };
 
 /** 휴대폰의 상태 표시줄(위)과 앱의 제스처 막대(아래)까지 화면과 같은 색으로 맞춘다. */
 const PAPER = "#ffffff";
