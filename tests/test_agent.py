@@ -7,14 +7,14 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 from server import agent, llm
 from server.llm import connect
-from server.tools import index, store
+from server.tools import index, names, store
 
 SEEN, SCRIPT = [], []
 
 async def chat(req):
     b = await req.json(); SEEN.append({"path": req.url.path, "key": req.headers.get("api-key") or req.headers.get("authorization"), "body": b}); x = SCRIPT.pop(0) if SCRIPT else 500
     if isinstance(x, int): return JSONResponse({"error": {"message": "fail"}}, x)
-    if "slow" in x: await asyncio.sleep(x["slow"]); x = {}   # 기다리던 쪽은 이미 끊었다
+    if "slow" in x: await asyncio.sleep(x["slow"]); x = x.get("then", {})   # then이 없으면 기다리던 쪽은 이미 끊었다
     m = {"role": "assistant", "content": None}
     if x.get("tool") == "search_bean": x = x | {"args": {"roaster": ""} | x["args"]}   # strict 형식의 모델은 빈칸도 빠짐없이 보낸다
     if "tool" in x: m["tool_calls"] = [{"id": f"c{len(SEEN)}", "type": "function", **({"extra_content": {"google": {"thought_signature": "sig"}}} if "gemini" in b["model"] else {}), "function": {"name": x["tool"], "arguments": json.dumps(x["args"])}}]
@@ -127,7 +127,33 @@ def test_azure_takes_over_when_gemini_runs_out(both):
     r, t, _ = go(both, text=Q); assert found(r) and r["brain"] == "azure" and "fallback" not in t
     assert used() == [FIRST[0], *FIRST, "gpt-4o", "gpt-4o"] and "extra_content" not in json.dumps(SEEN[3]["body"])
 
-def test_all_ai_down_reads_the_photo_on_this_pc(both): SCRIPT[:] = [429, 503, 500]; r, _, _ = go(both, image=photo()); assert r["type"] == "back" and r["brain"] == "rules" and len(SEEN) == 3
+def test_all_ai_down_reads_the_photo_on_this_pc(both, monkeypatch):
+    """바빠서 실패한 모델에만 한 번 더 묻고(429는 다시 묻지 않는다), 그래도 안 되면 PC에서 읽는다."""
+    monkeypatch.setattr(llm, "AGAIN", 0); SCRIPT[:] = [429, 503, 500]; r, _, _ = go(both, image=photo()); assert r["type"] == "back" and r["brain"] == "rules" and len(SEEN) == 5 and used().count(used()[0]) == 1
+
+def test_busy_ai_is_asked_once_more(both, monkeypatch): monkeypatch.setattr(llm, "AGAIN", 0); SCRIPT[:] = [503, 503, 503, READ]; r, _, _ = go(both, image=photo()); assert r["type"] == "saved" and len(SEEN) == 4
+
+def test_late_answer_is_still_used(both, monkeypatch):
+    """늦는다고 끊지 않는다. 먼저 물은 모델이 늦게라도 읽어 내면 그 답을 쓴다."""
+    monkeypatch.setattr(llm, "ONE", 0.2); SCRIPT[:] = [{"slow": 0.7, "then": READ}, {"slow": 5}, {"slow": 5}]; r, _, _ = go(connect(), image=photo()); assert r["type"] == "saved" and r["brain"] == "gemini" and r["ms"] < 3000
+
+BARE = READ | {"roaster": "FRITZ COFFEE COMPANY", "roaster_ko": "프릳츠", "product": "Old Dog", "product_ko": "올드독", "process": None, "raw": "FRITZ OLD DOG 올드독"}
+def nid(ro, n): return next(p["id"] for p in names().items if (p["roaster_ko"], p["name_ko"]) == (ro, n))
+
+def test_photo_of_a_bean_without_a_recipe(model):
+    """추출법을 공개하지 않은 국내 원두도 무엇인지 알려 준다. 추출법이 있는 것처럼 저장하지 않는다."""
+    SCRIPT[:] = [BARE]; r, _, c = go(model, image=photo()); assert r["type"] == "none" and r["bean"]["id"] == nid("프릳츠", "올드독") and r["bean"]["bare"] and not store().list(c)
+
+def test_name_of_a_bean_without_a_recipe():
+    r, _, _ = go(text="프릳츠 올드독"); assert r["type"] == "none" and r["bean"]["name_ko"] == "올드독"
+    r, _, _ = go(chosen=nid("1kg커피", "케냐 AA TOP")); assert r["type"] == "none" and r["bean"]["origin"] == "케냐" and r["refs"]
+
+def test_recipe_on_the_bag_wins_for_a_bare_bean(model):
+    SCRIPT[:] = [BARE | {"recipe_on_bag": {"method": "filter", "dose_g": 20, "water_g": 300}}]; r, _, _ = go(model, image=photo()); assert r["type"] == "saved" and r["card"]["bean"]["roaster_ko"] == "프릳츠" and r["card"]["bean"]["name_ko"] == "올드독"
+
+def test_read_name_comes_back_when_not_found(model):
+    """못 찾았을 때도 읽은 이름을 돌려주어 검색 칸을 채운다."""
+    SCRIPT[:] = [READ | {"roaster": "별나라", "roaster_ko": "별나라", "product": "뷁쉙", "product_ko": "뷁쉙", "process": None, "raw": "뷁쉙"}, done("none")]; r, _, _ = go(model, image=photo()); assert r["type"] in ("none", "choose") and r["query"] == "별나라 뷁쉙"
 
 def test_azure_gets_its_turn_when_gemini_hangs(both, monkeypatch):
     monkeypatch.setattr(llm, "ONE", 0.3); SCRIPT[:] = [{"slow": 5}, {"slow": 5}, READ]; r, _, _ = go(connect(), image=photo()); assert r["type"] == "saved" and r["brain"] == "azure" and r["ms"] < 3000

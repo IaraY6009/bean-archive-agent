@@ -12,8 +12,9 @@ import { inside, iphone, useInstall, useUpdate, useWebBack } from "./update";
 import { called, moves, PAPERS, pending, plain, toGrind, tune } from "./tune";
 import { best as bestGrind, ground, history, next as advice, plan, signs, telling } from "./coach";
 import { dose, mineOf, mixed, modeOf, start, wrong } from "./mine";
+import { BackBar, Logs, Nav, Settings, type Tab } from "./Menu";
 import { LastTaste, Left, LeftForm, MineSheet, MyGrind, Roasted } from "./Notes";
-import { age, canBrew, country, cups, date, day, facts, methods, polite, sale, toolName, trust } from "./format";
+import { age, bare, canBrew, country, cups, date, day, facts, methods, polite, sale, toolName, trust } from "./format";
 import type { Brief, Item, Log, Recipe, Result, Status, StepEvent, Word } from "./types";
 
 /** 0 휴대폰, 1 태블릿(원두함과 추출법을 나란히), 2 PC(여백과 글자를 넓게). style.css의 폭과 같다. */
@@ -36,11 +37,17 @@ export function App() {
   const up = useUpdate(), install = useInstall();
   const size = useSize(), open_ = items.find((i) => i.item === sel) ?? null, item = open_ ?? (size && !res && !busy ? shelf[0] ?? null : null), at = open_ ? ri : item ? api.pick(item.card) : 0, recipe = item?.card.recipes[Math.min(at, item.card.recipes.length - 1)];
 
+  // 폰의 아래쪽 메뉴. 보던 자리를 기억해, 원두를 보고 돌아와도 목록의 그 자리로 온다. 키보드가 올라와 있는 동안은 숨긴다
+  const [tab, setTab] = useState<Tab>("shelf"), spotY = useRef(0), [typing, setTyping] = useState(false), phone = !size && !!items.length, view = phone ? tab : "shelf";
+  useEffect(() => { const v = window.visualViewport; if (!v) return; let w = 0, top = 0; const f = () => { if (v.width !== w) { w = v.width; top = 0; } top = Math.max(top, v.height); setTyping(v.height < top * 0.75); }; f(); v.addEventListener("resize", f); return () => v.removeEventListener("resize", f); }, []);
+  const focus = () => requestAnimationFrame(() => { const q = document.getElementById("q"); q?.blur(); q?.focus(); });
+  const goTab = (t: Tab) => { if (open_ || res || busy) leave(); if (t === tab && t !== "seek") return scrollTo({ top: 0, behavior: "smooth" }); setTab(t); setSeek(t === "seek"); if (t !== "seek") setText(""); scrollTo(0, 0); if (t === "seek") focus(); };
+
   const came = (r?: Joined) => { if (r) setItems(r.items); else api.loadShelf().then(setItems).catch(() => {}); setOwn(gear()); back(); setSheet(null); setGone(false); checkPair(); }, found = (r: Joined) => { came(r); setNote("원두함을 되찾았습니다"); };
   const checkPair = () => api.isLinked().then(setPaired).catch(() => {});
   useEffect(() => { api.loadShelf().then((i) => { setItems(i); checkPair(); }).catch((e) => (!api.lost(e) ? setErr(e.message) : api.blank() ? api.renew().then(setItems).catch(() => setGone(true)) : setGone(true))); api.status().then(setSt).catch(() => {}); }, []);
   useEffect(() => { if (text.trim().length < 2 || busy || text === asked.current) {   // 방금 찾은 글자로는 추천을 다시 열지 않는다
-     setSug([]); return; } const c = new AbortController(), id = setTimeout(() => api.suggest(text, c.signal).then(setSug).catch(() => {}), 160); return () => { clearTimeout(id); c.abort(); }; }, [text, busy]);
+     setSug([]); return; } const c = new AbortController(), id = setTimeout(() => api.suggest(text, c.signal).then(setSug).catch(() => {}), 160); return () => { clearTimeout(id); c.abort(); }; }, [text, busy, seek]);
 
   useEffect(() => { if (!note) return; const id = setTimeout(() => { setNote(""); setFresh([]); }, fresh.length ? 6000 : 3000); return () => clearTimeout(id); }, [note]);
 
@@ -65,14 +72,14 @@ export function App() {
   }, []);
 
   async function go(p: { text?: string; image?: File; chosen?: string }) {
-    ctl.current?.abort(); const c = (ctl.current = new AbortController());
+    spotY.current = 0; ctl.current?.abort(); const c = (ctl.current = new AbortController());
     asked.current = p.text ?? ""; setBusy(true); setErr(""); setRes(null); setSteps([]); setSug([]); setSel(null); setSeek(false); (document.activeElement as HTMLElement | null)?.blur?.(); setShot(p.image ? URL.createObjectURL(p.image) : "");
     try {
       await settle(); const r = await api.find({ ...p, askedBack: askedBack.current, roasted: roast.current, before: side.current }, (s) => setSteps((x) => [...x, s]), c.signal);
       askedBack.current = r.type === "back"; side.current = r.type === "saved" || r.type === "error" ? undefined : r.read ?? (p.image ? undefined : side.current);   // 사진을 찍고 직접 고르거나 이름을 적어 찾으면 그 봉투의 글을 함께 보낸다
       roast.current = r.type === "saved" ? undefined : r.roasted ?? roast.current;   // 고르거나 다른 면을 찍는 동안 앞에서 읽은 날짜를 잊지 않는다
       if (r.type === "saved") {
-        const now = (await api.loadShelf()); setItems(now); setText(""); if (c.signal.aborted) return;
+        const now = (await api.loadShelf()); setItems(now); setText(""); if (c.signal.aborted) return; setTab("shelf");
         if (!r.existing) setNote("원두함에 저장했습니다");
         const mine = now.find((i) => i.item === r.item); open(r.item, mine ? mixed(mine).card : r.card);
       } else setRes(r);
@@ -83,14 +90,14 @@ export function App() {
   const submit = (e: FormEvent) => { e.preventDefault(); if (text.trim()) go({ text }); };
   const back = () => { setSel(null); setRes(null); setErr(""); setSteps([]); askedBack.current = false; side.current = roast.current = undefined; };
 
-  const shut = () => { setSeek(false); setText(""); (document.activeElement as HTMLElement | null)?.blur?.(); };
-  const leave = () => { ctl.current?.abort(); setBusy(false); back(); };
+  const shut = () => { setSeek(false); setTab((t) => (t === "seek" ? "shelf" : t)); setText(""); (document.activeElement as HTMLElement | null)?.blur?.(); };
+  const leave = () => { ctl.current?.abort(); setBusy(false); back(); if (!phone) return; if (tab === "seek") { asked.current = ""; setSeek(true); } else setText(""); const y = spotY.current; requestAnimationFrame(() => scrollTo(0, y)); };
   onGiven((p) => { setBrew(false); setSheet(null); go(p); });
   const free = !undo && !note && !brew && !busy && !seek && !sheet, news = !!up.state && free;   // 하던 일을 끊지 않는다
   const [risk, setRisk] = useState(false), warn = risk && free && !news && !open_ && !res && !gone, later = () => { api.asked(items.length); setRisk(false); };
   useEffect(() => { api.unsafe(items.length).then(setRisk).catch(() => {}); }, [items.length, paired, sheet]);
-  onBack(() => { if (brew) stop.current(); else if (sheet) setSheet(null); else if (news) up.later(); else if (warn) later(); else if (seek) shut(); else if (open_ || res || busy) leave(); else return false; return true; });
-  useWebBack(!!(brew || sheet || news || warn || seek || open_ || res || busy));
+  onBack(() => { if (brew) stop.current(); else if (sheet) setSheet(null); else if (news) up.later(); else if (warn) later(); else if (seek) shut(); else if (open_ || res || busy) leave(); else if (view !== "shelf") goTab("shelf"); else return false; return true; });
+  useWebBack(!!(brew || sheet || news || warn || seek || open_ || res || busy || view !== "shelf"));
 
   // 지우기는 묻지 않고 바로 하되 6초 동안 되돌릴 수 있다. 화면을 벗어나거나 다른 일을 시작하면 그때 확정한다
   function remove(i: Item) { settle(); api.drop(i); put(saved.filter((y) => y.item !== i.item)); setSel(null); setUndo(saved.find((y) => y.item === i.item) ?? null); undoTimer.current = window.setTimeout(settle, 6000); }
@@ -130,8 +137,8 @@ export function App() {
   }
 
   // 내 장비로 내리는 레시피를 추천받아 바로 저장하고 펼친다. 로스터의 추출법은 그대로 두고 그 옆에 붙는다
-  const [asking, setAsking] = useState(false), [wish, setWish] = useState<{ item?: Item; name?: string } | null>(null);   // wish: 장비를 고르고 나면 이어서 할 추천
-  useEffect(() => { if (!wish || sheet) return; setWish(null); if (own.tools.length) { if (wish.item) advise(wish.item); else adviseNew(wish.name ?? ""); } }, [wish, sheet]);
+  const [asking, setAsking] = useState(false), [wish, setWish] = useState<{ item?: Item; name?: string; id?: string } | null>(null);   // wish: 장비를 고르고 나면 이어서 할 추천
+  useEffect(() => { if (!wish || sheet) return; setWish(null); if (own.tools.length) { if (wish.item) advise(wish.item); else adviseNew(wish.name ?? "", wish.id); } }, [wish, sheet]);
   async function advise(i: Item) {
     if (asking) return; if (!own.tools.length) { setWish({ item: i }); return setSheet("gear"); }
     setAsking(true); setErr(""); const was = spot;
@@ -147,21 +154,22 @@ export function App() {
       setNote(`${i.card.bean.name_ko}에 추천 레시피를 저장했습니다`);
     } catch (e) { setNote((e as Error).message); } finally { setAsking(false); }
   }
-  async function adviseNew(name: string) {
-    if (asking) return; if (!own.tools.length) { setWish({ name }); return setSheet("gear"); }
+  async function adviseNew(name: string, id?: string) {
+    if (asking) return; if (!own.tools.length) { setWish({ name, id }); return setSheet("gear"); }
     setAsking(true); setErr(""); const was = spot;
-    try { const r = await api.advise({ name, before: side.current }, own), now = await api.loadShelf(); setItems(now); setNote("원두함에 저장했습니다"); if (look.current.key !== was) return; setText(""); open(r.item!, now.find((i) => i.item === r.item)?.card); }
+    try { const r = await api.advise({ name, bean: id, before: side.current }, own), now = await api.loadShelf(); setItems(now); setNote("원두함에 저장했습니다"); if (look.current.key !== was) return; setText(""); open(r.item!, now.find((i) => i.item === r.item)?.card); }
     catch (e) { setNote((e as Error).message); } finally { setAsking(false); }
   }
 
-  const tap = (i: Item, brewNow = false) => { ctl.current?.abort(); setBusy(false); open(i.item); if (brewNow) setBrew(true); };
+  const tap = (i: Item, brewNow = false) => { ctl.current?.abort(); setBusy(false); spotY.current = scrollY; open(i.item); if (brewNow) setBrew(true); };
   const startBrew = () => { if (!item || !recipe) return; api.remember(item.card, recipe); setSel(item.item); setRi(at); setBrew(true); };
-  const none = !items.length, snap = () => cam.current?.click();
+  const none = !items.length, snap = () => cam.current?.click(), adding = <>{install && <button className="ag" onClick={install}>앱으로 설치</button>}{iphone && <button className="ag" onClick={() => { settle(); setSheet("ios"); }}>앱으로 설치</button>}{up.apk && <a className="ag" href="/app/bean-archive.apk" download>APK 받기</a>}</>,
+    told = st && st.ai.length > 0 && <p>찍은 사진과 추천에 쓰는 맛 기록은 {st.ai.map((a) => AI[a]).join("나 ")}로 보냅니다.{st.ai.includes("gemini") && " 구글이 서비스 개선에 쓸 수 있습니다."}</p>;
 
   return (
-    <div role={brew ? undefined : "main"} className={`app ${none ? "first" : "home"} ${open_ || res || busy ? "with-detail" : ""}`}>
+    <div role={brew ? undefined : "main"} className={`app ${none ? "first" : "home"} ${open_ || res || busy ? "with-detail" : ""} tab-${view} ${typing ? "typing" : ""}`}>
       <section className="left">
-        <header className="top">{none || size ? <strong>Bean Archive</strong> : <h1>내 원두함</h1>}<button className="pill" onClick={() => { settle(); setSheet("link"); }}><Device />{paired ? "연결됨" : "기기 연결"}</button></header>
+        <header className="top">{none || size ? <strong>Bean Archive</strong> : <h1>내 원두함</h1>}{!phone && <button className="pill" onClick={() => { settle(); setSheet("link"); }}><Device />{paired ? "연결됨" : "기기 연결"}</button>}</header>
         {none && <><button className="find" type="button" onClick={snap} aria-label="원두 봉투 찍기" tabIndex={-1}><Frame /><Camera /></button>
           <div className="say"><h1>원두 봉투를 찍어 주세요</h1><p>로스터가 공개한 추출법을 찾아 드립니다</p></div></>}
         <div className="acts">
@@ -169,7 +177,7 @@ export function App() {
             <div className="row"><button className="ic shut" type="button" onClick={shut} aria-label="검색 닫기"><Back /></button>
               <label className="field"><Search /><span className="sr">원두 검색하기</span><input id="q" value={text} onFocus={() => setSeek(true)} onChange={(e) => setText(e.target.value)} placeholder="검색하기" autoComplete="off" enterKeyHint="search" maxLength={120} /></label>
               {text.trim() && <button className="main" type="submit">검색</button>}</div>
-            {sug.length > 0 && <ul className="sug">{sug.map((s) => <li key={s.id}><Tile name={s.name_ko} who={[s.roaster_ko, sale(s), methods(s)].filter(Boolean).join(", ")} onClick={() => go({ chosen: s.id })} /></li>)}</ul>}
+            {sug.length > 0 && <ul className="sug">{sug.map((s) => <li key={s.id}><Tile name={s.name_ko} who={[s.roaster_ko, sale(s), methods(s) || bare(s)].filter(Boolean).join(", ")} onClick={() => go({ chosen: s.id })} /></li>)}</ul>}
             {seek && !text.trim() && <div className="tastes" role="group" aria-label="맛으로 찾기">{TASTES.map((t) => <button key={t} type="button" onClick={() => { setText(t); go({ text: t }); }}>{t}</button>)}</div>}
           </form>
           <button className={none ? "main big" : "main line"} type="button" onClick={snap}>{size === 2 ? <><Photo />봉투 사진 올리기</> : <><Camera />봉투 찍기</>}</button>
@@ -181,17 +189,20 @@ export function App() {
             if (size || i !== last) return <li key={i.item}><Tile {...me} on={!!size && i === item} /></li>;
             const now = canBrew(r); return (
             <li key={i.item} className="last"><Tile {...me} who={[b.roaster_ko, i.roasted && age(i.roasted), few || `${day(i.brewed!)} 내림`].filter(Boolean).join(", ")} /><button className="main now" onClick={() => tap(i, now)} aria-label={now ? `${b.name_ko} 바로 내리기` : undefined}>{now ? "바로 내리기" : "추출법 보기"}</button></li>); })}</ul></>}
-        <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{!none && size !== 2 && <button className="ag" onClick={() => { settle(); setSheet("move"); }}>새 폰으로 옮기기</button>}<button className="ag" onClick={() => { settle(); setRisk(false); setSheet(none ? "find" : "safe"); }}>{none ? "원두함 되찾기" : "분실 대비"}</button>{install && <button className="ag" onClick={install}>앱으로 설치</button>}{iphone && <button className="ag" onClick={() => { settle(); setSheet("ios"); }}>앱으로 설치</button>}{up.apk && <a className="ag" href="/app/bean-archive.apk" download>APK 받기</a>}
-          {st && st.ai.length > 0 && <p>찍은 사진과 추천에 쓰는 맛 기록은 {st.ai.map((a) => AI[a]).join("나 ")}로 보냅니다.{st.ai.includes("gemini") && " 구글이 서비스 개선에 쓸 수 있습니다."}</p>}
-        </footer>
+        {!phone && <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{!none && size !== 2 && <button className="ag" onClick={() => { settle(); setSheet("move"); }}>새 폰으로 옮기기</button>}<button className="ag" onClick={() => { settle(); setRisk(false); setSheet(none ? "find" : "safe"); }}>{none ? "원두함 되찾기" : "분실 대비"}</button>{adding}{told}
+        </footer>}
       </section>
+      {(view === "log" || view === "set") && <section className="tabview"><header className="top"><h1>{view === "log" ? "기록" : "설정"}</h1></header>
+        {view === "log" ? <Logs items={items} onOpen={(i) => tap(i)} onBrew={(i, n) => { tap(i); setRi(n); setBrew(true); }} /> : <Settings paired={paired} go={(k) => { settle(); if (k === "safe") setRisk(false); setSheet(k); }}><div className="more">{adding}</div>{told}</Settings>}</section>}
 
       <section className="right" ref={detail} tabIndex={-1} aria-live="polite">
         {(res || busy) && <button className="ic back" onClick={leave} aria-label={busy ? "그만 찾기" : "원두함으로"}>{busy ? <Close /> : <Back />}</button>}
         {busy && <Finding steps={steps} shot={shot} />}
-        {res && res.type !== "saved" && <Answer res={res} asking={asking} onAdvise={() => adviseNew(res.type === "none" ? res.query : "")} onChoose={(id) => go({ chosen: id })} onPhoto={snap} onType={() => { const b = side.current; back(); side.current = b; setTimeout(() => document.getElementById("q")?.focus()); }} />}
+        {res && res.type !== "saved" && <Answer res={res} asking={asking} onAdvise={() => adviseNew(res.query ?? "", res.type === "none" ? res.bean?.id : undefined)} onChoose={(id) => go({ chosen: id })} onPhoto={snap} onFind={(t) => { setText(t); go({ text: t }); }} />}
         {item && recipe && !busy && <Detail key={item.item} item={item} r={recipe} ri={at} setRi={(n) => { setSel(item.item); setRi(n); }} onBack={leave} onBrew={startBrew} onRemove={() => remove(item)} own={own} onGear={() => setSheet("gear")} asking={asking} onAdvise={() => advise(item)} onRoasted={(d) => setRoasted(item, d)} onLeft={() => { setSel(item.item); setRi(at); setSheet("left"); }} fitting={fitting} onTune={(f) => fix(item, recipe, f)} mineIs={bestGrind(items, item, recipe, own)} onGrind={(n) => { const x = toGrind(start(recipe, item.card.recipes), n, own); if (!x) return setNote("이 도구로는 그 분쇄도로 맞출 수 없습니다"); setSel(item.item); setRi(at); setMade({ to: null, label: "", r: x, said: ["내 기록에서 찾은 분쇄도로 맞춥니다"], why: null }); setSheet("mine"); }} onFix={() => { setSel(item.item); setRi(at); setMade(null); setSheet("mine"); }} />}
+        {!size && (item || res || busy) && !brew && <BackBar onBack={leave}>{item && recipe && !busy && canBrew(recipe) && <button className="main big" onClick={startBrew}>{recipe.mode === "plain" && recipe.method !== "espresso" ? "시간 재기" : "추출 시작"}</button>}</BackBar>}
       </section>
+      {phone && !brew && <Nav tab={tab} go={goTab} snap={snap} />}
 
       {brew && item && recipe && <Brew item={item} recipe={recipe} stop={stop} onClose={() => setBrew(false)} onHome={() => { setBrew(false); back(); scrollTo(0, 0); }} onLog={(l) => setLog(item, l)} onDone={(l) => { const t = Date.now() / 1000; setItems((x) => { const n = order(x.map((y) => (y.item === item.item ? { ...y, brewed: t, brews: y.brews + 1, left: y.left == null ? y.left : Math.max(0, y.left - (recipe.dose_g ?? 0)) } : y))); api.keep(n); return n; }); api.brewed(item, recipe.dose_g).catch(() => {}); setLog(item, l); }} onTaste={(at_, w) => setTaste(item, at_, w, toolName(recipe, item.card.recipes))} />}
       {sheet === "mine" && item && recipe && (() => { const now = made ? undefined : recipe.own ? recipe : mineOf(recipe, item.card.recipes); return <MineSheet item={item} said={made?.said} why={made?.why} from={made?.r ?? now ?? start(recipe, item.card.recipes)} onSave={(r) => setMine(item, r)} onDrop={now && (() => setMine(item, now, true))}>{(body) => <Sheet title="나만의 레시피" onClose={() => setSheet(null)}>{body}</Sheet>}</MineSheet>; })()}
@@ -237,22 +248,33 @@ function Pick({ list, onChoose }: { list: Brief[]; onChoose: (id: string) => voi
   const here = (all ? list : first).filter((c) => !w || flat(`${c.name_ko}${c.name}${c.roaster_ko}${c.origin ?? ""}${c.process ?? ""}`).includes(w)), few = w.length > 1 && here.length < 4, show = few ? [...here, ...far.filter((c) => !here.some((h) => h.id === c.id))] : here;
   useEffect(() => { setFar([]); if (!few) return; const c = new AbortController(), id = setTimeout(() => api.suggest(word, c.signal).then(setFar).catch(() => {}), 160); return () => { clearTimeout(id); c.abort(); }; }, [word, few]);
   return <>{all && <label className="field few"><Search /><span className="sr">글자로 거르기</span><input value={word} onChange={(e) => setWord(e.target.value)} placeholder="이름, 로스터, 산지로 거르기" maxLength={40} /></label>}
-    {show.length > 0 && <ul className="pick">{show.map((c) => <li key={c.id}><Tile name={c.name_ko} who={c.roaster_ko} how={[c.taste || c.process, sale(c)].filter(Boolean).join(", ")} onClick={() => onChoose(c.id)} /></li>)}</ul>}{all && !show.length && <p role="status">맞는 원두가 없습니다</p>}
+    {show.length > 0 && <ul className="pick">{show.map((c) => <li key={c.id}><Tile name={c.name_ko} who={c.roaster_ko} how={[c.taste || c.process, sale(c), bare(c)].filter(Boolean).join(", ")} onClick={() => onChoose(c.id)} /></li>)}</ul>}{all && !show.length && <p role="status">맞는 원두가 없습니다</p>}
     {!all && more.length > 0 && <button className="main big line" onClick={() => setAll(true)}>{!first.length ? "비슷한 원두 보기" : new Set(more.map((c) => c.roaster_ko)).size === 1 ? `${more[0].roaster_ko} 원두 더 보기` : "다른 원두 더 보기"}</button>}</>;
 }
 
-function Answer({ res, asking, onAdvise, onChoose, onPhoto, onType }: { asking: boolean; onAdvise: () => void; res: Exclude<Result, { type: "saved" }>; onChoose: (id: string) => void; onPhoto: () => void; onType: () => void }) {
-  if (res.type === "choose") return <div className="answer"><h1>{res.candidates.some((c) => c.taste) ? "맛이 맞는 원두입니다" : res.candidates.length === 1 ? "이 원두가 맞나요?" : "어떤 원두인가요?"}</h1><Pick list={res.candidates} onChoose={onChoose} /><button className="quiet" onClick={onType}>다시 검색하기</button></div>;
-  if (res.type === "back") return <div className="answer"><h1>{res.text}</h1><div className="do"><button className="main" onClick={onPhoto}>이름 있는 면 찍기</button><button className="quiet" onClick={onType}>검색하기</button></div>{!!res.candidates?.length && <Pick list={res.candidates} onChoose={onChoose} />}</div>;
+/** 결과 화면 안의 검색 칸. 봉투에서 읽은 이름이나 방금 찾은 말이 채워져 있어, 고쳐서 바로 이어 찾는다. */
+function Again({ q, onFind, onChoose }: { q: string; onFind: (t: string) => void; onChoose: (id: string) => void }) {
+  const [text, setText] = useState(q), [sug, setSug] = useState<Brief[]>([]);
+  useEffect(() => { setSug([]); if (text.trim().length < 2 || text === q) return; const c = new AbortController(), id = setTimeout(() => api.suggest(text, c.signal).then(setSug).catch(() => {}), 160); return () => { clearTimeout(id); c.abort(); }; }, [text]);
+  return <form className="again" role="search" onSubmit={(e) => { e.preventDefault(); if (text.trim()) onFind(text.trim()); }}>
+    <div className="row"><label className="field"><Search /><span className="sr">원두 검색하기</span><input value={text} onChange={(e) => setText(e.target.value)} placeholder="검색하기" autoComplete="off" enterKeyHint="search" maxLength={120} /></label><button className="main line" type="submit">검색</button></div>
+    {sug.length > 0 && <ul className="sug">{sug.map((s) => <li key={s.id}><Tile name={s.name_ko} who={[s.roaster_ko, sale(s), methods(s) || bare(s)].filter(Boolean).join(", ")} onClick={() => onChoose(s.id)} /></li>)}</ul>}</form>;
+}
+
+function Answer({ res, asking, onAdvise, onChoose, onPhoto, onFind }: { asking: boolean; onAdvise: () => void; res: Exclude<Result, { type: "saved" }>; onChoose: (id: string) => void; onPhoto: () => void; onFind: (t: string) => void }) {
+  const again = <Again key={res.query} q={res.query ?? ""} onFind={onFind} onChoose={onChoose} />, ask = (main: boolean) => <button className={main ? "main big" : "main big line"} aria-disabled={asking} onClick={onAdvise}>{asking ? "고르는 중" : "레시피 추천받기"}</button>;
+  if (res.type === "choose") { const taste = res.candidates.some((c) => c.taste); return <div className="answer"><h1>{taste ? "맛이 맞는 원두입니다" : res.candidates.length === 1 ? "이 원두가 맞나요?" : "어떤 원두인가요?"}</h1><Pick list={res.candidates} onChoose={onChoose} /><h3>{taste ? "다른 말로 찾기" : "찾는 원두가 없나요?"}</h3>{again}{!taste && ask(false)}</div>; }
+  if (res.type === "back") return <div className="answer"><h1>{res.text}</h1><div className="do"><button className="main" onClick={onPhoto}>이름 있는 면 찍기</button></div>{again}{!!res.candidates?.length && <Pick list={res.candidates} onChoose={onChoose} />}</div>;
   if (res.type === "none") {
-    const q = res.query.length > 24 ? res.query.slice(0, 24) + "…" : res.query, refs = res.refs ?? [], same = new Set(refs.map((c) => c.why?.join(", "))).size === 1 && refs[0].why?.join(", ");
-    return <div className="answer"><h1>{!refs.length ? res.text : q ? `‘${q}’ 원두의 공식 추출법을 찾지 못했습니다` : "이 원두의 공식 추출법을 찾지 못했습니다"}</h1>
-      <div className="do"><button className="main" onClick={onPhoto}>봉투 뒷면의 추출법 찍기</button><button className="quiet" onClick={onType}>다시 검색하기</button></div>{!!res.candidates?.length && <Pick list={res.candidates} onChoose={onChoose} />}
-      <button className="main big line" aria-disabled={asking} onClick={onAdvise}>{asking ? "고르는 중" : "레시피 추천받기"}</button>
-      {refs.length > 0 && <><h3>비슷한 원두는 이렇게 내립니다</h3><p>이 원두의 공식 추출법은 아닙니다.</p>
-        <ul className="refs">{refs.map((c) => <li key={c.id}><div><b>{c.name_ko}</b><span>{c.roaster_ko}{!same && c.why?.length ? `. 같은 점: ${c.why.join(", ")}` : ""}</span>{c.recipe && <><strong>{toolName(c.recipe)}</strong><span className="nums">{facts(c.recipe).map((f) => `${f.k} ${f.v}${f.u}`).join(", ")}</span>{c.recipe.note && <span>{polite(c.recipe.note)}</span>}</>}</div></li>)}</ul></>}</div>;
+    const q = res.query.length > 24 ? res.query.slice(0, 24) + "…" : res.query, refs = res.refs ?? [], kin = res.candidates ?? [], one = new Set(kin.map((c) => c.roaster_ko)).size === 1, same = new Set(refs.map((c) => c.why?.join(", "))).size === 1 && refs[0].why?.join(", ");
+    const near = refs.length > 0 && <><h3>비슷한 원두는 이렇게 내립니다</h3><p>이 원두의 공식 추출법은 아닙니다.</p>
+        <ul className="refs">{refs.map((c) => <li key={c.id}><div><b>{c.name_ko}</b><span>{c.roaster_ko}{!same && c.why?.length ? `. 같은 점: ${c.why.join(", ")}` : ""}</span>{c.recipe && <><strong>{toolName(c.recipe)}</strong><span className="nums">{facts(c.recipe).map((f) => `${f.k} ${f.v}${f.u}`).join(", ")}</span>{c.recipe.note && <span>{polite(c.recipe.note)}</span>}</>}</div></li>)}</ul></>;
+    if (res.bean) return <div className="answer"><p className="who">{res.bean.roaster_ko}</p><h1>{res.bean.name_ko}</h1><p>로스터가 공개한 추출법이 없는 원두입니다.</p>{ask(true)}<button className="quiet" onClick={onPhoto}>봉투에 추출법이 있으면 찍기</button>{near}<h3>이 원두가 아닌가요?</h3>{again}</div>;
+    return <div className="answer"><h1>{!q ? res.text : `‘${q}’ 원두를 찾지 못했습니다`}</h1>{again}
+      {kin.length > 0 && <><h3>{one ? `${kin[0].roaster_ko}의 다른 원두` : "비슷한 원두"}</h3><Pick list={kin} onChoose={onChoose} /></>}
+      {q && ask(true)}<button className="quiet" onClick={onPhoto}>봉투에 추출법이 있으면 찍기</button>{near}</div>;
   }
-  return <div className="answer"><h1>{res.text}</h1><div className="do"><button className="main" onClick={onType}>검색하기</button></div></div>;
+  return <div className="answer"><h1>{res.text}</h1>{again}<div className="do"><button className="main" onClick={onPhoto}>다시 찍기</button></div></div>;
 }
 
 /** 산지나 가공방식을 일부만 밝힌 원두. 밝히지 않은 것은 줄째로 뺀다. */

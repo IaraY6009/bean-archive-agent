@@ -12,6 +12,7 @@
 /data/*
 !/data/catalog.json
 !/data/bags.json
+!/data/names.json
 !/data/aka.json
 !/data/methods.json
 !/data/gear.json

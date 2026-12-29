@@ -1,0 +1,93 @@
+"""이름만 아는 국내 원두(data/names.json)와 섞어 찾는 규칙."""
+import json, re
+import pytest
+from server import tools, vision
+from server.tools import index, names, search_bag, search_bean
+
+def got(q): r = search_bean(q); return r["verdict"], [(c["roaster_ko"], c["name_ko"]) for c in r["candidates"]]
+def bag(**k): return search_bag(vision.BagReading(**{"several_bags": False, "raw": " ".join(filter(None, k.values()))} | k))
+
+def test_names_are_clean():
+    urls = {u for p in index().items for u in (p["url"], *p.get("also", []))}
+    for p in names().items: assert p["id"].startswith("nm-") and not p["recipes"] and (not p["url"] or p["url"] not in urls and p["url"].startswith("http")) and not re.search(r"개입|분말|믹스|분쇄|캡슐|드립백", p["name_ko"]), p
+
+@pytest.mark.parametrize("q,who,name", [("프릳츠 올드독", "프릳츠", "올드독"), ("앤트러사이트 공기와 꿈", "앤트러사이트", "공기와 꿈"), ("1kg커피 케냐 AA TOP", "1kg커피", "케냐 AA TOP"), ("맥널티 시그니처 블렌드", "맥널티커피", "시그니처 블렌드"), ("스타벅스 베로나", "스타벅스", "카페 베로나"), ("이디야 페르소나 블렌드", "이디야", "페르소나 블렌드"), ("피코크 케냐 AA FAQ", "피코크", "케냐 에이에이 에프에이큐")])
+def test_beans_without_recipes_are_found(q, who, name): v, c = got(q); assert v == "confirm" and c[0] == (who, name)
+
+@pytest.mark.parametrize("q", ["커피리브레 배드블러드", "나무사이로 다크우드", "배드블러드"])
+def test_recipe_comes_first(q): r = search_bean(q); assert r["verdict"] == "confirm" and not r["candidates"][0].get("bare")
+
+def test_plain_name_is_not_decided():
+    """여러 곳에서 파는 이름은 어느 한 곳으로 정하지 않는다."""
+    v, c = got("케냐 AA TOP"); assert v == "choose" and len({r for r, _ in c[:5]}) > 2
+    v, c = got("콜롬비아 수프리모"); assert v == "choose" and c[0][1] == c[1][1] == "콜롬비아 수프리모"
+
+@pytest.mark.parametrize("q", ["fritz", "프릳츠", "커피리브레", "앤트러사이트"])
+def test_roaster_alone_lists_its_beans(q): v, c = got(q); assert v == "choose" and len({r for r, _ in c}) == 1 and len(c) > 3
+
+@pytest.mark.parametrize("product", ["에티오피아 예가체프 G2", "케냐 AA TOP", "콜롬비아 수프리모"])
+@pytest.mark.parametrize("roaster", [None, "모르는집"])
+def test_origin_alone_does_not_point_to_one_roaster(product, roaster):
+    """산지와 등급만 적힌 봉투에서 로스터를 짐작해 그 로스터의 원두로 앞자리를 채우지 않는다."""
+    r = bag(product=product, roaster=roaster); front = [c for c in r["candidates"] if not c["more"]]; land = product.split()[0]
+    assert r["verdict"] == "choose" and all(land in c["name_ko"] or c["origin"] == land for c in front[:5]), [(c["roaster_ko"], c["name_ko"]) for c in front]
+    assert max([c["roaster_ko"] for c in front].count(x) for x in {c["roaster_ko"] for c in front}) <= 3
+
+def test_bag_with_a_twin_in_the_recipe_list_is_chosen(): r = bag(roaster="WERK", roaster_ko="베르크", product="SANTA BABY", product_ko="산타 베이비"); assert r["verdict"] == "choose" and r["candidates"][0]["name_ko"] == "산타 베이비 블렌드"
+
+@pytest.mark.parametrize("q,first", [("테라로사 에티오피아", "에티오피아"), ("앤트러사이트 에티오피아", "에티오피아"), ("폴바셋 시그니처 블렌드", "시그니처 블렌드"), ("스벅 하우스블렌드", "하우스 블렌드")])
+def test_only_asked_words_come_first(q, first): r = search_bean(q); assert r["verdict"] == "choose" and all(first in c["name_ko"] for c in r["candidates"] if not c["more"]), [c["name_ko"] for c in r["candidates"]]
+
+@pytest.mark.parametrize("q", ["커피명가 예가체프", "테라로사 별똥별", "스타벅스 에티오피아 시다모 워시드"])
+def test_roaster_only_match_is_not_an_answer(q): """로스터만 맞고 이름이 하나도 안 맞으면 고르라고 묻지 않는다. 그 로스터의 원두는 아래에 보여 준다."""; r = search_bean(q); assert r["verdict"] == "none" and len({c["roaster_ko"] for c in r["candidates"]}) == 1
+
+
+def seen(roaster, name, raw=""): return tools.search_bag(vision.BagReading(several_bags=False, roaster_ko=roaster, product_ko=name, raw=raw or name or ""))
+
+
+def test_bag_does_not_confirm_a_sibling():
+    """추출법이 있는 같은 로스터의 다른 원두로 확정하지 않는다."""
+    for ro, n in (("커피화 로스터스", "고요 블렌드"), ("커피루소", "시그니처 브루잉"), ("인더매스", "#45 스케일 블렌드"), ("커피루소", "콜롬비아 안티오키아 디카페인")):
+        r = seen(ro, n); assert r["candidates"][0]["name_ko"] == n, (n, r["verdict"], r["candidates"][0]["name_ko"])
+
+
+def test_bag_finds_a_bean_known_only_by_name():
+    """비슷한 이름의 원두가 목록에 있어도 로스터와 이름이 맞으면 바로 찾는다."""
+    for ro, n in (("센터 커피", "에티오피아 구지 비샬라 워시드"), ("도화아파트 커피로스터스", "온두라스 쿠쿠루초 파카마라")):
+        r = seen(ro, n); assert r["verdict"] == "confirm" and r["candidates"][0]["name_ko"] == n and r["candidates"][0]["bare"]
+
+
+def test_bag_offers_everything_from_the_roaster():
+    """봉투에 로스터만 적혀 있어도 그 로스터의 원두가 모두 후보에 있다."""
+    ids = {c["id"] for c in seen("UFO 커피로스터스", None, "Single ufo")["candidates"]}; assert {p["id"] for p in tools.names().items if p["roaster_ko"] == "UFO 커피로스터스"} <= ids
+
+
+def test_bag_puts_the_best_explained_name_first():
+    """로스터가 안 적힌 봉투. '케냐 AA'보다 읽은 이름을 더 많이 설명하는 원두가 앞에 온다."""
+    assert "케냐 AA TOP 카린 둔두 워시드" in [c["name_ko"] for c in seen(None, "케냐 AA 탑 카린 던 두 워시드")["candidates"][:3]]
+
+
+def test_exact_name_wins_over_a_longer_sibling():
+    """물어본 이름과 똑같은 원두가 이름표에 있으면, 추출법이 있는 비슷한 원두로 정하지 않는다."""
+    for ro, n in (("브니엘 커피로스터스", "케냐 AA"), ("간결 커피 로스터스", "디카페인 블렌드"), ("스티머스 커피팩토리", "콜롬비아 디카페인"), ("펠트", "클래식 에스프레소 플러스")):
+        r = search_bean(f"{ro} {n}"); assert r["verdict"] == "confirm" and r["candidates"][0]["name_ko"] == n, (n, r["candidates"][0]["name_ko"])
+
+
+def test_bag_keeps_a_nearly_perfect_reading_in_front():
+    """'구와까떼'를 '구아카테'로 읽어도, 같은 로스터의 비슷한 원두에 밀려 더 보기로 내려가지 않는다."""
+    r = seen("센터 커피", "에콰도르 엘 아구아카테 티피카 메호라도 허니"); assert "에콰도르 엘 아구와까떼 티피카 메호라도 허니" in [c["name_ko"] for c in r["candidates"] if not c["more"]]
+
+
+def test_two_people_at_once():
+    """봉투는 스레드에서 견준다. 여럿이 동시에 찾아도 목록 연결이 충돌하지 않는다."""
+    from concurrent.futures import ThreadPoolExecutor
+    one = lambda n: (tools.index().search(f"콜롬비아 {n}"), tools.names().search(f"케냐 {n}"))
+    with ThreadPoolExecutor(8) as ex: assert len(list(ex.map(one, range(200)))) == 200
+
+
+def test_learning_while_reading():
+    """누가 봉투를 견주는 동안 다른 사람이 고른 봉투를 배워도 멈추지 않는다."""
+    from concurrent.futures import ThreadPoolExecutor
+    ix = tools.index()
+    with ThreadPoolExecutor(4) as ex: got = [ex.submit(ix.signs, "초콜릿 블렌드 로스터스 원두 커피 홈카페") if n % 2 else ex.submit(ix.learn, []) for n in range(16)]
+    assert all(g.exception() is None for g in got)

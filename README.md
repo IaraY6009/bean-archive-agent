@@ -57,7 +57,7 @@ cd web && npm ci && npm run build && cd ..
 uv run --no-dev run.py
 ```
 
-주소는 http://127.0.0.1:8100 입니다. 봉투 사진을 AI로 읽으려면 `.env.example`을 `.env`로 복사해 `GEMINI_API_KEY`를 채웁니다. 키가 없어도 이름 찾기와 추출 안내는 됩니다.
+주소는 http://127.0.0.1:8100 입니다. 봉투 사진을 AI로 읽으려면 환경변수 `GEMINI_API_KEY`를 넣거나, `.env.example`을 `.env`로 복사해 채웁니다. 둘 다 있으면 환경변수를 씁니다. 키가 없어도 이름 찾기와 추출 안내는 됩니다.
 
 시험은 `uv run pytest`입니다(351개).
 

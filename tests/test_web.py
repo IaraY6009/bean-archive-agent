@@ -34,7 +34,7 @@ def test_every_recipe_is_counted_when_checked(c):
     assert "추출법 5개를 검산했습니다. 이상 없습니다" in say[0] and "1개는 숫자가 맞지 않아 원문만 보여 줍니다" in say[1] and "‘배드블러드’ 원두의 추출법 5개" in say[1]
 
 def test_candidates_carry_a_recipe(c):
-    r = last(c.post("/api/find", data={"shelf": shelf(c), "text": "파나마 게이샤"})); assert r["type"] == "choose" and all(x["recipe"]["mode"] for x in r["candidates"])
+    r = last(c.post("/api/find", data={"shelf": shelf(c), "text": "파나마 게이샤"})); assert r["type"] == "choose" and all(x.get("bare") or x["recipe"]["mode"] for x in r["candidates"])
 
 def test_errors(c):
     code = c.post("/api/shelf").json()["code"]
@@ -157,7 +157,15 @@ def test_link_guess_limit_and_private_log(c):
     assert c.post("/api/join", data={"key": pin, "shelf": other}).status_code == 429; clear()
     store().db.execute("update pin set ends=1 where pin=?", (pin,)); assert c.post("/api/join", data={"key": pin, "shelf": other}).status_code == 404; clear()   # 10분이 지난 번호
 
-def test_suggest_prefix(c): assert len(c.get("/api/suggest", params={"q": "에티오"}).json()) == 5
+def test_suggest_prefix(c): r = c.get("/api/suggest", params={"q": "에티오"}).json(); assert len(r) == 7 and [bool(x.get("bare")) for x in r] == [False] * 5 + [True] * 2
+def test_suggest_knows_beans_without_recipes(c): assert c.get("/api/suggest", params={"q": "올드독"}).json()[0]["roaster_ko"] == "프릳츠"
+
+def test_advise_keeps_what_is_known(c):
+    """이름만 아는 원두를 추천받으면 로스터와 산지까지 담고, 다시 찾으면 담아 둔 것을 연다."""
+    code = c.post("/api/shelf").json()["code"]; i = next(x for x in c.get("/api/suggest", params={"q": "1kg커피 케냐"}).json() if x.get("bare"))["id"]
+    r = c.post("/api/advise", data={"shelf": code, "bean": i, "gear": '["v60"]'}); assert r.status_code == 200, r.text
+    b = c.get(f"/api/shelf/{code}").json()[0]["card"]; assert b["id"] == i and b["bean"]["roaster_ko"] == "1kg커피" and b["bean"]["origin"] == "케냐" and b["recipes"][0]["why"]
+    assert '"existing": true' in c.post("/api/find", data={"shelf": code, "chosen": i}).text
 
 def test_daily_ai_limit(c, monkeypatch):
     """공개한 서버에서 하루 횟수를 넘으면 AI를 부르지 않는다."""

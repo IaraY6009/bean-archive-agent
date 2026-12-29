@@ -12,7 +12,7 @@ from . import advise, agent, look, vision
 from .check import check
 from .llm import connect, models
 from .sale import nightly
-from .tools import brief, fresh_sale, index, now_on_sale, save_to_shelf, store
+from .tools import fresh_sale, index, names, now_on_sale, save_to_shelf, store, suggest as tools_suggest
 
 WEB = Path(__file__).resolve().parent.parent / "web" / "dist"
 
@@ -22,7 +22,7 @@ mimetypes.add_type("application/vnd.android.package-archive", ".apk"); mimetypes
 
 @asynccontextmanager
 async def life(app):
-    index(); store()
+    index(); names(); store()
     if not os.environ.get("VERCEL"):   # PC에는 밤마다 불러 주는 것이 없으므로 켤 때 정리한다
         try: store().tidy(index().items)
         except Exception as e: print("정리하지 못함:", type(e).__name__, flush=True)
@@ -67,7 +67,7 @@ def newest():
 def suggest(q: str):
     if len(q.strip()) < 2: return []
     fresh_sale()
-    return [brief(index().by_id[i]) for i in index().suggest(q[:80])]
+    return tools_suggest(q[:80])
 
 def listed(code): fresh_sale(); return [i | {"card": now_on_sale(i["card"])} for i in store().list(code)]
 
@@ -201,9 +201,11 @@ async def advised(shelf: str = Form(), bean: str = Form("", max_length=60), name
     try: b = vision.BagReading.model_validate_json(before) if before else None
     except ValidationError: b = None
     item = next((i for i in listed(code) if i["card"]["id"] == bean), None) if bean else None
-    if bean and not item: raise HTTPException(404, "원두함에 없는 원두입니다.")
+    new = names().by_id.get(bean) if not item else None   # 이름만 아는 원두. 로스터와 산지를 넣어 담는다
+    if bean and not item and not new: raise HTTPException(404, "원두함에 없는 원두입니다.")
     title = " ".join((name or b and " ".join(filter(None, (b.roaster_ko or b.roaster, b.product_ko or b.product))) or "이름을 모르는 원두").split())[:60]
     card = item["card"] if item else {"id": "my-" + hashlib.sha1(title.encode()).hexdigest()[:10], "tier": "bag", "bean": {"roaster": "", "roaster_ko": "", "country": None, "name": title, "name_ko": title, "kind": None, "origin": None, "process": (b.process or "")[:40] or None if b else None, "notes": None, "ended": False}, "source": {"url": None, "label": "직접 넣은 원두", "checked": datetime.date.today().isoformat()}, "recipes": [], "refs": []}
+    if new: card |= {"id": new["id"], "bean": {k: new[k] for k in ("roaster", "roaster_ko", "country", "name", "name_ko", "kind", "origin", "process", "notes")} | {"ended": False}, "source": {"url": None if new["ended"] else new["url"], "label": "판매 페이지", "checked": new["checked"]}}
     model = ai(); r = await advise.advise(model, card, tools, item["tastes"] if item else [], seen, dose, item and item["roasted"])
     if not r: raise HTTPException(404, "이 장비로 더 추천할 레시피가 없습니다.")
     used = r.pop("tokens"); store().log(shelf=code, brain=model.brain if used[0] else "rules", kind="추천", result=r["recipe"]["id"], ms=int((time.time() - t0) * 1000), tools=1, tokens_in=used[0], tokens_out=used[1], steps=[])

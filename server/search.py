@@ -1,6 +1,6 @@
 """원두 목록 검색. 글자 검색(FTS5 trigram)으로 후보를 모은 뒤, 이름이 실제로 겹치는 정도로 다시 줄 세운다."""
-import difflib, json, math, re, sqlite3, unicodedata
-from functools import cache, cached_property, lru_cache
+import difflib, json, math, re, sqlite3, threading, unicodedata
+from functools import cache, cached_property, lru_cache, wraps
 from pathlib import Path
 
 NOTES = set("chocolate milk caramel berry berries floral orange citrus almond nut nuts nutty vanilla cherry plum grape brown sugar sweet acidity body aroma cup 초콜릿 초콜렛 밀크 카라멜 캐러멜 베리 플로럴 오렌지 시트러스 아몬드 견과류 바닐라 체리 자두 포도 흑설탕 단맛 산미 바디".split())   # 봉투의 컵노트. 원두 이름으로 보지 않는다
@@ -51,11 +51,21 @@ def printed(s: str) -> set[str]:
 def squeeze(s: str) -> str: return re.sub(r"[^a-z가-힣0-9぀-ヿ一-鿿]", "", norm(s))
 
 
+@lru_cache(1 << 16)
+def jamo(s: str) -> str: return unicodedata.normalize("NFD", s)
+
+
+def far(a: str, b: str, need: float) -> bool:
+    """글자 수와 겹치는 글자만 세어도 닮은 정도가 need에 못 미치는가. 대부분의 낱말은 여기서 끝나 순서까지 견주지 않는다."""
+    n = need * (len(a) + len(b)) / 2; return min(len(a), len(b)) < n or sum(min(a.count(c), b.count(c)) for c in set(a)) < n
+
+
 @lru_cache(200000)
 def sound(a: str, b: str) -> float:
-    """외국어를 한글로 적는 방식의 차이(패럴렐/패러렐, 말라워/말라오)를 자모 단위로 비교한다."""
+    """외국어를 한글로 적는 방식의 차이(패럴렐/패러렐, 말라워/말라오)를 자모 단위로 비교한다. 0.75에 못 미치면 0이다."""
     if min(len(a), len(b)) < 3 or not ("가" <= a[0] <= "힣" and "가" <= b[0] <= "힣"): return 0.0
-    return difflib.SequenceMatcher(None, unicodedata.normalize("NFD", a), unicodedata.normalize("NFD", b)).ratio()
+    if far(x := jamo(a), y := jamo(b), 0.75): return 0.0
+    r = difflib.SequenceMatcher(None, x, y).ratio(); return r if r >= 0.75 else 0.0
 
 
 @lru_cache(1 << 17)   # 봉투 글은 길어서 같은 낱말끼리 100만 번쯤 견준다
@@ -69,8 +79,17 @@ def like(a: str, b: str) -> float:
 def _like(a: str, b: str) -> float:
     if min(len(a), len(b)) >= 4 and (a in b or b in a) and min(len(a), len(b)) / max(len(a), len(b)) >= 0.6: return 0.9
     if min(len(a), len(b)) < 3 or abs(len(a) - len(b)) > 2: return 0.0
+    if far(a, b, 0.8): return 0.0
     r = difflib.SequenceMatcher(None, a, b).ratio()
     return r if r >= (0.8 if len(a) >= 5 or "가" <= a[0] <= "힣" and len(a) >= 4 else 0.86) else 0.0
+
+
+def alone(f):
+    """봉투는 스레드에서 견주므로, 함께 쓰는 것을 고치는 일은 한 번에 하나만 한다."""
+    @wraps(f)
+    def g(self, *a, **k):
+        with self.lock: return f(self, *a, **k)
+    return g
 
 
 class Index:
@@ -80,7 +99,7 @@ class Index:
         aka = json.loads((DATA / "aka.json").read_text(encoding="utf-8"))   # 봉투에는 영어로 적힌 외래어 이름(싸우스폴 → South Pole). 찾을 때만 쓴다
         for p in self.items:
             if n := aka.get(f"{p['roaster_ko']} {p['name_ko']}"): p["aka"] = [*(p.get("aka") or []), n]
-        self.db = sqlite3.connect(":memory:", check_same_thread=False)
+        self.lock = threading.RLock(); self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.execute("create virtual table f using fts5(id unindexed, body, tokenize='trigram')")
         self.tok, self.sq, self.sp, df = {}, {}, {}, {}
         for p in self.items:
@@ -109,7 +128,7 @@ class Index:
         ids = []
         if grams:
             m = " OR ".join('"' + g.replace('"', "") + '"' for g in sorted(grams))
-            ids = [r[0] for r in self.db.execute("select id from f where f match ? order by bm25(f)", (m,))]
+            with self.lock: ids = [r[0] for r in self.db.execute("select id from f where f match ? order by bm25(f)", (m,))]
         short = [w for w in tokens(q) if len(w) == 2 and w not in COMMON]   # trigram은 두 글자 낱말을 못 찾는다
         ids += [i for i, (n, ro) in self.tok.items() if any(w in ro or any(w in x for x in n) for w in short)]
         return list(dict.fromkeys(ids))
@@ -134,6 +153,10 @@ class Index:
         rq = max((like(a, b) for a in q if a not in COMMON for b in ro), default=0)
         bare = any(names) and any(n and not (n - ro - COMMON) for n in map(set, names))   # '듁스 블렌드'처럼 로스터 이름뿐인 원두
         return {"query": qc, "name": best[0], "roaster": rq, "bare": bare, "variant": bool((set(VARIANT.values()) & set(names[1])) - {VARIANT.get(t, t) for t in q})}
+
+    def called(self, roaster: str) -> set[str]:
+        """그 로스터를 부르는 낱말."""
+        return {w for s in self.ros.get(roaster, ("",))[1:] for w in s}
 
     def roasters_in(self, q: str) -> set[str]:
         """물어본 말에 나온 로스터. COFFEE나 내추럴처럼 어느 봉투에나 있는 말만 같을 때는 로스터로 보지 않는다."""
@@ -216,6 +239,7 @@ class Index:
         """목록과 봉투에 나온 낱말. 사용자의 사진에서는 이 안의 낱말만 기억한다."""
         return set().union(*(printed(self._all(p)) for p in self.items), *(b["words"] for b in self.base))
 
+    @alone
     def learn(self, seen: list[dict]):
         """사용자가 사진을 찍고 직접 고른 원두의 봉투 글(store.seen)을 모아 둔 봉투 글에 보탠다."""
         self.bags = [*self.base, *(b for b in seen if b["id"] in self.by_id)]; [self.__dict__.pop(k, None) for k in ("_rare", "_who", "_new")]
@@ -231,6 +255,7 @@ class Index:
             if a or b: out[p["id"]] = round(a + b, 2)
         return out
 
+    @alone
     def signs(self, text: str) -> tuple[str | None, dict[str, float], dict[str, float]]:
         """봉투 글자만 보고 짐작한 로스터와, 원두마다 그리고 로스터마다 봉투 글자가 겹치는 정도. 같은 로스터의 봉투는 도안과 글자가 비슷하다.
         짐작일 뿐이라 고를 원두를 보여 줄 때만 쓰고, 확정에는 쓰지 않는다."""
@@ -243,7 +268,8 @@ class Index:
         rare = lambda x: self._rare.get(x, self._new); near = {x: {y for y in self._rare if y == x or min(len(x), len(y)) > 3 and abs(len(x) - len(y)) < 3 and like(x, y) >= 0.75} for x in w}; mine = sum(map(rare, w)); each, best = {}, {}
         for b in bags:
             v = set(b["words"]); s = sum(rare(x) for x in w if near[x] & v) / math.sqrt(mine * sum(map(rare, v))); each[b["id"]] = max(each.get(b["id"], 0), s); best[by(b)] = max(best.get(by(b), 0), s)
-        top = sorted(best.items(), key=lambda x: -x[1])[:2]; ok = set().union(*(r for y in near.values() if (r := set().union(*(self._who[z] for z in y))) and len(r) <= FEW)); best = {r: s for r, s in best.items() if r in ok}
+        plain = self.weak | NOTES | set(WAYS) | {t for k, v in LANDS.items() for t in (k, *v.split())}   # 산지, 품종, 등급, 맛은 어느 로스터의 봉투에나 있다. 이것만 같아서는 로스터를 짐작하지 않는다
+        top = sorted(best.items(), key=lambda x: -x[1])[:2]; ok = set().union(*(r for x, y in near.items() if x not in plain and (r := set().union(*(self._who[z] for z in y))) and len(r) <= FEW)); best = {r: s for r, s in best.items() if r in ok}
         return (top[0][0] if top[0][0] in ok and top[0][1] >= SIGN and (len(top) < 2 or top[0][1] >= LEAD * top[1][1]) else None), each, best
 
     def bag(self, roaster: str, name: str, raw: str, k=8) -> tuple[str, list[dict]]:
@@ -273,7 +299,7 @@ class Index:
             if v != "none": out |= {x["id"]: x for x in h if x["id"] not in out and said(x["id"]) >= 0.5}
         out |= {i: {"id": i, "score": 0.5, "overlap": self.overlap(words, i)} for i in self.by_id if i not in out and (mine(i) and said(i) >= 0.5 or any(n in every for n in one_word(i)))}   # 로스터를 알면 그 로스터의 원두는 모두 견준다
         home = lambda i: (self.by_id[i]["country"] != "KR", self.by_id[i]["ended"])
-        sign, each, ros = self.signs(f"{roaster} {name} {raw}"); known = known or ({sign} if sign else set())   # 여기서부터는 고르는 화면이라 짐작한 로스터도 쓴다
+        sign, each, ros = self.signs(f"{roaster} {name} {raw}"); guess = not known and bool(sign); known = known or ({sign} if sign else set())   # 여기서부터는 고르는 화면이라 짐작한 로스터도 쓴다
         out |= {i: {"id": i, "score": 0.5, "overlap": self.overlap(words, i)} for i in self.by_id if i not in out and (mine(i) and said(i) >= 0.5 or said(i, True) == 1)}   # 이름을 로스터 칸에 읽었거나 소리만 비슷한 것
         fit = lambda i: round(said(i, True) + 0.5 * mine(i) + (0.5 if each.get(i, 0) >= 0.7 else 0), 1)
         best = sorted(out.values(), key=lambda x: (-fit(x["id"]), not mine(x["id"]), -round(said(x["id"]), 1), home(x["id"])[0], -round(self.overlap(words, x["id"])["query"], 2), home(x["id"])[1]))
@@ -285,6 +311,7 @@ class Index:
         if not wide:   # 로스터를 짐작도 못 했으면, 글자가 조금이라도 겹치는 로스터 두 곳의 원두 가운데 비슷한 것을 뒤에 붙인다
             weak = sorted((r for r in ros if ros[r] >= 0.2), key=lambda r: -ros[r])[:2]; ids = [x["id"] for x in best[:5]]; hint = [i for i in sorted((i for i in self.by_id if self.by_id[i]["roaster"] in weak and i not in ids and (said(i) > 0 or each.get(i, 0) >= 0.2)), key=near_by)][:3]
             order = ids + hint + [x["id"] for x in best[5:LONG] if x["id"] not in hint]
+        elif guess and name.strip() and best and best[0]["id"] in sure: order = [x["id"] for x in best[:5]] + [i for i in wide if i not in {x["id"] for x in best[:5]}][:3] + [x["id"] for x in best[5:SHOW]] + wide   # 로스터는 짐작일 뿐이므로 읽은 이름이 맞는 원두를 먼저 둔다
         elif best and best[0]["id"] in sure and mine(best[0]["id"]): order = [x["id"] for x in best[:SHOW]] + wide
         else: order = wide[:5] + ([x["id"] for x in best if not mine(x["id"]) and said(x["id"], True) >= 0.5][:3] if name.strip() or not sign else []) + wide[5:]   # 짐작이 틀렸을 때를 위해 이름이 비슷한 다른 로스터의 원두도 조금 둔다
         order = list(dict.fromkeys(order)); v = "choose" if order and (best or wide or not name.strip()) else "none"   # 이름을 읽었는데 글자가 조금 겹치는 것뿐이면 못 찾은 것이다. 비슷한 것은 그 아래에 보여 준다

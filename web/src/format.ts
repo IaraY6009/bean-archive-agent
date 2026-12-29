@@ -23,6 +23,8 @@ export const task = (r: Recipe, i: number) => {
 export const methods = (c: { methods: string[] }) => c.methods.map((m) => methodName({ method: m })).join(", ");
 /** 물 붓기를 안내할 수 있는 추출법인가. */
 export const canBrew = (r: Recipe) => r.mode !== "source" && !(r.mode === "plain" && !r.time_s);
+/** 이름은 알지만 로스터가 추출법을 공개하지 않은 원두. */
+export const bare = (c: { bare?: boolean }) => (c.bare ? "공개한 추출법 없음" : "");
 // 한국에서 살 수 있는지 먼저 알려 준다
 export const sale = (c: { country: string | null; ended: boolean }) => c.country === "KR" ? (c.ended ? "품절" : "") : c.country ? country[c.country] : "";
 export const day = (t: number) => { const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t * 1000).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? "오늘" : d === 1 ? "어제" : d < 30 ? `${d}일 전` : new Date(t * 1000).toLocaleDateString("ko-KR"); };

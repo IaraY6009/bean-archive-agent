@@ -3,7 +3,8 @@ import asyncio, os, time
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 GEMINI_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"   # 앞의 것이 바쁘면 다음 것을 쓴다
-ONE, ALL = 4, 12   # 답이 없으면 다음 모델로 넘어가는 시간과 한 요청에서 AI가 쓰는 시간(초). Azure까지 차례가 오고, 남은 시간에 규칙으로 끝낼 수 있어야 한다
+ONE, ALL = 3.5, 15   # 답이 늦으면 다음 모델에도 함께 묻는 때와 한 요청에서 AI가 쓰는 시간(초). 봉투 사진은 보통 3~5초 걸리므로, 늦는다고 끊지 않고 먼저 온 답을 쓴다
+AGAIN = 0.8   # 모두 '지금은 바쁘다'(5xx)로 끝났을 때 한 번 더 묻기 전에 쉬는 시간(초)
 env = os.environ.get
 
 
@@ -26,20 +27,30 @@ def connect():
 
 
 class AI:
-    """한 요청 동안 쓰는 AI. 실패한 모델은 그 요청이 끝날 때까지 다시 부르지 않는다."""
+    """한 요청 동안 쓰는 AI. 실패한 모델은 그 요청이 끝날 때까지 다시 부르지 않는다. 모두 바빠서 실패했을 때만 한 번 더 묻는다."""
     def __init__(self, models): self.models, self.until, self.brain = models, time.monotonic() + ALL, models[0][0]
 
     async def ask(self, messages, form, **more):
         """한 번 묻는다. 답은 form(pydantic) 형식으로 강제한다. (메시지, (입력 토큰, 출력 토큰))을 돌려준다."""
-        why = "시간이 다 됐습니다"
-        while self.models and (left := self.until - time.monotonic()) > 1:
-            self.brain, model, make, extra = self.models[0]
-            try:
-                async with make() as c:
-                    r = await asyncio.wait_for(c.chat.completions.parse(model=model, messages=messages if self.brain == "gemini" else plain(messages), response_format=form, **extra, **more), min(ONE, left) if self.models[1:] else left)
-                return r.choices[0].message, (r.usage.prompt_tokens, r.usage.completion_tokens) if r.usage else (0, 0)
-            except Exception as e: why = f"{type(e).__name__} {getattr(e, 'status_code', '')}"; print(f"AI {model}: {why}", flush=True); self.models = self.models[1:]
-        raise RuntimeError(f"AI를 쓸 수 없습니다: {why}")
+        why, wait, busy, runs, again = "시간이 다 됐습니다", list(self.models), [], {}, True
+        async def one(m):
+            brain, model, make, extra = m
+            async with make() as c: return await c.chat.completions.parse(model=model, messages=messages if brain == "gemini" else plain(messages), response_format=form, **extra, **more)
+        try:
+            while (wait or runs) and (left := self.until - time.monotonic()) > 0:
+                if wait and left > 1: m = wait.pop(0); runs[asyncio.create_task(one(m))] = m
+                elif not runs: break
+                done, _ = await asyncio.wait(runs, timeout=min(ONE, left) if wait else left, return_when=asyncio.FIRST_COMPLETED)
+                for t in done:
+                    m = runs.pop(t)
+                    if not (e := t.exception()):
+                        self.brain, self.models, r = m[0], [m, *(x for x in self.models if x is not m)], t.result()   # 다음 물음도 방금 답한 쪽에 먼저 묻는다
+                        return r.choices[0].message, (r.usage.prompt_tokens, r.usage.completion_tokens) if r.usage else (0, 0)
+                    why = f"{type(e).__name__} {getattr(e, 'status_code', '')}"; print(f"AI {m[1]}: {why}", flush=True); self.models = [x for x in self.models if x is not m]
+                    if getattr(e, "status_code", 0) >= 500: busy.append(m)
+                if not wait and not runs and busy and again and self.until - time.monotonic() > 3: again = False; await asyncio.sleep(AGAIN); wait, busy = busy, []; self.models = list(wait)
+            raise RuntimeError(f"AI를 쓸 수 없습니다: {why}")
+        finally: [t.cancel() for t in runs]
 
 
 def plain(messages):

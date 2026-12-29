@@ -4,7 +4,8 @@
 - 봉투 사진은 AI가 읽고, 이름은 코드가 먼저 찾는다. 못 찾았을 때만 AI가 이름을 바꿔 가며 다시 찾고 끝낼지 정한다.
 - AI 키(Gemini, Azure OpenAI)가 없거나 연결이 안 되면 규칙만으로 끝낸다.
 - 어느 쪽이든 제품 확정(verdict)과 숫자 검산(check_recipe)은 코드가 결정한다.
-- 도구는 최대 8번, 전체는 20초까지만 쓴다.
+- 도구는 최대 8번, 전체는 20초(사진은 30초)까지만 쓴다.
+- 사진에서 읽은 이름은 못 찾았을 때도 돌려준다. 화면이 검색 칸에 채워, 고쳐서 이어 찾게 한다.
 """
 import asyncio, hashlib, json, re, time
 from typing import Literal, Optional
@@ -12,9 +13,9 @@ from pydantic import BaseModel, Field
 from . import tools, vision
 from .check import check
 from .search import ABSENT
-from .tools import index, store
+from .tools import bean_of, brief, index, names, store
 
-MAX_TOOLS, MAX_SECONDS, MAX_SEARCHES = 8, 20, 3
+MAX_TOOLS, MAX_SECONDS, PHOTO_SECONDS, MAX_SEARCHES = 8, 20, 30, 3
 
 
 class Decision(BaseModel):
@@ -47,12 +48,12 @@ def top(c):
     n = sum(bool(x.get("exact")) for x in c); return [x for i, x in enumerate(c) if x.get("exact") or x["score"] >= c[0]["score"] * (0.6 if i < 3 else 0.97)][:max(5, n and n + 3)]
 
 
-def shown(c): return [x | {"recipe": tools.card(index().by_id[x["id"]])["recipes"][0]} for x in c]
+def shown(c): return [x if x.get("bare") else x | {"recipe": tools.card(index().by_id[x["id"]])["recipes"][0]} for x in c]
 
 
 class Run:
     """한 요청의 도구 호출을 세고 기록한다."""
-    def __init__(self): self.brain, self.n, self.t0, self.steps, self.last, self.found, self.cards, self.tokens, self.checked, self.roasted, self.weight = "rules", 0, time.time(), [], {}, [], {}, [0, 0], [], None, None; self.q = asyncio.Queue()
+    def __init__(self): self.brain, self.n, self.t0, self.steps, self.last, self.found, self.cards, self.tokens, self.checked, self.roasted, self.weight, self.title = "rules", 0, time.time(), [], {}, [], {}, [0, 0], [], None, None, ""; self.q = asyncio.Queue()
 
     def say(self, text, tool=None, detail=None):
         e = {"type": "step", "text": text, "tool": tool, "detail": detail, "ms": int((time.time() - self.t0) * 1000)}; self.steps.append(e); self.q.put_nowait(e)
@@ -82,9 +83,9 @@ class Run:
         return d
 
 
-def rules(run: Run, text: str, photo: bool, bag=None) -> Decision:
+def rules(run: Run, text: str, photo: bool, got=None) -> Decision:
     """이름을 그대로 찾는다. 대부분 여기서 끝나므로 빠르고 AI 사용량을 쓰지 않는다."""
-    if bag: run.spend(); r = run.note("search_bean", tools.search_bag(bag))
+    if got: run.spend(); r = run.note("search_bean", got)
     elif not photo and (t := tools.search_taste(text))["verdict"] == "choose": run.spend(); run.note("search_taste", t); return Decision(action="choose", reason="판매자가 적은 맛으로 찾았습니다.")
     else: r = run.call("search_bean", query=text, from_photo=photo)
     if r["verdict"] == "confirm": return Decision(action="save", product_id=r["candidates"][0]["id"], reason="이름이 일치하는 원두를 찾았습니다.")
@@ -119,7 +120,7 @@ def guard(run: Run, d: Decision, text: str) -> Decision:
     if d.action == "choose" and not c: return Decision(action="none", reason="맞는 원두가 없습니다.")
     if d.action != "save": return d
     if run.last["verdict"] == "confirm" and c[0]["id"] == d.product_id:
-        same = index().search(text, k=1)
+        same = (index() if d.product_id in index().by_id else names()).search(text, k=1)
         if same and same[0]["id"] == d.product_id and same[0]["overlap"]["query"] >= 0.6: return d
     run.say("AI가 고른 원두가 확실하지 않아 직접 고르시게 바꿨습니다", "guard")
     return Decision(action="choose" if c else "none", reason="이름만으로는 하나로 정할 수 없습니다.")
@@ -137,6 +138,14 @@ def finish(run: Run, shelf: str, product_id: str) -> dict:
     return {"type": "saved", **{k: s[k] for k in ("item", "version", "saved", "brewed", "brews", "card", "existing")}}
 
 
+def known(run: Run, shelf: str, product_id: str) -> dict:
+    """이름은 알지만 로스터가 추출법을 공개하지 않은 원두. 이미 담았으면 펼치고, 아니면 어떤 원두인지 알려 주고 추천으로 잇는다."""
+    if got := next((i for i in store().list(shelf) if i["card"]["id"] == product_id), None): return {"type": "saved", "existing": True, **got}
+    p = bean_of(product_id); run.say(f"‘{p['name_ko']}’ 원두는 로스터가 공개한 추출법이 없습니다", "known")
+    refs = run.call("find_similar", description=" ".join(filter(None, (p["name_ko"], p["origin"], p["process"]))))
+    return {"type": "none", "text": "로스터가 공개한 추출법이 없는 원두입니다.", "bean": brief(p), "query": p["name_ko"], "refs": refs["references"]}
+
+
 def wanted(name: str) -> str | None:
     """못 찾은 이름을 세어 둘 모양으로. 원두 이름으로 보이지 않는 것(주소, 전화번호, 긴 글)은 남기지 않는다."""
     s = " ".join(re.sub(r"[^\w\s&'-]", " ", name).split()).casefold()[:41]; return s if 3 <= len(s) <= 40 and re.search(r"[^\W\d_]{2}", s) and not re.search(r"\d{4}|https?|www|@", s + name) else None
@@ -145,6 +154,7 @@ def wanted(name: str) -> str | None:
 async def _work(run: Run, shelf, text, image, asked_back, chosen, model, roasted=None, other=None):
     photo = image is not None; named = not photo; run.roasted, run.weight = roasted, vision.weight_of(other)   # named: 원두 이름을 알고 찾는가. roasted, other: 앞서 찍은 면에서 읽은 로스팅 날짜와 나머지
     if chosen:
+        if chosen in names().by_id: return known(run, shelf, chosen)
         out = finish(run, shelf, chosen)
         if other: tools.learn(chosen, other)   # 사진을 찍고 고른 것이다
         return out
@@ -154,7 +164,7 @@ async def _work(run: Run, shelf, text, image, asked_back, chosen, model, roasted
             run.say("봉투 사진을 AI로 읽고 있습니다", "read_bag")
             try:
                 b, u = await vision.read_with_llm(model, image); run.used(u, model); one = b.several_bags; b = read = vision.joined(b, other if asked_back else None); named = bool(b.product or b.product_ko)
-                text = vision.text_of(b); title = " ".join(x for x in (b.roaster_ko or b.roaster, b.product_ko or b.product) if x); bag = b.recipe_on_bag and {"tool": "봉투에 적힌 방법", "grind": None, "ratio": None, "steps": []} | b.recipe_on_bag.model_dump()
+                text = vision.text_of(b); title = run.title = " ".join(x for x in (b.roaster_ko or b.roaster, b.product_ko or b.product) if x)[:80]; bag = b.recipe_on_bag and {"tool": "봉투에 적힌 방법", "grind": None, "ratio": None, "steps": []} | b.recipe_on_bag.model_dump()
                 run.roasted, run.weight = vision.roasted_on(b.roast_label, b.roast_date) or roasted, vision.weight_of(b)
                 run.say(f"봉투에서 ‘{(b.product_ko or b.product or b.roaster or '제품 이름 없음')}’ 글자를 읽었습니다", "read_bag")
             except Exception as e: run.say("사진 AI에 연결하지 못해 PC의 글자 인식으로 읽습니다" if vision.has_ocr() else "사진 AI에 연결하지 못했습니다", "read_bag", type(e).__name__); model = None
@@ -164,43 +174,46 @@ async def _work(run: Run, shelf, text, image, asked_back, chosen, model, roasted
             run.say(f"봉투에서 낱말 {len(text.split())}개를 읽었습니다" if text else "읽을 수 있는 글자가 없습니다", "read_bag", line[:60]); bag = vision.recipe_from_text(text); run.roasted, run.weight = vision.roasted_in(text) or roasted, vision.weight_in(text) or run.weight
     if not text.strip():
         return {"type": "back", "text": "원두 이름이 적힌 면을 찍어 주세요."} if not asked_back else {"type": "none", "text": "사진에서 글자를 읽지 못했습니다. 원두 이름을 입력해 주세요.", "query": ""}
-    d = rules(run, text, photo, read); kin = run.last["candidates"] if read and d.action == "none" else []   # 이름은 못 찾았지만 산지와 가공이 같은 원두
+    d = rules(run, text, photo, await asyncio.to_thread(tools.search_bag, read) if read else None); kin = run.last["candidates"] if d.action == "none" else []   # 이름은 못 찾았지만 산지와 가공이 같거나 로스터가 같은 원두
     seen = {"read": read.model_dump() | {"raw": read.raw[:1500]}} if read else {}   # 화면이 들고 있다가, 다른 면을 찍거나 원두를 고를 때 다시 보낸다
     if read and one:   # 봉투가 여러 개면 어느 것을 읽었는지 모르므로 저절로 저장하지 않는다
-        if d.action == "none": return {"type": "back", "text": "봉투가 여러 개 보입니다. 하나만 보이게 다시 찍어 주세요."}
+        if d.action == "none": return {"type": "back", "text": "봉투가 여러 개 보입니다. 하나만 보이게 다시 찍어 주세요.", "query": title}
         d = Decision(action="choose", reason="봉투가 여러 개 보입니다.")
     if model and named and d.action == "none" and not ABSENT.search(text):   # 추출법을 모으지 못한 브랜드는 이름을 바꿔도 없다
         run.say("이름을 바꿔 가며 다시 찾아봅니다", "ask_ai")
         try: d = guard(run, await llm(run, model, text, photo), text)
         except Limit: raise
         except Exception as e: run.say("AI에 연결하지 못해 여기까지 찾은 결과로 답합니다", "fallback", type(e).__name__); d = guard(run, Decision(action="choose", reason="이름이 비슷한 원두입니다."), text)
-    if d.action == "save":
+    bare = names().by_id.get(d.product_id) if d.action == "save" else None
+    if bare and not bag: return known(run, shelf, bare["id"]) | seen
+    if d.action == "save" and not bare:
         out = finish(run, shelf, d.product_id)
         if read or other: tools.learn(d.product_id, read or other)   # other: 사진으로 못 찾아 이름을 적어 찾은 것
         return out
     if bag:   # 목록에 없어도 봉투 뒷면에 추출법이 적혀 있으면 그것이 공식이다
         v = run.call("check_recipe", recipe=bag); name = (title or next((l.strip() for l in text.splitlines() if len(l.strip()) > 5), "이름을 모르는 원두"))[:60]
         c = {"id": "bag-" + hashlib.sha1(text.encode()).hexdigest()[:10], "tier": "bag", "bean": {"roaster": "", "roaster_ko": "봉투에서 읽음", "country": None, "name": name, "name_ko": name, "kind": None, "origin": None, "process": None, "notes": None, "ended": False}, "source": {"url": None, "label": "봉투에 적힌 추출법", "checked": time.strftime("%Y-%m-%d")}, "recipes": [bag | {"scope": "bean", "shared_by": 1, "evidence": text.replace("\n", " / ")[:400], **{k: v[k] for k in ("mode", "problems")}}], "refs": []}
+        if bare: c["bean"] |= {k: bare[k] for k in ("roaster", "roaster_ko", "country", "name", "name_ko", "kind", "origin", "process")}
         run.cards = {c["id"]: c}; return finish(run, shelf, c["id"])
-    if d.action == "choose": return {"type": "choose", "text": d.reason, "candidates": shown(top(run.last["candidates"]))} | seen
-    if photo and not named and not asked_back: return {"type": "back", "text": "앞면에 원두 이름이 없습니다. 이름이 적힌 면을 한 번만 더 찍어 주세요.", "candidates": shown(kin)} | seen
+    if d.action == "choose": return {"type": "choose", "text": d.reason, "candidates": shown(top(run.last["candidates"])), "query": title if photo else text[:80]} | seen
+    if photo and not named and not asked_back: return {"type": "back", "text": "앞면에 원두 이름이 없습니다. 이름이 적힌 면을 한 번만 더 찍어 주세요.", "query": title, "candidates": shown(kin)} | seen
     if name := wanted(title if photo else text): store().want(name)
     refs = run.call("find_similar", description=text[:300])
-    return {"type": "none", "text": "로스터가 공개한 추출법을 찾지 못했습니다.", "query": "" if photo else text[:80], "refs": refs["references"], "candidates": shown(kin)} | seen
+    return {"type": "none", "text": "로스터가 공개한 추출법을 찾지 못했습니다.", "query": title if photo else text[:80], "refs": refs["references"], "candidates": shown(kin)} | seen
 
 
 async def find(shelf: str, text="", image: bytes | None = None, asked_back=False, chosen: str | None = None, model=None, roasted: str | None = None, other=None):
     """진행 상황을 하나씩 내보내고 마지막에 결과를 내보낸다."""
     run = Run()
-    job = asyncio.create_task(asyncio.wait_for(_work(run, shelf, text, image, asked_back, chosen, model, roasted, other), MAX_SECONDS))
+    job = asyncio.create_task(asyncio.wait_for(_work(run, shelf, text, image, asked_back, chosen, model, roasted, other), PHOTO_SECONDS if image else MAX_SECONDS))
     try:
         while not job.done() or not run.q.empty():
             g = asyncio.create_task(run.q.get()); await asyncio.wait({g, job}, return_when=asyncio.FIRST_COMPLETED)
             if g.done(): yield g.result()
             else: g.cancel()
         try: out = job.result()
-        except (asyncio.TimeoutError, Limit): out = {"type": "error", "text": "찾는 데 너무 오래 걸려 멈췄습니다. 원두 이름을 입력해 다시 찾아 주세요."}
-        except Exception as e: print("find 오류:", repr(e)[:300]); out = {"type": "error", "text": "찾는 중에 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요."}
+        except (asyncio.TimeoutError, Limit): out = {"type": "error", "text": "찾는 데 너무 오래 걸려 멈췄습니다. 원두 이름을 입력해 다시 찾아 주세요.", "query": run.title}
+        except Exception as e: print("find 오류:", repr(e)[:300]); out = {"type": "error", "text": "찾는 중에 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.", "query": run.title}
     finally: job.cancel()
     store().log(shelf=shelf, brain=run.brain, kind="고르기" if chosen else "사진" if image else "이름", result=out["type"], ms=int((time.time() - run.t0) * 1000), tools=run.n, tokens_in=run.tokens[0], tokens_out=run.tokens[1], steps=run.steps)
     yield out | ({"roasted": run.roasted} if run.roasted and out["type"] != "saved" else {}) | {"brain": run.brain, "ms": int((time.time() - run.t0) * 1000), "tools": run.n}
