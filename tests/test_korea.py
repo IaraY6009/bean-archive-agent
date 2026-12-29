@@ -129,3 +129,27 @@ def test_word_across_two_words_does_not_count(ix):
     """'magenta blend'를 붙여 쓰면 'table'이 보이지만 같은 말이 아니다. 띄어쓰기만 다른 이름은 같은 말로 본다."""
     m = next(p["id"] for p in ix.items if p["name_ko"] == "마젠타 블렌드"); assert ix.overlap(["table"], m)["query"] == 0
     assert ix.decide(ix.search("센터커피 하시엔다필코카하 에티오페")) == "confirm"
+
+
+NEW = json.loads((ROOT / "ingest" / "korea_new.json").read_text(encoding="utf-8"))
+
+
+def test_numbers_of_the_newest_roasters_are_in_their_source():
+    assert {p["roaster"] for p in NEW["new"]} == {"블랙업커피", "빌리프커피로스터스", "댑스커피"}
+    for p in NEW["new"]:
+        for r in p["recipes"]: assert korea.evidence_ok(r, r["_ev"]), (p["name"], r["tool"])
+
+
+def test_ufo_guide_is_one_degree_below_the_v60_guide(ix):
+    """'V60을 기준으로 1도 낮춰주세요'라고만 적혀 있어 계산해 넣은 온도다."""
+    p = next(p for p in ix.items if p["roaster_ko"] == "블랙업커피" and "코토와" in p["name_ko"]); by = {r["tool"]: r for r in p["recipes"]}
+    assert by["하리오 V60"]["temp_c"] == [90, 90] and by["UFO 드리퍼"]["temp_c"] == [89, 89] and [s["to_g"] for s in by["UFO 드리퍼"]["steps"]] == [45, 90, 135, 180, 225]
+
+
+@pytest.mark.parametrize("q", ["블랙업커피 네로 블렌드", "빌리프커피 시다모", "댑스 시그니처 블렌드", "스티머스 딤투 에얼룸"])
+def test_newest_beans_are_found_by_name(ix, q): assert ix.by_id[ix.search(q)[0]["id"]]["roaster_ko"].startswith(q.split()[0][:2])
+
+
+def test_a_shop_name_written_as_one_word_can_be_shortened(ix):
+    """'빌리프커피로스터스'를 '빌리프'라고만 해도 그 로스터이고, '커피로스터스'라는 말만으로는 어느 로스터도 아니다."""
+    assert ix.by_id[ix.search("빌리프 브라질")[0]["id"]]["name_ko"].startswith("브라질") and not ix.roasters_in("보사노바 커피로스터스") & {"빌리프커피로스터스"}

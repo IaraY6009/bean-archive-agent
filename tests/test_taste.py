@@ -1,5 +1,5 @@
 """맛으로 찾기. 판매자가 적은 맛만 보고, AI 없이 코드가 고른다."""
-import json
+import importlib.util, json, sys
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
@@ -51,3 +51,16 @@ def test_the_agent_answers_without_ai():
     with TestClient(app, base_url="http://127.0.0.1:8100") as c:
         code = c.post("/api/shelf").json()["code"]; ask = lambda q: json.loads(c.post("/api/find", data={"shelf": code, "text": q}).text.strip().split("\n\n")[-1][6:])
         r = ask("고소하고 산미 없는 원두"); assert r["type"] == "choose" and all(x["taste"] for x in r["candidates"]); assert ask("다크우드")["type"] == "saved"
+
+
+def test_most_domestic_beans_on_sale_have_a_taste():
+    live = [p for p in index().items if p["country"] == "KR" and not p["ended"]]; none = [p for p in live if not (t := taste.notes().get(p["id"])) or not (t["notes"] or t["kinds"])]
+    assert len(none) * 20 < len(live)
+
+
+def test_short_labels_in_a_page_are_read():
+    sys.path.insert(0, str(ROOT / "ingest")); u = importlib.util
+    s = u.spec_from_file_location("ingest_taste", ROOT / "ingest" / "taste.py"); m = u.module_from_spec(s); s.loader.exec_module(m)
+    assert m.words("Cup: 럼. 파인애플. 옐로 플라워. 코코넛 워터")[:2] == ["럼", "파인애플"]
+    assert m.words("관능: 볶은 아몬드 · 호두 · 카라멜 (시티 로스팅)") == ["볶은 아몬드", "호두", "카라멜"]
+    assert m.words("#복숭아 #구아바 #밀크초콜릿") == ["복숭아", "구아바", "밀크초콜릿"]

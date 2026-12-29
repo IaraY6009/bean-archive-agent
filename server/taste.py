@@ -5,16 +5,16 @@ from pathlib import Path
 
 # 갈래: (화면 이름, 판매 페이지의 맛 낱말)
 KINDS = {
- "nut": ("견과류", r"견과|아몬드|헤이즐넛|헤이즐럿|땅콩|호두|피칸|피스타치오|마카다미아|캐슈넛|잣|nut|almond|hazelnut|pecan|pistachio|macadamia|cashew|walnut|praline|프랄린"),
+ "nut": ("견과류", r"견과|아몬드|헤이즐넛|헤이즐럿|땅콩|호두|피칸|피스타치오|마카다미아|캐슈넛|너트|너티|넛티|잣\b|nut|almond|hazelnut|pecan|pistachio|macadamia|cashew|walnut|praline|프랄린"),
  "roast": ("구수한", r"고소|구수|곡물|보리|현미|누룽지|토스트|참깨|볶은 콩|cereal|grain|malt|몰트|맥아|toast|sesame|biscuit|비스킷|쿠키|cookie"),
  "choco": ("초콜릿", r"초콜[릿렛]|초코|카카오|코코아|chocolate|cacao|cocoa|브라우니|brownie"),
- "sweet": ("단맛", r"달콤|단맛|카라멜|캐러멜|캬라멜|꿀|설탕|슈가|시럽|바닐라|토피|메이플|조청|엿|누가|당밀|연유|크림|caramel|honey|sugar|syrup|vanilla|toffee|maple|molasses|nougat|sweet|cream|butterscotch|버터스카치"),
+ "sweet": ("단맛", r"달콤|단맛|카라멜|캐러멜|캬라멜|꿀|설탕|슈가|슈거|사탕|캔디|시러피|풍선껌|버블껌|시럽|바닐라|토피|메이플|조청|엿|누가|당밀|연유|크림|caramel|honey|sugar|syrup|vanilla|toffee|maple|molasses|nougat|sweet|cream|butterscotch|버터스카치"),
  "berry": ("베리", r"베리|딸기|오디|berry|berries|cassis|카시스|currant|커런트"),
- "citrus": ("시트러스", r"시트러스|오렌지|레몬(?!\s?그라스)|자몽|라임|감귤|귤|유자|한라봉|만다린|탠저린|금귤|깔라만시|citrus|orange|lemon(?!\s?grass)|grapefruit|\blime\b|mandarin|tangerine|yuzu|bergamot|베르가못"),
- "fruit": ("과일", r"과일|과즙|복숭아|자두|체리(?!\s?커피)|살구|사과|포도|망고|파인애플|열대|패션\s?후르츠|패션\s?프루츠|리치|무화과|석류|멜론|수박|바나나|구아바|파파야|매실|대추|건포도|천도|핵과|배\b|fruit|peach|plum|cherry|apricot|apple|grape(?!fruit)|mango|lychee|\bfig\b|pomegranate|melon|banana|guava|papaya|raisin|nectarine|\bpear\b|tropical"),
- "floral": ("꽃향", r"꽃|플로럴|플로랄|자스민|재스민|쟈스민|장미|라벤더|히비스커스|카모마일|아카시아|라일락|오스만투스|엘더플라워|floral|flower|jasmine|\brose\b|lavender|hibiscus|chamomile|blossom|violet"),
- "tea": ("차", r"홍차|녹차|우롱|얼그레이|블랙\s?티|다즐링|레몬\s?그라스|허브|민트|black\s?tea|earl\s?grey|green\s?tea|oolong|darjeeling|herb|mint|lemon\s?grass|tea[- ]?like|\btea\b|티라이크"),
- "wine": ("와인", r"와인|럼\b|위스키|발효|브랜디|상그리아|샴페인|\bwine|winey|\brum\b|whisk|brandy|sangria|champagne|ferment|boozy"),
+ "citrus": ("시트러스", r"시트러스|오렌지|레몬(?!\s?그라스)|자몽|라임|감귤|귤|유자|한라봉|만다린|탠저린|탄저린|금귤|깔라만시|citrus|orange|lemon(?!\s?grass)|grapefruit|\blime\b|mandarin|tangerine|yuzu|bergamot|베르가못|베르가모트|레모네이드"),
+ "fruit": ("과일", r"과일|과즙|복숭아|자두|체리(?!\s?커피)|살구|사과|포도|망고|파인애플|열대|패션\s?[후프]루[츠트]|패션\s?후르츠|프루티|황도|백도|넥타린|머스캣|용과|메론|키위|피치|애플|애프리[콧코]|피그\b|트로피컬|모과|리치|무화과|석류|멜론|수박|바나나|구아바|파파야|매실|대추|건포도|천도|핵과|배\b|fruit|peach|plum|cherry|apricot|apple|grape(?!fruit)|mango|lychee|\bfig\b|pomegranate|melon|banana|guava|papaya|raisin|nectarine|\bpear\b|tropical|muscat|prune|jujube|\bdate\b"),
+ "floral": ("꽃향", r"꽃|플로럴|플로랄|플라워|국화|블[로라]썸|블라섬|자스민|재스민|쟈스민|장미|라벤더|히비스커스|카모마일|캐모마일|백합|로즈(?!마)|아카시아|라일락|오스만투스|엘더플라워|floral|flower|jasmine|\brose\b|lavender|hibiscus|chamomile|blossom|violet"),
+ "tea": ("차", r"홍차|녹차|그린\s?티|우롱|얼그레이|블랙\s?티|다즐링|레몬\s?그라스|허브|허비|바질|세이지|민트|박하|로즈마리|백차|아이스티|실론|black\s?tea|earl\s?grey|green\s?tea|oolong|darjeeling|herb|mint|lemon\s?grass|tea[- ]?like|\btea\b|티라이크"),
+ "wine": ("와인", r"와인|와이니|럼\b|위스키|발효|브랜디|상그리아|샴페인|\bwin(?:e|y)|winey|\brum\b|whisk|brandy|sangria|champagne|ferment|boozy"),
  "spice": ("향신료", r"시나몬|계피|스파이[시스]|향신료|정향|생강|후추|cinnamon|spic[ey]|clove|ginger|pepper"),
  "smoke": ("스모키", r"스모키|훈연|smok[ey]"),
  "clean": ("깔끔함", r"깔끔|깨끗|클린|산뜻|\bclean"),

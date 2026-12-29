@@ -1,0 +1,3899 @@
+{
+"taste": {
+"블랙업커피|네로블렌드": {
+"notes": [
+"초콜릿",
+"견과류",
+"달콤한 여운",
+"좋은 밸런스"
+],
+"kinds": [
+"choco",
+"nut",
+"sweet"
+]
+},
+"블랙업커피|모노블렌드": {
+"notes": [
+"다크초콜릿",
+"헤이즐넛",
+"흑설탕"
+],
+"kinds": [
+"choco",
+"nut",
+"sweet"
+]
+},
+"블랙업커피|성수스웨이블렌드": {
+"notes": [
+"밀크초콜릿",
+"카라멜",
+"베리",
+"좋은 밸런스",
+"라운드"
+],
+"kinds": [
+"choco",
+"sweet",
+"berry"
+]
+},
+"블랙업커피|네로쥬시블렌드": {
+"notes": [
+"플로럴",
+"베리",
+"시트러스",
+"화이트 초콜릿"
+],
+"kinds": [
+"floral",
+"berry",
+"citrus",
+"choco"
+]
+},
+"블랙업커피|콜롬비아후일라산아구스틴디카페인ea": {
+"notes": [
+"밀크초콜릿",
+"당밀",
+"카라멜",
+"토피넛"
+],
+"kinds": [
+"choco",
+"sweet"
+]
+},
+"블랙업커피|에티오피아알로74158dj1워시드": {
+"notes": [
+"화이트 플로럴",
+"라즈베리",
+"복숭아",
+"새콤달콤한",
+"우아한"
+],
+"kinds": [
+"floral",
+"berry",
+"fruit",
+"sweet"
+]
+},
+"블랙업커피|인도네시아가요아바타라풀리워시드": {
+"notes": [
+"대추야자",
+"자두",
+"레드 커런트",
+"스파이시"
+],
+"kinds": [
+"fruit",
+"berry",
+"spice"
+]
+},
+"블랙업커피|에티오피아시다마아르베고나부르사피베리내추럴": {
+"notes": [
+"와이니",
+"말린 무화과",
+"자두캔디",
+"크림"
+],
+"kinds": [
+"wine",
+"fruit",
+"sweet"
+]
+},
+"블랙업커피|에콰도르융기야메호라도워시드": {
+"notes": [
+"플로럴",
+"청포도",
+"사과",
+"레몬필",
+"레몬그라스"
+],
+"kinds": [
+"floral",
+"fruit",
+"citrus",
+"tea"
+]
+},
+"블랙업커피|파나마코토와라스브루하스차키라내추럴": {
+"notes": [
+"플로럴",
+"살구",
+"오렌지",
+"사과콤포트",
+"백차"
+],
+"kinds": [
+"floral",
+"fruit",
+"citrus",
+"tea"
+]
+},
+"블랙업커피|코스타리카코페리베르타드mc17밀레니오내추럴": {
+"notes": [
+"천도복숭아",
+"브라운 슈가",
+"배",
+"라운디"
+],
+"kinds": [
+"fruit",
+"sweet"
+]
+},
+"블랙업커피|온두라스핀카미에리시세로아줄레드카투아이워시드": {
+"notes": [
+"붉은 사과",
+"아몬드",
+"카라멜",
+"허브"
+],
+"kinds": [
+"fruit",
+"nut",
+"sweet",
+"tea"
+]
+},
+"블랙업커피|콜롬비아산타마리아데아시스아란시아타써멀쇼크워시드": {
+"notes": [
+"오렌지 에이드",
+"파인애플",
+"레몬그라스",
+"시소꽃",
+"레몬필"
+],
+"kinds": [
+"citrus",
+"fruit",
+"tea",
+"floral"
+]
+},
+"블랙업커피|페루핀카치리로마게이샤워시드누룩퍼먼테이션": {
+"notes": [
+"청포도",
+"오렌지 블라썸",
+"샤인머스캣",
+"스톤 프룻",
+"카모마일"
+],
+"kinds": [
+"fruit",
+"citrus",
+"floral"
+]
+},
+"블랙업커피|파나마체바스넵튠게이샤이스트프로세스워시드": {
+"notes": [
+"옐로우 플로럴",
+"레몬그라스",
+"오렌지 에이드",
+"리치",
+"크리미"
+],
+"kinds": [
+"floral",
+"tea",
+"citrus",
+"fruit"
+]
+},
+"블랙업커피|파나마알티에리알레게이샤rff": {
+"notes": [
+"딸기",
+"라즈베리",
+"라벤더",
+"석류",
+"자두",
+"로즈힙"
+],
+"kinds": [
+"berry",
+"floral",
+"fruit"
+]
+},
+"블랙업커피|파나마아시엔다라에스메랄다ea12투마코카나발게이샤내추럴": {
+"notes": [
+"치자꽃",
+"파인애플",
+"애플망고",
+"아카시아 꿀",
+"복합적인",
+"실키"
+],
+"kinds": [
+"floral",
+"fruit",
+"sweet"
+]
+},
+"블랙업커피|파나마핀카소피아게이샤다크룸드라잉내추럴poro": {
+"notes": [
+"프리지아",
+"망고",
+"캔털루프 멜론",
+"트로피컬",
+"허니",
+"쥬시"
+],
+"kinds": [
+"fruit"
+]
+},
+"블랙업커피|파나마아부게이샤서브머지드무산소워시드": {
+"notes": [
+"자스민",
+"유자",
+"레몬에이드",
+"딜",
+"쥬시",
+"링거링"
+],
+"kinds": [
+"floral",
+"citrus"
+]
+},
+"블랙업커피|파나마체바스프레사게이샤이스트퍼먼테이션drd내추럴": {
+"notes": [
+"장미",
+"로즈마리",
+"레드 와인",
+"히비스커스",
+"복합적인"
+],
+"kinds": [
+"floral",
+"tea",
+"wine"
+]
+},
+"블랙업커피|파나마핀카후루퉁고게이샤내추럴": {
+"notes": [
+"베르가못",
+"파인애플",
+"사과 콤포트",
+"애플망고"
+],
+"kinds": [
+"citrus",
+"fruit"
+]
+},
+"블랙업커피|파나마로스트오리진라스마가리타스게이샤116내추럴": {
+"notes": [
+"오렌지 블라썸",
+"오렌지 에이드",
+"레몬필",
+"넥타린",
+"구아바"
+],
+"kinds": [
+"citrus",
+"floral",
+"fruit"
+]
+},
+"블랙업커피|파나마라마스투스엘리다아구아카테게이샤drd내추럴": {
+"notes": [
+"자스민",
+"로즈티",
+"라즈베리",
+"복숭아",
+"아카시아 꿀",
+"실키"
+],
+"kinds": [
+"floral",
+"berry",
+"fruit",
+"sweet"
+]
+},
+"블랙업커피|콜롬비아라인마쿨라다수단루메내추럴": {
+"notes": [
+"옐로우 플로럴",
+"망고",
+"파파야",
+"레몬필",
+"스파이시",
+"복합적인"
+],
+"kinds": [
+"floral",
+"fruit",
+"citrus",
+"spice"
+]
+},
+"빌리프커피로스터스|브라질파젠다크루제이루": {
+"notes": [
+"캐슈넛",
+"구운 견과",
+"부드러운 질감",
+"낮은 산미"
+],
+"kinds": [
+"nut"
+]
+},
+"빌리프커피로스터스|에티오피아시다모워시드": {
+"notes": [
+"복숭아",
+"패션프루트",
+"플로럴",
+"클린 피니시"
+],
+"kinds": [
+"fruit",
+"floral",
+"clean"
+]
+},
+"빌리프커피로스터스|에티오피아예가체프워시드": {
+"notes": [
+"열대과일",
+"플로럴",
+"꿀의 단맛",
+"복합적인 산미"
+],
+"kinds": [
+"fruit",
+"floral",
+"sweet"
+]
+},
+"빌리프커피로스터스|온두라스원두": {
+"notes": [
+"캐러멜",
+"아몬드",
+"카카오",
+"붉은 사과"
+],
+"kinds": [
+"sweet",
+"nut",
+"choco",
+"fruit"
+]
+},
+"빌리프커피로스터스|페루원두": {
+"notes": [
+"브라운 슈가",
+"헤이즐넛",
+"밀크초콜릿",
+"깔끔한 여운"
+],
+"kinds": [
+"sweet",
+"nut",
+"choco",
+"clean"
+]
+},
+"빌리프커피로스터스|코스타리카원두": {
+"notes": [
+"오렌지",
+"붉은 사과",
+"캐러멜",
+"아몬드"
+],
+"kinds": [
+"citrus",
+"fruit",
+"sweet",
+"nut"
+]
+},
+"빌리프커피로스터스|디카페인커피원두": {
+"notes": [
+"밀크초콜릿",
+"구운 아몬드",
+"브라운 슈가",
+"편안한 바디감"
+],
+"kinds": [
+"choco",
+"nut",
+"sweet"
+]
+},
+"빌리프커피로스터스|파나마원두": {
+"notes": [
+"재스민",
+"베르가못",
+"복숭아",
+"열대과일"
+],
+"kinds": [
+"floral",
+"citrus",
+"fruit"
+]
+},
+"빌리프커피로스터스|빌리프블렌드": {
+"notes": [
+"진한 초콜릿",
+"농후한 단맛",
+"산뜻한 산미",
+"크리미"
+],
+"kinds": [
+"choco",
+"sweet",
+"clean"
+]
+},
+"댑스커피|에브리데이밸런스블렌드": {
+"notes": [
+"밀크초콜릿",
+"포도",
+"카라멜"
+],
+"kinds": [
+"choco",
+"fruit",
+"sweet"
+]
+},
+"댑스커피|딥파운데이션블렌드": {
+"notes": [
+"피칸",
+"밀크초콜릿",
+"브라운슈가"
+],
+"kinds": [
+"nut",
+"choco",
+"sweet"
+]
+},
+"댑스커피|비즈니스블렌드": {
+"notes": [
+"볶은 견과",
+"다크초콜릿",
+"브라운슈가"
+],
+"kinds": [
+"nut",
+"choco",
+"sweet"
+]
+},
+"댑스커피|브라이트오차드블렌드": {
+"notes": [
+"오렌지",
+"홍차",
+"꿀"
+],
+"kinds": [
+"citrus",
+"tea",
+"sweet"
+]
+},
+"댑스커피|댑스시그니처블렌드": {
+"notes": [
+"블루베리",
+"카라멜",
+"밀크초콜릿"
+],
+"kinds": [
+"berry",
+"sweet",
+"choco"
+]
+}
+},
+"new": [
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "네로 블렌드",
+"name_ko": "네로 블렌드",
+"name_en": "Nero Blend",
+"kind": "블렌드",
+"origin": "과테말라, 케냐, 콜롬비아, 브라질",
+"process": null,
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EB%84%A4%EB%A1%9C-%EB%B8%94%EB%A0%8C%EB%93%9C/333/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 180,
+"yield_g": null,
+"temp_c": [
+85,
+85
+],
+"time_s": [
+105,
+105
+],
+"grind": "코만단테 29-31클릭, EK43s 13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "가운데 위주로 천천히, 가늘게 붓는다. 추출한 뒤 물을 60g 이상 더해 입맛에 맞춘다",
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (468 레시피) / 커피양 18g / 물 온도 85도 / 분쇄도 EK43s 13, 코만단테 C40 29-31 clicks / 추출 시간 30초마다 물 붓기, 1:45 전후 / 추출 비율 1:10 / 누적 주입 40g > 100g > 180g ⟨0초, 30초, 60초⟩"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": [
+91,
+91
+],
+"time_s": [
+27,
+30
+],
+"grind": "EK43s 1.7-2.0",
+"ratio": null,
+"steps": [],
+"_ev": "[상세 이미지] Espresso Recipe / 커피양 18g / 물 온도 91도 / 분쇄도 EK43s 1.7-2.0 / 추출 시간 27-30초 / 추출량 36-40g"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "모노 블렌드",
+"name_ko": "모노 블렌드",
+"name_en": "Mono Blend",
+"kind": "블렌드",
+"origin": "브라질, 에티오피아",
+"process": null,
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EB%AA%A8%EB%85%B8-%EB%B8%94%EB%A0%8C%EB%93%9C/631/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 180,
+"yield_g": null,
+"temp_c": [
+83,
+83
+],
+"time_s": [
+95,
+95
+],
+"grind": "EK43s 14",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 180,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "가운데 위주로 천천히, 가늘게 붓는다. 추출한 뒤 물을 60g 이상 더해 입맛에 맞춘다",
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (612 레시피) / 커피양 18g / 물 온도 83도 / 분쇄도 EK43s 14 / 추출 시간 30초마다 물 붓기, 1:35 전후 / 추출 비율 1:12 / 누적 주입 60g > 180g ⟨0초, 30초⟩"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+34,
+36
+],
+"temp_c": [
+91,
+91
+],
+"time_s": [
+27,
+30
+],
+"grind": "EK43s 1.7-2.0",
+"ratio": null,
+"steps": [],
+"_ev": "[상세 이미지] Espresso Recipe / 커피양 18g / 물 온도 91도 / 분쇄도 EK43s 1.7-2.0 / 추출 시간 27-30초 / 추출량 34-36g"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "성수스웨이 블렌드",
+"name_ko": "성수스웨이 블렌드",
+"name_en": "Seongsu Sway Blend",
+"kind": "블렌드",
+"origin": "과테말라, 에티오피아, 콜롬비아, 브라질",
+"process": null,
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EB%B8%94%EB%9E%99%EC%97%85%EC%BB%A4%ED%94%BC-x-%EB%B8%8C%EB%A0%88%EB%B9%8C-%EC%84%B1%EC%88%98%EC%8A%A4%EC%9B%A8%EC%9D%B4-%EB%B8%94%EB%A0%8C%EB%93%9C/1137/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 180,
+"yield_g": null,
+"temp_c": [
+85,
+85
+],
+"time_s": [
+105,
+105
+],
+"grind": "코만단테 27-30클릭, EK43s 12.7-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "가운데 위주로 천천히, 가늘게 붓는다. 추출한 뒤 물을 60g 이상 더해 입맛에 맞춘다",
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (468 레시피) / 커피양 18g / 물 온도 85도 / 분쇄도 EK43s 12.7-13, 코만단테 C40 27-30 clicks / 추출 시간 30초마다 물 붓기, 1:45 전후 / 추출 비율 1:10 / 누적 주입 40g > 100g > 180g ⟨0초, 30초, 60초⟩"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": [
+92,
+92
+],
+"time_s": [
+25,
+27
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_ev": "[상세 이미지] Espresso Recipe / 커피양 18g / 물 온도 92도 / 추출 시간 25-27초 / 추출량 36-40g"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "네로 쥬시 블렌드",
+"name_ko": "네로 쥬시 블렌드",
+"name_en": "Nero Juicy Blend",
+"kind": "블렌드",
+"origin": "케냐, 에티오피아",
+"process": null,
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EB%84%A4%EB%A1%9C-%EC%A5%AC%EC%8B%9C-%EB%B8%94%EB%A0%8C%EB%93%9C/1365/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 230,
+"yield_g": null,
+"temp_c": [
+88,
+88
+],
+"time_s": [
+140,
+140
+],
+"grind": "코만단테 24-25클릭, EK43s 13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 170,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 230,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "가운데 위주로 천천히, 가늘게 붓는다. 추출한 뒤 물을 30g 정도 더해 입맛에 맞춘다",
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (4676 레시피) / 커피양 18g / 물 온도 88도 / 분쇄도 EK43s 13, 코만단테 C40 24-25 clicks / 추출 시간 40초마다 물 붓기, 2:20 전후 / 추출 비율 1:12.7 / 누적 주입 40g > 100g > 170g > 230g ⟨0초, 40초, 80초, 120초⟩"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": [
+91,
+91
+],
+"time_s": [
+27,
+30
+],
+"grind": "EK43s 1.7-2.0",
+"ratio": null,
+"steps": [],
+"_ev": "[상세 이미지] Espresso Recipe / 커피양 18g / 물 온도 91도 / 분쇄도 EK43s 1.7-2.0 / 추출 시간 27-30초 / 추출량 36-40g"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "콜롬비아 후일라 산 아구스틴 디카페인 E.A",
+"name_ko": "콜롬비아 후일라 산 아구스틴 디카페인 E.A",
+"name_en": "Colombia Huila San Agustin Decaf E.A",
+"kind": "싱글오리진",
+"origin": "콜롬비아",
+"process": "워시드, 디카페인",
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-%EC%BD%9C%EB%A1%AC%EB%B9%84%EC%95%84-%ED%9B%84%EC%9D%BC%EB%9D%BC-%EC%82%B0-%EC%95%84%EA%B5%AC%EC%8A%A4%ED%8B%B4-%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B8-ea/1273/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 180,
+"yield_g": null,
+"temp_c": [
+90,
+90
+],
+"time_s": [
+105,
+105
+],
+"grind": "코만단테 29-31클릭, EK43s 13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 180,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "가운데 위주로 천천히, 가늘게 붓는다",
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (468 레시피) / 커피양 18g / 물 온도 90도 / 분쇄도 EK43s 13, 코만단테 C40 29-31 clicks / 추출 시간 30초마다 물 붓기, 1:45 전후 / 추출 비율 1:10 / 누적 주입 40g > 100g > 180g ⟨0초, 30초, 60초⟩"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": [
+91,
+91
+],
+"time_s": [
+24,
+27
+],
+"grind": "EK43s 1.7-2.0",
+"ratio": null,
+"steps": [],
+"_ev": "[상세 이미지] Espresso Recipe / 커피양 18g / 물 온도 91도 / 분쇄도 EK43s 1.7-2.0 / 추출 시간 24-27초 / 추출량 36-40g"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "에티오피아 알로 74158 DJ1 워시드",
+"name_ko": "에티오피아 알로 74158 DJ1 워시드",
+"name_en": "Ethiopia Alo 74158 DJ1 Washed",
+"kind": "싱글오리진",
+"origin": "에티오피아",
+"process": "워시드",
+"ended": true,
+"url": "https://blackupcoffee.com/product/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84-%EC%95%8C%EB%A1%9C-74158-dj1-%EC%9B%8C%EC%8B%9C%EB%93%9C-%EC%8A%A4%EC%B9%B4%EC%9D%B4-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-dj1-%EC%9B%8C%EC%8B%9C%EB%93%9C-100g/1168/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+135,
+135
+],
+"grind": "코만단테 23-25클릭, EK43s 11-11.5",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 92도 / 분쇄도 EK43s 11-11.5, 코만단테 C40 23-25 clicks / 추출 시간 30초마다 물 붓기, 2:15 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+91,
+91
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨92도 - 1도 = 91도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "인도네시아 가요 아바타라 풀리 워시드",
+"name_ko": "인도네시아 가요 아바타라 풀리 워시드",
+"name_en": "Indonesia Gayo Avatara Fully Washed",
+"kind": "싱글오리진",
+"origin": "인도네시아",
+"process": "워시드",
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84-%EA%B0%80%EC%9A%94-%EC%95%84%EB%B0%94%ED%83%80%EB%9D%BC-%ED%92%80%EB%A6%AC-%EC%9B%8C%EC%8B%9C%EB%93%9C-100g/1339/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+89,
+89
+],
+"time_s": [
+160,
+160
+],
+"grind": "코만단테 21-22클릭, EK43s 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 89도 / 분쇄도 EK43s 12, 코만단테 C40 21-22 clicks / 추출 시간 40초마다 물 붓기, 2:40 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 40초, 80초, 120초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+88,
+88
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨89도 - 1도 = 88도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "에티오피아 시다마 아르베고나 부르사 피베리 내추럴",
+"name_ko": "에티오피아 시다마 아르베고나 부르사 피베리 내추럴",
+"name_en": "Ethiopia Sidama Arbegona Bursa Peaberry Natural",
+"kind": "싱글오리진",
+"origin": "에티오피아",
+"process": "내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84-%EC%8B%9C%EB%8B%A4%EB%A7%88-%EC%95%84%EB%A5%B4%EB%B2%A0%EA%B3%A0%EB%82%98-%EB%B6%80%EB%A5%B4%EC%82%AC-%ED%94%BC%EB%B2%A0%EB%A6%AC-%EB%82%B4%EC%B6%94%EB%9F%B4-100g/1343/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+91,
+91
+],
+"time_s": [
+130,
+130
+],
+"grind": "코만단테 22-24클릭, EK43s 12.5",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 91도 / 분쇄도 EK43s 12.5, 코만단테 C40 22-24 clicks / 추출 시간 40초마다 물 붓기, 2:10 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 40초, 80초, 120초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+90,
+90
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨91도 - 1도 = 90도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "에콰도르 융기야 메호라도 워시드",
+"name_ko": "에콰도르 융기야 메호라도 워시드",
+"name_en": "Ecuador Yunguilla Mejorado Washed",
+"kind": "싱글오리진",
+"origin": "에콰도르",
+"process": "워시드",
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EC%97%90%EC%BD%B0%EB%8F%84%EB%A5%B4-%EC%9C%B5%EA%B8%B0%EC%95%BC-%EB%A9%94%ED%98%B8%EB%9D%BC%EB%8F%84-%EC%9B%8C%EC%8B%9C%EB%93%9C-100g/1350/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 16,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+130,
+130
+],
+"grind": "코만단테 21-22클릭, EK43s 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 16g / 물 온도 93도 / 분쇄도 EK43s 12, 코만단테 C40 21-22 clicks / 추출 시간 40초마다 물 붓기, 2:10 전후 / 추출 비율 1:15 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 40초, 80초, 120초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨93도 - 1도 = 92도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 코토와 라스 브루하스 차키라 내추럴",
+"name_ko": "파나마 코토와 라스 브루하스 차키라 내추럴",
+"name_en": "Panama Kotowa Las Brujas Chakira Natural",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "내추럴",
+"ended": false,
+"url": "https://blackupcoffee.com/product/%ED%8C%8C%EB%82%98%EB%A7%88-%EC%BD%94%ED%86%A0%EC%99%80-%EB%9D%BC%EC%8A%A4-%EB%B8%8C%EB%A3%A8%ED%95%98%EC%8A%A4-%EC%B0%A8%ED%82%A4%EB%9D%BC-%EB%82%B4%EC%B6%94%EB%9F%B4%C2%A0-100g/1367/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 16,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+90,
+90
+],
+"time_s": [
+135,
+135
+],
+"grind": "코만단테 24-25클릭, EK43s 13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (6765 레시피) / 커피양 16g / 물 온도 90도 / 분쇄도 EK43s 13, 코만단테 C40 24-25 clicks / 추출 시간 40초마다 물 붓기, 2:15 전후 / 추출 비율 1:15 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 40초, 80초, 120초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+89,
+89
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨90도 - 1도 = 89도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "코스타리카 코페리베르타드 MC17 밀레니오 내추럴",
+"name_ko": "코스타리카 코페리베르타드 MC17 밀레니오 내추럴",
+"name_en": "Costa Rica Coopelibertad MC17 Milenio Natural",
+"kind": "싱글오리진",
+"origin": "코스타리카",
+"process": "내추럴",
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EC%BD%94%EC%8A%A4%ED%83%80%EB%A6%AC%EC%B9%B4-%EC%BD%94%ED%8E%98%EB%A6%AC%EB%B2%A0%EB%A5%B4%ED%83%80%EB%93%9C-mc17-%EB%B0%80%EB%A0%88%EB%8B%88%EC%98%A4-%EB%82%B4%EC%B6%94%EB%9F%B4-100g/1369/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 16,
+"water_g": 230,
+"yield_g": null,
+"temp_c": [
+90,
+90
+],
+"time_s": [
+135,
+135
+],
+"grind": "코만단테 22-24클릭, EK43s 12.5",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 170,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 230,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "추출한 뒤 물을 10g 더해 입맛에 맞춘다",
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (4676 레시피) / 커피양 16g / 물 온도 90도 / 분쇄도 EK43s 12.5, 코만단테 C40 22-24 clicks / 추출 시간 30초마다 물 붓기, 2:15 전후 / 추출 비율 1:14.3 / 누적 주입 40g > 100g > 170g > 230g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+89,
+89
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨90도 - 1도 = 89도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "온두라스 핀카 미에리시 세로아줄 레드 카투아이 워시드",
+"name_ko": "온두라스 핀카 미에리시 세로아줄 레드 카투아이 워시드",
+"name_en": "Honduras Finca Mierisch Cerro Azul Red Catuai Washed",
+"kind": "싱글오리진",
+"origin": "온두라스",
+"process": "워시드",
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EC%98%A8%EB%91%90%EB%9D%BC%EC%8A%A4-%ED%95%80%EC%B9%B4-%EB%AF%B8%EC%97%90%EB%A6%AC%EC%8B%9C-%EC%84%B8%EB%A1%9C%EC%95%84%EC%A4%84-%EB%A0%88%EB%93%9C-%EC%B9%B4%ED%88%AC%EC%95%84%EC%9D%B4-%EC%9B%8C%EC%8B%9C%EB%93%9C-100g/1375/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 16,
+"water_g": 250,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+135,
+135
+],
+"grind": "코만단테 21-22클릭, EK43s 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 40,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 80,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 250,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (6766 레시피) / 커피양 16g / 물 온도 92도 / 분쇄도 EK43s 12, 코만단테 C40 21-22 clicks / 추출 시간 40초마다 물 붓기, 2:15 전후 / 추출 비율 1:15.6 / 누적 주입 60g > 130g > 190g > 250g ⟨0초, 40초, 80초, 120초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+91,
+91
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨92도 - 1도 = 91도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "콜롬비아 산타 마리아 데 아시스 아란시아타 써멀쇼크 워시드",
+"name_ko": "콜롬비아 산타 마리아 데 아시스 아란시아타 써멀쇼크 워시드",
+"name_en": "Colombia Santa Maria de Asis Aranciata Thermal Shock Washed",
+"kind": "싱글오리진",
+"origin": "콜롬비아",
+"process": "워시드",
+"ended": false,
+"url": "https://blackupcoffee.com/product/%EC%BD%9C%EB%A1%AC%EB%B9%84%EC%95%84-%EC%82%B0%ED%83%80-%EB%A7%88%EB%A6%AC%EC%95%84-%EB%8D%B0-%EC%95%84%EC%8B%9C%EC%8A%A4-%EC%95%84%EB%9E%80%EC%8B%9C%EC%95%84%ED%83%80-%EC%8D%A8%EB%A9%80%EC%87%BC%ED%81%AC-%EC%9B%8C%EC%8B%9C%EB%93%9C-100g/1376/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 16,
+"water_g": 200,
+"yield_g": null,
+"temp_c": [
+88,
+88
+],
+"time_s": [
+130,
+130
+],
+"grind": "코만단테 21-22클릭, EK43s 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 50,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 150,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 200,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "추출한 뒤 물을 30g 정도 더해 입맛에 맞춘다",
+"_ev": "[상세 이미지] HARIO V60 01 레시피 (5555 레시피) / 커피양 16g / 물 온도 88도 / 분쇄도 EK43s 12, 코만단테 C40 21-22 clicks / 추출 시간 30초마다 물 붓기, 2:10 전후 / 추출 비율 1:15 / 누적 주입 50g > 100g > 150g > 200g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+87,
+87
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨88도 - 1도 = 87도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "페루 핀카 치리로마 게이샤 워시드 누룩 퍼먼테이션",
+"name_ko": "페루 핀카 치리로마 게이샤 워시드 누룩 퍼먼테이션",
+"name_en": "Peru Finca Chiriloma Geisha Washed Nuruk Fermentation",
+"kind": "싱글오리진",
+"origin": "페루",
+"process": "워시드",
+"ended": true,
+"url": "https://blackupcoffee.com/product/%EB%B8%94%EB%9E%99%EC%97%85-%EC%97%90%EB%94%94%EC%85%98-%EB%88%84%EB%A3%A9-%ED%8E%98%EB%A3%A8-%ED%95%80%EC%B9%B4-%EC%B9%98%EB%A6%AC%EB%A1%9C%EB%A7%88-%EA%B2%8C%EC%9D%B4%EC%83%A4-%EC%9B%8C%EC%8B%9C%EB%93%9C-%EB%88%84%EB%A3%A9-%ED%8D%BC%EB%A8%BC%ED%85%8C%EC%9D%B4%EC%85%98-%EB%A7%88%ED%81%AC%EC%85%80%EB%A0%89%EC%85%98-100g/1266/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 21-22클릭, EK43s 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 12, 코만단테 C40 21-22 clicks / 추출 시간 30초마다 물 붓기, 2:30 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨93도 - 1도 = 92도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 체바스 넵튠 게이샤 이스트 프로세스 워시드",
+"name_ko": "파나마 체바스 넵튠 게이샤 이스트 프로세스 워시드",
+"name_en": "Panama Chevas Neptune Geisha Yeast Process Washed",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "이스트 발효, 워시드",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%EC%B2%B4%EB%B0%94%EC%8A%A4-%EB%84%B5%ED%8A%A0-%EA%B2%8C%EC%9D%B4%EC%83%A4-%EC%9D%B4%EC%8A%A4%ED%8A%B8-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%9B%8C%EC%8B%9C%EB%93%9C/1161/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+135,
+135
+],
+"grind": "코만단테 21-23클릭, EK43s 11.3-11.7",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 11.3-11.7, 코만단테 C40 21-23 clicks / 추출 시간 30초마다 물 붓기, 2:15 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 V60보다 살짝 굵게 / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 140,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 93도 / 분쇄도 V60보다 살짝 굵게 / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 35초, 70초, 105초, 140초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 알티에리 알레 게이샤 RFF",
+"name_ko": "파나마 알티에리 알레 게이샤 RFF",
+"name_en": "Panama Altieri Ale Geisha RFF",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": null,
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%EC%95%8C%ED%8B%B0%EC%97%90%EB%A6%AC-%EC%95%8C%EB%A0%88-%EA%B2%8C%EC%9D%B4%EC%83%A4-rff/1232/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+140,
+140
+],
+"grind": "코만단테 20-22클릭, EK43s 12-12.3",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 12-12.3, 코만단테 C40 20-22 clicks / 추출 시간 30초마다 물 붓기, 2:20 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨93도 - 1도 = 92도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 아시엔다 라 에스메랄다 EA12 투마코 카나발 게이샤 내추럴",
+"name_ko": "파나마 아시엔다 라 에스메랄다 EA12 투마코 카나발 게이샤 내추럴",
+"name_en": "Panama Hacienda La Esmeralda EA12 Tumaco Carnaval Geisha Natural",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%EC%95%84%EC%8B%9C%EC%97%94%EB%8B%A4-%EB%9D%BC-%EC%97%90%EC%8A%A4%EB%A9%94%EB%9E%84%EB%8B%A4-ea12-%ED%88%AC%EB%A7%88%EC%BD%94-%EC%B9%B4%EB%82%98%EB%B0%9C-%EA%B2%8C%EC%9D%B4%EC%83%A4-%EB%82%B4%EC%B6%94%EB%9F%B4-2025-%EC%98%A5%EC%85%98%EB%9E%8F/1244/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+140,
+140
+],
+"grind": "코만단테 21-23클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 11.7-12, 코만단테 C40 21-23 clicks / 추출 시간 30초마다 물 붓기, 2:20 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "오레아 V4",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 22-25클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": null,
+"to_g": 130,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 190,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 240,
+"label": "물이 빠지면 붓기"
+}
+],
+"_sum": false,
+"note": "마지막 물만 89도로 붓는다",
+"_ev": "[상세 이미지] 오레아 V4 / 커피양 15g / 물 온도 93도(마지막 푸어만 89도) / 분쇄도 EK43s 11.7-12, 코만단테 C40 22-25 clicks / 추출 시간 베드에 물이 빠질 때마다 물 붓기, 2:30 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 25-28클릭, EK43s 12.5-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 EK43s 12.5-13, 코만단테 C40 25-28 clicks / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 핀카 소피아 게이샤 다크룸 드라잉 내추럴 Poro",
+"name_ko": "파나마 핀카 소피아 게이샤 다크룸 드라잉 내추럴 Poro",
+"name_en": "Panama Finca Sophia Geisha Dark Room Drying Natural Poro",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%ED%95%80%EC%B9%B4-%EC%86%8C%ED%94%BC%EC%95%84-%EA%B2%8C%EC%9D%B4%EC%83%A4-%EB%8B%A4%ED%81%AC%EB%A3%B8-%EB%93%9C%EB%9D%BC%EC%9E%89-%EB%82%B4%EC%B6%94%EB%9F%B4-poro-fs57a25-heritage-collection/1245/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+140,
+140
+],
+"grind": "코만단테 21-23클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 11.7-12, 코만단테 C40 21-23 clicks / 추출 시간 30초마다 물 붓기, 2:20 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "오레아 V4",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 22-25클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": null,
+"to_g": 130,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 190,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 240,
+"label": "물이 빠지면 붓기"
+}
+],
+"_sum": false,
+"note": "마지막 물만 89도로 붓는다",
+"_ev": "[상세 이미지] 오레아 V4 / 커피양 15g / 물 온도 93도(마지막 푸어만 89도) / 분쇄도 EK43s 11.7-12, 코만단테 C40 22-25 clicks / 추출 시간 베드에 물이 빠질 때마다 물 붓기, 2:30 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 25-28클릭, EK43s 12.5-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 EK43s 12.5-13, 코만단테 C40 25-28 clicks / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 아부 게이샤 서브머지드 무산소 워시드",
+"name_ko": "파나마 아부 게이샤 서브머지드 무산소 워시드",
+"name_en": "Panama Abu Geisha Submerged Anaerobic Washed",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "무산소, 워시드",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%EC%95%84%EB%B6%80-%EA%B2%8C%EC%9D%B4%EC%83%A4-%EC%84%9C%EB%B8%8C%EB%A8%B8%EC%A7%80%EB%93%9C-%EB%AC%B4%EC%82%B0%EC%86%8C-%EC%9B%8C%EC%8B%9C%EB%93%9C-45g/1258/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+140,
+140
+],
+"grind": "코만단테 21-23클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 11.7-12, 코만단테 C40 21-23 clicks / 추출 시간 30초마다 물 붓기, 2:20 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "오레아 V4",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 23-25클릭, EK43s 11-11.5",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": null,
+"to_g": 130,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 190,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 240,
+"label": "물이 빠지면 붓기"
+}
+],
+"_sum": false,
+"note": "마지막 물만 89도로 붓는다",
+"_ev": "[상세 이미지] 오레아 V4 / 커피양 15g / 물 온도 93도(마지막 푸어만 89도) / 분쇄도 EK43s 11-11.5, 코만단테 C40 23-25 clicks / 추출 시간 베드에 물이 빠질 때마다 물 붓기, 2:30 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 25-28클릭, EK43s 12.5-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 EK43s 12.5-13, 코만단테 C40 25-28 clicks / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 체바스 프레사 게이샤 이스트 퍼먼테이션 DRD 내추럴",
+"name_ko": "파나마 체바스 프레사 게이샤 이스트 퍼먼테이션 DRD 내추럴",
+"name_en": "Panama Chevas Presa Geisha Yeast Fermentation DRD Natural",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "이스트 발효, 내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%EC%B2%B4%EB%B0%94%EC%8A%A4-%ED%94%84%EB%A0%88%EC%82%AC-%EA%B2%8C%EC%9D%B4%EC%83%A4-%EC%9D%B4%EC%8A%A4%ED%8A%B8-%ED%8D%BC%EB%A8%BC%ED%85%8C%EC%9D%B4%EC%85%98-drd-%EB%82%B4%EC%B6%94%EB%9F%B4-45g/1275/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 230,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+140,
+140
+],
+"grind": "코만단테 20-22클릭, EK43s 12-12.3",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 100,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 170,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 230,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "마지막 물을 70g으로 늘리면 더 부드럽다",
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (4676 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 12-12.3, 코만단테 C40 20-22 clicks / 추출 시간 30초마다 물 붓기, 2:20 전후 / 추출 비율 1:15.3 / 누적 주입 40g > 100g > 170g > 230g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 225,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+180,
+180
+],
+"grind": "V60보다 살짝 굵게",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 45,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 135,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 180,
+"label": "붓기"
+},
+{
+"t": 120,
+"to_g": 225,
+"label": "붓기"
+}
+],
+"_sum": false,
+"note": "4, 5번째 물은 가운데에만 붓는다",
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 15g / 물 온도 V60을 기준으로 1도 낮춰주세요 ⟨93도 - 1도 = 92도⟩ / 분쇄도 V60보다 살짝 굵게 / 추출 시간 30초마다 물 붓기, 3:00 전후 / 추출 비율 1:15 / 누적 주입 45g > 90g > 135g > 180g > 225g ⟨0초, 30초, 60초, 90초, 120초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 핀카 후루퉁고 게이샤 내추럴",
+"name_ko": "파나마 핀카 후루퉁고 게이샤 내추럴",
+"name_en": "Panama Finca Jurutungo Geisha Natural",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%ED%95%80%EC%B9%B4-%ED%9B%84%EB%A3%A8%ED%89%81%EA%B3%A0-%EA%B2%8C%EC%9D%B4%EC%83%A4-%EB%82%B4%EC%B6%94%EB%9F%B4-%EB%88%84%EA%B5%AC%EC%98%A4-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8B%B1-45g/1303/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+92,
+92
+],
+"time_s": [
+135,
+135
+],
+"grind": "코만단테 20-21클릭, EK43s 11.5",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 92도 / 분쇄도 EK43s 11.5, 코만단테 C40 20-21 clicks / 추출 시간 30초마다 물 붓기, 2:15 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "오레아 V4",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 22-25클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": null,
+"to_g": 130,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 190,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 240,
+"label": "물이 빠지면 붓기"
+}
+],
+"_sum": false,
+"note": "마지막 물만 89도로 붓는다",
+"_ev": "[상세 이미지] 오레아 V4 / 커피양 15g / 물 온도 93도(마지막 푸어만 89도) / 분쇄도 EK43s 11.7-12, 코만단테 C40 22-25 clicks / 추출 시간 베드에 물이 빠질 때마다 물 붓기, 2:30 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 25-28클릭, EK43s 12.5-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 EK43s 12.5-13, 코만단테 C40 25-28 clicks / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 로스트 오리진 라스 마가리타스 게이샤 116 내추럴",
+"name_ko": "파나마 로스트 오리진 라스 마가리타스 게이샤 116 내추럴",
+"name_en": "Panama Lost Origin Las Margaritas Geisha 116 Natural",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%EB%A1%9C%EC%8A%A4%ED%8A%B8-%EC%98%A4%EB%A6%AC%EC%A7%84-%EB%9D%BC%EC%8A%A4-%EB%A7%88%EA%B0%80%EB%A6%AC%ED%83%80%EC%8A%A4-%EA%B2%8C%EC%9D%B4%EC%83%A4-116-%EB%82%B4%EC%B6%94%EB%9F%B4-15g/1304/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+135,
+135
+],
+"grind": "코만단테 23-25클릭, EK43s 11-11.5",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 93도 / 분쇄도 EK43s 11-11.5, 코만단테 C40 23-25 clicks / 추출 시간 30초마다 물 붓기, 2:15 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "오레아 V4",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 22-25클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": null,
+"to_g": 130,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 190,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 240,
+"label": "물이 빠지면 붓기"
+}
+],
+"_sum": false,
+"note": "마지막 물만 89도로 붓는다",
+"_ev": "[상세 이미지] 오레아 V4 / 커피양 15g / 물 온도 93도(마지막 푸어만 89도) / 분쇄도 EK43s 11.7-12, 코만단테 C40 22-25 clicks / 추출 시간 베드에 물이 빠질 때마다 물 붓기, 2:30 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 25-28클릭, EK43s 12.5-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 EK43s 12.5-13, 코만단테 C40 25-28 clicks / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "파나마 라마스투스 엘리다 아구아카테 게이샤 DRD 내추럴",
+"name_ko": "파나마 라마스투스 엘리다 아구아카테 게이샤 DRD 내추럴",
+"name_en": "Panama Lamastus Elida Aguacate Geisha DRD Natural",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": "내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%ED%8C%8C%EB%82%98%EB%A7%88-%EB%9D%BC%EB%A7%88%EC%8A%A4%ED%88%AC%EC%8A%A4-%EC%97%98%EB%A6%AC%EB%8B%A4-%EC%95%84%EA%B5%AC%EC%95%84%EC%B9%B4%ED%85%8C-%EA%B2%8C%EC%9D%B4%EC%83%A4-drd-%EB%82%B4%EC%B6%94%EB%9F%B4-45g/1340/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+94,
+94
+],
+"time_s": [
+160,
+160
+],
+"grind": "코만단테 21-22클릭, EK43s 12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": 30,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 60,
+"to_g": 190,
+"label": "붓기"
+},
+{
+"t": 90,
+"to_g": 240,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] HARIO V60 02 레시피 (6765 레시피) / 커피양 15g / 물 온도 94도 / 분쇄도 EK43s 12, 코만단테 C40 21-22 clicks / 추출 시간 30초마다 물 붓기, 2:40 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g ⟨0초, 30초, 60초, 90초⟩"
+},
+{
+"method": "filter",
+"tool": "오레아 V4",
+"dose_g": 15,
+"water_g": 240,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 22-25클릭, EK43s 11.7-12",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 60,
+"label": "뜸 들이기"
+},
+{
+"t": null,
+"to_g": 130,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 190,
+"label": "물이 빠지면 붓기"
+},
+{
+"t": null,
+"to_g": 240,
+"label": "물이 빠지면 붓기"
+}
+],
+"_sum": false,
+"note": "마지막 물만 89도로 붓는다",
+"_ev": "[상세 이미지] 오레아 V4 / 커피양 15g / 물 온도 93도(마지막 푸어만 89도) / 분쇄도 EK43s 11.7-12, 코만단테 C40 22-25 clicks / 추출 시간 베드에 물이 빠질 때마다 물 붓기, 2:30 전후 / 추출 비율 1:16 / 누적 주입 60g > 130g > 190g > 240g"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 25-28클릭, EK43s 12.5-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 EK43s 12.5-13, 코만단테 C40 25-28 clicks / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "블랙업커피",
+"roaster_ko": "블랙업커피",
+"roaster_en": "Blackup Coffee",
+"name": "콜롬비아 라 인마쿨라다 수단루메 내추럴",
+"name_ko": "콜롬비아 라 인마쿨라다 수단루메 내추럴",
+"name_en": "Colombia La Inmaculada Sudan Rume Natural",
+"kind": "싱글오리진",
+"origin": "콜롬비아",
+"process": "내추럴",
+"ended": true,
+"url": "https://blackupcoffee.com/product/journey-%EC%BD%9C%EB%A1%AC%EB%B9%84%EC%95%84-%EB%9D%BC-%EC%9D%B8%EB%A7%88%EC%BF%A8%EB%9D%BC%EB%8B%A4-%EC%88%98%EB%8B%A8%EB%A3%A8%EB%A9%94-%EB%82%B4%EC%B6%94%EB%9F%B4-45g/1345/category/108/display/1/",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 15,
+"water_g": 235,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+150,
+150
+],
+"grind": "코만단테 16-17클릭, EK43s 10",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 80,
+"label": "담가 두기"
+},
+{
+"t": null,
+"to_g": 170,
+"label": "담가 두기"
+},
+{
+"t": null,
+"to_g": 235,
+"label": "스위치를 열고 붓기"
+}
+],
+"_sum": false,
+"note": "UFO 01에 스위치를 끼운다. 1, 2번째 물은 97도, 3번째 물은 85도",
+"_ev": "[상세 이미지] 딥다이브 TED'S 레시피 / 드리퍼 UFO 01 + 스위치 / 커피양 15g / 물 온도 97도(1,2차), 85도(3차) / 분쇄도 EK43s 10, 코만단테 C40 MK4 16-17 clicks / 2:30 전후 / 추출 비율 1:15 / 누적 주입 80g(침출) > 170g(침출) > 235g(여과)"
+},
+{
+"method": "filter",
+"tool": "UFO 드리퍼",
+"dose_g": 10,
+"water_g": 170,
+"yield_g": null,
+"temp_c": [
+93,
+93
+],
+"time_s": [
+180,
+180
+],
+"grind": "코만단테 25-28클릭, EK43s 12.5-13",
+"ratio": null,
+"steps": [
+{
+"t": 0,
+"to_g": 40,
+"label": "뜸 들이기"
+},
+{
+"t": 35,
+"to_g": 90,
+"label": "붓기"
+},
+{
+"t": 70,
+"to_g": 130,
+"label": "붓기"
+},
+{
+"t": 105,
+"to_g": 170,
+"label": "붓기"
+}
+],
+"_sum": false,
+"_ev": "[상세 이미지] UFO 드리퍼 / 커피양 10g / 물 온도 93도 / 분쇄도 EK43s 12.5-13, 코만단테 C40 25-28 clicks / 추출 시간 35초마다 물 붓기, 3:00 전후 / 추출 비율 1:17 / 누적 주입 40g > 90g > 130g > 170g ⟨0초, 35초, 70초, 105초⟩"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "브라질 파젠다 크루제이루",
+"name_ko": "브라질 파젠다 크루제이루",
+"name_en": "Brazil Fazenda do Cruzeiro",
+"kind": "싱글오리진",
+"origin": "브라질",
+"process": null,
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=16",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+90.0,
+92.0
+],
+"time_s": [
+150,
+180
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 90-92℃ / TIME / 2:30-3:00 / 중간(Medium) 분쇄도"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "에티오피아 시다모 워시드",
+"name_ko": "에티오피아 시다모 워시드",
+"name_en": "Ethiopia Sidamo Washed",
+"kind": "싱글오리진",
+"origin": "에티오피아",
+"process": "워시드",
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=17",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+150,
+180
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 92-94℃ / TIME / 2:30-3:00 / 중간(Medium) 분쇄도"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "에티오피아 예가체프 워시드",
+"name_ko": "에티오피아 예가체프 워시드",
+"name_en": "Ethiopia Yirgacheffe Washed",
+"kind": "싱글오리진",
+"origin": "에티오피아",
+"process": "워시드",
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=18",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+150,
+180
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 92-94℃ / TIME / 2:30-3:00 / 중간(Medium) 분쇄도"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "온두라스 원두",
+"name_ko": "온두라스 원두",
+"name_en": "Honduras",
+"kind": "싱글오리진",
+"origin": "온두라스",
+"process": null,
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=19",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+91.0,
+93.0
+],
+"time_s": [
+150,
+180
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 91-93℃ / TIME / 2:30-3:00 / 중간(Medium) 분쇄도"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "페루 원두",
+"name_ko": "페루 원두",
+"name_en": "Peru",
+"kind": "싱글오리진",
+"origin": "페루",
+"process": null,
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=20",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+90.0,
+92.0
+],
+"time_s": [
+150,
+180
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 90-92℃ / TIME / 2:30-3:00 / 중간(Medium) 분쇄도"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "코스타리카 원두",
+"name_ko": "코스타리카 원두",
+"name_en": "Costa Rica",
+"kind": "싱글오리진",
+"origin": "코스타리카",
+"process": null,
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=21",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+91.0,
+93.0
+],
+"time_s": [
+150,
+180
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 91-93℃ / TIME / 2:30-3:00 / 중간(Medium) 분쇄도"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "디카페인 커피 원두",
+"name_ko": "디카페인 커피 원두",
+"name_en": "Decaf",
+"kind": "싱글오리진",
+"origin": null,
+"process": "디카페인",
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=22",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+90.0,
+92.0
+],
+"time_s": [
+140,
+170
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 90-92℃ / TIME / 2:20-2:50"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "파나마 원두",
+"name_ko": "파나마 원두",
+"name_en": "Panama",
+"kind": "싱글오리진",
+"origin": "파나마",
+"process": null,
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=23",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "드리퍼",
+"dose_g": 20,
+"water_g": 300,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+140,
+170
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_ev": "COFFEE / 20g / WATER / 300g / TEMPERATURE / 92-94℃ / TIME / 2:20-2:50 / 중간(Medium) 분쇄도"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "빌리프커피로스터스",
+"roaster_ko": "빌리프커피로스터스",
+"roaster_en": "Belief Coffee Roasters",
+"name": "빌리프 블렌드",
+"name_ko": "빌리프 블렌드",
+"name_en": "Belief Blend",
+"kind": "블렌드",
+"origin": "과테말라, 브라질, 코스타리카, 에티오피아, 온두라스",
+"process": null,
+"ended": false,
+"url": "https://beliefcoffee.com/shop/?idx=24",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+36
+],
+"temp_c": [
+91.0,
+93.0
+],
+"time_s": [
+26,
+30
+],
+"grind": null,
+"ratio": null,
+"steps": [],
+"_ev": "COFFEE / 18g / YIELD / 36g / TEMP / 91-93℃ / TIME / 26-30s"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "댑스커피",
+"roaster_ko": "댑스커피",
+"roaster_en": "Depths Coffee",
+"name": "에브리데이 밸런스 블렌드",
+"name_ko": "에브리데이 밸런스 블렌드",
+"name_en": "Everyday Balance Blend",
+"kind": "블렌드",
+"origin": "브라질, 에티오피아, 과테말라",
+"process": "내추럴, 워시드",
+"ended": false,
+"url": "https://depthscoffee.com/product-balance.html",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 290,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+150,
+150
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": null,
+"time_s": [
+25,
+30
+],
+"grind": "곱게",
+"ratio": null,
+"steps": [],
+"note": "원두는 18~20g 범위",
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 30,
+"water_g": 500,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+240,
+240
+],
+"grind": "굵게",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "댑스커피",
+"roaster_ko": "댑스커피",
+"roaster_en": "Depths Coffee",
+"name": "딥 파운데이션 블렌드",
+"name_ko": "딥 파운데이션 블렌드",
+"name_en": "Deep Foundation Blend",
+"kind": "블렌드",
+"origin": "과테말라, 브라질, 콜롬비아",
+"process": "워시드, 내추럴",
+"ended": false,
+"url": "https://depthscoffee.com/product-nutty.html",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 290,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+150,
+150
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": null,
+"time_s": [
+25,
+30
+],
+"grind": "곱게",
+"ratio": null,
+"steps": [],
+"note": "원두는 18~20g 범위",
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 30,
+"water_g": 500,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+240,
+240
+],
+"grind": "굵게",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "댑스커피",
+"roaster_ko": "댑스커피",
+"roaster_en": "Depths Coffee",
+"name": "비즈니스 블렌드",
+"name_ko": "비즈니스 블렌드",
+"name_en": "Business Blend",
+"kind": "블렌드",
+"origin": "브라질, 인도, 베트남",
+"process": "내추럴, 워시드",
+"ended": false,
+"url": "https://depthscoffee.com/product-business.html",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 290,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+150,
+150
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": null,
+"time_s": [
+25,
+30
+],
+"grind": "곱게",
+"ratio": null,
+"steps": [],
+"note": "원두는 18~20g 범위",
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 30,
+"water_g": 500,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+240,
+240
+],
+"grind": "굵게",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "댑스커피",
+"roaster_ko": "댑스커피",
+"roaster_en": "Depths Coffee",
+"name": "브라이트 오차드 블렌드",
+"name_ko": "브라이트 오차드 블렌드",
+"name_en": "Bright Orchard Blend",
+"kind": "블렌드",
+"origin": "에티오피아, 브라질",
+"process": "워시드, 내추럴",
+"ended": false,
+"url": "https://depthscoffee.com/product-bright.html",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 290,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+150,
+150
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": null,
+"time_s": [
+25,
+30
+],
+"grind": "곱게",
+"ratio": null,
+"steps": [],
+"note": "원두는 18~20g 범위",
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 30,
+"water_g": 500,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+240,
+240
+],
+"grind": "굵게",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+}
+],
+"checked": "2026-12-29"
+},
+{
+"roaster": "댑스커피",
+"roaster_ko": "댑스커피",
+"roaster_en": "Depths Coffee",
+"name": "댑스 시그니처 블렌드",
+"name_ko": "댑스 시그니처 블렌드",
+"name_en": "DEPTHS Signature Blend",
+"kind": "블렌드",
+"origin": "콜롬비아, 에티오피아, 브라질, 과테말라",
+"process": null,
+"ended": false,
+"url": "https://depthscoffee.com/product-signature.html",
+"also": [],
+"channel": "로스터 공식 사이트",
+"recipes": [
+{
+"method": "filter",
+"tool": "하리오 V60",
+"dose_g": 18,
+"water_g": 290,
+"yield_g": null,
+"temp_c": [
+92.0,
+94.0
+],
+"time_s": [
+150,
+150
+],
+"grind": "중간",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "espresso",
+"tool": "에스프레소 머신",
+"dose_g": 18,
+"water_g": null,
+"yield_g": [
+36,
+40
+],
+"temp_c": null,
+"time_s": [
+25,
+30
+],
+"grind": "곱게",
+"ratio": null,
+"steps": [],
+"note": "원두는 18~20g 범위",
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+},
+{
+"method": "filter",
+"tool": "프렌치프레스",
+"dose_g": 30,
+"water_g": 500,
+"yield_g": null,
+"temp_c": null,
+"time_s": [
+240,
+240
+],
+"grind": "굵게",
+"ratio": null,
+"steps": [],
+"_sum": false,
+"_common": true,
+"_ev": "[로스터 공통 안내] 핸드드립 (V60) / 원두 / 물 / 18g / 290ml / 온도·시간 / 92-94℃ / 2:30 / 02 / 에스프레소 / 도징·추출 / 18-20g → 36-40g / 시간 / 25-30초 / 03 / 프렌치프레스 / 원두 / 물 / 30g / 500ml / 침지 / 4분"
+}
+],
+"checked": "2026-12-29"
+}
+]
+}

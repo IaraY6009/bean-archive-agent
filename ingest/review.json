@@ -1868,5 +1868,20 @@
 {"id": "kr-1401", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상품 설명 그림까지 확인했지만 가공은 안 적힘(2026-12-29)"},
 {"id": "kr-1402", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상품 설명 그림까지 확인했지만 가공은 안 적힘(2026-12-29)"},
 {"id": "kr-1409", "field": "process", "was": null, "to": "내추럴", "why": "판매 페이지에 Ethiopia Shantawene G1 Natural + Panama Geisha로 적혀 있음"},
-{"id": "kr-1409", "field": "partial", "was": null, "to": ["process"], "why": "블렌드 구성 가운데 일부만 적혀 있음. 파나마 게이샤 가공 안 적힘"}
+{"id": "kr-1409", "field": "partial", "was": null, "to": ["process"], "why": "블렌드 구성 가운데 일부만 적혀 있음. 파나마 게이샤 가공 안 적힘"},
+{"id": "kr-1459", "field": "unstated", "was": null, "to": ["process"], "why": "판매 페이지의 COFFEE PROFILE까지 확인했지만 가공은 적혀 있지 않음(2026-12-29)"},
+{"id": "kr-1462", "field": "unstated", "was": null, "to": ["process"], "why": "판매 페이지의 COFFEE PROFILE까지 확인했지만 가공은 적혀 있지 않음(2026-12-29)"},
+{"id": "kr-1463", "field": "unstated", "was": null, "to": ["process"], "why": "판매 페이지의 COFFEE PROFILE까지 확인했지만 가공은 적혀 있지 않음(2026-12-29)"},
+{"id": "kr-1464", "field": "unstated", "was": null, "to": ["process"], "why": "판매 페이지의 COFFEE PROFILE까지 확인했지만 가공은 적혀 있지 않음(2026-12-29)"},
+{"id": "kr-1466", "field": "unstated", "was": null, "to": ["process"], "why": "판매 페이지의 COFFEE PROFILE까지 확인했지만 가공은 적혀 있지 않음(2026-12-29)"},
+{"id": "kr-1467", "field": "unstated", "was": null, "to": ["process"], "why": "판매 페이지의 COFFEE PROFILE까지 확인했지만 가공은 적혀 있지 않음(2026-12-29)"},
+{"id": "kr-1465", "field": "unstated", "was": null, "to": ["origin"], "why": "판매 페이지에 디카페인이라고만 적혀 있고 산지는 없음(2026-12-29)"},
+{"id": "kr-1465", "field": "kind", "was": "싱글오리진", "to": null, "why": "판매 페이지의 TYPE이 Decaffeinated Coffee뿐이라 싱글오리진인지 블렌드인지 알 수 없음"},
+{"id": "kr-1435", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상세 그림과 글까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1436", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상세 그림과 글까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1437", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상세 그림과 글까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1438", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상세 그림과 글까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1472", "field": "unstated", "was": null, "to": ["process"], "why": "블렌드 구성의 산지만 적혀 있음. 상세 그림과 글까지 확인했지만 가공은 안 적힘(2026-12-29)"},
+{"id": "kr-1450", "field": "unstated", "was": null, "to": ["process"], "why": "RFF(River Flow Fermentation)라는 발효 이름만 있고 워시드인지 내추럴인지는 안 적힘(2026-12-29)"},
+{"id": "kr-1418", "field": "unstated", "was": null, "to": ["process"], "why": "언스페셜티 판매 페이지에 가공이 적혀 있지 않음(2026-12-29)"}
 ]

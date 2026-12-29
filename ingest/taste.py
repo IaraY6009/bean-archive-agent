@@ -2,18 +2,30 @@
 페이지 폴더의 파일 이름은 sha1(주소) 앞 16자리.html이다. 문장은 옮기지 않고, 판매자가 적은 맛 낱말만 적은 순서대로 남긴다(후기와 추천 상품은 보지 않는다)."""
 import collections, hashlib, html, json, re, sys
 from pathlib import Path
-HERE = Path(__file__).parent; sys.path[:0] = [str(HERE.parent)]
+HERE = Path(__file__).parent; sys.path[:0] = [str(HERE), str(HERE.parent)]
 from server.taste import RX, kinds
+from unspecialty import same as same_name
 
 LABEL = r"향\s미|(?:검증\s?)?컵\s?노트|cup\s?notes?|테이스팅\s?노트|tasting\s?notes?|flavou?r\s?notes?|taste\s?notes?|향미|향\s?/\s?미|플레이버|flavou?r|노트|notes?|커핑\s?노트|cupping\s?notes?|맛과\s?향|sensory"
 STOP = r"(?i)^(?:후기|리뷰|review|q ?& ?a|recommend item|관련\s?상품|추천\s?상품|함께\s?구매|acr product|배송|교환)"
 text = lambda raw: re.sub(r"\s*\n\s*", "\n", re.sub(r"[ \t\xa0\u200b]+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", "\n", re.sub(r"(?s)<(script|style|noscript)\b.*?</\1>|<!--.*?-->", " ", raw)))))
 trim = lambda x: re.sub(r"^(?:cup|블랙|라떼|에스프레소|필터|note)\s?:\s*", "", x.strip(" .:-–\"'()[]#①②③\u2060"), flags=re.I)
-split = lambda s: [y for x in re.split(r"[,、·/|•&+\n]|\s{2,}| - ", s) if (y := trim(x))]
+split = lambda s: [y for x in re.split(r"[,、·/|•&+\n]|\s{2,}| - | \. |\s?#(?=[가-힣])", s) if (y := trim(x))]
 phrase = lambda x: bool(re.search(r"(?:[와과며고는은를을]|니다|세요|하는|중심|[하명]한|선명한)$|^(?:와|과|그리고) |하는 |있는 |좋아", x)) or len(x) > 16   # 낱말이 아니라 문장 조각
 
-# 상품 설명이 그림뿐이어서 그림을 보고 옮긴 것(2026-12-29 확인)
-SEEN = {"kr-1398": {"body": 4}, "kr-1401": {"notes": ["고소한 너트"], "kinds": ["nut", "roast"]}}
+SEEN = {"kr-1398": {"body": 4}, "kr-1401": {"notes": ["고소한 너트"], "kinds": ["nut", "roast"]}}   # 그림을 보고 옮긴 것. 나머지는 taste_seen.txt에 있다
+
+
+def seen(C) -> dict:
+    """눈으로 읽어 옮긴 표. 번호와 이름이 목록과 다르면 멈춘다(번호가 밀려 엉뚱한 원두에 붙는 것을 막는다)."""
+    out, name = {}, {p["id"]: p["name_ko"] for p in C}
+    for l in (HERE / "taste_seen.txt").read_text(encoding="utf-8").splitlines():
+        if not l or l[0] == "#": continue
+        i, n, ws = l.split("|"); ws = ws.split(", ")
+        if name.get(i) != n: sys.exit(f"taste_seen.txt의 이름이 목록과 다릅니다: {i} {n} / {name.get(i)}")
+        v = {k: int(w[-1]) for w in ws for k, ko in (("acid", "산미="), ("body", "바디=")) if w.startswith(ko)}; ws = [w for w in ws if "=" not in w]
+        out[i] = {"notes": ws[:6], "kinds": list(dict.fromkeys(k for w in ws for k in kinds(w)))} | v
+    return out
 
 
 def listed(s: str) -> list[str]:
@@ -25,6 +37,8 @@ def listed(s: str) -> list[str]:
 def words(t: str) -> list[str]:
     lines = t.split("\n")
     lines = [l for l in lines if "중심" not in l]   # 추출 안내의 '향미, 클린컵 중심'은 원두의 맛이 아니다
+    for l in lines:   # 0. 쌍점까지 붙은 짧은 이름표: 'Cup: 럼. 파인애플. 코코넛 워터', '관능: 볶은 아몬드 · 호두 (시티 로스팅)', '블랙 : 청사과, 감귤'
+        if (m := re.match(r"(?i)^(?:cup|관능|블랙)\s?:\s*(.{4,90})$", l)) and (got := listed(re.sub(r"\s*\([^)]*\)$", "", m[1]).replace(". ", ", "))): return got
     for i, l in enumerate(lines):   # 1. 이름표가 붙은 것
         m = re.match(rf"(?i)^[^가-힣a-z]*(?:{LABEL})\s*(?:[(（][^)）]*[)）])?\s*[:：/|\-–]?\s*(.*)$", l)
         if not m: continue
@@ -88,7 +102,11 @@ def main(*folders):
     same = collections.Counter((p["roaster"], *out[p["id"]]["notes"]) for p in C if p["id"] in out and len(out[p["id"]]["notes"]) > 1)
     for p in C:
         if p["id"] in out and same[(p["roaster"], *out[p["id"]]["notes"])] >= 3: del out[p["id"]]
-    for i, v in SEEN.items(): out[i] = {"notes": [], "kinds": []} | out.get(i, {}) | v
+    # 판매 자료의 맛 칸에서 바로 옮긴 것은 페이지 글에서 찾은 것보다 정확하다
+    exact = {k: v for f in ("unspecialty.json", "korea_new.json") for k, v in json.loads((HERE / f).read_text(encoding="utf-8"))["taste"].items()}
+    for p in C:
+        if v := exact.get(f"{p['roaster_ko']}|{same_name(p['name_ko'] or '')}"): out[p["id"]] = v
+    for i, v in (seen(C) | SEEN).items(): out[i] = {"notes": [], "kinds": []} | out.get(i, {}) | v
     (HERE.parent / "data" / "taste.json").write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in out.items()) + "\n}\n", encoding="utf-8", newline="\n"); return C, out
 
 

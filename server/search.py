@@ -16,7 +16,7 @@ LANDS = {"에티오피아": "ethiopia", "콜롬비아": "colombia kolumbien kolu
 WAYS = ("디카페인", "내추럴", "워시드", "허니", "무산소")   # tokens()가 여러 말을 이 다섯으로 모은다
 DATA = Path(__file__).resolve().parent.parent / "data"
 # 어느 봉투에나 있는 말. 제품을 가려내는 데 쓰지 않는다.
-COMMON = set("coffee roasters roaster roastery roasted roast coffees beans bean whole filter espresso specialty net wt weight single origin blend the of and de la el lab 커피 원두 로스터스 로스터리 커피랩 에스프레소 필터 블렌드 싱글오리진 홀빈 스페셜티 레시피 추출법".split())
+COMMON = set("coffee roasters roaster roastery roasted roast coffees beans bean whole filter espresso specialty net wt weight single origin blend the of and de la el lab 커피 원두 로스터스 커피로스터스 커피로스터리 로스터리 커피랩 에스프레소 필터 블렌드 싱글오리진 홀빈 스페셜티 레시피 추출법".split())
 SAME = {"geisha": "gesha", "게샤": "게이샤", "블랜드": "블렌드", "디카프": "디카페인", "디캐프": "디카페인", "decaffeinated": "decaf", "수세식": "워시드", "건식": "내추럴", "네추럴": "내추럴", "natural": "내추럴", "washed": "워시드", "lavado": "워시드", "honey": "허니", "decaf": "디카페인", "anaerobic": "무산소", "오가닉": "유기농", "organic": "유기농", "딸기": "스트로베리", "수박": "워터멜론", "복숭아": "피치", "장미": "로즈",
         "버본": "버번", "부르봉": "버번", "핑크버본": "핑크버번", "핑크부르봉": "핑크버번", "후일라": "우일라", "내츄럴": "내추럴", "애너로빅": "무산소", "에너로빅": "무산소", "아나에로빅": "무산소", "아나에어로빅": "무산소", "언에어로빅": "무산소", "아줄": "아술", "아시엔다": "하시엔다", "인헤르또": "인헤르토", "잔슨": "잰슨",
         "예가체페": "예가체프", "이르가체페": "예가체프", "뚱구리": "퉁구리", "웨웨테낭고": "우에우에테낭고", "고구구": "고고구", "시다모": "시다마", "세이": "sey"}
@@ -38,7 +38,7 @@ def norm(s: str) -> str:
 def tokens(s: str) -> list[str]:
     s = re.sub(r"(?i)\b(lote?|로테|로트) ([a-z]|\d{1,2})\b", lambda m: f"lote{'abcdefghij'[int(m[2]) % 10] if m[2].isdigit() else m[2]}", s or "")   # '로테 B'처럼 한 글자로 갈리는 이름
     s = re.sub(r"(?<![가-힣])([가-힣])~? (?=커피|블렌드)", r"\1", s)   # '킨 커피'와 '킨커피', '어 블렌드'와 '어블렌드'를 같은 말로 본다(한 글자 낱말은 아래에서 버려지기 때문)
-    s = re.sub(r"([가-힣]{2,})커피(?![가-힣])", r"\1 커피", s)   # '펠트커피'와 '펠트'
+    s = re.sub(r"([가-힣]{2,})커피(로스터스|로스터리)?(?![가-힣])", r"\1 커피 \2", s)   # '펠트커피'와 '펠트'
     out = [SAME.get(t, t) for t in re.findall(r"\d+도(?= ?(?:blend|블렌드))|[a-z]+|[가-힣]+|\d{3,}|[぀-ヿ一-鿿]+", norm(s))]
     return list(dict.fromkeys(t for t in out if len(t) > 1))
 
@@ -177,7 +177,7 @@ class Index:
     def decide(self, hits: list[dict], photo=False) -> str:
         """confirm(확정) / choose(고르기) / none(없음). 틀린 제품을 확정하지 않는 쪽으로 기운다."""
         if not hits: return "none"
-        a = hits[0]; gap = a["score"] - (hits[1]["score"] if len(hits) > 1 else 0)
+        a = hits[0]; gap = round(a["score"] - (hits[1]["score"] if len(hits) > 1 else 0), 3)
         if photo:
             # 이름이 로스터 이름뿐이면 그 로스터의 어느 봉투에나 맞으므로 확정하지 않고 고르게 한다
             if a["overlap"]["name"] >= 0.8 and a["overlap"]["roaster"] >= 0.85 and gap >= 0.08 and not a["overlap"].get("bare"): return "confirm"

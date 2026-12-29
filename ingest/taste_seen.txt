@@ -1,0 +1,141 @@
+# 상품 설명이 그림뿐이거나 문장으로만 적힌 원두의 맛. 그림은 글자를 찾은 뒤 잘라서 눈으로 확인했다(2026-12-29).
+# 원두 번호|이름|판매자가 적은 맛. 산미와 바디는 '산미=숫자', '바디=숫자'(5가 가장 강함). 구매 후기에 적힌 맛은 옮기지 않는다.
+# 그림
+kr-654|캠프파이어 블렌드|Raisins, Dried Cranberries, Sweet Acidity, Brown Sugar, 바디=4
+kr-1110|오너먼트 블렌드|자두, 스트로베리, 요거트
+kr-1184|온두라스 라 아르디야 디카페인|헤이즐넛, 누가
+kr-1185|에티오피아 데스타 웨어|Floral, Wild Strawberry, Yellow Peach
+kr-598|디카페인 콜롬비아 엑셀소 티피카|포도, 구운 견과류, 당밀, 흑설탕
+kr-600|블루 블렌딩|Floral, Berry, Milk Chocolate
+kr-601|더 블랙 블렌드|다크초콜렛, 카카오닙스, 옥수수, 땅콩
+kr-603|온두라스 로스 피노스 티피카 허니 C.o.E 5위 내추럴|플로럴, 캐모마일, 대추, 갈색 향신료, 라임, 탄저린, 자두
+kr-605|딥 블렌딩|Blueberry, Blackberry, Dark Chocolate
+kr-606|더 미드나잇 블렌드|땅콩크래커, 호두, 블랙베리, 다크초콜렛, 카카오닙스
+kr-607|더 코발트 블렌드|블랙베리, 말린 자두, 다크초콜렛, 카카오닙스
+kr-615|다크문 블렌드|Dark Chocolate, Black Berry, Prune, Jammy, 바디=4
+kr-1197|클라시코 블렌드|Dark Chocolate, Nuts, Cacao Nibs, Bitter
+kr-1155|로우키 블렌드|Dark Chocolate, Nutty, Caramel, Cane Sugar, Sweet Finish
+kr-1198|과테말라 엘 인헤르또 게이샤 워시드|Jasmine, Bergamot, Lemongrass, Green Grape, Nectarine, Honey
+kr-1141|에티오피아 아코 소니초 내추럴|Plum, Floral, Berry-like, Hazelnut, Milk Chocolate, Round
+kr-1142|에티오피아 할로 베리티 워시드|Yellow Peach, Lemon Myrtle, Acacia Honey, Floral, Velvety, Refreshing
+kr-1200|코스타리카 돈 마요 워시드|Cashew, Toast, Oat Milk, Cane Sugar, Hint of Citrus, Mild
+kr-1201|와이소시리어스 블렌드|Cacao Nibs, Bittersweet, Strong
+kr-1202|인도네시아 발리 헤카 내추럴 유산소 발효|Dark Cherry, Cranberry, Molasses, Cinnamon, Port Wine, Jammy
+kr-1203|샴페인 블렌드|Red Currant, Cherry, Winey, Chocolate, Juicy
+kr-1283|콜롬비아 디카페인|Chocolate, Caramel, Apple, Savory, Grain Syrup, Soft
+kr-633|모두 블렌드|Well Balanced, Grape, Cacao Nibs, Juicy
+kr-1099|마일스톤 싱글 오리진|Green Apple, Cashew Nut, Honey, Cherry, Clean Finish
+kr-1100|과테말라 디카페인|Pumpkin Candy, Red Wine, Jujube, Dried Plum
+kr-1239|행복을주는커피 하와이안 코나 블렌드|오렌지, 블랙커런트, 호두
+kr-1242|행복을주는커피 게이샤 블렌드|베르가못, 자스민, 살구
+kr-1243|행복을주는커피 시그니처 디카페인|카카오, 호두, 오렌지
+kr-1107|시즈널 블렌드 겨울 스무 번째 겨울|체리, 오렌지, 자두, 다즐링, 라운드
+kr-1161|콜롬비아 핀카 라 카스텔라나 럼 배럴 에이지드 내추럴|럼, 파인애플, 옐로 플라워, 코코넛 워터
+kr-1162|콜롬비아 인마쿨라다 펠로우 팜스 게이샤 내추럴|레몬그라스, 국화, 그린애플, 드라이드 피치, 드라이드 애프리콧
+kr-1164|콜롬비아 라스 마리아스 게이샤 엔트레 몬타냐스 내추럴|허비, 카다멈, 포도, 샴페인 같은 플로럴
+kr-528|다크 로스트 브라질|다크 초콜렛, 바디=4
+kr-529|고고구 에티오피아|밀크초콜릿, 황설탕, 천도복숭아
+kr-530|보난자 블렌드|초콜렛 트러플, 다크 체리
+kr-532|티리리카 AB 케냐|블랙베리, 홍차, 카라멜
+kr-507|콜롬비아 페냐스 블랑카스 자바 내추럴 체리 투 그린 #17|Strawberry, Raspberry, Star Fruit, Plum, Winey
+kr-508|에티오피아 구지 라로 보다 G1 워시드|Lime Blossom, Bergamot, Chamomile, Peach Iced Tea
+kr-509|콜롬비아 사르사 시드라 익스페리멘탈 워시드(플로럴 심포니) #12|Strawberry, Raspberry, Peach, Jasmine, Honey
+kr-510|콜롬비아 비야 파스토라 옴블리곤 애너로빅 워시드 #3|Passion Fruit, Lychee, Peach, Pineapple, Chamomile
+kr-511|콜롬비아 라 베타니아 버번 치로소 애너로빅 워시드 #5|Rose, Cherry, Red Berries, Tropical Fruit
+kr-513|브라질 세하도 파젠다 살리트레 아라라 에너로빅 퍼먼테이션|Caramel, Molasses, Cinnamon, Clove, Orange Juice
+kr-514|콜롬비아 엘 레나세르 티피카 워시드 워터멜론 디카페인|Watermelon, Strawberry Candy, Cherry
+kr-515|너의 이름|Rose, Raspberry, Red Fruit, Pistachio, Candy Sweet, Clean Aftertaste
+kr-516|여운|Roasted Almond, Milk Chocolate, Sweet Balanced, Long Aftertaste
+kr-517|오감도|Caramel, Darjeeling, Cinnamon, Hazelnut, Balanced, 바디=4
+kr-518|콜롬비아 디카페인|Almond, Dark Chocolate, Brown Sugar, Lemon, Herb
+kr-519|클래식|Dark Chocolate, Toffee, Chestnut, Black Sugar
+kr-521|에티오피아 부쿠 사이사 74110 74112 74158 내추럴|Plum, Cranberry, Marshmallow, Red Apple, Silky
+kr-522|파나마 잔슨 라스 라구나스 게이샤 워시드 26-206|Jasmine, Orange Blossom, Mandarin, Bergamot, Milk Chocolate
+kr-523|에티오피아 게뎁 라레사 월리쇼 데가 워시드|라벤더, 오렌지 블라섬, 자몽, 복숭아, 꿀
+kr-525|콜롬비아 사르사 도냐 마리나 게이샤 워시드(시트러스 레이든 프룻 포워드)|Lemon, Orange, Mandarin, Apricot, Floral
+kr-541|아이스브레이커 블렌드|Red Apple, Plum, Macadamia
+kr-1026|디카페인 에티오피아 예가체프 워카 내추럴 스위스 워터|Dried Plum, Caramel, Dark Chocolate
+kr-888|프라이데이 블렌드|Black Berry, Roasted Almond, Milk Chocolate
+kr-1023|메이데이 블렌드|Fruity, Juicy, Caramel
+kr-1180|에콰도르 핀카스 델 푸투시오 티피카 메호라도 워시드|Peach, White Florals, Pear
+kr-542|에티오피아 게뎁 단체 워시드|Lemongrass, Tangerine, Honey
+kr-1095|콜롬비아 그란하 라 에스페란자 세로 아줄 게이샤 허니|Shine Muscat, Melon, Green Apple
+kr-729|디카페인 브라질 산토스 문도 노보 마운틴 워터|Fig, Caramel, Pecan
+kr-708|콜롬비아 디카페인|카카오, 초콜렛, 구운 호두
+kr-922|데일리 스윗 플러스|레몬그라스, 마카다미아 넛, 카라멜
+kr-960|데일리 스윗|토피, 맥아, 흑설탕
+kr-958|브루클린|복숭아, 사과, 리치
+kr-957|골든 에라|블랙 체리, 밀크 초콜릿, 크리미
+kr-1150|고담|구운 아몬드, 헤이즐넛, 다크 초콜릿, 산미=2, 바디=4
+kr-709|룰라바이 디카페인 블렌드|귤, 시나몬, 꿀
+kr-1151|크리스마스 블렌드 케빈|딸기, 초콜렛, 크리미
+kr-896|콜린 블렌드|체리, 아몬드, 다크 초콜렛
+kr-874|나탈리 블렌드|딸기, 와인, 초콜렛
+kr-1152|브래드 블렌드|Apple, Walnut, Dark Chocolate
+kr-687|컴페티션 블렌드|견과류의 단맛, 다크 초콜릿, 바디=4
+kr-688|브라질 캄포 알레그레|말린 자두, 대추의 단맛, 쫀득한 바디
+kr-689|과테말라 우에우에테낭고|아몬드, 다크 초콜릿, 흑설탕
+kr-690|문라이트 블렌드|복숭아, 홍차, 스모키한 애프터
+kr-691|케냐 퉁구리|살구, 토마토, 황설탕, 쥬시
+kr-692|시그니처 블렌드|견과류의 단맛, 다크 초콜릿, 은은한 산미, 산미=2
+kr-693|에티오피아 시다마 아르베고나|플로럴, 복숭아, 베르가못, 실키한 바디
+kr-694|칠웨이브 라임허브|오렌지 제스트, 바질, 무화과, 시러피
+kr-695|게이샤 타이드|얼그레이, 레몬캔디, 캐모마일, 복숭아
+kr-696|디카페인 블렌드|너티, 카라멜, 아몬드, 카카오, 흑설탕
+kr-613|첼로 블렌드|Milk Chocolate, Cacao, Dried Plum, Winy
+kr-1096|재즈 블렌드|Berry, Chocolate, Caramel, Sweet, Good Balance
+kr-1097|이코복스 디카페인|호박엿, Mandarin, Almond, Hazelnut, Cacao
+kr-614|이코복스 에티오피아|Floral, Apricot, Cane Sugar, Milk Chocolate
+kr-1098|이코복스 케냐|Grapefruit, Black Tea, Tomato, Mandarin, Molasses
+kr-1148|카페5060 블렌드|Nutty, Grain, Balanced
+kr-707|챁챁커피 블렌드|Black Sugar, Sweet, Chocolate
+kr-1379|에스프레소 블렌드|카카오, 호두, 베이컨
+kr-1177|카뮤 다크 블렌드|다크 초콜릿, 땅콩, 위스키
+kr-536|꼬모 블렌드|감귤류, 곡물류, 바디=4
+kr-537|마이뮤 블렌드|초콜릿, 바디=4
+kr-539|콜롬비아 카투라 체리베리|Cherry, Berry
+kr-1284|에티오피아 구지 우라가 시코 내추럴 G1|살구, 화이트 플라워, 그린티
+kr-1286|겨울 블렌드|구운 귤, 오렌지 필, 아카시아 꿀, 구운 피칸
+kr-573|비터스윗 라이프 에디션1|Sweet, Balance
+kr-575|굿 나잇 앤 굿 럭 디카페인|Fruity
+kr-1204|에스프레소 블렌드|다크초콜릿, 단 산미, 바디=4
+kr-1205|어센틱 에스프레소 블렌드|사과, 자두, 카라멜
+kr-1206|하우스 드립 블렌드|구운 견과류, 잘 익은 과일, 웰 밸런스
+kr-1207|강릉 블렌드|말린 과일, 단 산미, 부드러움
+kr-1208|콜롬비아 슬리피 캣 디카페인|Orange, Prune, Cashew Nut, White Chocolate
+kr-1209|에티오피아 슬리피 캣 디카페인|Blueberry, Milk Chocolate, Muscat, Round
+kr-1282|브라질 슬리피 캣 디카페인|Sweet Pumpkin, Walnut, Brown Sugar, Nutty
+kr-1210|에티오피아 예가체페 아리차 토착종 워시드|Orange, Coffee Blossom, Sweet, Fragrant Finish
+kr-1211|파나마 보케테 호세 게이샤 워시드|White Flowers, Pear, Lychee, Honey, Clean, Elegant
+kr-1212|에티오피아 리무 아가로 토착종 워시드|Black Tea, Apricot, Lychee, Herbs, Crisp Finish
+kr-1213|성수 하프 & 풀 블렌드|건포도, 구운 사과, 캐슈넛
+kr-1214|과테말라 우에우에테낭고 알레한드로 게이샤 워시드|재스민, 복숭아, 트로피컬 프루트
+kr-1215|파나마 보케테 호세 카투라 워시드|오렌지, 구운 아몬드, 바닐라
+kr-1216|안녕 새해 블렌드|캔디드 프루트, 토피, 밝은 산미, 산미=4
+kr-1217|과테말라 우에우에테낭고 알레한드로 부르봉 워시드|코코아, 다크체리, 캐슈넛
+kr-1218|한성 시그니처 블렌드|Roasted Nuts, Milk Chocolate, Creamy, Sweet Aftertaste
+# 글(문장)
+kr-1004|콜롬비아 디카페인|감귤류, 구운 아몬드, 캐러멜, 메이플 시럽
+kr-641|날아올라|자스민, 테나담, 향기롭다, 달콤한 사탕
+kr-1085|보사노바 블렌드|레드와인, 밀크초콜릿
+kr-1087|딥슬립 디카페인 블렌드|견과류, 군고구마, 꿀
+kr-973|케냐 리오|블루베리, 체리, 구운 코코넛, 참깨, 우디, 샌달우드
+kr-984|에티오피아 구지 G1|허브티, 상큼한 과일, 와인
+kr-800|젠틀레인 디카페인|초콜릿, 헤이즐넛, 부드러운 단맛
+kr-494|벨벳화이트|복숭아, 오렌지, 재스민, 홍차, 브라운 슈거
+kr-495|세븐티|카카오닙스, 달고나, 구운 견과, 산미=1, 바디=4
+kr-500|몰트|맥아, 초콜릿
+kr-501|블랙수트|초콜릿, 구운 견과
+kr-503|디카페인 라 트리부|메이플 시럽, 피칸 정과, 사과
+kr-504|디카페인 라 트리부 다크|다크 초콜릿, 캐러멜, 프룬
+kr-1094|커피클럽 에티오피아 구지 고구구 내추럴|포도, 리치, 자두
+kr-812|에티오피아 예가체프 아바야 게이샤 G1|복숭아, 구아바, 밀크초콜릿
+kr-1179|예멘 퀴마 바이트 알알 알케미|Tropical Fruits, Grapes, Banana Chips, Cherries, Blueberries, Brown Sugar
+kr-928|윈터 블렌드|오크, 군밤, 시가
+kr-565|노서프라이즈|시럽, 농익은 과일
+kr-568|나이트호크|깊은 단맛
+kr-569|다크리브레|다크 초콜릿, 바디=4
+kr-570|버티고|초콜릿, 고소한 너트
+kr-572|울서울서울서|와이니, 다크초콜릿
+kr-744|화요일 오후 블렌드|초콜릿, 은은한 단맛, 고소함
+kr-740|인디언 헤드|다크 초콜릿, 월넛, 브라운 슈거, 바디=4

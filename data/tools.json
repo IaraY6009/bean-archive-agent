@@ -57,29 +57,29 @@
 "mid": 18.0,
 "lo": 16.0,
 "hi": 20.0,
-"roasters": 37,
-"n": 287
+"roasters": 38,
+"n": 295
 },
 "ratio": {
-"mid": 16.0,
+"mid": 15.8,
 "lo": 15.0,
 "hi": 16.8,
-"roasters": 31,
-"n": 269
+"roasters": 32,
+"n": 277
 },
 "temp": {
 "mid": 93.0,
 "lo": 92.0,
 "hi": 94.0,
-"roasters": 34,
-"n": 247
+"roasters": 35,
+"n": 255
 },
 "time": {
 "mid": 150.0,
-"lo": 127.5,
-"hi": 162.5,
-"roasters": 31,
-"n": 215
+"lo": 128.8,
+"hi": 165.0,
+"roasters": 32,
+"n": 223
 }
 },
 "wave": {
@@ -117,36 +117,36 @@
 "mid": 18.0,
 "lo": 17.0,
 "hi": 20.0,
-"roasters": 84,
-"n": 646
+"roasters": 86,
+"n": 695
 },
 "ratio": {
 "mid": 15.0,
-"lo": 14.8,
+"lo": 14.9,
 "hi": 16.0,
-"roasters": 78,
-"n": 559
+"roasters": 80,
+"n": 608
 },
 "temp": {
 "mid": 93.0,
 "lo": 92.0,
 "hi": 93.5,
-"roasters": 81,
-"n": 633
+"roasters": 83,
+"n": 682
 },
 "time": {
 "mid": 150.0,
 "lo": 135.0,
 "hi": 165.0,
-"roasters": 76,
-"n": 552
+"roasters": 78,
+"n": 601
 },
 "click": {
 "mid": 24.0,
 "lo": 23.0,
-"hi": 25.8,
-"roasters": 18,
-"n": 265
+"hi": 25.5,
+"roasters": 19,
+"n": 308
 }
 },
 "drip-ice": {
@@ -185,35 +185,35 @@
 "lo": 18.0,
 "hi": 20.0,
 "roasters": 33,
-"n": 340
+"n": 361
 },
 "ratio": {
 "mid": 10.0,
 "lo": 10.0,
 "hi": 11.4,
 "roasters": 28,
-"n": 305
+"n": 326
 },
 "temp": {
 "mid": 93.0,
 "lo": 92.0,
 "hi": 93.2,
 "roasters": 31,
-"n": 337
+"n": 358
 },
 "time": {
 "mid": 135.0,
 "lo": 130.0,
 "hi": 150.0,
 "roasters": 24,
-"n": 293
+"n": 314
 },
 "click": {
 "mid": 23.0,
 "lo": 21.9,
 "hi": 24.6,
 "roasters": 12,
-"n": 190
+"n": 211
 }
 },
 "clever": {
@@ -295,17 +295,17 @@
 "press": {
 "dose": {
 "mid": 20.0,
-"lo": 17.2,
-"hi": 23.8,
-"roasters": 14,
-"n": 136
+"lo": 17.5,
+"hi": 25.0,
+"roasters": 15,
+"n": 141
 },
 "ratio": {
 "mid": 15.0,
-"lo": 13.3,
+"lo": 13.4,
 "hi": 16.7,
-"roasters": 13,
-"n": 135
+"roasters": 14,
+"n": 140
 },
 "temp": {
 "mid": 93.8,
@@ -317,9 +317,9 @@
 "time": {
 "mid": 240.0,
 "lo": 180.0,
-"hi": 243.8,
-"roasters": 11,
-"n": 92
+"hi": 241.9,
+"roasters": 12,
+"n": 97
 }
 },
 "moka": {
