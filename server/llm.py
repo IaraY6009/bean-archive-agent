@@ -1,6 +1,8 @@
-"""AI 연결. Gemini를 먼저 쓰고, 안 되면 Azure OpenAI로 넘어간다. 키는 서버 환경 변수에만 둔다."""
+"""AI 연결. OpenAI, Gemini, Azure OpenAI 가운데 키가 있는 것을 이 순서로 쓴다. 키는 서버 환경 변수에만 둔다."""
 import asyncio, os, time
 
+OPENAI_URL = "https://api.openai.com/v1/"
+OPENAI_MODELS = "gpt-6-luna,gpt-5.6-luna"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 GEMINI_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"   # 앞의 것이 바쁘면 다음 것을 쓴다
 ONE, ALL = 3.5, 15   # 답이 늦으면 다음 모델에도 함께 묻는 때와 한 요청에서 AI가 쓰는 시간(초). 봉투 사진은 보통 3~5초 걸리므로, 늦는다고 끊지 않고 먼저 온 답을 쓴다
@@ -12,6 +14,9 @@ def models():
     """쓸 수 있는 AI를 쓰는 순서대로. (이름, 모델, 연결을 만드는 함수, 더 보낼 값)"""
     from openai import AsyncAzureOpenAI, AsyncOpenAI
     out = []
+    if key := (env("OPENAI_API_KEY") or env("GPT_API") or "").strip():   # GPT_API: 배포한 서버에 넣어 둔 이름
+        openai = lambda: AsyncOpenAI(base_url=OPENAI_URL, api_key=key, max_retries=0)
+        out += [("openai", m.strip(), openai, {"reasoning_effort": "none", "store": False}) for m in (env("OPENAI_MODEL") or OPENAI_MODELS).split(",")]   # 생각하는 단계를 끄지 않으면 도구를 부를 수 없다. 보낸 것은 저장하지 않게 한다
     if env("GEMINI_API_KEY"):
         gemini = lambda: AsyncOpenAI(base_url=GEMINI_URL, api_key=env("GEMINI_API_KEY"), max_retries=0)
         out += [("gemini", m.strip(), gemini, {"reasoning_effort": "low"}) for m in (env("GEMINI_MODEL") or GEMINI_MODELS).split(",")]

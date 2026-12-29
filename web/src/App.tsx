@@ -23,7 +23,7 @@ const useSize = () => useSyncExternalStore((f) => { SIZE.forEach((m) => m.addEve
 const wideNow = () => SIZE[0].matches;
 /** 서버와 같은 순서: 마지막에 내렸거나 저장한 것부터. */
 const order = (x: Item[]) => [...x].sort((a, b) => (b.brewed ?? b.saved) - (a.brewed ?? a.saved));
-const AI: Record<string, string> = { gemini: "Google Gemini", azure: "Azure OpenAI" };
+const AI: Record<string, string> = { openai: "OpenAI", gemini: "Google Gemini", azure: "Azure OpenAI" };
 
 export function App() {
   const [saved, setItems] = useState<Item[]>(api.copy()), items = useMemo(() => saved.map(mixed), [saved]),   // saved: 서버와 같은 것, items: 나만의 레시피를 끼운 것

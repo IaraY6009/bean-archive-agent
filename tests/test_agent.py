@@ -29,7 +29,7 @@ def serve(app, port):
 
 @pytest.fixture(scope="module", autouse=True)
 def servers():
-    serve(Starlette(routes=[Route("/openai/deployments/{d}/chat/completions", chat, methods=["POST"]), Route("/gemini/chat/completions", chat, methods=["POST"])]), int(os.environ["FAKE_AZURE_PORT"])); index()
+    serve(Starlette(routes=[Route("/openai/deployments/{d}/chat/completions", chat, methods=["POST"]), Route("/gemini/chat/completions", chat, methods=["POST"]), Route("/gpt/chat/completions", chat, methods=["POST"])]), int(os.environ["FAKE_AZURE_PORT"])); index()
 
 @pytest.fixture
 def model(monkeypatch):
@@ -159,3 +159,11 @@ def test_azure_gets_its_turn_when_gemini_hangs(both, monkeypatch):
     monkeypatch.setattr(llm, "ONE", 0.3); SCRIPT[:] = [{"slow": 5}, {"slow": 5}, READ]; r, _, _ = go(connect(), image=photo()); assert r["type"] == "saved" and r["brain"] == "azure" and r["ms"] < 3000
 
 def test_slow_ai_gives_up_in_time(both, monkeypatch): monkeypatch.setattr(llm, "ALL", 1); r, t, _ = go(connect(), text=Q); assert r["type"] == "none" and "fallback" in t and not SEEN
+
+
+@pytest.mark.parametrize("name", ["OPENAI_API_KEY", "GPT_API"])
+def test_openai_first(both, monkeypatch, name):
+    """OpenAI 키가 있으면 먼저 쓴다. 생각하는 단계를 끄고, 다른 회사가 붙인 서명은 보내지 않는다."""
+    monkeypatch.setenv(name, " o-key\n"); monkeypatch.setattr(llm, "OPENAI_URL", f"http://127.0.0.1:{os.environ['FAKE_AZURE_PORT']}/gpt/"); SCRIPT[:] = [FIX, done("choose")]
+    r, _, _ = go(connect(), text=Q); assert found(r) and r["brain"] == "openai" and used() == [llm.OPENAI_MODELS.split(",")[0]] * 2
+    assert all(s["key"] == "Bearer o-key" and s["body"]["reasoning_effort"] == "none" and s["body"]["store"] is False for s in SEEN)

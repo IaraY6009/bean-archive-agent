@@ -51,5 +51,5 @@ vercel deploy --prod
 
 - `index.py`와 `vercel.json`으로 서버를 띄우고, 미리 빌드한 `web/dist`를 함께 보냅니다. 보내는 파일은 `.vercelignore`에 적었습니다.
 - 서버에 파일을 남길 수 없어 원두함은 Postgres(Neon)에 둡니다. `DATABASE_URL`이 있으면 Postgres를, 없으면 SQLite를 씁니다.
-- `GEMINI_API_KEY`는 Vercel 환경 변수에만 둡니다. `AI_DAILY`에 적은 횟수(지금 300번)를 하루에 넘기면 AI를 부르지 않습니다.
+- AI 키(`OPENAI_API_KEY`나 `GPT_API`)는 Vercel 환경 변수에만 둡니다. `AI_DAILY`에 적은 횟수(지금 300번)를 하루에 넘기면 AI를 부르지 않습니다.
 - 용량 때문에 글자 인식(OCR)은 넣지 않습니다. 배포한 서버에서 AI가 안 되면 사진 대신 이름을 입력하라고 안내합니다.

@@ -16,7 +16,7 @@ def opened():
     for _ in range(120):
         try: urllib.request.urlopen(f"http://127.0.0.1:{PORT}/api/status", timeout=1); break
         except Exception: time.sleep(0.5)
-    print(f"\n  Bean Archive가 열렸습니다: http://127.0.0.1:{PORT}\n  AI: {' → '.join(m[1] for m in models()) or '규칙 모드 (환경변수나 .env에 GEMINI_API_KEY를 넣으면 AI로 바뀝니다)'}\n", flush=True)
+    print(f"\n  Bean Archive가 열렸습니다: http://127.0.0.1:{PORT}\n  AI: {' → '.join(m[1] for m in models()) or '규칙 모드 (환경변수나 .env에 OPENAI_API_KEY나 GEMINI_API_KEY를 넣으면 AI로 바뀝니다)'}\n", flush=True)
     if "--no-open" not in sys.argv: webbrowser.open(f"http://127.0.0.1:{PORT}")
 
 
