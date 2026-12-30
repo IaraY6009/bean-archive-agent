@@ -1068,42 +1068,6 @@
 "checked": "2026-12-29"
 },
 {
-"roaster_ko": "커피미업",
-"roaster_en": "Coffee Me Up",
-"name_ko": "Coffee Me Up Blend - Madrid",
-"name_en": null,
-"kind": "블렌드",
-"origin": null,
-"process": null,
-"ended": false,
-"url": "https://coffeemeup.kr/1771",
-"checked": "2026-12-29"
-},
-{
-"roaster_ko": "커피미업",
-"roaster_en": "Coffee Me Up",
-"name_ko": "Coffee Me Up Blend - Chicago",
-"name_en": null,
-"kind": "블렌드",
-"origin": null,
-"process": null,
-"ended": false,
-"url": "https://coffeemeup.kr/2615",
-"checked": "2026-12-29"
-},
-{
-"roaster_ko": "커피미업",
-"roaster_en": "Coffee Me Up",
-"name_ko": "Coffee Me Up Blend - Rio",
-"name_en": null,
-"kind": "블렌드",
-"origin": null,
-"process": null,
-"ended": false,
-"url": "https://coffeemeup.kr/2615",
-"checked": "2026-12-29"
-},
-{
 "roaster_ko": "어라운지",
 "roaster_en": "Arounz",
 "name_ko": "돌체 블렌드",

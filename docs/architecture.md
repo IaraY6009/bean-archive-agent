@@ -33,6 +33,7 @@
 | `ingest/korea_all.py`, `korea_name.py`, `korea_fix.txt` | 국내 자료를 합치고 이름을 다듬는 도구와 예외 목록 |
 | `ingest/korea_more.py` | 국내 로스터(브라운체리 등)의 글에서 추출법을 뽑는 도구 |
 | `ingest/refresh.py` | 판매 여부를 PC에서 손으로 확인하는 도구. 배포한 서버가 밤마다 하므로 목록을 새로 만들 때만 씀 |
+| `ingest/sources.py` | 데이터에 적힌 출처 주소를 세어 `docs/sources.md`를 만듦 |
 | `ingest/wanted.py` | 사용자가 찾았지만 목록에 없던 원두를 많이 찾은 순서로 보여 줌 |
 | `ingest/parse.py`, `world.py` | 국내외 자료를 합쳐 `data/catalog.json`을 만드는 도구 |
 

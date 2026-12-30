@@ -100,6 +100,7 @@ http://127.0.0.1:8100 이 열립니다. 윈도우에서는 다음부터 `start.b
 - [기획](docs/plan.md): 해결하려는 불편과 원칙
 - [구조와 동작](docs/architecture.md): 파일마다 하는 일, AI 연결, 장비 맞추기
 - [데이터](docs/data.md): 모은 곳과 검토한 방법, 이용 조건
+- [데이터를 가져온 곳](docs/sources.md): 사이트와 로스터 목록
 - [평가](docs/evaluation.md): 시험 방법과 결과
 - [설치, 업데이트, 배포](docs/release.md): 앱 만들기, 새 버전 내보내기
 - [화면 규칙](DESIGN.md)

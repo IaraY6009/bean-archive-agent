@@ -124,3 +124,9 @@ def test_listed_franchises_have_a_hand_drip_recipe():
 def test_no_franchise_is_listed():
     import sys; sys.path.insert(0, "ingest"); import korea_names
     assert not {p["roaster_ko"] for p in names().items + index().items} & korea_names.CHAIN
+
+
+def test_source_list_matches_data():
+    """데이터를 고치고 출처 문서를 다시 만들지 않으면 알려 준다: uv run ingest/sources.py"""
+    import sys; from pathlib import Path; root = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(root / "ingest")); import sources
+    assert (root / "docs/sources.md").read_text(encoding="utf-8") == sources.build()
