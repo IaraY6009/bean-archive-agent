@@ -129,91 +129,6 @@
    "seconds": 1.74
   }
  ],
- "korea": {
-  "n": 99,
-  "confirmed": 87,
-  "wrong": 0,
-  "in_top3": 12,
-  "missed": 0,
-  "first": 94,
-  "first_original_text": 65
- },
- "korea_none": {
-  "n": 40,
-  "wrong": 0,
-  "offered": 6,
-  "none": 34
- },
- "unseen": {
-  "n": 91,
-  "confirmed": 60,
-  "wrong": 0,
-  "in_top3": 30,
-  "missed": 1,
-  "first": 91,
-  "first_original_text": 8
- },
- "unseen_world": {
-  "n": 100,
-  "confirmed": 77,
-  "wrong": 0,
-  "in_top3": 20,
-  "missed": 3,
-  "first": 97,
-  "first_original_text": 8
- },
- "tuned": {
-  "n": 99,
-  "confirmed": 59,
-  "wrong": 0,
-  "in_top3": 37,
-  "missed": 3,
-  "first": 95,
-  "first_original_text": 7
- },
- "names": {
-  "한국어 이름 + 로스터": {
-   "n": 1360,
-   "confirmed": 1255,
-   "wrong": 0,
-   "in_top3": 103,
-   "missed": 2
-  },
-  "원래 이름 + 로스터": {
-   "n": 1360,
-   "confirmed": 1262,
-   "wrong": 0,
-   "in_top3": 96,
-   "missed": 2
-  },
-  "한국어 이름만": {
-   "n": 1360,
-   "confirmed": 1077,
-   "wrong": 0,
-   "in_top3": 252,
-   "missed": 31
-  },
-  "한국어 이름에서 한 글자 빠짐": {
-   "n": 1360,
-   "confirmed": 1140,
-   "wrong": 0,
-   "in_top3": 218,
-   "missed": 2
-  }
- },
- "methods": {
-  "n": 469,
-  "original_text": 24,
-  "combined": 410
- },
- "unknown": {
-  "n": 40,
-  "wrong": 0
- },
- "check": {
-  "n": 20,
-  "blocked": 20
- },
  "photos_ai": [
   {
    "photo": "10542",
@@ -342,5 +257,90 @@
    "offered": false,
    "seconds": 4.14
   }
- ]
+ ],
+ "korea": {
+  "n": 99,
+  "confirmed": 87,
+  "wrong": 0,
+  "in_top3": 12,
+  "missed": 0,
+  "first": 94,
+  "first_original_text": 65
+ },
+ "korea_none": {
+  "n": 40,
+  "wrong": 0,
+  "offered": 6,
+  "none": 34
+ },
+ "unseen": {
+  "n": 91,
+  "confirmed": 60,
+  "wrong": 0,
+  "in_top3": 30,
+  "missed": 1,
+  "first": 91,
+  "first_original_text": 8
+ },
+ "unseen_world": {
+  "n": 100,
+  "confirmed": 76,
+  "wrong": 0,
+  "in_top3": 20,
+  "missed": 4,
+  "first": 95,
+  "first_original_text": 8
+ },
+ "tuned": {
+  "n": 99,
+  "confirmed": 59,
+  "wrong": 0,
+  "in_top3": 37,
+  "missed": 3,
+  "first": 95,
+  "first_original_text": 7
+ },
+ "names": {
+  "한국어 이름 + 로스터": {
+   "n": 1470,
+   "confirmed": 1363,
+   "wrong": 0,
+   "in_top3": 105,
+   "missed": 2
+  },
+  "원래 이름 + 로스터": {
+   "n": 1470,
+   "confirmed": 1370,
+   "wrong": 0,
+   "in_top3": 98,
+   "missed": 2
+  },
+  "한국어 이름만": {
+   "n": 1470,
+   "confirmed": 1155,
+   "wrong": 0,
+   "in_top3": 282,
+   "missed": 33
+  },
+  "한국어 이름에서 한 글자 빠짐": {
+   "n": 1470,
+   "confirmed": 1235,
+   "wrong": 0,
+   "in_top3": 233,
+   "missed": 2
+  }
+ },
+ "methods": {
+  "n": 469,
+  "original_text": 24,
+  "combined": 407
+ },
+ "unknown": {
+  "n": 40,
+  "wrong": 0
+ },
+ "check": {
+  "n": 20,
+  "blocked": 20
+ }
 }

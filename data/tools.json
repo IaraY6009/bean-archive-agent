@@ -56,30 +56,37 @@
 "dose": {
 "mid": 18.0,
 "lo": 16.0,
-"hi": 20.0,
-"roasters": 38,
-"n": 295
+"hi": 19.9,
+"roasters": 42,
+"n": 316
 },
 "ratio": {
-"mid": 15.8,
+"mid": 15.6,
 "lo": 15.0,
-"hi": 16.8,
-"roasters": 32,
-"n": 277
+"hi": 16.7,
+"roasters": 36,
+"n": 298
 },
 "temp": {
 "mid": 93.0,
 "lo": 92.0,
 "hi": 94.0,
-"roasters": 35,
-"n": 255
+"roasters": 38,
+"n": 268
 },
 "time": {
 "mid": 150.0,
-"lo": 128.8,
-"hi": 165.0,
-"roasters": 32,
-"n": 223
+"lo": 131.2,
+"hi": 163.8,
+"roasters": 34,
+"n": 232
+},
+"click": {
+"mid": 28.0,
+"lo": 25.8,
+"hi": 28.0,
+"roasters": 3,
+"n": 26
 }
 },
 "wave": {
@@ -117,66 +124,73 @@
 "mid": 18.0,
 "lo": 17.0,
 "hi": 20.0,
-"roasters": 86,
-"n": 695
+"roasters": 89,
+"n": 722
 },
 "ratio": {
 "mid": 15.0,
 "lo": 14.9,
 "hi": 16.0,
-"roasters": 80,
-"n": 608
+"roasters": 83,
+"n": 635
 },
 "temp": {
 "mid": 93.0,
 "lo": 92.0,
 "hi": 93.5,
-"roasters": 83,
-"n": 682
+"roasters": 86,
+"n": 709
 },
 "time": {
 "mid": 150.0,
 "lo": 135.0,
 "hi": 165.0,
-"roasters": 78,
-"n": 601
+"roasters": 81,
+"n": 614
 },
 "click": {
-"mid": 24.0,
-"lo": 23.0,
-"hi": 25.5,
-"roasters": 19,
-"n": 308
+"mid": 23.8,
+"lo": 22.8,
+"hi": 25.2,
+"roasters": 20,
+"n": 310
 }
 },
 "drip-ice": {
 "dose": {
 "mid": 20.0,
-"lo": 17.0,
+"lo": 17.5,
 "hi": 20.0,
-"roasters": 7,
-"n": 36
+"roasters": 11,
+"n": 56
 },
 "ratio": {
-"mid": 9.7,
+"mid": 10.0,
 "lo": 9.2,
-"hi": 10.0,
-"roasters": 6,
-"n": 33
+"hi": 10.4,
+"roasters": 10,
+"n": 53
 },
 "temp": {
 "mid": 93.5,
-"lo": 92.8,
-"hi": 95.0,
-"roasters": 7,
-"n": 33
+"lo": 92.2,
+"hi": 94.0,
+"roasters": 10,
+"n": 45
 },
 "time": {
-"mid": 132.5,
-"lo": 122.5,
-"hi": 146.2,
-"roasters": 6,
-"n": 30
+"mid": 135.0,
+"lo": 127.5,
+"hi": 138.8,
+"roasters": 8,
+"n": 39
+},
+"click": {
+"mid": 28.0,
+"lo": 25.5,
+"hi": 28.0,
+"roasters": 3,
+"n": 26
 }
 },
 "v60-ice": {
@@ -184,36 +198,36 @@
 "mid": 20.0,
 "lo": 18.0,
 "hi": 20.0,
-"roasters": 33,
-"n": 361
+"roasters": 35,
+"n": 385
 },
 "ratio": {
 "mid": 10.0,
 "lo": 10.0,
-"hi": 11.4,
-"roasters": 28,
-"n": 326
+"hi": 11.3,
+"roasters": 30,
+"n": 350
 },
 "temp": {
 "mid": 93.0,
 "lo": 92.0,
-"hi": 93.2,
-"roasters": 31,
-"n": 358
+"hi": 93.0,
+"roasters": 33,
+"n": 382
 },
 "time": {
 "mid": 135.0,
 "lo": 130.0,
 "hi": 150.0,
-"roasters": 24,
-"n": 314
+"roasters": 26,
+"n": 323
 },
 "click": {
 "mid": 23.0,
-"lo": 21.9,
-"hi": 24.6,
-"roasters": 12,
-"n": 211
+"lo": 22.0,
+"hi": 25.0,
+"roasters": 13,
+"n": 213
 }
 },
 "clever": {

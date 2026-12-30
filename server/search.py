@@ -24,8 +24,8 @@ SAME = {"geisha": "gesha", "게샤": "게이샤", "블랜드": "블렌드", "디
 # 이 말이 원두 이름에 있는데 물어본 말에는 없으면 다른 제품일 수 있다(클래식 블렌드와 클래식 플러스 블렌드).
 VARIANT = {"plus": "플러스", "dark": "다크", "light": "라이트", "drip": "드립", "limited": "리미티드", "디카페인": "디카페인"}
 
-# 추출법을 모으지 못한 유명 브랜드. 이름이 비슷한 다른 로스터의 원두로 착각하지 않게 한다.
-ABSENT = re.compile(r"(?<![a-z가-힣])(?:스타벅스|starbucks|이디야|ediya|투썸|twosome|블루 ?보틀|blue ?bottle|폴 ?바셋|paul ?bassett|할리스|hollys|메가 ?커피|메가 ?mgc|mega ?mgc|컴포즈|빽다방|커피빈(?![가-힣])|coffee ?bean ?(?:&|and)|네스프레소|nespresso|일리(?: ?커피|(?![가-힣]))|illy(?![a-z])|라바짜|lavazza)", re.I)
+# 목록에 넣지 않은 유명 브랜드(프랜차이즈 등). 이름이 비슷한 다른 로스터의 원두로 착각하지 않게 한다.
+ABSENT = re.compile(r"(?<![a-z가-힣])(?:스타벅스|starbucks|이디야|ediya|투썸|twosome|블루 ?보틀|blue ?bottle|폴 ?바셋|paul ?bassett|할리스|hollys|메가 ?커피|메가 ?mgc|mega ?mgc|컴포즈|빽 ?다방|더 ?벤티(?![가-힣])|매머드 ?(?:커피|익스프레스)|엔제리너스|angel-?in-?us|파스쿠찌|pascucci|탐앤탐스|카페 ?베네|caffe ?bene|던킨|dunkin|팀 ?홀튼|tim ?hortons|커피빈(?![가-힣])|coffee ?bean ?(?:&|and)|네스프레소|nespresso|일리(?: ?커피|(?![가-힣]))|illy(?![a-z])|라바짜|lavazza)", re.I)
 
 
 def norm(s: str) -> str:

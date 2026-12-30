@@ -13,7 +13,7 @@ HOST = {"haneulaecoffee.com": "하늘에커피", "hytte.co.kr": "히떼 로스�
 EN = {"하늘에커피": "Haneulae Coffee", "히떼 로스터리": "Hytte Roastery", "앤트러사이트": "Anthracite Coffee", "크레마코스타": "Crema Costa", "테일러커피": "Tailor Coffee", "커피템플": "Coffee Temple", "커피한약방": "Coffee Hanyakbang"}
 SAME = {"컨트리사이드 커피": "컨트리사이드", "한국맥널티": "맥널티커피", "TANAT": "타낫"}
 # 원두가 아닌 것: 믹스, 분말, 캔, 잔, 도구, 묶음
-NOT = re.compile(r"(?i)\d+\s*(?:개입|ea\b|ml|매\b|개\b|카톤)|분말|분쇄|믹스|병커피|핸드드립 커피|하드\s?(?:POD|파드)|안캅|통후추|칠링락|퍽 스크린|테이스팅 프로그램|컬렉션|콜렉션|번들|instant|원두 시리즈|브라질 시리즈|에스프레소의 과학|아이브루|스테비아|헤이즐넛향|\bPOD\b|위클리|월픽")
+NOT = re.compile(r"(?i)\d+\s*(?:개입|ea\b|ml|매\b|개\b|카톤)|분말|분쇄|믹스(?!드)|병커피|핸드드립 커피|하드\s?(?:POD|파드)|안캅|통후추|칠링락|퍽 스크린|테이스팅 프로그램|컬렉션|콜렉션|번들|instant|원두 시리즈|브라질 시리즈|에스프레소의 과학|아이브루|스테비아|헤이즐넛향|\bPOD\b|위클리|월픽")
 BLEND = re.compile(r"(?i)블렌드|블렌딩|블랜드|blend")
 SIGN = re.compile(r"(?i)블렌드|블렌딩|블랜드|blend|디카페인|디카프|decaf|게이샤|게샤|geisha|에스프레소|예가체프|워시드|내추럴|네추럴|허니")
 # 이름만 보아서는 원두인지 알 수 없어 판매 페이지를 보고 고른 것
@@ -26,7 +26,8 @@ PICK = {k: set(v.split("/")) for k, v in {
     "막스로스터스": "멜팅 버건디/피치베리 넘버5", "무우수 커피 로스터스": "라즈베리숲/살구오름", "언더빈": "가을한줌/피크닉", "커네스 브루잉 스팟": "레몬 트리/오렌지 블라썸", "킨 커피": "No.1 Classic/No.2 Mellow", "피어 커피로스터스": "피어투피어/엘 카미노", "도화아파트먼트": "시그니처 도화", "노스모크위드아웃파이어": "리치넥터", "스탠딩커피": "진양조",
     "루베르 로스터리": "Facet: 프루티 vs 플로럴", "존스몰 로스터리": "스트로베리 스플래쉬", "커넥츠커피": "블루밍 피치", "코스피어": "드링커블", "언더독 커피": "신촌 블루스", "뉴웨이브 커피로스터스": "하이랜드 밸리", "알렉스더커피": "알렉세이션", "수수커피": "파젠다 파세이오", "웹커피": "핑크폼", "1kg커피": "엘 살바도르 SHG", "웨이브온 커피": "풀문커피",
     "카페뮤제오": "라바짜 골드 셀렉션 (원두)/일리 다크빈 (원두)/일리 미디엄빈 (원두)/무세띠 로사"}.items()}
-SEEN = {"베르크 로스터스|Baby Blend", "베르크 로스터스|Haus Blend", "프로토콜 로스터스|BLEND 푸릇", "프로토콜 로스터스|Blend Super Normal", "한국커피|Strong Blend", "한국커피|콜롬비아 디카페인", "180커피로스터스|디카페인 블렌드 커피 다크 율", "180커피로스터스|디카페인 블렌드 커피 율", "노스모크위드아웃파이어|에티오피아 게뎁 우리", "센터커피|콜롬비아 그란자 라 에스페란자 세로 아줄 게이샤 허니"}   # 이름을 조금 다르게 적었을 뿐 목록에 이미 있는 원두
+SEEN = {"베르크 로스터스|Baby Blend", "베르크 로스터스|Haus Blend", "프로토콜 로스터스|BLEND 푸릇", "프로토콜 로스터스|Blend Super Normal", "한국커피|Strong Blend", "한국커피|콜롬비아 디카페인", "180커피로스터스|디카페인 블렌드 커피 다크 율", "180커피로스터스|디카페인 블렌드 커피 율", "노스모크위드아웃파이어|에티오피아 게뎁 우리", "센터커피|콜롬비아 그란자 라 에스페란자 세로 아줄 게이샤 허니", "센터커피|Friday", "센터커피|Icebreaker", "센터커피|May Day", "이코복스커피|Jazz"}   # 이름을 조금 다르게 적었을 뿐 목록에 이미 있는 원두
+CHAIN = set("스타벅스/이디야/할리스/투썸플레이스/엔제리너스/파스쿠찌/던킨/탐앤탐스/카페베네/커피빈/폴 바셋/팀홀튼/블루보틀/피츠커피/갓볶은메가커피/전광수커피/커피명가/유동커피".split("/"))   # 프랜차이즈 커피 브랜드는 넣지 않는다: 큰 카페 체인과, 공식 사이트에서 가맹점을 모집하는 곳
 BRAND = {"일리": "illy", "라바짜": "Lavazza", "무세띠": "Musetti", "다비도프": "Davidoff"}   # 여러 회사 원두를 파는 곳의 상품은 만든 회사 이름으로 적는다
 
 
@@ -70,9 +71,9 @@ def pull(folder):
 def build():
     load = lambda p: json.loads(p.read_text(encoding="utf-8")) if p.exists() else []; C = load(HERE.parent / "data" / "catalog.json"); squeeze = lambda s: re.sub(r"커피로스터스|로스터스|로스터리|커피컴퍼니|커피|\s", "", s or "")
     known = {squeeze(p["roaster_ko"]): (p["roaster_ko"], p["roaster_en"] if p.get("roaster_en") else None) for p in C if p["country"] == "KR"}; have = {(squeeze(p["roaster_ko"]), K.same(n)) for p in C for n in (p["name_ko"], p["name"], *(p.get("aka") or [])) if n}; urls = {u for p in C for u in (p["url"], *p.get("also", []))}; out = {}
-    for x in load(HERE / "korea_brands.json") + load(HERE / "korea_names.json"):
+    for x in load(HERE / "korea_brands.json") + load(HERE / "korea_names.json") + load(HERE / "korea_shops_names.json"):
         ro, en = known.get(squeeze(x["roaster_ko"]), (x["roaster_ko"], None)); n = x["name_ko"]; k = (squeeze(ro), K.same(n))
-        if k in have or k in out or x["url"] and x["url"] in urls or f"{ro}|{n}" in SEEN: continue
+        if ro in CHAIN or k in have or k in out or x["url"] and x["url"] in urls or f"{ro}|{n}" in SEEN: continue
         t = f"{n} {x.get('name_en') or ''}"; blend = x.get("kind") == "블렌드" or bool(BLEND.search(t)); o = x.get("origin") or (None if blend else N.origin(n, x.get("name_en") or ""))
         out[k] = dict(id="nm-" + hashlib.sha1("|".join(k).encode()).hexdigest()[:8], roaster=ro, roaster_ko=ro, roaster_en=x.get("roaster_en") or en, country="KR", name=x.get("name_en") or n, name_ko=n, name_en=x.get("name_en"), kind=x.get("kind") or ("블렌드" if blend else "싱글오리진" if o else None), origin=o, process=x.get("process") or N.process(t), notes=None, ended=x["ended"], url=x["url"], checked=x["checked"], channel="판매 페이지", recipes=[], **({"aka": x["aka"]} if x.get("aka") else {}))
     v = list(out.values()); assert len({x["id"] for x in v}) == len(v); return v

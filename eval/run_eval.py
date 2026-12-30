@@ -2,6 +2,7 @@
 AI로 읽은 사진도 재려면  uv run --env-file .env eval/run_eval.py <봉투 사진 폴더>
 사진 파일 이름은 코케 상품 번호다. 사진은 저작권 때문에 저장소에 넣지 않는다."""
 import asyncio, json, random, sys, time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
 from server import agent, llm, search as S, tools, vision
@@ -9,7 +10,7 @@ from server.check import check
 from server.search import Index
 from tests.test_core import BROKEN, OK
 
-ix = Index(); random.seed(7)
+ix = Index(); random.seed(7); PARTS = 4
 def typo(s):
     w = s.split(); i = max(range(len(w)), key=lambda k: len(w[k])); c = w[i]
     if len(c) > 3: k = random.randrange(1, len(c) - 1); w[i] = c[:k] + c[k + 1:]
@@ -20,18 +21,15 @@ FAKE = [f"{r} {b}" for r in ["스타벅스", "블루보틀", "테라로사", "�
 FAKE = [x for x in FAKE if x not in ("모모스 과테말라 엘 인헤르토", "커피리브레 에티오피아 시다모 벤사")] + ["모모스 하와이 코나 엑스트라 팬시", "커피리브레 자메이카 블루마운틴"]
 
 
-def names():
-    out = {}
-    for k, f in KINDS.items():
-        random.seed(7)
-        ok = wrong = pick = miss = 0
-        for p in ix.items:
-            h = ix.search(f(p)); d = ix.decide(h)
-            if d == "confirm": ok += h[0]["id"] == p["id"]; wrong += h[0]["id"] != p["id"]
-            elif d == "choose" and p["id"] in [x["id"] for x in h[:3]]: pick += 1
-            else: miss += 1
-        out[k] = dict(n=len(ix.items), confirmed=ok, wrong=wrong, in_top3=pick, missed=miss)
-    return out
+def names(k, part):
+    """이름을 바꿔 물은 결과 하나의 일부(part번째 조각)를 센다."""
+    random.seed(7); Q = [(p, KINDS[k](p)) for p in ix.items]; ok = wrong = pick = miss = 0
+    for p, q in Q[part::PARTS]:
+        h = ix.search(q); d = ix.decide(h)
+        if d == "confirm": ok += h[0]["id"] == p["id"]; wrong += h[0]["id"] != p["id"]
+        elif d == "choose" and p["id"] in [x["id"] for x in h[:3]]: pick += 1
+        else: miss += 1
+    return dict(n=len(Q[part::PARTS]), confirmed=ok, wrong=wrong, in_top3=pick, missed=miss)
 
 
 def queries(name):
@@ -76,12 +74,23 @@ def korea_none():
     return dict(n=len(q), wrong=d.count("confirm"), offered=d.count("choose"), none=d.count("none"))
 
 
-r = {"korea": queries("queries_korea.txt"), "korea_none": korea_none(), "unseen": queries("queries_unseen.txt"), "unseen_world": queries("queries_world.txt"), "tuned": queries("queries_tuned.txt"), "names": names(), "methods": methods(), "unknown": dict(n=len(FAKE), wrong=sum(ix.decide(ix.search(q)) == "confirm" for q in FAKE)), "check": dict(n=len(BROKEN), blocked=sum(not check(OK | {k: [{"t": a, "to_g": b} for a, b in v] if k == "steps" else v})["ok"] for k, v in BROKEN))}
-out = HERE / "results.json"
-old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
-if len(sys.argv) > 1:
-    r["photos"] = photos(sys.argv[1])
-    if llm.models(): r["photos_ai"] = photos(sys.argv[1], True)
-r = {k: old[k] for k in ("photos", "photos_ai") if k in old} | r   # 재지 않은 사진 결과는 지난번 것을 남긴다
-out.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-print(json.dumps(r, ensure_ascii=False, indent=1))
+def measure():
+    """서로 기대지 않는 측정을 여러 프로세스로 나눠 함께 돌린다. 숫자는 차례로 돌릴 때와 같다."""
+    with ProcessPoolExecutor(8) as ex:
+        ns = {k: [ex.submit(names, k, i) for i in range(PARTS)] for k in KINDS}; m = ex.submit(methods)
+        r = {k: ex.submit(queries, f"queries_{f}.txt") for k, f in (("korea", "korea"), ("unseen", "unseen"), ("unseen_world", "world"), ("tuned", "tuned"))}; none = ex.submit(korea_none)
+        add = lambda fs: {x: sum(f.result()[x] for f in fs) for x in fs[0].result()}
+        return {"korea": r["korea"].result(), "korea_none": none.result(), **{k: r[k].result() for k in ("unseen", "unseen_world", "tuned")}, "names": {k: add(v) for k, v in ns.items()}, "methods": m.result(), "unknown": dict(n=len(FAKE), wrong=sum(ix.decide(ix.search(q)) == "confirm" for q in FAKE)),
+                "check": dict(n=len(BROKEN), blocked=sum(not check(OK | {k: [{"t": a, "to_g": b} for a, b in v] if k == "steps" else v})["ok"] for k, v in BROKEN))}
+
+
+if __name__ == "__main__":
+    r = measure()
+    out = HERE / "results.json"
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    if len(sys.argv) > 1:
+        r["photos"] = photos(sys.argv[1])
+        if llm.models(): r["photos_ai"] = photos(sys.argv[1], True)
+    r = {k: old[k] for k in ("photos", "photos_ai") if k in old} | r   # 재지 않은 사진 결과는 지난번 것을 남긴다
+    out.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(r, ensure_ascii=False, indent=1))

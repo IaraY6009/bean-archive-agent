@@ -89,8 +89,19 @@ def read(raw: str, title="") -> dict | None:
     return {"notes": show, "kinds": order} | v if order or v else None
 
 
+def save(dest, C, out):
+    dest.write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in out.items()) + "\n}\n", encoding="utf-8", newline="\n"); return C, out
+
+
 def main(*folders):
-    C = json.loads((HERE.parent / "data" / "catalog.json").read_text(encoding="utf-8")); out = {}
+    C = json.loads((HERE.parent / "data" / "catalog.json").read_text(encoding="utf-8")); dest = HERE.parent / "data" / "taste.json"
+    exact = {k: v for f in ("unspecialty.json", "korea_new.json", "korea_recipes.json") for k, v in json.loads((HERE / f).read_text(encoding="utf-8"))["taste"].items()}   # 판매 자료의 맛 칸에서 바로 옮긴 것
+    if not folders:   # 받아 둔 페이지가 없으면 있던 값은 그대로 두고, 자료에 맛이 적혀 있는 새 원두만 더한다
+        out = json.loads(dest.read_text(encoding="utf-8"))
+        for p in C:
+            if p["id"] not in out and (v := exact.get(f"{p['roaster_ko']}|{same_name(p['name_ko'] or '')}")): out[p["id"]] = v
+        return save(dest, C, out)
+    out = {}
     for p in C:
         title = p["name_ko"] or ""
         for u in [p["url"], *p.get("also", [])]:
@@ -102,12 +113,11 @@ def main(*folders):
     same = collections.Counter((p["roaster"], *out[p["id"]]["notes"]) for p in C if p["id"] in out and len(out[p["id"]]["notes"]) > 1)
     for p in C:
         if p["id"] in out and same[(p["roaster"], *out[p["id"]]["notes"])] >= 3: del out[p["id"]]
-    # 판매 자료의 맛 칸에서 바로 옮긴 것은 페이지 글에서 찾은 것보다 정확하다
-    exact = {k: v for f in ("unspecialty.json", "korea_new.json") for k, v in json.loads((HERE / f).read_text(encoding="utf-8"))["taste"].items()}
+    # 자료에 적힌 맛은 페이지 글에서 찾은 것보다 정확하다
     for p in C:
         if v := exact.get(f"{p['roaster_ko']}|{same_name(p['name_ko'] or '')}"): out[p["id"]] = v
     for i, v in (seen(C) | SEEN).items(): out[i] = {"notes": [], "kinds": []} | out.get(i, {}) | v
-    (HERE.parent / "data" / "taste.json").write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in out.items()) + "\n}\n", encoding="utf-8", newline="\n"); return C, out
+    return save(dest, C, out)
 
 
 if __name__ == "__main__":

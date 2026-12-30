@@ -153,3 +153,29 @@ def test_newest_beans_are_found_by_name(ix, q): assert ix.by_id[ix.search(q)[0][
 def test_a_shop_name_written_as_one_word_can_be_shortened(ix):
     """'빌리프커피로스터스'를 '빌리프'라고만 해도 그 로스터이고, '커피로스터스'라는 말만으로는 어느 로스터도 아니다."""
     assert ix.by_id[ix.search("빌리프 브라질")[0]["id"]]["name_ko"].startswith("브라질") and not ix.roasters_in("보사노바 커피로스터스") & {"빌리프커피로스터스"}
+
+
+ADDED = json.loads((ROOT / "ingest" / "korea_recipes.json").read_text(encoding="utf-8"))
+
+
+def test_numbers_of_the_official_shop_recipes_are_in_their_source():
+    assert len({p["roaster"] for p in ADDED["new"]}) == 7
+    for p in ADDED["new"]:
+        for r in p["recipes"]: assert korea.evidence_ok(r, r["_ev"]), (p["name"], r["tool"])
+
+
+def test_recipes_whose_source_disagrees_with_itself_are_not_guided(ix):
+    """나눠 붓는 양이나 비율이 원문 안에서 서로 다르면 까닭을 적고 자동 안내를 하지 않는다."""
+    got = [(p, r) for p in ix.items if p["roaster_ko"] in ("메종 노트르테르", "시그니쳐로스터스") for r in p["recipes"] if r.get("conflict")]
+    assert len(got) == 7 and all(r["mode"] == "source" for _, r in got)
+
+
+@pytest.mark.parametrize("q,ro", [("메종 노트르테르 페루 치리로마", "메종 노트르테르"), ("시그니쳐로스터스 시너지 블렌드", "시그니쳐로스터스"), ("일디오 봄볕", "일디오커피로스터스"), ("올웨이즈어거스트 와테 워시드", "올웨이즈어거스트"), ("칼라스 밀키웨이 블렌드", "칼라스커피"), ("커피냅 겨울", "커피냅 로스터스"), ("커피창고 아리차 내추럴", "커피창고")])
+def test_official_shop_beans_are_found_by_name(ix, q, ro): assert ix.by_id[ix.search(q)[0]["id"]]["roaster_ko"] == ro
+
+
+def test_taste_keeps_what_was_read_when_the_pages_are_gone(tmp_path, monkeypatch):
+    """받아 둔 페이지 없이 다시 돌려도 전에 옮긴 맛이 사라지지 않는다."""
+    import taste
+    before = json.loads((ROOT / "data" / "taste.json").read_text(encoding="utf-8")); kept = {}
+    monkeypatch.setattr(taste, "save", lambda dest, C, out: (kept.update(out), (C, out))[1]); taste.main(); assert before.items() <= kept.items()
