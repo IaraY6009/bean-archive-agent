@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import type { Item, Recipe, Step } from "./types";
 
 /** 나만의 레시피. 로스터의 추출법을 복사해 숫자만 고친 것이고, 로스터의 것은 그대로 남는다. 추출법마다 하나씩 둘 수 있다. */
@@ -42,12 +43,12 @@ const LIMIT: [keyof Recipe, string, number, number][] = [["dose_g", "원두", 5,
 /** 저장할 수 없는 까닭. 없으면 null. 서버의 check.py와 같은 기준이고, 인터넷이 끊겨도 바로 알 수 있게 여기서도 본다. */
 export function wrong(r: Recipe): string | null {
   const big = r.tool === "커피메이커" || r.tool === "프렌치프레스";
-  for (const [k, name, lo, hi0] of LIMIT) { const hi = big && k === "dose_g" ? 100 : big && k === "water_g" ? 1600 : hi0; for (const x of [r[k]].flat() as (number | null | undefined)[]) if (x != null && !(x >= lo && x <= hi)) return k === "time_s" ? `추출 시간은 10초에서 12분 사이로 적어 주세요` : `${name}${name === "추출량" || name === "물" ? "은" : "는"} ${lo}에서 ${hi} 사이로 적어 주세요`; }
+  for (const [k, name, lo, hi0] of LIMIT) { const hi = big && k === "dose_g" ? 100 : big && k === "water_g" ? 1600 : hi0; for (const x of [r[k]].flat() as (number | null | undefined)[]) if (x != null && !(x >= lo && x <= hi)) return k === "time_s" ? tr`추출 시간은 10초에서 12분 사이로 적어 주세요` : name === "추출량" || name === "물" ? tr`${name}은 ${lo}에서 ${hi} 사이로 적어 주세요` : tr`${name}는 ${lo}에서 ${hi} 사이로 적어 주세요`; }
   const g = r.steps.map((s) => s.to_g), t = r.steps.map((s) => s.t).filter((x) => x != null);
-  if (g.some((x, i) => !(x > (g[i - 1] ?? 0)))) return "저울 눈금은 앞 단계보다 커야 합니다";
-  if (t.some((x, i) => i > 0 && !(x > t[i - 1]))) return "붓는 시각은 앞 단계보다 늦어야 합니다";
-  if (t.length && r.time_s && t[t.length - 1] > r.time_s[1]) return "마지막으로 붓는 시각이 추출 시간보다 늦습니다";
-  if (r.dose_g && r.water_g) { const k = r.water_g / r.dose_g, lo = r.tool === "모카포트" ? 4 : r.tool.includes("에어로프레스") ? 5 : r.tool.includes("아이스") ? 6 : 8; if (k < lo || k > 22) return `물이 원두의 ${r1(k)}배입니다. ${lo}배에서 22배 사이로 맞춰 주세요`; }
+  if (g.some((x, i) => !(x > (g[i - 1] ?? 0)))) return tr`저울 눈금은 앞 단계보다 커야 합니다`;
+  if (t.some((x, i) => i > 0 && !(x > t[i - 1]))) return tr`붓는 시각은 앞 단계보다 늦어야 합니다`;
+  if (t.length && r.time_s && t[t.length - 1] > r.time_s[1]) return tr`마지막으로 붓는 시각이 추출 시간보다 늦습니다`;
+  if (r.dose_g && r.water_g) { const k = r.water_g / r.dose_g, lo = r.tool === "모카포트" ? 4 : r.tool.includes("에어로프레스") ? 5 : r.tool.includes("아이스") ? 6 : 8; if (k < lo || k > 22) return tr`물이 원두의 ${r1(k)}배입니다. ${lo}배에서 22배 사이로 맞춰 주세요`; }
   return null;
 }
 export const modeOf = (r: Recipe) => (r.method === "espresso" ? "shot" : !r.steps.length ? "plain" : r.steps.every((s) => s.t != null) ? "timed" : "steps") as Recipe["mode"];

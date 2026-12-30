@@ -1,5 +1,6 @@
 """장비 맞춤(web/src/adapt.ts)을 실제 목록 전체로 돌려 서버의 검산(server/check.py)에 넣는다. web/node_modules가 있어야 한다."""
 import json, shutil, subprocess
+from conftest import screen
 from pathlib import Path
 import pytest
 from server.check import check
@@ -18,7 +19,7 @@ fs.writeFileSync(process.argv[3], JSON.stringify(out)); await v.close(); process
 @pytest.fixture(scope="module")
 def made(tmp_path_factory):
     if not shutil.which("node") or not (WEB / "node_modules" / "vite").exists(): pytest.skip("web에서 npm install을 먼저 해야 한다")
-    d = tmp_path_factory.mktemp("adapt"); js = WEB / "node_modules" / ".adapt-test.mjs"; js.write_text(RUN, encoding="utf-8"); (d / "in.json").write_text(json.dumps([card(p) for p in index().items], ensure_ascii=False), encoding="utf-8")
+    d = tmp_path_factory.mktemp("adapt"); js = WEB / "node_modules" / ".adapt-test.mjs"; js.write_text(screen() + RUN, encoding="utf-8"); (d / "in.json").write_text(json.dumps([card(p) for p in index().items], ensure_ascii=False), encoding="utf-8")
     try: r = subprocess.run(["node", str(js), str(d / "in.json"), str(d / "out.json")], cwd=WEB, capture_output=True, text=True, encoding="utf-8", timeout=100); assert r.returncode == 0, r.stderr[-1500:]
     finally: js.unlink(missing_ok=True)
     return json.loads((d / "out.json").read_text(encoding="utf-8"))

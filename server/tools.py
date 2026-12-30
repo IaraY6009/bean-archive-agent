@@ -43,10 +43,11 @@ def learn(product_id, b):
 
 def now_on_sale(card):
     """저장해 둔 카드의 품절 여부를 지금 아는 값으로 바꾼다. 목록에 없는 원두면 말하지 않는다."""
-    p = index().by_id.get(card["id"]) or {}; return card | {"bean": card["bean"] | {"ended": bool(p.get("ended")), "seen": p.get("seen")}}
+    p = index().by_id.get(card["id"]) or {}; return card | {"bean": card["bean"] | {"ended": bool(p.get("ended")), "seen": p.get("seen")} | {k: p[k] for k in EN if p.get(k)}}
 
 
-def brief(p): return {"id": p["id"], "roaster": p["roaster"], "roaster_ko": p["roaster_ko"], "name": p["name"], "name_ko": p["name_ko"], "origin": p["origin"], "process": p["process"], "country": p["country"], "ended": p["ended"], "methods": sorted({r["method"] for r in p["recipes"]})} | ({} if p["recipes"] else {"bare": True, "ended": False})   # bare: 이름만 안다. 판매 여부는 다시 확인하지 않으므로 말하지 않는다
+EN = ("name_en", "roaster_en")   # 국내 원두의 영어 이름. 영어로 볼 때 쓴다
+def brief(p): return {k: p[k] for k in EN if p.get(k)} | {"id": p["id"], "roaster": p["roaster"], "roaster_ko": p["roaster_ko"], "name": p["name"], "name_ko": p["name_ko"], "origin": p["origin"], "process": p["process"], "country": p["country"], "ended": p["ended"], "methods": sorted({r["method"] for r in p["recipes"]})} | ({} if p["recipes"] else {"bare": True, "ended": False})   # bare: 이름만 안다. 판매 여부는 다시 확인하지 않으므로 말하지 않는다
 
 
 def card(p, refs=None):
@@ -55,7 +56,7 @@ def card(p, refs=None):
         c = check(r); rs.append(r | {"mode": c["mode"], "problems": c["problems"]})
     # 안내할 수 있는 것 → 원두 전용 → 원두에 맞는 방식 → 한두 잔용 순으로 보여 준다
     rs.sort(key=lambda r: (r["mode"] == "source", r["scope"] != "bean", r["method"] == "espresso" and "espresso" not in p["name"].lower(), r["tool"] in BATCH_TOOLS))
-    return {"id": p["id"], "tier": p.get("tier", "official"), "bean": {k: p.get(k) for k in ("roaster", "roaster_ko", "country", "name", "name_ko", "kind", "origin", "process", "unstated", "partial", "notes", "ended", "seen")},
+    return {"id": p["id"], "tier": p.get("tier", "official"), "bean": {k: p.get(k) for k in ("roaster", "roaster_ko", "country", "name", "name_ko", "kind", "origin", "process", "unstated", "partial", "notes", "ended", "seen")} | {k: p[k] for k in EN if p.get(k)},
             "source": {"url": p.get("url"), "label": p.get("channel"), "checked": p.get("checked")}, "recipes": rs, "refs": refs or []}
 
 
@@ -88,7 +89,7 @@ def part(q: str) -> set[str]:
 
 
 # 쓰임새로 찾는 말. 추출법에 적힌 도구와 원두의 종류를 본다. 같은 도구의 다른 표기는 목록에 적힌 이름으로 모은다
-USES = [(re.compile(rx, re.I), word) for rx, word in ((r"아이스(?:커피)?|아아|시원하게|차갑게|\biced?\b", "아이스"), (r"하리오\s*브이\s*60|브이\s*60|\bv\s?60\b", "V60"), (r"케[맥멕]스|\bchemex\b", "케멕스"), (r"프렌치\s*프레스", "프렌치프레스"), (r"에어로\s*프레스", "에어로프레스"), (r"모카\s*포트", "모카포트"), (r"에스프레소\s*머신|에스프레소|\bespresso\b", "에스프레소"), (r"칼리타\s*웨이브", "칼리타 웨이브"), (r"블[렌랜]드|블렌딩", "=블렌드"), (r"싱글\s*오리진|\bsingle\s*origin\b", "=싱글오리진"), (r"(?:핸드\s*)?드립(?!백)|푸어\s*오버", "+filter"))]
+USES = [(re.compile(rx, re.I), word) for rx, word in ((r"아이스(?:커피)?|아아|시원하게|차갑게|\biced?\b", "아이스"), (r"하리오\s*브이\s*60|브이\s*60|\bv\s?60\b", "V60"), (r"케[맥멕]스|\bchemex\b", "케멕스"), (r"프렌치\s*프레스|\bfrench\s*press\b", "프렌치프레스"), (r"에어로\s*프레스|\baero\s*press\b", "에어로프레스"), (r"모카\s*포트|\bmoka\s*pot\b", "모카포트"), (r"에스프레소\s*머신|에스프레소|\bespresso\b", "에스프레소"), (r"칼리타\s*웨이브|\bkalita\s*wave\b", "칼리타 웨이브"), (r"블[렌랜]드|블렌딩|\bblends?\b", "=블렌드"), (r"싱글\s*오리진|\bsingle\s*origin\b", "=싱글오리진"), (r"(?:핸드\s*)?드립(?!백)|푸어\s*오버|\bpour[\s-]*over\b", "+filter"))]
 GRADE, ROAST = re.compile(r"(?<![A-Za-z0-9])G\s?([1-4])(?![A-Za-z0-9])", re.I), re.compile(r"(?:약|중약|중|중강|강)배전")
 FILL = re.compile(r"(?:원두|커피|추천|추천해줘|추천해|레시피|추출법|추출|드리퍼|찾아줘|찾기|용|용으로|으로|로|에|할|수|있는|하는|위한|마시기|마실|먹기|내리기|내려|내릴|좋은|맞는|어울리는|만들|만들기|쓰는|쓸)")
 VAGUE = re.compile(r"(?:선물용?|선물하기|맛있는|맛|드립백|캡슐|분쇄|(?:약|중약|중|중강|강)배전|괜찮은|인기|인기있는|유명한|베스트|라떼용?|우유|아무거나|요즘|신상|신제품|새로운|가성비|저렴한|싼|비싼|입문|입문용|초보|초보자|집에서|홈카페|데일리|매일|스페셜티|좀|뭐|어떤|제일|가장|국내|한국)(?:로|으로|에|용)?")
@@ -180,7 +181,7 @@ def suggest(q: str) -> list[dict]:
 
 def search_taste(query: str) -> dict:
     """'고소하고 산미 없는 원두'처럼 맛으로 찾는다. 판매자가 적은 맛 설명만 보고 코드가 고른다. 산지나 가공, 로스터를 함께 말하면 그 안에서 찾는다. 맛으로 찾는 말이 아니면 verdict가 none이다."""
-    ix, w = index(), taste.wish(query[:120]); none = {"verdict": "none", "candidates": [], "roasters": []}
+    query = taste.korean(query[:120]); ix, w = index(), taste.wish(query); none = {"verdict": "none", "candidates": [], "roasters": []}
     if not w or ix.same.get(squeeze(query)) and not re.search(r"(?:커피|원두)$", query.strip()): return none   # '다크초콜릿 블렌드'처럼 그대로 원두 이름이면 이름으로 찾는다
     if w["rest"] and ix.decide(ix.search(query[:120], k=8)) == "confirm": return none
     own = lambda p: {squeeze(x) for k in ("origin", "process", "kind") for x in (p[k] or "").split(", ")} | {squeeze(p["roaster_ko"]), squeeze(p["roaster"])} | {t for n in ix.tok[p["id"]][0] for t in n if t in ix.weak}   # 게이샤처럼 여러 로스터가 이름에 쓰는 말

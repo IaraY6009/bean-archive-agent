@@ -1,3 +1,4 @@
+import { d, tr } from "./i18n";
 import data from "../../data/tuning.json";
 import { toolName } from "./format";
 import { toolsOf, type Gear } from "./gear";
@@ -35,24 +36,24 @@ export function plan(b: Brewed): { when: "sour" | "bitter" | "slow" | "fast"; on
 }
 /** 다음에 할 일 한 문장. */
 export function next(b: Brewed, r: Recipe): string {
-  const f = flowOf(b.log), mud = b.log?.look?.surface === "mud", p = plan(b), esp = r.method === "espresso", was = f === "slow" ? "물이 느리게 빠졌고" : f === "fast" ? "물이 빨리 빠졌고" : mud ? "가루가 진흙처럼 가라앉았고" : "";
-  if (b.word === "good") return "다음에도 이대로 내리면 됩니다";
+  const f = flowOf(b.log), mud = b.log?.look?.surface === "mud", p = plan(b), esp = r.method === "espresso", was = f === "slow" ? tr`물이 느리게 빠졌고` : f === "fast" ? tr`물이 빨리 빠졌고` : mud ? tr`가루가 진흙처럼 가라앉았고` : "";
+  if (b.word === "good") return tr`다음에도 이대로 내리면 됩니다`;
   if (!p) return "";
-  if (p.when === "slow") return "물이 느리게 빠졌습니다. 다음에는 더 굵게 갈아 보세요";
-  if (p.when === "fast") return "물이 빨리 빠졌습니다. 다음에는 더 곱게 갈아 보세요";
-  const it = p.when === "sour" ? "시었습니다" : "썼습니다", more = p.when === "sour";
-  if (p.only === "rest") return esp ? `${was} ${it}. 분쇄도는 그대로 두고 추출량을 ${more ? "늘려" : "줄여"} 보세요` : `${was} ${it}. 분쇄도는 그대로 두고 물을 ${more ? "더" : "덜"} 뜨겁게 해 보세요`;
-  if (p.only === "grind") return `${was} ${it}. 다음에는 더 ${more ? "곱게" : "굵게"} 갈아 보세요`;
-  return esp ? `다음에는 추출량을 ${more ? "늘리거나 더 곱게" : "줄이거나 더 굵게"} 갈아 보세요` : `다음에는 더 ${more ? "곱게" : "굵게"} 갈거나 물을 ${more ? "더" : "덜"} 뜨겁게 해 보세요`;
+  if (p.when === "slow") return tr`물이 느리게 빠졌습니다. 다음에는 더 굵게 갈아 보세요`;
+  if (p.when === "fast") return tr`물이 빨리 빠졌습니다. 다음에는 더 곱게 갈아 보세요`;
+  const it = p.when === "sour" ? tr`시었습니다` : tr`썼습니다`, more = p.when === "sour", both = tr`${was} ${it}.`;
+  if (p.only === "rest") return `${both} ${esp ? (more ? tr`분쇄도는 그대로 두고 추출량을 늘려 보세요` : tr`분쇄도는 그대로 두고 추출량을 줄여 보세요`) : more ? tr`분쇄도는 그대로 두고 물을 더 뜨겁게 해 보세요` : tr`분쇄도는 그대로 두고 물을 덜 뜨겁게 해 보세요`}`;
+  if (p.only === "grind") return `${both} ${more ? tr`다음에는 더 곱게 갈아 보세요` : tr`다음에는 더 굵게 갈아 보세요`}`;
+  return esp ? (more ? tr`다음에는 추출량을 늘리거나 더 곱게 갈아 보세요` : tr`다음에는 추출량을 줄이거나 더 굵게 갈아 보세요`) : more ? tr`다음에는 더 곱게 갈거나 물을 더 뜨겁게 해 보세요` : tr`다음에는 더 굵게 갈거나 물을 덜 뜨겁게 해 보세요`;
 }
 type Sign = keyof typeof SIGNS;
 const found = (l?: Look): Sign[] => l ? ([l.dust === "many" && "dust", l.surface === "mud" && "mud", l.shape === "crater" ? "crater" : l.shape === "slope" ? "slope" : l.wall === "much" && "wall"] as const).filter((x) => !!x) as Sign[] : [];
 /** 사진에서 본 것으로 권하는 것. 맛이 좋았으면 고치라고 하지 않는다. 진흙처럼 가라앉은 것은 분쇄도를 이미 권했으면(plan) 되풀이하지 않는다. full이면 무엇을 보았는지도 함께 말한다. */
-export const signs = (b: Brewed, full = false): string[] => b.word === "good" ? [] : found(b.log?.look).filter((k) => k !== "mud" || !plan(b)).map((k) => `${full ? `${SIGNS[k].see}. ` : ""}${SIGNS[k].do} (${SIGNS[k].source.label} 안내)`);
+export const signs = (b: Brewed, full = false): string[] => b.word === "good" ? [] : found(b.log?.look).filter((k) => k !== "mud" || !plan(b)).map((k) => `${full ? `${d(SIGNS[k].see)}. ` : ""}${d(SIGNS[k].do)} ${tr`(${SIGNS[k].source.label} 안내)`}`);
 /** 사진에서 본 것 그대로. 눈에 띄는 것이 없을 때도 무엇을 보았는지는 말한다. */
 export function sees(l: Look): string {
-  const f = found(l), all = [...f.map((k) => SIGNS[k].see), !f.length && l.shape === "flat" && "가루가 평평하게 남았습니다", !f.length && l.surface === "grain" && "진흙처럼 막힌 흔적은 보이지 않습니다", l.dust === "few" && !l.surface && !l.shape && "고운 가루는 많이 보이지 않습니다"].filter(Boolean);
-  return all.length ? all.join(". ") : "이 사진으로는 알 수 있는 것이 없습니다";
+  const f = found(l), all = [...f.map((k) => d(SIGNS[k].see)), !f.length && l.shape === "flat" && tr`가루가 평평하게 남았습니다`, !f.length && l.surface === "grain" && tr`진흙처럼 막힌 흔적은 보이지 않습니다`, l.dust === "few" && !l.surface && !l.shape && tr`고운 가루는 많이 보이지 않습니다`].filter(Boolean);
+  return all.length ? all.join(". ") : tr`이 사진으로는 알 수 있는 것이 없습니다`;
 }
 
 /** 이 기록에 적어 둘 분쇄도. 로스터가 적었거나 내가 맞춘 것만이고, 어림한 값이나 너무 넓은 범위는 적지 않는다. */

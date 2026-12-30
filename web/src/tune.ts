@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import data from "../../data/tuning.json";
 import { history, plan, telling } from "./coach";
 import { toolName } from "./format";
@@ -43,7 +44,7 @@ export function moves(i: Item, r: Recipe, x: Recipe, taste = true): string[] {
   return MOVES.filter((m) => m.for === r.method && (m.group === "taste" ? !!p && m.when === p.when && (!p.only || (m.kind === "grind") === (p.only === "grind")) : !did.includes(m.id) && (m.when === "fresh" ? !!i.roasted && days(i.roasted) <= m.days! : open && new RegExp(m.when).test(b.process ?? "") && !b.process!.includes(",")))
     && (m.kind !== "grind" || m.group === "taste" || !!clicksOf(x) || !!x.grind) && !!tune(x, [m.id], NONE)).filter((m, _, all) => m.group !== "taste" || m.kind !== "grind" || !!clicksOf(x) || !!x.grind || !all.some((y) => y.group === "taste" && y.kind !== "grind")).map((m) => m.id);   // 분쇄도를 모르면 셈할 수 있는 것(물 온도, 추출량)을 바꾼다
 }
-const WHEN: Record<string, string> = { sour: "지난번에 시어서", bitter: "지난번에 써서", slow: "지난번에 물이 느리게 빠져서", fast: "지난번에 물이 빨리 빠져서" };
+const WHEN: Record<string, string> = { sour: tr`지난번에 시어서`, bitter: tr`지난번에 써서`, slow: tr`지난번에 물이 느리게 빠져서`, fast: tr`지난번에 물이 빨리 빠져서` };
 const NONE: Gear = { grinder: null, tools: [] };
 
 /** 코만단테 클릭 하나를 내 그라인더 눈금으로 부른다. */
@@ -55,13 +56,13 @@ export const toGrind = (r: Recipe, n: number, g: Gear): Recipe | null => { const
 export function tune(r: Recipe, ids: string[], g: Gear): { r: Recipe; said: string[] } | null {
   let x = r; const said: string[] = [];
   for (const m of ids.map((id) => MOVES.find((y) => y.id === id))) {
-    if (!m) return null; const by = `(${m.source.map((s) => s.label).join(", ")} 안내)`, why = m.group === "taste" ? WHEN[m.when] : m.when === "fresh" ? "볶은 지 얼마 안 되어" : `${/디카페인/.test(m.when) ? "디카페인" : "발효한 원두"}라서`;
-    if (m.kind === "grind") { const c = clicksOf(x), y = shift(x, [m.v, m.v], g); if (!y) return null; said.push(`${why} ${c ? `코만단테 ${Math.abs(m.v)}클릭만큼 ` : "조금 "}더 ${m.v < 0 ? "곱게" : "굵게"} 갑니다 ${by}`); x = y; }
-    else if (m.kind === "temp") { const t = x.temp_c?.map((v) => Math.min(SPAN.hi, Math.max(SPAN.lo, v + m.v))) as Two | undefined; if (!t || (m.v > 0 ? t[1] <= x.temp_c![1] : t[0] >= x.temp_c![0]) || t.some((v, k) => (v - x.temp_c![k]) * m.v < 0)) return null; const n = Math.abs(m.v > 0 ? t[1] - x.temp_c![1] : t[0] - x.temp_c![0]); said.push(`${why} 물을 ${+n.toFixed(1)}도 ${m.v > 0 ? "더" : "덜"} 뜨겁게 합니다 ${by}`); x = { ...x, temp_c: t }; }
-    else if (m.kind === "yield") { if (!x.yield_g) return null; const y = x.yield_g.map((v) => Math.round(v * m.v)) as Two; said.push(`${why} 추출량을 10분의 1쯤 ${m.v > 1 ? "늘립니다" : "줄입니다"} ${by}`); x = { ...x, yield_g: y }; }
+    if (!m) return null; const by = tr`(${m.source.map((s) => s.label).join(", ")} 안내)`, why = m.group === "taste" ? WHEN[m.when] : m.when === "fresh" ? tr`볶은 지 얼마 안 되어` : /디카페인/.test(m.when) ? tr`디카페인이라서` : tr`발효한 원두라서`;
+    if (m.kind === "grind") { const c = clicksOf(x), y = shift(x, [m.v, m.v], g); if (!y) return null; said.push((c ? (m.v < 0 ? tr`${why} 코만단테 ${Math.abs(m.v)}클릭만큼 더 곱게 갑니다 ${by}` : tr`${why} 코만단테 ${Math.abs(m.v)}클릭만큼 더 굵게 갑니다 ${by}`) : m.v < 0 ? tr`${why} 조금 더 곱게 갑니다 ${by}` : tr`${why} 조금 더 굵게 갑니다 ${by}`)); x = y; }
+    else if (m.kind === "temp") { const t = x.temp_c?.map((v) => Math.min(SPAN.hi, Math.max(SPAN.lo, v + m.v))) as Two | undefined; if (!t || (m.v > 0 ? t[1] <= x.temp_c![1] : t[0] >= x.temp_c![0]) || t.some((v, k) => (v - x.temp_c![k]) * m.v < 0)) return null; const n = Math.abs(m.v > 0 ? t[1] - x.temp_c![1] : t[0] - x.temp_c![0]); said.push(m.v > 0 ? tr`${why} 물을 ${+n.toFixed(1)}도 더 뜨겁게 합니다 ${by}` : tr`${why} 물을 ${+n.toFixed(1)}도 덜 뜨겁게 합니다 ${by}`); x = { ...x, temp_c: t }; }
+    else if (m.kind === "yield") { if (!x.yield_g) return null; const y = x.yield_g.map((v) => Math.round(v * m.v)) as Two; said.push(m.v > 1 ? tr`${why} 추출량을 10분의 1쯤 늘립니다 ${by}` : tr`${why} 추출량을 10분의 1쯤 줄입니다 ${by}`); x = { ...x, yield_g: y }; }
     else { const t = bloomed(x), d = m.v - t; if (t < 20 || d < 5) return null; const late = (s: string | null | undefined) => s?.replace(/(\d+):(\d\d)/g, (all, a, b) => { const n = +a * 60 + +b; return n < t ? all : `${Math.floor((n + d) / 60)}:${String((n + d) % 60).padStart(2, "0")}`; })
         .replace(/(\d+)분(?: (\d+)(?:~(\d+))?초)?( 초반)?/g, (all, a, b, c, soon) => { const n = +a * 60 + +(b ?? 0), say = (v: number) => `${Math.floor(v / 60)}분${v % 60 ? ` ${v % 60}초` : ""}`; return n < t ? all : `${say(n + d)}${c ? `~${say(+a * 60 + +c + d)}` : ""}${soon ? " 안팎" : ""}`; });
-      x = { ...x, steps: x.steps.map((s, k) => (k ? { ...step(x, k, {}).steps[k], t: s.t! + d } : /초/.test(s.label) ? { ...s, label: "뜸 들이기" } : s)), time_s: x.time_s && [x.time_s[0] + d, x.time_s[1] + d], note: late(x.note) }; said.push(`${why} 뜸을 ${m.v}초까지 늘립니다 ${by}`); }
+      x = { ...x, steps: x.steps.map((s, k) => (k ? { ...step(x, k, {}).steps[k], t: s.t! + d } : /초/.test(s.label) ? { ...s, label: "뜸 들이기" } : s)), time_s: x.time_s && [x.time_s[0] + d, x.time_s[1] + d], note: late(x.note) }; said.push(tr`${why} 뜸을 ${m.v}초까지 늘립니다 ${by}`); }
     x = { ...x, did: [...(x.did ?? []), m.id].slice(-12) };
   }
   return wrong(x) ? null : { r: x, said };

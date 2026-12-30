@@ -10,6 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from pydantic import BaseModel, Field
 from .check import check
+from .english import HANGUL, english, sentence
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 MAIN = ("v60", "wave", "kalita")   # 레시피가 없는 도구에 빌려줄 때 먼저 보는 것. 모양마다 가장 널리 쓰이는 도구다
@@ -31,6 +32,10 @@ def methods() -> list[dict]:
 class Pick(BaseModel):
     id: str = Field(description="후보에 있는 id 하나")
     reason: str = Field(description="이 원두에 이 레시피를 고른 까닭. 쉬운 한국어 존댓말 한 문장. 숫자 없이, 주어진 자료에 있는 사실만 쓴다")
+
+
+class PickEn(Pick):
+    reason: str = Field(description="이 원두에 이 레시피를 고른 까닭. 영어를 쓰는 사람이 읽을 쉬운 영어 한 문장. 숫자 없이, 주어진 자료에 있는 사실만 쓰고, 한국어 이름은 넣지 않는다")
 
 
 SYSTEM = """너는 커피 레시피를 골라 주는 바리스타다. 후보 가운데 이 원두와 이 사람에게 가장 맞는 것 하나의 id를 고르고 까닭을 말한다.
@@ -80,13 +85,13 @@ def why(m: dict, w: dict, tastes) -> str:
 
 def true(text: str, facts: str) -> bool:
     """화면에 보여도 되는 까닭인가. 숫자는 모두 자료에 있어야 하고, 주소나 태그, 안에서만 쓰는 말이 없어야 한다."""
-    have = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", facts)}; return bool(text) and all(float(x) in have for x in re.findall(r"\d+(?:\.\d+)?", text)) and not re.search(r"https?:|[<>{}]|후보|갈래", text)
+    have = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", facts)}; return bool(text) and all(float(x) in have for x in re.findall(r"\d+(?:\.\d+)?", text)) and not re.search(r"https?:|[<>{}]|후보|갈래|candidate", text)
 
 
 def honest(text: str, m: dict, w: dict) -> bool:
     """'물 온도나 비율이 로스터의 것과 가깝다'는 말이 사실인가. 그런 말이 없으면 따질 것이 없다."""
-    if not re.search("가까|가깝|비슷|같은|일치|맞는|맞춰|유사", text): return True
-    t, k = mid(m.get("temp_c")), ratio(m); return all(ok for word, ok in (("온도", t and w["temp"] and abs(t - w["temp"]) <= 2), ("비율", k and w["ratio"] and abs(k - w["ratio"]) <= 1)) if word in text)
+    if not re.search("가까|가깝|비슷|같은|일치|맞는|맞춰|유사|close|near|similar|same|match|align", text, re.I): return True
+    t, k = mid(m.get("temp_c")), ratio(m); return all(ok for word, ok in (("온도|temperature", t and w["temp"] and abs(t - w["temp"]) <= 2), ("비율|ratio", k and w["ratio"] and abs(k - w["ratio"]) <= 1)) if re.search(word, text, re.I))
 
 
 def say(m: dict) -> dict:
@@ -99,8 +104,8 @@ def give(m: dict) -> dict:
     return {k: m.get(k) for k in ("id", "method", "tool", "style", "dose_g", "water_g", "yield_g", "temp_c", "time_s", "grind", "ratio", "note", "steps", "mode")} | {"source": {"label": m["by"], "url": m["url"]}}
 
 
-async def advise(model, card: dict, tools: list[str], tastes: list[dict], skip=(), dose=None, roasted=None, ice=False) -> dict | None:
-    """추천 하나. {recipe, why, ai}. 후보가 없으면 None."""
+async def advise(model, card: dict, tools: list[str], tastes: list[dict], skip=(), dose=None, roasted=None, ice=False, en=False) -> dict | None:
+    """추천 하나. {recipe, why, ai}. 후보가 없으면 None. en이면 까닭을 영어로 준다."""
     w = want(card); c = sorted(options(tools, skip, ice), key=lambda m: score(m, w, tastes, dose))[:MANY]
     if not c: return None
     best, reason, used = c[0], None, (0, 0)
@@ -110,10 +115,11 @@ async def advise(model, card: dict, tools: list[str], tastes: list[dict], skip=(
                  "지난_맛_기록": [WORD[t["word"]] for t in tastes[:3]], "한_번에_쓰는_원두_g": dose, "후보": list(map(say, c))}
         text = json.dumps(facts, ensure_ascii=False)
         try:
-            m, used = await asyncio.wait_for(model.ask([{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}], Pick), WAIT); p = m.parsed; hit = p and next((x for x in c if x["id"] == p.id), None)
-            if hit: best = hit; r = re.sub(r"브이\s?육십", "V60", " ".join(p.reason.split()))[:200]; reason = r if true(r, text) and honest(r, hit, w) and hit["id"] not in r else None
+            m, used = await asyncio.wait_for(model.ask([{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}], PickEn if en else Pick), WAIT); p = m.parsed; hit = p and next((x for x in c if x["id"] == p.id), None)
+            if hit: best = hit; r = re.sub(r"브이\s?육십", "V60", " ".join(p.reason.split()))[:200]; reason = r if true(r, text) and honest(r, hit, w) and hit["id"] not in r and not (en and HANGUL.search(r)) else None
         except Exception as e: print("추천 AI:", type(e).__name__, flush=True)
-    return {"recipe": give(best), "why": (reason or why(best, w, tastes)) + (f" {best['like']} 전용으로 공개된 레시피를 찾지 못해, 모양이 같은 {best['tool']}의 것을 골랐습니다." if best.get("like") else ""), "ai": bool(reason), "left": len(options(tools, skip, ice)) - 1, "tokens": used}
+    say_ = sentence if en else str; alike = best.get("like") and (f" No recipe published for the {english(best['like'])} was found, so this one is for the {english(best['tool'])}, which has the same shape." if en else f" {best['like']} 전용으로 공개된 레시피를 찾지 못해, 모양이 같은 {best['tool']}의 것을 골랐습니다.")
+    return {"recipe": give(best), "why": (reason or say_(why(best, w, tastes))) + (alike or ""), "ai": bool(reason), "left": len(options(tools, skip, ice)) - 1, "tokens": used}
 
 
 @lru_cache(1)

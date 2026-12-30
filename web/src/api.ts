@@ -1,3 +1,4 @@
+import { d, en, tr } from "./i18n";
 import type { Brief, Card, Item, Log, Look, Recipe, Result, StepEvent, Word } from "./types";
 import { key } from "./mine";
 import { app, box, demo } from "./device";
@@ -7,10 +8,12 @@ const CODE = "bean.code", COPY = "bean.items";
 if (demo) box.setItem(CODE, demo);
 class Offline extends Error {}
 
+/** 서버가 한국어로 준 까닭. */
+const said = (x: { detail?: unknown } | null) => (typeof x?.detail === "string" ? d(x.detail) : undefined);
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   let r: Response;
-  try { r = await fetch(url, init); } catch { throw new Offline("인터넷이 끊겨 있습니다. 저장한 원두는 그대로 볼 수 있습니다."); }
-  if (!r.ok) throw Object.assign(new Error((await r.json().catch(() => null))?.detail ?? "서버가 응답하지 않습니다. 잠시 뒤 다시 시도해 주세요."), { status: r.status });
+  try { r = await fetch(url, init); } catch { throw new Offline(tr`인터넷이 끊겨 있습니다. 저장한 원두는 그대로 볼 수 있습니다.`); }
+  if (!r.ok) throw Object.assign(new Error(said(await r.json().catch(() => null)) ?? tr`서버가 응답하지 않습니다. 잠시 뒤 다시 시도해 주세요.`), { status: r.status });
   return r.json();
 }
 /** 너무 오래 걸리면 그만 기다린다. 서버는 AI를 8초까지만 기다리므로 그보다 넉넉하게 둔다. */
@@ -103,7 +106,7 @@ export function setJot(i: Item, recipe: string, words: string) { put([...todo().
 export const setMine = (i: Item, recipes: Recipe[]) => write("mine", i, { recipes: JSON.stringify(recipes) });
 /** 내 장비로 내리는 레시피를 추천받는다. 원두함에 없는 원두(name)는 추천한 레시피와 함께 담긴다. 이미 받은 것(skip)은 빼고 준다. */
 type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };
-export const advise = async (p: { bean?: string; name?: string; before?: unknown; skip?: string[] }, g = gear()) => call<Advice>("/api/advise", { method: "POST", signal: within(25), body: form({ shelf: await ensureShelf(), gear: JSON.stringify(g.tools), skip: JSON.stringify(p.skip ?? []), ...(p.bean && { bean: p.bean }), ...(p.name && { name: p.name.slice(0, 80) }), ...(g.dose && { dose: String(g.dose) }), ...(!!p.before && { before: JSON.stringify(p.before) }) }) });
+export const advise = async (p: { bean?: string; name?: string; before?: unknown; skip?: string[] }, g = gear()) => call<Advice>("/api/advise", { method: "POST", signal: within(25), body: form({ shelf: await ensureShelf(), gear: JSON.stringify(g.tools), ...(en && { lang: "en" }), skip: JSON.stringify(p.skip ?? []), ...(p.bean && { bean: p.bean }), ...(p.name && { name: p.name.slice(0, 80) }), ...(g.dose && { dose: String(g.dose) }), ...(!!p.before && { before: JSON.stringify(p.before) }) }) });
 /** 보고 있는 레시피를 어떻게 맞출지 묻는다. 무엇을 바꿀지만 오고 숫자는 tune.ts가 셈한다. tool은 방식이 다른 도구로 옮길 때만 보낸다. */
 type Tuned = { way: (Recipe & { id: string }) | null; moves: string[]; why: string | null; ai: boolean };
 export const tune = async (i: Item, r: Recipe, can: string[], tool: string | null, g = gear()) => call<Tuned>("/api/tune", { method: "POST", signal: within(20), body: form({ shelf: await ensureShelf(), bean: i.card.id, recipe: JSON.stringify({ ...r, base: r.base || "-", at: r.at || 1, own: true, why: undefined, source: undefined }), can: JSON.stringify(can), ...(tool && { tool }), ...(g.grinder && { grinder: GRINDERS.find((x) => x.id === g.grinder)?.name ?? "" }), ...(g.dose && r.method === "filter" && { dose: String(g.dose) }) }) });
@@ -141,13 +144,13 @@ export async function find(p: { text?: string; image?: File; askedBack?: boolean
   const f = new FormData(); f.set("shelf", await ensureShelf());
   if (p.text) f.set("text", p.text); if (p.image) f.set("image", await small(p.image), "bag.jpg"); if (p.askedBack) f.set("asked_back", "true"); if (p.chosen) f.set("chosen", p.chosen); if (p.roasted) f.set("roasted", p.roasted); if (p.before) f.set("before", JSON.stringify(p.before));
   let r: Response;
-  try { r = await fetch("/api/find", { method: "POST", body: f, signal }); } catch (e) { if (signal.aborted) throw e; throw new Offline("인터넷이 끊겨 새 원두를 찾을 수 없습니다. 저장한 원두는 그대로 볼 수 있습니다."); }
-  if (!r.ok || !r.body) throw new Error((await r.json().catch(() => null))?.detail ?? "서버가 응답하지 않습니다. 잠시 뒤 다시 시도해 주세요.");
+  try { r = await fetch("/api/find", { method: "POST", body: f, signal }); } catch (e) { if (signal.aborted) throw e; throw new Offline(tr`인터넷이 끊겨 새 원두를 찾을 수 없습니다. 저장한 원두는 그대로 볼 수 있습니다.`); }
+  if (!r.ok || !r.body) throw new Error(said(await r.json().catch(() => null)) ?? tr`서버가 응답하지 않습니다. 잠시 뒤 다시 시도해 주세요.`);
   const rd = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = "", last: Result | null = null;
   for (;;) {
     const { value, done } = await rd.read(); if (done) break; buf += value;
     for (let i; (i = buf.indexOf("\n\n")) >= 0; buf = buf.slice(i + 2)) { const e = JSON.parse(buf.slice(6, i)); if (e.type === "step") onStep(e); else last = e; }
   }
-  if (!last) throw new Error("찾는 중에 연결이 끊겼습니다. 다시 시도해 주세요.");
+  if (!last) throw new Error(tr`찾는 중에 연결이 끊겼습니다. 다시 시도해 주세요.`);
   return last;
 }

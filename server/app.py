@@ -203,7 +203,7 @@ def mine(code: str, bean: str = Form(), recipes: str = Form(max_length=60_000)):
 LIFE = 600   # 번호를 쓸 수 있는 시간(초)
 
 @app.post("/api/advise")
-async def advised(shelf: str = Form(), bean: str = Form("", max_length=60), name: str = Form("", max_length=80), gear: str = Form(max_length=2000), skip: str = Form("[]", max_length=4000), dose: float | None = Form(None, ge=5, le=60), before: str = Form("", max_length=8000)):
+async def advised(shelf: str = Form(), bean: str = Form("", max_length=60), name: str = Form("", max_length=80), gear: str = Form(max_length=2000), skip: str = Form("[]", max_length=4000), dose: float | None = Form(None, ge=5, le=60), before: str = Form("", max_length=8000), lang: str = Form("ko", max_length=5)):
     """내 장비로 이 원두를 내리는 레시피 하나를 추천한다. 목록에 없는 원두(name)는 추천한 레시피와 함께 원두함에 담는다."""
     code, t0 = need(shelf), time.time(); ids = TypeAdapter(Annotated[list[Annotated[str, Field(max_length=60)]], Field(max_length=60)])
     try: tools, seen = ids.validate_json(gear), ids.validate_json(skip)
@@ -216,7 +216,7 @@ async def advised(shelf: str = Form(), bean: str = Form("", max_length=60), name
     title = " ".join((name or b and " ".join(filter(None, (b.roaster_ko or b.roaster, b.product_ko or b.product))) or "이름을 모르는 원두").split())[:60]
     card = item["card"] if item else {"id": "my-" + hashlib.sha1(title.encode()).hexdigest()[:10], "tier": "bag", "bean": {"roaster": "", "roaster_ko": "", "country": None, "name": title, "name_ko": title, "kind": None, "origin": None, "process": (b.process or "")[:40] or None if b else None, "notes": None, "ended": False}, "source": {"url": None, "label": "직접 넣은 원두", "checked": datetime.date.today().isoformat()}, "recipes": [], "refs": []}
     if new: card |= {"id": new["id"], "bean": {k: new[k] for k in ("roaster", "roaster_ko", "country", "name", "name_ko", "kind", "origin", "process", "notes")} | {"ended": False}, "source": {"url": None if new["ended"] else new["url"], "label": "판매 페이지", "checked": new["checked"]}}
-    model = ai(); r = await advise.advise(model, card, tools, item["tastes"] if item else [], seen, dose, item and item["roasted"])
+    model = ai(); r = await advise.advise(model, card, tools, item["tastes"] if item else [], seen, dose, item and item["roasted"], en=lang == "en")
     if not r: raise HTTPException(404, "이 장비로 더 추천할 레시피가 없습니다.")
     used = r.pop("tokens"); store().log(shelf=code, brain=model.brain if used[0] else "rules", kind="추천", result=r["recipe"]["id"], ms=int((time.time() - t0) * 1000), tools=1, tokens_in=used[0], tokens_out=used[1], steps=[])
     if item: return r

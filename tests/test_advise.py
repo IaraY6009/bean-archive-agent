@@ -1,5 +1,6 @@
 """내 장비 레시피 추천. 숫자는 자료에서만 오고, AI는 후보 가운데 고르기만 한다."""
 import asyncio, json, re, shutil, subprocess
+from conftest import screen
 from pathlib import Path
 from types import SimpleNamespace as NS
 import pytest
@@ -81,7 +82,7 @@ def test_my_dose_scales_every_method(tmp_path):
     """원두 양을 정해 둔 사람에게는 화면이 물과 붓는 양을 같은 비율로 바꿔 준다."""
     web = Path("web").resolve(); js = web / "node_modules" / ".advise-test.mjs"
     if not shutil.which("node") or not (web / "node_modules" / "vite").exists(): pytest.skip("web에서 npm install을 먼저 해야 한다")
-    js.write_text(RUN, encoding="utf-8")
+    js.write_text(screen() + RUN, encoding="utf-8")
     try: r = subprocess.run(["node", str(js), str(tmp_path / "o.json")], cwd=web, capture_output=True, text=True, encoding="utf-8", timeout=60); assert r.returncode == 0, r.stderr[-1500:]
     finally: js.unlink(missing_ok=True)
     out = json.loads((tmp_path / "o.json").read_text(encoding="utf-8")); assert len(out) > 800

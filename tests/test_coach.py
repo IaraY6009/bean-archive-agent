@@ -1,5 +1,6 @@
 """다음에 무엇을 신경 쓸지(web/src/coach.ts). 물 빠짐, 맛, 지난 기록으로 규칙이 정하고, 사진은 조언만 더한다."""
 import json, shutil, subprocess
+from conftest import screen
 from pathlib import Path
 import pytest
 
@@ -27,7 +28,7 @@ fs.writeFileSync(process.argv[2], JSON.stringify(out)); await v.close(); process
 @pytest.fixture(scope="module")
 def o(tmp_path_factory):
     if not shutil.which("node") or not (WEB / "node_modules" / "vite").exists(): pytest.skip("web에서 npm install을 먼저 해야 한다")
-    d = tmp_path_factory.mktemp("coach"); js = WEB / "node_modules" / ".coach-test.mjs"; js.write_text(RUN, encoding="utf-8")
+    d = tmp_path_factory.mktemp("coach"); js = WEB / "node_modules" / ".coach-test.mjs"; js.write_text(screen() + RUN, encoding="utf-8")
     try: r = subprocess.run(["node", str(js), str(d / "o.json")], cwd=WEB, capture_output=True, text=True, encoding="utf-8", timeout=60); assert r.returncode == 0, r.stderr[-1500:]
     finally: js.unlink(missing_ok=True)
     return json.loads((d / "o.json").read_text(encoding="utf-8"))

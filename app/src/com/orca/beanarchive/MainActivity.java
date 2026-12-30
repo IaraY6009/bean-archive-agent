@@ -50,7 +50,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private Screens screens;
-    private volatile boolean voice;
+    private volatile boolean ready, voice;
+    private volatile Locale said;
     private boolean brewing;
     private ValueCallback<Uri[]> picking;
 
@@ -59,7 +60,7 @@ public class MainActivity extends Activity {
         server = Uri.parse(BuildConfig.SERVER);
         screens = new Screens(this);
         PhotoProvider.file(this).delete();
-        tts = new TextToSpeech(this, ok -> { voice = ok == TextToSpeech.SUCCESS && tts.setLanguage(Locale.KOREAN) >= TextToSpeech.LANG_AVAILABLE; if (voice) best(); });
+        tts = new TextToSpeech(this, ok -> { ready = ok == TextToSpeech.SUCCESS; voice = ready && speak(Locale.KOREAN); });
 
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.paper));
@@ -89,15 +90,18 @@ public class MainActivity extends Activity {
         web.loadUrl(server + "/");
     }
 
-    /** 휴대폰에 깔린 한국어 목소리 중 품질이 가장 좋은 것을 쓴다. 인터넷이 있어야 하는 목소리는 끊기면 소리가 나지 않아 뺀다. */
-    private void best() {
+    /** 휴대폰에 깔린 그 언어의 목소리 중 품질이 가장 좋은 것을 쓴다. 인터넷이 있어야 하는 목소리는 끊기면 소리가 나지 않아 뺀다. 그 언어로 말할 수 없으면 false다. */
+    private boolean speak(Locale to) {
+        said = to;
+        if (tts.setLanguage(to) < TextToSpeech.LANG_AVAILABLE) return false;
         try {
             Voice top = tts.getVoice();
             for (Voice v : tts.getVoices())
-                if ("ko".equals(v.getLocale().getLanguage()) && !v.isNetworkConnectionRequired() && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+                if (to.getLanguage().equals(v.getLocale().getLanguage()) && !v.isNetworkConnectionRequired() && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
                         && (top == null || top.isNetworkConnectionRequired() || v.getQuality() > top.getQuality())) top = v;
             if (top != null) tts.setVoice(top);
         } catch (RuntimeException ignored) { }   // 목소리 목록을 주지 않는 엔진에서는 기본 목소리로 말한다
+        return true;
     }
 
     private static void tall(View v, int h) { v.getLayoutParams().height = h; v.requestLayout(); }
@@ -188,7 +192,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void update() { Updater.start(MainActivity.this); }
         @JavascriptInterface public void refresh() { screens.refresh(how -> Updater.told.tell(how)); }
         @JavascriptInterface public void ready() { screens.ready(); }
-        @JavascriptInterface public void say(String text) { if (voice) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bean"); }
+        @JavascriptInterface public void say(String text) { Locale to = text.matches("(?s).*[가-힣].*") ? Locale.KOREAN : Locale.US; if (ready && !to.equals(said)) voice = speak(to); if (voice) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bean"); }
         @JavascriptInterface public void hush() { tts.stop(); }
         @JavascriptInterface public void brewing(boolean on) { runOnUiThread(() -> MainActivity.this.brewing(on)); }
         /** 상태 표시줄과 제스처 막대 뒤를 화면 위, 아래와 같은 색으로 칠한다. */

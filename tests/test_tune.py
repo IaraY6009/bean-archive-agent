@@ -1,5 +1,6 @@
 """장비와 맛에 맞춘 조절. 무엇을 바꿀지만 AI가 고르고, 숫자는 화면(web/src/tune.ts, adapt.ts)이 자료대로 셈한다. 셈한 것은 모두 서버의 검산에 넣는다."""
 import asyncio, json, re, shutil, subprocess
+from conftest import screen
 from pathlib import Path
 from types import SimpleNamespace as NS
 import pytest
@@ -87,7 +88,7 @@ fs.writeFileSync(process.argv[3], JSON.stringify(out)); await v.close(); process
 @pytest.fixture(scope="module")
 def made(tmp_path_factory):
     if not shutil.which("node") or not (WEB / "node_modules" / "vite").exists(): pytest.skip("web에서 npm install을 먼저 해야 한다")
-    d = tmp_path_factory.mktemp("tune"); js = WEB / "node_modules" / ".tune-test.mjs"; js.write_text(RUN, encoding="utf-8")
+    d = tmp_path_factory.mktemp("tune"); js = WEB / "node_modules" / ".tune-test.mjs"; js.write_text(screen() + RUN, encoding="utf-8")
     ways = [[t, advise.give(m)] for t, g in G.items() if g["shape"] in ("own", "bypass") or t in ("switch", "clever") for m in advise.options([t])]
     (d / "in.json").write_text(json.dumps({"cards": [card(p) for p in index().items], "ways": ways, "ids": list(M), "one": V60 | {"style": None, "yield_g": None, "ratio": None, "scope": "bean", "shared_by": 1, "mode": "timed", "evidence": ""}}, ensure_ascii=False), encoding="utf-8")
     try: r = subprocess.run(["node", str(js), str(d / "in.json"), str(d / "out.json")], cwd=WEB, capture_output=True, text=True, encoding="utf-8", timeout=100); assert r.returncode == 0, r.stderr[-1500:]

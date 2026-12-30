@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { app, apple, demo } from "./device";
 
@@ -29,7 +30,7 @@ export function useUpdate() {
     (window as { beanUpdate?: (s: string) => void }).beanUpdate = (s) => s === "reload" ? location.reload() : set(s === "ready" ? "ready" : "failed");   // 앱이 부른다. ready는 사용자가 설치를 그만둔 때
     return () => { clearInterval(id); document.removeEventListener("visibilitychange", look); };
   }, []);
-  const text = { "": "", ready: kind === "apk" ? "새 앱이 있습니다" : "새 버전이 있습니다", doing: kind === "apk" ? "새 앱을 받는 중입니다. 앱이 닫히면 다시 열어 주세요" : "새 버전을 받는 중입니다", failed: "업데이트하지 못했습니다" }[state];
+  const text = { "": "", ready: kind === "apk" ? tr`새 앱이 있습니다` : tr`새 버전이 있습니다`, doing: kind === "apk" ? tr`새 앱을 받는 중입니다. 앱이 닫히면 다시 열어 주세요` : tr`새 버전을 받는 중입니다`, failed: tr`업데이트하지 못했습니다` }[state];
   return { state, text, apk, later: () => { quiet.current = Date.now() + 864e5; set(""); }, go: () => { if (!app) return location.reload(); set("doing"); if (kind === "apk") app.update!(); else app.refresh!(); } };
 }
 

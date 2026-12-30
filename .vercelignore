@@ -11,6 +11,7 @@
 !/web/dist
 /data/*
 !/data/catalog.json
+!/data/en.json
 !/data/bags.json
 !/data/names.json
 !/data/aka.json

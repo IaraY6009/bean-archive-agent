@@ -58,4 +58,4 @@ uv run --group ocr --env-file .env eval/run_eval.py <봉투 사진 폴더>
 
 약 3분 걸리고 결과는 `eval/results.json`에 남습니다. 봉투 사진은 판매처의 것이라 저장소에 넣지 않았고, 폴더를 적지 않으면 사진 결과는 그대로 둡니다.
 
-자동 시험은 `uv run --group ocr pytest`(472개)입니다. AI는 같은 형식으로 답하는 가짜 서버로 시험합니다. OpenAI와 Gemini는 실제로도 확인했습니다.
+자동 시험은 `uv run --group ocr pytest`(502개)입니다. AI는 같은 형식으로 답하는 가짜 서버로 시험합니다. OpenAI와 Gemini는 실제로도 확인했습니다.

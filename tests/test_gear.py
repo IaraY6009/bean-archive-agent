@@ -29,6 +29,6 @@ def test_videos_point_to_known_beans_and_makers():
 
 def test_every_click_note_is_read_as_the_roaster_wrote_it():
     """화면(web/src/grind.ts)이 쓰는 식으로 코만단테 클릭을 빠짐없이 읽는다."""
-    rx = re.compile(re.search(r"const C40 = /(.+)/;", (ROOT / "web" / "src" / "grind.ts").read_text(encoding="utf-8"))[1])
+    rx = re.compile(re.search(r"const C40 = /(.+)/i;", (ROOT / "web" / "src" / "grind.ts").read_text(encoding="utf-8"))[1])
     said = [r["grind"] for p in C for r in p["recipes"] if "코만단테" in (r.get("grind") or "")]
     assert said and all(rx.search(s) and int(rx.search(s)[1]) <= int(rx.search(s)[2] or 99) for s in said)

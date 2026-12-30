@@ -2,6 +2,7 @@
 어떤 맛인지 AI가 짐작하지 않는다. 판매 페이지에 적힌 낱말과 눈금만 쓴다(data/taste.json, ingest/taste.py)."""
 import functools, json, re
 from pathlib import Path
+from .search import COMMON, LANDS, SAME
 
 # 갈래: (화면 이름, 판매 페이지의 맛 낱말)
 KINDS = {
@@ -35,6 +36,25 @@ def notes(path=Path(__file__).parent.parent / "data" / "taste.json") -> dict: re
 
 
 def kinds(text: str) -> list[str]: return [k for k, r in RX.items() if r.search(text)]
+
+
+# 영어로 찾는 맛. 뜻이 같은 한국어로 바꿔 같은 길로 찾는다
+LESS = r"(?:low|less|no|not(?: too)?|without|mild)[\s-]+"
+ENGLISH = [(re.compile(rx, re.I), ko) for rx, ko in ((LESS + r"(?:acid\w*|sour\w*)", "산미 적은"), (r"(?:high|bright)[\s-]+acidity|\bbright\b|\bacid\w*|\bsour\w*", "산미 있는"), (LESS + r"bitter\w*", "쓴맛 적은"), (r"\bbitter\w*", "쓴맛 있는"), (r"\blight[\s-]+bod\w+", "가벼운"),
+ (r"\b(?:full|heavy)[\s-]+bod\w+|\bbold\b", "묵직한"), (r"\bnutty\b", "고소한"), (r"\bnuts?\b", "견과"), (r"\bchocolat\w+", "초콜릿"), (r"\b(?:sweet\w*|caramel)\b", "달콤한"), (r"\bfruit\w*", "과일향"), (r"\bberr(?:y|ies)\b", "베리"), (r"\bcitrus\w*", "시트러스"), (r"\b(?:floral|flowery)\b", "꽃향"), (r"\btea[\s-]*like\b", "홍차"),
+ (r"\bwin(?:e|ey|y)\b", "와인"), (r"\b(?:spicy|spices?)\b", "향신료"), (r"\bsmoky\b", "스모키"), (r"\bclean\b", "깔끔한"))]
+FILL = {"with", "for", "me", "some", "something", "but", "or", "in", "taste", "tastes", "tasting", "flavor", "flavour", "notes"} | {w for w in COMMON if w.isascii()}
+
+
+def korean(q: str) -> str:
+    """'nutty low acidity coffee'를 '고소한 산미 적은'으로. 맛, 산지, 가공이 아닌 낱말이 하나라도 있으면 원두 이름일 수 있어 그대로 둔다."""
+    if re.search("[가-힣]", q): return q
+    s, land = q, {w: k for k, v in LANDS.items() for w in v.split() if w.isascii()}
+    for rx, ko in ENGLISH: s = rx.sub(f" {ko} ", s)
+    if s == q: return q
+    for k in ("costa rica", "el salvador", "papua new guinea"): s = re.sub(k, k.replace(" ", ""), s, flags=re.I)
+    w = [land.get(x.lower()) or SAME.get(x.lower()) or x for x in re.findall(r"\w+", s) if x.lower() not in FILL]
+    return " ".join(w) if all(re.search("[가-힣]", x) for x in w) else q
 
 
 def wish(q: str) -> dict | None:

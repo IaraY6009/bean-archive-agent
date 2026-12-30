@@ -9,7 +9,7 @@ export const box: Pick<Storage, "getItem" | "setItem" | "removeItem"> = (() => {
   if (!demo) try {
     const s = localStorage; if (!app?.get) return s;
     // 앱에서는 원두함 코드와 장비를 앱 저장소에도 적는다. 화면의 저장소가 비워지거나 앱을 다시 깔아도 되찾는다. 원두 사본은 서버에서 다시 받고, 보내지 못한 기록은 두 번 보내지 않게 뺀다
-    const both = (k: string) => ["bean.code", "bean.gear", "bean.last", "bean.voice"].includes(k);
+    const both = (k: string) => ["bean.code", "bean.gear", "bean.last", "bean.voice", "bean.lang"].includes(k);
     for (let i = 0; i < s.length; i++) { const k = s.key(i)!; if (both(k)) app.put!(k, s.getItem(k)); }   // 이 기능이 없던 버전에서 올라온 기기
     return { getItem: (k) => s.getItem(k) ?? (both(k) ? app!.get!(k) : null), setItem: (k, v) => { s.setItem(k, v); if (both(k)) app!.put!(k, v); }, removeItem: (k) => { s.removeItem(k); if (both(k)) app!.put!(k, null); } };
   } catch { /* 막혀 있다 */ }
@@ -40,9 +40,9 @@ export const ready = () => { if (demo) parent.postMessage({ bean: "ready" }, "*"
 /** 아이폰과 아이패드. 아이패드의 사파리는 맥이라고 말하므로 손가락을 받는지도 본다. */
 export const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
-/** 브라우저에 있는 한국어 목소리 중 자연스러운 것을 고른다. 인터넷으로 만드는 목소리는 끊겼을 때 소리가 나지 않으므로 뺀다. 없으면 기본 목소리. */
-function korean() {
-  const all = speechSynthesis.getVoices().filter((v) => /^ko/i.test(v.lang) && (v.localService || navigator.onLine)), rank = (v: SpeechSynthesisVoice) => (/natural|neural|premium/i.test(v.name) ? 0 : /enhanced|google/i.test(v.name) ? 1 : 2);
+/** 브라우저에 있는, 화면과 같은 말을 하는 목소리 중 자연스러운 것을 고른다. 인터넷으로 만드는 목소리는 끊겼을 때 소리가 나지 않으므로 뺀다. 없으면 기본 목소리. */
+function voice() {
+  const all = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(document.documentElement.lang) && (v.localService || navigator.onLine)), rank = (v: SpeechSynthesisVoice) => (/natural|neural|premium/i.test(v.name) ? 0 : /enhanced|google/i.test(v.name) ? 1 : 2);
   return all.sort((a, b) => rank(a) - rank(b))[0] ?? null;
 }
 if (!app) window.speechSynthesis?.getVoices();   // 목록은 처음 물은 뒤에야 채워진다
@@ -50,7 +50,7 @@ export function say(text: string) {
   if (app) return app.say(text);
   if (!("speechSynthesis" in window)) return;
   if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();   // 사파리는 조용할 때 cancel을 부르면 바로 뒤의 말을 삼키기도 한다
-  const u = (now = new SpeechSynthesisUtterance(text)); u.lang = "ko-KR"; u.voice = korean(); speechSynthesis.speak(u);
+  const u = (now = new SpeechSynthesisUtterance(text)); u.lang = document.documentElement.lang === "en" ? "en-US" : "ko-KR"; u.voice = voice(); speechSynthesis.speak(u);
 }
 let now: SpeechSynthesisUtterance | null = null, open = false;   // now: 말하는 동안 치워지지 않게 붙잡아 둔다
 /** 아이폰은 손가락으로 누른 그 순간에 한 번 말해야 그 뒤의 말도 소리가 난다. 시작 단추가 부른다. */
