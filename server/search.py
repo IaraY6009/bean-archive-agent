@@ -28,19 +28,33 @@ VARIANT = {"plus": "플러스", "dark": "다크", "light": "라이트", "drip": 
 ABSENT = re.compile(r"(?<![a-z가-힣])(?:이디야|ediya|투썸|twosome|블루 ?보틀|blue ?bottle|폴 ?바셋|paul ?bassett|할리스|hollys|메가 ?커피|메가 ?mgc|mega ?mgc|컴포즈|빽 ?다방|더 ?벤티(?![가-힣])|매머드 ?(?:커피|익스프레스)|엔제리너스|angel-?in-?us|파스쿠찌|pascucci|탐앤탐스|카페 ?베네|caffe ?bene|던킨|dunkin|팀 ?홀튼|tim ?hortons|커피빈(?![가-힣])|coffee ?bean ?(?:&|and)|네스프레소|nespresso|일리(?: ?커피|(?![가-힣]))|illy(?![a-z])|라바짜|lavazza)", re.I)
 
 
+def kept(f):
+    """짧은 글자는 답을 기억해 둔다. 목록을 읽을 때 같은 이름을 수만 번 다듬으므로 서버가 훨씬 빨리 깨어난다."""
+    memo = lru_cache(1 << 15)(f); return wraps(f)(lambda s: memo(s) if s and len(s) <= 200 else f(s))
+
+
+PLAIN = re.compile(r"[\x00-\x7f가-힣]*")   # 바꿀 것이 없는 글자
+
+
+@kept
 def norm(s: str) -> str:
     s = re.sub(r"(?<=[A-Za-z가-힣]) ?\+(?![\w+])", " 플러스", s or "")   # 'Classic Espresso +'는 '클래식 플러스'다
     s = re.sub(r"(\d+) ?°(?= ?(?:blend|블렌드))", r"\1도", s, flags=re.I)   # '44° BLEND'는 '44도 블렌드'다
+    if PLAIN.fullmatch(s): return s.lower().replace("스윗", "스위트")
     s = "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c))
     return unicodedata.normalize("NFC", s).lower().replace("스윗", "스위트")
 
 
-def tokens(s: str) -> list[str]:
+def tokens(s: str) -> list[str]: return list(_tokens(s))
+
+
+@kept
+def _tokens(s: str) -> tuple[str, ...]:
     s = re.sub(r"(?i)\b(lote?|로테|로트) ([a-z]|\d{1,2})\b", lambda m: f"lote{'abcdefghij'[int(m[2]) % 10] if m[2].isdigit() else m[2]}", s or "")   # '로테 B'처럼 한 글자로 갈리는 이름
     s = re.sub(r"(?<![가-힣])([가-힣])~? (?=커피|블렌드)", r"\1", s)   # '킨 커피'와 '킨커피', '어 블렌드'와 '어블렌드'를 같은 말로 본다(한 글자 낱말은 아래에서 버려지기 때문)
     s = re.sub(r"([가-힣]{2,})커피(로스터스|로스터리)?(?![가-힣])", r"\1 커피 \2", s)   # '펠트커피'와 '펠트'
     out = [SAME.get(t, t) for t in re.findall(r"\d+도(?= ?(?:blend|블렌드))|[a-z]+|[가-힣]+|\d{3,}|[぀-ヿ一-鿿]+", norm(s))]
-    return list(dict.fromkeys(t for t in out if len(t) > 1))
+    return tuple(dict.fromkeys(t for t in out if len(t) > 1))
 
 
 def printed(s: str) -> set[str]:
@@ -48,6 +62,7 @@ def printed(s: str) -> set[str]:
     return {w for w in re.findall(r"[a-z]{2,}|[가-힣]{2,}|\d+[a-z가-힣]+", norm(s)) if w not in ("www", "co", "kr", "com", "http", "https")}
 
 
+@kept
 def squeeze(s: str) -> str: return re.sub(r"[^a-z가-힣0-9぀-ヿ一-鿿]", "", norm(s))
 
 

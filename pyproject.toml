@@ -18,7 +18,8 @@ ocr = ["rapidocr", "onnxruntime"]
 dev = ["pytest", "playwright"]
 [tool.uv]
 package = false
-default-groups = ["dev", "ocr"]
+# ocr은 PC에서만 쓴다. 기본으로 두면 배포한 서버에도 들어가 깨어나는 데 오래 걸린다. PC에서는 --group ocr로 부른다
+default-groups = ["dev"]
 
 # 화면 파일은 누구나 보는 것이라 서버를 거치지 않는다. 미들웨어가 있으면 Vercel이 스스로 끄므로 켜 둔다
 [tool.vercel.fastapi.static]

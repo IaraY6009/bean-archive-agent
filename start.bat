@@ -9,7 +9,7 @@ if not exist web\dist\index.html (
   call npm run build
   popd
 )
-uv run --no-dev run.py
+uv run --no-dev --group ocr run.py
 pause
 exit /b
 :nouv

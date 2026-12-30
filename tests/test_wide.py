@@ -63,3 +63,30 @@ def test_safe_headers_on_api(c):
 def test_screen_files(c):
     r = c.get("/"); assert r.status_code == 200 and 'property="og:image"' in r.text
     assert c.get("/og.png").headers["content-type"] == "image/png" and c.get("/robots.txt").text.startswith("User-agent") and c.get("/api/none").status_code == 404 and c.get("/none.js").status_code == 404
+
+
+@pytest.mark.parametrize("q", ["예가체프 G1", "시다모 G1", "에티오피아 G1 내추럴", "에티오피아 구지 g1"])
+def test_grade_comes_first(q):
+    v, h = look(q); hit = [bool(tools.GRADE.search(x["name_ko"]) and "1" in tools.GRADE.search(x["name_ko"])[1]) for x in h]
+    assert v == "choose" and all(hit[:8]) and hit == sorted(hit, reverse=True) and not all(hit)   # 등급이 적히지 않은 원두도 뒤에 남는다
+
+@pytest.mark.parametrize("q, tool", [("하리오 V60", "V60"), ("v60", "V60"), ("케맥스", "케멕스"), ("모카포트 원두", "모카포트"), ("아이스로 마시기 좋은 원두", "아이스"), ("칼리타", "칼리타")])
+def test_tool_shows_beans_with_that_recipe(q, tool):
+    v, h = look(q); by = tools.index().by_id; own = [x for x in h if any(tool in r["tool"] for r in by[x["id"]]["recipes"])] if all(x["id"] in by for x in h) else []
+    assert v == "choose" and len(own) == len(h) >= 40
+
+def test_kind(): v, h = look("디카페인 블렌드"); assert v == "choose" and len(h) >= 20 and all(tools.bean_of(x["id"])["kind"] == "블렌드" for x in h)
+
+@pytest.mark.parametrize("q, v", [("강배전 블렌드", "confirm"), ("강배전", "choose"), ("중배전", "choose"), ("아이스 커피 블렌드", "confirm")])
+def test_roast_level_is_not_a_bean(q, v): assert look(q)[0] == v
+
+@pytest.mark.parametrize("q", ["선물용 원두", "원두 추천", "맛있는 커피", "커피", "라떼용 원두", "드립백"])
+def test_vague_words_are_answered_without_ai(c, q):
+    before = len(c.st.wants()); r = json.loads(c.post("/api/find", data={"shelf": c.shelf, "text": q}).text.strip().split("\n\n")[-1][6:])
+    assert r["type"] == "none" and r["vague"] and r["brain"] == "rules" and r["ms"] < 1500 and len(c.st.wants()) == before
+
+@pytest.mark.parametrize("q", ["다크우드", "없는로스터리 별똥별", "모모스 에스쇼콜라", "배드 블러드"])
+def test_names_are_not_vague(q): assert not tools.vague(q)
+
+def test_server_does_not_install_pc_tools():
+    import tomllib; t = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8")); assert t["tool"]["uv"]["default-groups"] == ["dev"] and not any(x.startswith(("rapidocr", "onnxruntime")) for x in t["project"]["dependencies"])

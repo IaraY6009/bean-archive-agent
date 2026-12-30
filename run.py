@@ -1,4 +1,4 @@
-"""웹 서버(8100)를 켜고 브라우저를 연다.  uv run run.py"""
+"""웹 서버(8100)를 켜고 브라우저를 연다.  uv run --group ocr run.py"""
 import os, sys, threading, time, urllib.request, webbrowser
 from pathlib import Path
 

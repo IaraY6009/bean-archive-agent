@@ -41,7 +41,6 @@ wheels = [
 name = "bean-archive"
 version = "1.0.0"
 source = { virtual = "." }
-default-groups = ["dev", "ocr"]
 dependencies = [
     { name = "fastapi" },
     { name = "httpx" },

@@ -87,21 +87,47 @@ def part(q: str) -> set[str]:
     return got if len(z) >= 3 and len(got) == 1 else set()
 
 
+# 쓰임새로 찾는 말. 추출법에 적힌 도구와 원두의 종류를 본다. 같은 도구의 다른 표기는 목록에 적힌 이름으로 모은다
+USES = [(re.compile(rx, re.I), word) for rx, word in ((r"아이스(?:커피)?|아아|시원하게|차갑게|\biced?\b", "아이스"), (r"하리오\s*브이\s*60|브이\s*60|\bv\s?60\b", "V60"), (r"케[맥멕]스|\bchemex\b", "케멕스"), (r"프렌치\s*프레스", "프렌치프레스"), (r"에어로\s*프레스", "에어로프레스"), (r"모카\s*포트", "모카포트"), (r"에스프레소\s*머신|에스프레소|\bespresso\b", "에스프레소"), (r"칼리타\s*웨이브", "칼리타 웨이브"), (r"블[렌랜]드|블렌딩", "=블렌드"), (r"싱글\s*오리진|\bsingle\s*origin\b", "=싱글오리진"), (r"(?:핸드\s*)?드립(?!백)|푸어\s*오버", "+filter"))]
+GRADE, ROAST = re.compile(r"(?<![A-Za-z0-9])G\s?([1-4])(?![A-Za-z0-9])", re.I), re.compile(r"(?:약|중약|중|중강|강)배전")
+FILL = re.compile(r"(?:원두|커피|추천|추천해줘|추천해|레시피|추출법|추출|드리퍼|찾아줘|찾기|용|용으로|으로|로|에|할|수|있는|하는|위한|마시기|마실|먹기|내리기|내려|내릴|좋은|맞는|어울리는|만들|만들기|쓰는|쓸)")
+VAGUE = re.compile(r"(?:선물용?|선물하기|맛있는|맛|드립백|캡슐|분쇄|(?:약|중약|중|중강|강)배전|괜찮은|인기|인기있는|유명한|베스트|라떼용?|우유|아무거나|요즘|신상|신제품|새로운|가성비|저렴한|싼|비싼|입문|입문용|초보|초보자|집에서|홈카페|데일리|매일|스페셜티|좀|뭐|어떤|제일|가장|국내|한국)(?:로|으로|에|용)?")
+
+
+@lru_cache(1)
+def kit_words() -> set[str]:
+    """추출법에 적힌 도구 이름의 낱말."""
+    return {w for p in index().items for r in p["recipes"] for w in re.findall(r"[가-힣A-Za-z]{2,}\d*", r["tool"])}
+
+
+def vague(q: str) -> bool:
+    """'선물용 원두', '원두 추천'처럼 무엇을 찾는지 알 수 없는 말인가. AI에 물어도 답이 없으므로 바로 다른 말로 찾게 한다."""
+    w = re.findall(r"\w+", q); return bool(w) and all(FILL.fullmatch(x) or VAGUE.fullmatch(x) or tokens(x) == [] or all(t in COMMON for t in tokens(x)) for x in w)
+
+
 def broad(q: str) -> list[dict]:
-    """'게이샤', '에티오피아 내추럴'처럼 산지, 품종, 가공만 말했으면 거기에 맞는 원두를 모두 준다. 원두 이름을 가리키는 말이 하나라도 있으면 빈 목록이다."""
-    ix, nx = index(), names(); words = [t for t in tokens(q) if t not in COMMON]; plain = ix.weak | set(WAYS) | {t for k, v in LANDS.items() for t in (k, *v.split())}
-    if not words or not all(t in plain for t in words): return []
-    land = {t: k for k, v in LANDS.items() for t in v.split()}; words = [land.get(t, t) for t in words]
-    def fits(x, p): own = {land.get(t, t) for n in x.tok[p["id"]][0] for t in n} | {land.get(t, t) for t in tokens(f"{p['origin'] or ''} {p['process'] or ''}")}; return all(w in own for w in words)
-    return spread([p for x in (ix, nx) for p in x.items if fits(x, p)], {i for x in (ix, nx) for i in x.same.get(squeeze(q), [])},
-                  lambda p: (not all(w in squeeze(p["name_ko"]) for w in words), (p["origin"] or "").count(",")))   # 이름에 그 말이 있는 것, 여러 나라를 섞지 않은 것이 먼저다
+    """'게이샤', '에티오피아 내추럴', '예가체프 G1', '하리오 V60', '아이스 블렌드'처럼 산지, 품종, 가공, 등급, 쓰임새만 말했으면 거기에 맞는 원두를 모두 준다.
+    원두 이름을 가리키는 말이 하나라도 있으면 빈 목록이다. 등급은 맞는 것을 앞에 두고, 나머지도 뒤에 남긴다."""
+    ix, nx = index(), names(); uses, left = [], q; grade = {m[1] for m in GRADE.finditer(q)}; roast = ROAST.findall(q); left = ROAST.sub(" ", GRADE.sub(" ", left))
+    for rx, w in USES:
+        if rx.search(left): uses.append(w); left = rx.sub(" ", left)
+    kit = kit_words(); more = [w for w in left.split() if w in kit]; uses += more; left = " ".join(w for w in left.split() if w not in more and not FILL.fullmatch(w))
+    words = [t for t in tokens(left) if t not in COMMON]; plain = ix.weak | set(WAYS) | {t for k, v in LANDS.items() for t in (k, *v.split())}
+    if not (words or uses or grade or roast) or not all(t in plain for t in words) or not words and more and not all(w in kit for w in more): return []
+    land = {t: k for k, v in LANDS.items() for t in v.split()}; words = [land.get(t, t) for t in words]; tools_ = [w for w in uses if w[0] not in "=+"]
+    def fits(x, p):
+        own = {land.get(t, t) for n in x.tok[p["id"]][0] for t in n} | {land.get(t, t) for t in tokens(f"{p['origin'] or ''} {p['process'] or ''}")}
+        return all(w in own for w in words) and all(w in p["name_ko"] for w in roast) and all(p.get("kind") == w[1:] for w in uses if w[0] == "=") and (not any(w[0] == "+" for w in uses) or any(r["method"] == "filter" for r in p["recipes"])) and (not tools_ or any(all(w.lower() in r["tool"].lower() for w in tools_) for r in p["recipes"]))
+    first = {i for x in (ix, nx) for i in x.same.get(squeeze(q), [])}; got = [p for x in (ix, nx) for p in x.items if fits(x, p)]; best = [p for p in got if grade <= set(GRADE.findall(p["name_ko"]))]
+    near = lambda p: (not all(w in squeeze(p["name_ko"]) for w in words + tools_), (p["origin"] or "").count(","))   # 이름에 그 말이 있는 것, 여러 나라를 섞지 않은 것이 먼저다
+    rows = spread(best, first, near); return rows if len(best) == len(got) or not (words or uses or roast) else [h | {"more": n >= SHOW} for n, h in enumerate((rows + spread([p for p in got if p not in best], first, near))[:ALL])]
 
 
 def search_bean(query: str, roaster: str = "", from_photo: bool = False) -> dict:
     """원두 이름(한국어·영어·일본어)으로 목록을 찾는다. verdict는 코드가 정한 판정이다: confirm=확정, choose=후보 중 고르기, none=없음."""
     ix, nx = index(), names(); q = CALLED[0].sub(lambda m: CALLED[1][squeeze(m[0])], query[:600]); full = f"{q} {roaster[:80]}".strip(); mine = ix.roasters_in(full); who = set() if squeeze(full) in ix.same or squeeze(full) in nx.same else mine | nx.roasters_in(full)   # 이름이 똑같은 원두가 있으면 이름 속의 '라 테라사'를 테라로사로 읽지 않는다
     of = lambda i: bean_of(i)["roaster"]; out = lambda v, c: {"verdict": v, "candidates": [brief(bean_of(h["id"])) | {"score": h["score"], "exact": h.get("exact", False), "more": h.get("more", False)} for h in c], "roasters": sorted(who)}
-    if not from_photo and (all_ := whole(full, who) or sold_at(full)): return out("choose", all_)
+    if not from_photo and (all_ := whole(full, who) or sold_at(full) or ROAST.fullmatch(re.sub(r"\s+|원두|커피|추천", "", full)) and broad(full)): return out("choose", all_)   # '중배전'은 '중배전 블렌드'가 아니라 볶은 정도다
     a, b = (x.search(q, roaster[:80], k=MANY, photo=from_photo) for x in (ix, nx)); v = ix.decide(a, from_photo); words = [w for w in re.findall(r"\w+", q) if w not in ("커피", "원두", "coffee")]
     if who and (mine or v != "confirm"): a = [h for h in a if of(h["id"]) in who]; v = ix.decide(a, from_photo)
     if who: b = [h for h in b if of(h["id"]) in who]
@@ -116,8 +142,8 @@ def search_bean(query: str, roaster: str = "", from_photo: bool = False) -> dict
     if who and c and (rest := [w for w in words if not any(like(w.lower(), t) >= 0.75 or w in squeeze(r) for r in who for x in (ix, nx) for t in x.called(r))]):   # 로스터 말고 물은 말. 그 말이 이름에 있는 원두만 앞에 둔다
         fit = [h for h in c if any(says(w, h["id"]) or w in (bean_of(h["id"])["origin"] or "") for w in rest)]; near = [h for h in near if h in fit] or fit[:SHOW] or near
         odd = not fit and max(h["overlap"]["name"] for h in c) < 0.2   # 로스터만 맞고 이름은 하나도 안 맞는다. 찾은 것처럼 묻지 않고, 그 로스터의 다른 원두로 아래에 보여 준다
-    if not from_photo and c and not odd:   # 로스터만, 또는 산지나 품종만 말했다. 몇 개만 보여 주지 않고 모두 볼 수 있게 한다
-        wide = (whole("", who) if len(who) == 1 and not rest else []) if who else broad(q) or whole("", part(q))
+    if not from_photo and not odd:   # 로스터만, 또는 산지나 품종, 쓰임새만 말했다. 몇 개만 보여 주지 않고 모두 볼 수 있게 한다
+        wide = (whole("", who) if c and len(who) == 1 and not rest else []) if who else broad(q) or whole("", part(q))
         if len(wide) > len(near): return out("choose", wide)
     return out("choose" if c and not odd else "none", near + [h | {"more": True} for h in c if h not in near])
 

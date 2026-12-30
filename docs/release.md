@@ -54,6 +54,7 @@ vercel deploy --prod
 - AI 키(`OPENAI_API_KEY`나 `GPT_API`)는 Vercel 환경 변수에만 둡니다. `AI_DAILY`에 적은 횟수(지금 300번)를 하루에 넘기면 AI를 부르지 않습니다.
 - 용량 때문에 글자 인식(OCR)은 넣지 않습니다. 배포한 서버에서 AI가 안 되면 사진 대신 이름을 입력하라고 안내합니다.
 - 화면 파일(`web/dist`)은 `app.frontend()`로 연결합니다. Vercel이 빌드할 때 CDN에 올리므로 서버가 잠들어 있어도 첫 화면이 바로 뜹니다. 미들웨어가 있으면 Vercel이 이 기능을 스스로 끄기 때문에 `pyproject.toml`에 `cdn = true`를 적어 두었습니다. 배포한 뒤 첫 화면의 응답에 `X-Vercel-Cache: HIT`가 나오는지 확인하세요.
+- 서버에는 꼭 필요한 패키지만 넣습니다. 묶음이 225MB를 넘으면 Vercel이 서버가 깨어날 때 나머지를 내려받아 첫 검색이 몇 초 늦어집니다. PC에서만 쓰는 글자 인식은 `ocr` 묶음에 두고 `--group ocr`로 부릅니다. 배포 기록에 "exceeds the standard size"가 나오면 무엇이 늘었는지 보세요.
 - 기본 보안 설정(CSP 등)은 `vercel.json`의 `headers`에만 적습니다. PC의 서버도 이 값을 읽어 씁니다. 다른 곳의 스크립트나 그림을 쓰려면 여기에 주소를 더해야 합니다.
 - 링크 미리보기 그림은 `web/public/og.png`이고, 주소는 `web/index.html`에 적혀 있습니다. 배포 주소를 바꾸면 함께 고칩니다.
 - 사용자가 알려 준 틀린 정보는 `uv run --no-dev --env-file .env.local ingest/reports.py`로 봅니다. 1년이 지나거나 1,000건을 넘으면 오래된 것부터 지웁니다.

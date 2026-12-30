@@ -180,6 +180,7 @@ async def _work(run: Run, shelf, text, image, asked_back, chosen, model, roasted
     if read and one:   # 봉투가 여러 개면 어느 것을 읽었는지 모르므로 저절로 저장하지 않는다
         if d.action == "none": return {"type": "back", "text": "봉투가 여러 개 보입니다. 하나만 보이게 다시 찍어 주세요.", "query": title}
         d = Decision(action="choose", reason="봉투가 여러 개 보입니다.")
+    if not photo and d.action == "none" and tools.vague(text): return {"type": "none", "text": "어떤 원두를 찾으세요?", "query": text[:80], "vague": True}
     if model and named and d.action == "none" and not ABSENT.search(text):   # 추출법을 모으지 못한 브랜드는 이름을 바꿔도 없다
         run.say("이름을 바꿔 가며 다시 찾아봅니다", "ask_ai")
         try: d = guard(run, await llm(run, model, text, photo), text)
