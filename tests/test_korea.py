@@ -46,7 +46,7 @@ def test_same_name_at_many_roasters_is_a_choice(ix): assert ix.decide(ix.search(
 def test_roaster_picks_one_of_them(ix):
     h = ix.search("언더프레셔 콜롬비아 디카페인"); assert ix.by_id[h[0]["id"]]["roaster_ko"] == "언더프레셔"
 
-@pytest.mark.parametrize("q", ["스타벅스 하우스 블렌드", "블루보틀 벨라 도노반", "이디야 페르소나 블렌드"])
+@pytest.mark.parametrize("q", ["블루보틀 벨라 도노반", "이디야 페르소나 블렌드"])
 def test_absent_brand_offers_nothing(ix, q): assert ix.decide(ix.search(q)) == "none"
 
 @pytest.mark.parametrize("q", ["Patricia Calderón Espresso", "Centennial: A Route 66 Celebration Espresso"])

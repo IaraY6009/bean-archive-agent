@@ -103,10 +103,22 @@ def test_a_bean_is_not_listed_again_under_its_english_name():
     assert not twice
 
 
-@pytest.mark.parametrize("q", ["스타벅스 베로나", "스벅 하우스블렌드", "이디야 페르소나 블렌드", "투썸 블랙그라운드", "폴바셋 시그니처 블렌드", "메가커피 원두", "컴포즈커피 원두", "빽다방 원두", "엔제리너스 디카페인", "파스쿠찌 에스프레소", "블루보틀 밸런스"])
+@pytest.mark.parametrize("q", ["이디야 페르소나 블렌드", "투썸 블랙그라운드", "폴바셋 시그니처 블렌드", "메가커피 원두", "컴포즈커피 원두", "빽다방 원두", "엔제리너스 디카페인", "파스쿠찌 에스프레소", "블루보틀 밸런스"])
 def test_franchises_are_not_offered(q):
-    """프랜차이즈 커피 브랜드는 목록에 없고, 물으면 다른 로스터의 비슷한 원두를 대신 권하지 않는다."""
+    """핸드드립 방법을 알리지 않은 프랜차이즈는 목록에 없고, 물으면 다른 로스터의 비슷한 원두를 대신 권하지 않는다."""
     r = search_bean(q); assert r["verdict"] == "none" and not r["candidates"]
+
+
+@pytest.mark.parametrize("q,name", [("스타벅스 베로나", "카페 베로나"), ("스벅 하우스블렌드", "하우스 블렌드"), ("starbucks pike place roast", "파이크 플레이스 로스트"), ("전광수커피 남산 262", "남산 262"), ("커피명가 청라언덕 꽃 필적에", "청라언덕, 꽃 필적에"), ("유동커피 남쪽 섬", "브루잉 블렌드 남쪽 섬")])
+def test_franchise_with_a_hand_drip_guide_is_found(q, name):
+    r = search_bean(q); got = [index().by_id[x["id"]]["name_ko"] for x in r["candidates"][:3]]; assert r["verdict"] != "none" and name in got
+
+
+def test_listed_franchises_have_a_hand_drip_recipe():
+    """남긴 프랜차이즈의 원두에는 모두 공식 핸드드립 추출법이 있다. 이름표에만 있는 원두는 없다."""
+    kept = {"스타벅스", "커피명가", "전광수커피", "유동커피"}; beans = [p for p in index().items if p["roaster_ko"] in kept]
+    assert {p["roaster_ko"] for p in beans} == kept and not [p for p in names().items if p["roaster_ko"] in kept]
+    for p in beans: assert any(re.match("드리퍼|하리오|칼리타|고노|멜리타", r["tool"]) for r in p["recipes"]) and all(r["evidence"].startswith("[로스터 공통 안내]") for r in p["recipes"]), p["name_ko"]
 
 
 def test_no_franchise_is_listed():

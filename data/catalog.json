@@ -144078,5 +144078,7823 @@
   "id": "kr-1523",
   "country": "KR",
   "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "과테말라 엘 인헤르또 버번 내추럴",
+  "name_ko": "과테말라 엘 인헤르또 버번 내추럴",
+  "name_en": "Guatemala El Injerto Bourbon Natural",
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://myungga.com/product/과테말라-엘-인헤르또-버번-내추럴/255/",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1524",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "코스타리카 산 이시드로 라브라도르 게이샤 워시드",
+  "name_ko": "코스타리카 산 이시드로 라브라도르 게이샤 워시드",
+  "name_en": "Costa Rica San Isidro Labrador Geisha Washed",
+  "kind": "싱글오리진",
+  "origin": "코스타리카",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://myungga.com/product/코스타리카-산-이시드로-라브라도르-게이샤-워시드/252/",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1525",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "과테말라 엘 인헤르또 게이샤 T2722 워시드",
+  "name_ko": "과테말라 엘 인헤르또 게이샤 T2722 워시드",
+  "name_en": "Guatemala El Injerto Geisha T2722 Washed",
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://myungga.com/product/과테말라-엘-인헤르또-게이샤-t2722-워시드/158/",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1526",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "과테말라 엘 인헤르또 에티에어룸 내추럴",
+  "name_ko": "과테말라 엘 인헤르또 에티에어룸 내추럴",
+  "name_en": "Guatemala El Injerto Heirloom Natural",
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://myungga.com/product/과테말라-엘-인헤르또-에티에어룸-내추럴/157/",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1527",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "과테말라 엘 인헤르또 SL28 워시드",
+  "name_ko": "과테말라 엘 인헤르또 SL28 워시드",
+  "name_en": "Guatemala El Injerto SL28 Washed",
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://myungga.com/product/과테말라-엘-인헤르또-sl28-워시드/156/",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1528",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "과테말라 엘 인헤르또 파카마라 워시드",
+  "name_ko": "과테말라 엘 인헤르또 파카마라 워시드",
+  "name_en": "Guatemala El Injerto Pacamara Washed",
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=154",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1529",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "과테말라 엘 인헤르또 파카마라 내추럴",
+  "name_ko": "과테말라 엘 인헤르또 파카마라 내추럴",
+  "name_en": "Guatemala El Injerto Pacamara Natural",
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=153",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1530",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "코스타리카 코라손 데 헤수스 티피카 지오내추럴",
+  "name_ko": "코스타리카 코라손 데 헤수스 티피카 지오내추럴",
+  "name_en": "Costa Rica Corazon de Jesus Typica GeoNatural",
+  "kind": "싱글오리진",
+  "origin": "코스타리카",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://myungga.com/product/코스타리카-코라손-데-헤수스-티피카-지오내추럴/244/",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1531",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "엘살바도르 베르나르디나 내추럴",
+  "name_ko": "엘살바도르 베르나르디나 내추럴",
+  "name_en": "El Salvador Bernardina Natural",
+  "kind": "싱글오리진",
+  "origin": "엘살바도르",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=160",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1532",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "엘살바도르 베르나르디나 워시드",
+  "name_ko": "엘살바도르 베르나르디나 워시드",
+  "name_en": "El Salvador Bernardina Washed",
+  "kind": "싱글오리진",
+  "origin": "엘살바도르",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=159",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1533",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "케냐 무랑가 티티 AA 워시드",
+  "name_ko": "케냐 무랑가 티티 AA 워시드",
+  "name_en": "Kenya Muranga Thithi AA Washed",
+  "kind": "싱글오리진",
+  "origin": "케냐",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=164",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1534",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "에티오피아 구지 함벨라 벤티넨카 내추럴",
+  "name_ko": "에티오피아 구지 함벨라 벤티넨카 내추럴",
+  "name_en": "Ethiopia Guji Hambela Benti Nenka Natural",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=165",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1535",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "디카페인 콜롬비아 수프리모 슈가케인 E.A.",
+  "name_ko": "디카페인 콜롬비아 수프리모 슈가케인 E.A.",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=163",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1536",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "과테말라 엘 인헤르또 네이티보 블렌드",
+  "name_ko": "과테말라 엘 인헤르또 네이티보 블렌드",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "과테말라",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=162",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1537",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "청라언덕, 꽃 필적에",
+  "name_ko": "청라언덕, 꽃 필적에",
+  "name_en": "Flowers Bloom on Cheongna Hill",
+  "kind": "블렌드",
+  "origin": "에티오피아",
+  "process": null,
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=285",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1538",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "모던 보이 다크",
+  "name_ko": "모던 보이 다크",
+  "name_en": "Modern Boy Dark",
+  "kind": "블렌드",
+  "origin": "과테말라",
+  "process": null,
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=282",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1539",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "에스프레소 프리미엄 블렌드",
+  "name_ko": "에스프레소 프리미엄 블렌드",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "브라질, 코스타리카",
+  "process": null,
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=261",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1540",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "에스프레소 블렌드 M",
+  "name_ko": "에스프레소 블렌드 M",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "브라질, 온두라스",
+  "process": null,
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=262",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1541",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "에스프레소 디카페인",
+  "name_ko": "에스프레소 디카페인",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=263",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1542",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "에스프레소 스페셜",
+  "name_ko": "에스프레소 스페셜",
+  "name_en": "Espresso Special",
+  "kind": "블렌드",
+  "origin": "과테말라, 엘살바도르, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://myungga.com/product/에스프레소-스페셜/167/",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1543",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "커피명가",
+  "roaster_ko": "커피명가",
+  "roaster_en": "Coffee Myungga",
+  "name": "데일리프라임",
+  "name_ko": "데일리프라임",
+  "name_en": "Daily Prime",
+  "kind": "블렌드",
+  "origin": "과테말라, 엘살바도르, 코스타리카",
+  "process": null,
+  "ended": false,
+  "url": "https://myungga.com/product/detail.html?product_no=272",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 15,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "멜리타",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     94
+    ],
+    "time_s": [
+     135,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 30,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 150,
+      "label": "붓기"
+     }
+    ],
+    "note": "1인 1잔 기준. 남은 물은 한 번에 붓거나 여러 번 나누어 붓고, 2분 15초 안에 끝낸다",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 핸드드립 / 드리퍼 별 1인 1잔 기준 / 커피 양 : 하리오 15g, 칼리타 14g, 멜리타 14g / 총 물 양 : 뜨거운(92~94℃) 물 150g / 뜨거운 물을 30g을 골고루 적셔준다. / 30~35초간 뜸을 들인다. / 남은 120g의 물을 취향에 맞게 한 번 또는 여러 번 나누어 붓는다. / 2분15초 이내로 추출"
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 14,
+    "water_g": 150,
+    "yield_g": null,
+    "temp_c": [
+     94,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "conflict": "물의 양은 150g인데 나눠 붓는 양을 더하면 160g입니다.",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 프렌치프레스 / 1인 1잔 기준 / 핸드드립용 보다 약간 굵은 입자의 원두를 준비한다. / 커피 양 : 14g / 총 물 양 : 뜨거운 (94~96℃)의 물 150g / 뜨거운 물을 40g을 넣고 막대나 긴 스푼으로 저어준다. / 처음 투입한 시점으로 부터 1분간 뜸을 들인다. / 남은 120g의 물을 한 번에 빠르게 부어준다. / 1분 후 막대나 긴 스푼으로 한 번 더 저어준다. / 1분 후 망으로 거른 뒤 잔에 따라 마신다. / 추출 소요 시간 약 4분"
+   },
+   {
+    "method": "filter",
+    "tool": "모카포트",
+    "dose_g": 16,
+    "water_g": 80,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 16~18g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 모카포트 / 원두 16g~18g을 모카포트용으로 준비해 바스켓에 담고 스푼을 이용해 가볍게 눌러준다. / 모카포트 하단 용기에 80g 물을 담되 안전벨브를 넘지 않는다."
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": null,
+    "time_s": [
+     20,
+     30
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 21,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 / 원두 18~20g을 커피를 에스프레소용으로 준비해 바스켓 안쪽 라인에 맞춰 커피를 담는다. / 탬핑 후 취향에 맞춰 20~30초 동안 35~40g의 에스프레소를 추출한다."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1544",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "클래식커피 1996",
+  "name_ko": "클래식커피 1996",
+  "name_en": "Classic Coffee 1996",
+  "kind": "블렌드",
+  "origin": "에티오피아, 콜롬비아, 과테말라",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3392976",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1545",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "클래식커피 실버",
+  "name_ko": "클래식커피 실버",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "콜롬비아, 온두라스, 과테말라, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3392978",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1546",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "클래식커피 골드",
+  "name_ko": "클래식커피 골드",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "온두라스, 콜롬비아, 과테말라, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3392977",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "고노",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     84,
+     84
+    ],
+    "time_s": [
+     120,
+     120
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "35초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 강배전 / 드리퍼 고노 / 커피 20g / 온도 84℃ / 뜸 35초 / 추출 200ml 120초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     29,
+     33
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17~18g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 강배전 / 온도 88~92℃ / 도징(IN) 17~18g / 추출량(OUT) 35~40g / 시간 29~33초 / 특징 다크초콜릿, 무거운바디감"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1547",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "데일리커피 콜롬비아 수프리모",
+  "name_ko": "데일리커피 콜롬비아 수프리모",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3392960",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1548",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "데일리커피 과테말라 SHB",
+  "name_ko": "데일리커피 과테말라 SHB",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "과테말라",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3392957",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1549",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "데일리커피 케냐",
+  "name_ko": "데일리커피 케냐",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "케냐",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3392959",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1550",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "데일리커피 코스타리카 따라주",
+  "name_ko": "데일리커피 코스타리카 따라주",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "코스타리카",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394976",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1551",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "데일리커피 에티오피아 이가체프",
+  "name_ko": "데일리커피 에티오피아 이가체프",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394503",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 2,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 2,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1552",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "딥너티",
+  "name_ko": "딥너티",
+  "name_en": "Deep Nutty",
+  "kind": "블렌드",
+  "origin": "브라질, 베트남",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395233",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1553",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "언더독",
+  "name_ko": "언더독",
+  "name_en": "Underdog",
+  "kind": "블렌드",
+  "origin": "브라질, 인도",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394511",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1554",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "올데이",
+  "name_ko": "올데이",
+  "name_en": "All Day",
+  "kind": "블렌드",
+  "origin": "베트남, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395199",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1555",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "장인의 숨결",
+  "name_ko": "장인의 숨결",
+  "name_en": "Master Artisan Blend",
+  "kind": "블렌드",
+  "origin": "콜롬비아, 브라질, 과테말라, 에티오피아",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394518",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "고노",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     84,
+     84
+    ],
+    "time_s": [
+     120,
+     120
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "35초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 1,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 강배전 / 드리퍼 고노 / 커피 20g / 온도 84℃ / 뜸 35초 / 추출 200ml 120초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     29,
+     33
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17~18g 범위",
+    "scope": "roaster",
+    "shared_by": 1,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 강배전 / 온도 88~92℃ / 도징(IN) 17~18g / 추출량(OUT) 35~40g / 시간 29~33초 / 특징 다크초콜릿, 무거운바디감"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1556",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "겨울잔애",
+  "name_ko": "겨울잔애",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "콜롬비아, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395273",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1557",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "명동본색",
+  "name_ko": "명동본색",
+  "name_en": "Myeongdong Blend",
+  "kind": "블렌드",
+  "origin": "에티오피아, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395272",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1558",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "남산 262",
+  "name_ko": "남산 262",
+  "name_en": "Namsan 262",
+  "kind": "블렌드",
+  "origin": "콜롬비아, 코스타리카",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395192",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1559",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "오즈의 마술사",
+  "name_ko": "오즈의 마술사",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "브라질, 케냐, 인도",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394560",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "칼리타",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     100,
+     100
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "25초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 중배전 / 드리퍼 칼리타 / 커피 20g / 온도 88℃ / 뜸 25초 / 추출 200ml 100초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17.5,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     25,
+     28
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17.5~18.5g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 중배전 / 온도 88~92℃ / 도징(IN) 17.5~18.5g / 추출량(OUT) 35~40g / 시간 25~28초 / 특징 밸런스 중심"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1560",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "에스프레소 A",
+  "name_ko": "에스프레소 A",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "콜롬비아, 케냐, 과테말라, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394559",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "고노",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     84,
+     84
+    ],
+    "time_s": [
+     120,
+     120
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "35초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 강배전 / 드리퍼 고노 / 커피 20g / 온도 84℃ / 뜸 35초 / 추출 200ml 120초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     29,
+     33
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17~18g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 강배전 / 온도 88~92℃ / 도징(IN) 17~18g / 추출량(OUT) 35~40g / 시간 29~33초 / 특징 다크초콜릿, 무거운바디감"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1561",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "케냐 키암부 AA",
+  "name_ko": "케냐 키암부 AA",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "케냐",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394521",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "고노",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     84,
+     84
+    ],
+    "time_s": [
+     120,
+     120
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "35초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 강배전 / 드리퍼 고노 / 커피 20g / 온도 84℃ / 뜸 35초 / 추출 200ml 120초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 17,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     29,
+     33
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 17~18g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 강배전 / 온도 88~92℃ / 도징(IN) 17~18g / 추출량(OUT) 35~40g / 시간 29~33초 / 특징 다크초콜릿, 무거운바디감"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1562",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "콜롬비아 디카페인",
+  "name_ko": "콜롬비아 디카페인",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394508",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 2,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "source": {
+     "label": "전광수커피 공식 사이트(상세 이미지)",
+     "url": "https://redbrown.img4.kr/MS_product/3395192/1780538117_913020.jpg"
+    },
+    "scope": "roaster",
+    "shared_by": 2,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1563",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "케냐 키 AA",
+  "name_ko": "케냐 키 AA",
+  "name_en": "Kenya Kirinyaga Kii AA",
+  "kind": "싱글오리진",
+  "origin": "케냐",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395302",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1564",
+  "country": "KR",
+  "notes": null,
+  "also": [
+   "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395332"
+  ]
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "에티오피아 디카페인 타데 GG 내추럴",
+  "name_ko": "에티오피아 디카페인 타데 GG 내추럴",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "내추럴, 디카페인",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395335",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1565",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "에티오피아 아리차 내추럴 G1",
+  "name_ko": "에티오피아 아리차 내추럴 G1",
+  "name_en": "Ethiopia Aricha Natural G1",
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "내추럴",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3394499",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1566",
+  "country": "KR",
+  "notes": null,
+  "also": [
+   "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395333"
+  ]
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "에티오피아 첼첼레",
+  "name_ko": "에티오피아 첼첼레",
+  "name_en": null,
+  "kind": "싱글오리진",
+  "origin": "에티오피아",
+  "process": "워시드",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395309",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1567",
+  "country": "KR",
+  "notes": null,
+  "also": [
+   "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395331"
+  ]
+ },
+ {
+  "roaster": "전광수커피",
+  "roaster_ko": "전광수커피",
+  "roaster_en": "Jeon's Coffee",
+  "name": "우간다 마운트 엘곤 블랙허니 A",
+  "name_ko": "우간다 마운트 엘곤 블랙허니 A",
+  "name_en": "Uganda Mt. Elgon Black Honey",
+  "kind": "싱글오리진",
+  "origin": "우간다",
+  "process": "허니",
+  "ended": false,
+  "url": "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395255",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "하리오 드리퍼",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": null,
+    "temp_c": [
+     92,
+     92
+    ],
+    "time_s": [
+     85,
+     85
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "15초 뜸을 들이고 200ml를 추출한다",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 핸드드립 DRIP BREWER GUIDE / 약배전 / 드리퍼 하리오 / 커피 20g / 온도 92℃ / 뜸 15초 / 추출 200ml 85초"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 18,
+    "water_g": null,
+    "yield_g": [
+     35,
+     40
+    ],
+    "temp_c": [
+     88,
+     92
+    ],
+    "time_s": [
+     22,
+     25
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "note": "원두는 18~19g 범위",
+    "scope": "roaster",
+    "shared_by": 6,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소 ESPRESSO GUIDE / 약배전 / 온도 88~92℃ / 도징(IN) 18~19g / 추출량(OUT) 35~40g / 시간 22~25초 / 특징 산미,향미 강조"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1568",
+  "country": "KR",
+  "notes": null,
+  "also": [
+   "https://jeonscoffee.co.kr/shop/shopdetail.html?branduid=3395289"
+  ]
+ },
+ {
+  "roaster": "유동커피",
+  "roaster_ko": "유동커피",
+  "roaster_en": "Youdong Coffee",
+  "name": "브루잉 블렌드 남쪽 섬",
+  "name_ko": "브루잉 블렌드 남쪽 섬",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://youdongcoffeeshop.com/product/detail.html?product_no=1216",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 19,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     150,
+     150
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 40,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 140,
+      "label": "붓기"
+     },
+     {
+      "t": 70,
+      "to_g": 280,
+      "label": "붓기"
+     }
+    ],
+    "note": "2분~2분 30초에 물이 다 빠지면 드리퍼를 치운다",
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 추출 가이드 / 물 온도 88도 / 도징량 19g / 추출시간 2분 30초 / 뜸 40g / 1차 추출 : 30초간 뜸을 들인 후 100g의 물을 부어줍니다 / 2차 추출 : 1분 10초가 되었을 때 140g의 물을 부어줍니다 / 2분에서 2분 30초 (물이 다 빠질 때) 후에 드리퍼를 제거해 줍니다"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1569",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "유동커피",
+  "roaster_ko": "유동커피",
+  "roaster_en": "Youdong Coffee",
+  "name": "브루잉 블렌드 꽃길 오름",
+  "name_ko": "브루잉 블렌드 꽃길 오름",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://youdongcoffeeshop.com/product/detail.html?product_no=1217",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 19,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     150,
+     150
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 40,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 140,
+      "label": "붓기"
+     },
+     {
+      "t": 70,
+      "to_g": 280,
+      "label": "붓기"
+     }
+    ],
+    "note": "2분~2분 30초에 물이 다 빠지면 드리퍼를 치운다",
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 추출 가이드 / 물 온도 88도 / 도징량 19g / 추출시간 2분 30초 / 뜸 40g / 1차 추출 : 30초간 뜸을 들인 후 100g의 물을 부어줍니다 / 2차 추출 : 1분 10초가 되었을 때 140g의 물을 부어줍니다 / 2분에서 2분 30초 (물이 다 빠질 때) 후에 드리퍼를 제거해 줍니다"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1570",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "유동커피",
+  "roaster_ko": "유동커피",
+  "roaster_en": "Youdong Coffee",
+  "name": "브루잉 블렌드 노을 윤슬",
+  "name_ko": "브루잉 블렌드 노을 윤슬",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://youdongcoffeeshop.com/product/detail.html?product_no=1215",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 19,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     150,
+     150
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 40,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 140,
+      "label": "붓기"
+     },
+     {
+      "t": 70,
+      "to_g": 280,
+      "label": "붓기"
+     }
+    ],
+    "note": "2분~2분 30초에 물이 다 빠지면 드리퍼를 치운다",
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 추출 가이드 / 물 온도 88도 / 도징량 19g / 추출시간 2분 30초 / 뜸 40g / 1차 추출 : 30초간 뜸을 들인 후 100g의 물을 부어줍니다 / 2차 추출 : 1분 10초가 되었을 때 140g의 물을 부어줍니다 / 2분에서 2분 30초 (물이 다 빠질 때) 후에 드리퍼를 제거해 줍니다"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1571",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "유동커피",
+  "roaster_ko": "유동커피",
+  "roaster_en": "Youdong Coffee",
+  "name": "브루잉 블렌드 숨비소리 디카페인",
+  "name_ko": "브루잉 블렌드 숨비소리 디카페인",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "콜롬비아, 과테말라",
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://youdongcoffeeshop.com/product/detail.html?product_no=1218",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 19,
+    "water_g": 280,
+    "yield_g": null,
+    "temp_c": [
+     88,
+     88
+    ],
+    "time_s": [
+     150,
+     150
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 40,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 140,
+      "label": "붓기"
+     },
+     {
+      "t": 70,
+      "to_g": 280,
+      "label": "붓기"
+     }
+    ],
+    "note": "2분~2분 30초에 물이 다 빠지면 드리퍼를 치운다",
+    "scope": "roaster",
+    "shared_by": 4,
+    "mode": "timed",
+    "evidence": "[로스터 공통 안내] 추출 가이드 / 물 온도 88도 / 도징량 19g / 추출시간 2분 30초 / 뜸 40g / 1차 추출 : 30초간 뜸을 들인 후 100g의 물을 부어줍니다 / 2차 추출 : 1분 10초가 되었을 때 140g의 물을 부어줍니다 / 2분에서 2분 30초 (물이 다 빠질 때) 후에 드리퍼를 제거해 줍니다"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1572",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "유동커피",
+  "roaster_ko": "유동커피",
+  "roaster_en": "Youdong Coffee",
+  "name": "하우스 블렌드 총각맛",
+  "name_ko": "하우스 블렌드 총각맛",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "에티오피아",
+  "process": "내추럴, 워시드",
+  "ended": false,
+  "url": "https://youdongcoffeeshop.com/product/detail.html?product_no=1204",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 240,
+    "yield_g": null,
+    "temp_c": [
+     93,
+     94
+    ],
+    "time_s": [
+     120,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 40,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 140,
+      "label": "붓기"
+     },
+     {
+      "t": 70,
+      "to_g": 280,
+      "label": "붓기"
+     }
+    ],
+    "conflict": "물의 양은 240g인데 나눠 붓는 양을 더하면 280g입니다.",
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 핸드 드립용 추출 가이드 / 물 온도/양 93-94도, 240g / 도징량 18-20g / 추출시간 2분-2분15초 / 뜸 40g / 1차 추출 : 30초간 뜸을 들인 후 100g의 물을 부어줍니다 / 2차 추출 : 1분 10초가 되었을 때 140g의 물을 부어줍니다 / 2분에서 2분15초 (물이 다 빠질 때) 드리퍼를 제거해 줍니다"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": [
+     40,
+     40
+    ],
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     18,
+     21
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소용 추출 가이드 / 물 온도 94도 / 도징량 20g / 추출량 40g / 추출시간 18-21초"
+   }
+  ],
+  "checked": "2026-12-30",
+  "id": "kr-1573",
+  "country": "KR",
+  "notes": null,
+  "also": [
+   "https://youdongcoffeeshop.com/product/detail.html?product_no=1203",
+   "https://youdongcoffeeshop.com/product/detail.html?product_no=1205"
+  ]
+ },
+ {
+  "roaster": "유동커피",
+  "roaster_ko": "유동커피",
+  "roaster_en": "Youdong Coffee",
+  "name": "하우스 블렌드 하르방맛",
+  "name_ko": "하우스 블렌드 하르방맛",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "과테말라, 브라질, 인도",
+  "process": null,
+  "ended": false,
+  "url": "https://youdongcoffeeshop.com/product/detail.html?product_no=1206",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 240,
+    "yield_g": null,
+    "temp_c": [
+     93,
+     94
+    ],
+    "time_s": [
+     120,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 40,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 140,
+      "label": "붓기"
+     },
+     {
+      "t": 70,
+      "to_g": 280,
+      "label": "붓기"
+     }
+    ],
+    "conflict": "물의 양은 240g인데 나눠 붓는 양을 더하면 280g입니다.",
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 핸드 드립용 추출 가이드 / 물 온도/양 93-94도, 240g / 도징량 18-20g / 추출시간 2분-2분15초 / 뜸 40g / 1차 추출 : 30초간 뜸을 들인 후 100g의 물을 부어줍니다 / 2차 추출 : 1분 10초가 되었을 때 140g의 물을 부어줍니다 / 2분에서 2분15초 (물이 다 빠질 때) 드리퍼를 제거해 줍니다"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": [
+     40,
+     40
+    ],
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     18,
+     21
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소용 추출 가이드 / 물 온도 94도 / 도징량 20g / 추출량 40g / 추출시간 18-21초"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1574",
+  "country": "KR",
+  "notes": null,
+  "also": [
+   "https://youdongcoffeeshop.com/product/detail.html?product_no=1209",
+   "https://youdongcoffeeshop.com/product/detail.html?product_no=1210"
+  ]
+ },
+ {
+  "roaster": "유동커피",
+  "roaster_ko": "유동커피",
+  "roaster_en": "Youdong Coffee",
+  "name": "하우스 블렌드 아저씨맛",
+  "name_ko": "하우스 블렌드 아저씨맛",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": "인도, 브라질",
+  "process": null,
+  "ended": false,
+  "url": "https://youdongcoffeeshop.com/product/detail.html?product_no=1212",
+  "channel": "로스터 공식 사이트(상세 이미지)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 18,
+    "water_g": 240,
+    "yield_g": null,
+    "temp_c": [
+     93,
+     94
+    ],
+    "time_s": [
+     120,
+     135
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [
+     {
+      "t": 0,
+      "to_g": 40,
+      "label": "뜸 들이기"
+     },
+     {
+      "t": 30,
+      "to_g": 140,
+      "label": "붓기"
+     },
+     {
+      "t": 70,
+      "to_g": 280,
+      "label": "붓기"
+     }
+    ],
+    "conflict": "물의 양은 240g인데 나눠 붓는 양을 더하면 280g입니다.",
+    "note": "원두는 18~20g 범위",
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "source",
+    "evidence": "[로스터 공통 안내] 핸드 드립용 추출 가이드 / 물 온도/양 93-94도, 240g / 도징량 18-20g / 추출시간 2분-2분15초 / 뜸 40g / 1차 추출 : 30초간 뜸을 들인 후 100g의 물을 부어줍니다 / 2차 추출 : 1분 10초가 되었을 때 140g의 물을 부어줍니다 / 2분에서 2분15초 (물이 다 빠질 때) 드리퍼를 제거해 줍니다"
+   },
+   {
+    "method": "espresso",
+    "tool": "에스프레소 머신",
+    "dose_g": 20,
+    "water_g": null,
+    "yield_g": [
+     40,
+     40
+    ],
+    "temp_c": [
+     94,
+     94
+    ],
+    "time_s": [
+     18,
+     21
+    ],
+    "grind": null,
+    "ratio": null,
+    "steps": [],
+    "scope": "roaster",
+    "shared_by": 3,
+    "mode": "shot",
+    "evidence": "[로스터 공통 안내] 에스프레소용 추출 가이드 / 물 온도 94도 / 도징량 20g / 추출량 40g / 추출시간 18-21초"
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1575",
+  "country": "KR",
+  "notes": null,
+  "also": [
+   "https://youdongcoffeeshop.com/product/detail.html?product_no=1211",
+   "https://youdongcoffeeshop.com/product/detail.html?product_no=1213"
+  ]
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "하우스 블렌드",
+  "name_ko": "하우스 블렌드",
+  "name_en": "House Blend",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/starbucks-house-blend-ground",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1576",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "파이크 플레이스 로스트",
+  "name_ko": "파이크 플레이스 로스트",
+  "name_en": "Pike Place Roast",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/sbux-pike-place-roast-wholebean",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1577",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "브렉퍼스트 블렌드",
+  "name_ko": "브렉퍼스트 블렌드",
+  "name_en": "Breakfast Blend",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/sbux-breakfast-blend-wholebean",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1578",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "카페 베로나",
+  "name_ko": "카페 베로나",
+  "name_en": "Caffè Verona",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/starbucks-cafe-verona-ground",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1579",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "에스프레소 로스트",
+  "name_ko": "에스프레소 로스트",
+  "name_en": "Espresso Roast",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/sbux-espresso-roast-wholebean",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1580",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "블론드 에스프레소",
+  "name_ko": "블론드 에스프레소",
+  "name_en": "Blonde Espresso Roast",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/sbux-blonde-espresso-wholebean",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1581",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "베란다 블렌드",
+  "name_ko": "베란다 블렌드",
+  "name_en": "Veranda Blend",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/starbucks-veranda-blend-ground",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1582",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "아이스 커피 블렌드",
+  "name_ko": "아이스 커피 블렌드",
+  "name_en": "Iced Coffee Blend",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/sbux-ice-coffee-blend-wholebean",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1583",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "홀리데이 블렌드",
+  "name_ko": "홀리데이 블렌드",
+  "name_en": "Holiday Blend",
+  "kind": "블렌드",
+  "origin": "인도네시아",
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/starbucks-holiday-blend-ground",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "partial": [
+   "origin"
+  ],
+  "id": "kr-1584",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "싱글 오리진 콜롬비아",
+  "name_ko": "싱글 오리진 콜롬비아",
+  "name_en": "Single-Origin Colombia",
+  "kind": "싱글오리진",
+  "origin": "콜롬비아",
+  "process": null,
+  "ended": false,
+  "url": "https://www.starbucksathome.com/kr/our-coffees/sbux-single-org-col-ground",
+  "channel": "로스터 공식 사이트(공통 추출 안내)",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1585",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "디카페인 하우스 블렌드",
+  "name_ko": "디카페인 하우스 블렌드",
+  "name_en": "Decaf House Blend",
+  "kind": "블렌드",
+  "origin": null,
+  "process": "디카페인",
+  "ended": false,
+  "url": "https://prod.danawa.com/info/?pcode=121729816",
+  "channel": "판매 페이지",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin"
+  ],
+  "id": "kr-1586",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "케냐",
+  "name_ko": "케냐",
+  "name_en": "Kenya",
+  "kind": "싱글오리진",
+  "origin": "케냐",
+  "process": null,
+  "ended": false,
+  "url": "https://prod.danawa.com/info/?pcode=32587331",
+  "channel": "판매 페이지",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "process"
+  ],
+  "id": "kr-1587",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "프렌치 로스트",
+  "name_ko": "프렌치 로스트",
+  "name_en": "French Roast",
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://prod.danawa.com/info/?pcode=74049365",
+  "channel": "판매 페이지",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1588",
+  "country": "KR",
+  "notes": null
+ },
+ {
+  "roaster": "스타벅스",
+  "roaster_ko": "스타벅스",
+  "roaster_en": "Starbucks",
+  "name": "별다방 블렌드",
+  "name_ko": "별다방 블렌드",
+  "name_en": null,
+  "kind": "블렌드",
+  "origin": null,
+  "process": null,
+  "ended": false,
+  "url": "https://prod.danawa.com/info/?pcode=32617481",
+  "channel": "판매 페이지",
+  "recipes": [
+   {
+    "method": "filter",
+    "tool": "드리퍼",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/hot-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 푸어오버 커피 만들기 / 물과 커피의 비율 10 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 중앙에서 시작하여 연필처럼 얇은 물줄기를 바깥쪽으로 나선형으로 부어주세요. 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "드리퍼 (아이스)",
+    "dose_g": 20,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "고운 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "서버에 얼음을 담아 놓고 추출한다. 적은 물로 원두를 적시고 15~30초 기다린 뒤, 남은 물을 가늘게 나선형으로 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/iced-pour-over"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 아이스 푸어오버 커피 만들기 / 물과 커피의 비율 20 g 고운 입자의 분쇄 원두 180 ml 물 1 인분 / 서버에 얼음을 넣어주세요. / 적은 양의 물을 원두에 부으세요. 원두가 다 젖으면 멈춰주세요. / 15~30초 정도 기다립니다. / 남은 물을 전부 부어줍니다."
+   },
+   {
+    "method": "filter",
+    "tool": "케멕스",
+    "dose_g": 45,
+    "water_g": 720,
+    "yield_g": null,
+    "temp_c": null,
+    "time_s": null,
+    "grind": "중간 분쇄",
+    "ratio": null,
+    "steps": [],
+    "note": "적은 물로 원두를 적시고 30초 기다린다. 물의 3분의 2를 붓고 20초 쉰 뒤 나머지를 붓는다",
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/chemex"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 케멕스로 커피 추출하기 / 물과 커피의 비율 45 g 중간 굵기의 분쇄 원두 720 ml 물 1 인분 / 원두가 부풀어 오르도록 30초간 기다려주세요. / ⅔ 의 물을 부으면 멈춰주세요. / 20초 동안 기다린 후에 나머지 물을 부어주세요."
+   },
+   {
+    "method": "filter",
+    "tool": "프렌치프레스",
+    "dose_g": 10,
+    "water_g": 180,
+    "yield_g": null,
+    "temp_c": [
+     90,
+     96
+    ],
+    "time_s": [
+     240,
+     240
+    ],
+    "grind": "굵은 분쇄",
+    "ratio": null,
+    "steps": [],
+    "source": {
+     "label": "스타벅스 앳홈 브루잉 가이드",
+     "url": "https://www.starbucksathome.com/kr/brewing-guides/brewing-at-home/coffe-press"
+    },
+    "scope": "roaster",
+    "shared_by": 14,
+    "mode": "plain",
+    "evidence": "[로스터 공통 안내] 커피 프레스로 추출하기 / 물과 커피의 비율 10 g 굵은 입자의 분쇄 원두 180 ml 물 1 인분 / 이상적인 온도는 90-96°C 사이입니다. / 커피를 4분 정도 우려내세요."
+   }
+  ],
+  "checked": "2026-12-30",
+  "unstated": [
+   "origin",
+   "process"
+  ],
+  "id": "kr-1589",
+  "country": "KR",
+  "notes": null
  }
 ]

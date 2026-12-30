@@ -56,30 +56,30 @@
 "dose": {
 "mid": 18.0,
 "lo": 16.0,
-"hi": 19.9,
-"roasters": 42,
-"n": 316
+"hi": 19.6,
+"roasters": 44,
+"n": 337
 },
 "ratio": {
 "mid": 15.6,
 "lo": 15.0,
 "hi": 16.7,
-"roasters": 36,
-"n": 298
+"roasters": 38,
+"n": 319
 },
 "temp": {
 "mid": 93.0,
 "lo": 92.0,
 "hi": 94.0,
-"roasters": 38,
-"n": 268
+"roasters": 39,
+"n": 275
 },
 "time": {
 "mid": 150.0,
-"lo": 131.2,
-"hi": 163.8,
-"roasters": 34,
-"n": 232
+"lo": 132.5,
+"hi": 162.5,
+"roasters": 35,
+"n": 239
 },
 "click": {
 "mid": 28.0,
@@ -159,17 +159,17 @@
 "drip-ice": {
 "dose": {
 "mid": 20.0,
-"lo": 17.5,
+"lo": 17.8,
 "hi": 20.0,
-"roasters": 11,
-"n": 56
+"roasters": 12,
+"n": 70
 },
 "ratio": {
 "mid": 10.0,
-"lo": 9.2,
-"hi": 10.4,
-"roasters": 10,
-"n": 53
+"lo": 9.0,
+"hi": 10.3,
+"roasters": 11,
+"n": 67
 },
 "temp": {
 "mid": 93.5,
@@ -278,18 +278,18 @@
 },
 "chemex": {
 "dose": {
-"mid": 30.0,
-"lo": 23.2,
-"hi": 35.8,
-"roasters": 4,
-"n": 31
+"mid": 35.0,
+"lo": 25.0,
+"hi": 38.0,
+"roasters": 5,
+"n": 45
 },
 "ratio": {
-"mid": 15.4,
-"lo": 14.5,
+"mid": 15.8,
+"lo": 15.0,
 "hi": 15.8,
-"roasters": 4,
-"n": 31
+"roasters": 5,
+"n": 45
 },
 "temp": {
 "mid": 94.0,
@@ -309,47 +309,47 @@
 "press": {
 "dose": {
 "mid": 20.0,
-"lo": 17.5,
+"lo": 15.0,
 "hi": 25.0,
-"roasters": 15,
-"n": 141
+"roasters": 17,
+"n": 176
 },
 "ratio": {
 "mid": 15.0,
-"lo": 13.4,
+"lo": 13.2,
 "hi": 16.7,
-"roasters": 14,
-"n": 140
+"roasters": 16,
+"n": 175
 },
 "temp": {
 "mid": 93.8,
-"lo": 92.8,
+"lo": 93.0,
 "hi": 95.0,
-"roasters": 12,
-"n": 90
+"roasters": 14,
+"n": 125
 },
 "time": {
 "mid": 240.0,
 "lo": 180.0,
-"hi": 241.9,
-"roasters": 12,
-"n": 97
+"hi": 240.0,
+"roasters": 14,
+"n": 132
 }
 },
 "moka": {
 "dose": {
 "mid": 16.0,
-"lo": 13.5,
-"hi": 17.5,
-"roasters": 7,
-"n": 42
+"lo": 14.2,
+"hi": 17.2,
+"roasters": 8,
+"n": 63
 },
 "ratio": {
-"mid": 8.3,
-"lo": 5.8,
-"hi": 9.5,
-"roasters": 7,
-"n": 42
+"mid": 7.5,
+"lo": 5.0,
+"hi": 9.3,
+"roasters": 8,
+"n": 63
 },
 "time": {
 "mid": 237.5,

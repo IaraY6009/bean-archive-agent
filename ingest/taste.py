@@ -95,7 +95,7 @@ def save(dest, C, out):
 
 def main(*folders):
     C = json.loads((HERE.parent / "data" / "catalog.json").read_text(encoding="utf-8")); dest = HERE.parent / "data" / "taste.json"
-    exact = {k: v for f in ("unspecialty.json", "korea_new.json", "korea_recipes.json") for k, v in json.loads((HERE / f).read_text(encoding="utf-8"))["taste"].items()}   # 판매 자료의 맛 칸에서 바로 옮긴 것
+    exact = {k: v for f in ("unspecialty.json", "korea_new.json", "korea_recipes.json", "korea_chains.json") for k, v in json.loads((HERE / f).read_text(encoding="utf-8"))["taste"].items()}   # 판매 자료의 맛 칸에서 바로 옮긴 것
     if not folders:   # 받아 둔 페이지가 없으면 있던 값은 그대로 두고, 자료에 맛이 적혀 있는 새 원두만 더한다
         out = json.loads(dest.read_text(encoding="utf-8"))
         for p in C:

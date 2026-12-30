@@ -1,7 +1,7 @@
 """로스터 상품 페이지에서 뽑은 공식 추출법의 '숫자'와 검토에서 고친 값을 합쳐 data/catalog.json을 만든다.
 
 사용: uv run ingest/parse.py
-  해외는 overseas.json, 국내는 korea_all.json, korea_more.json, unspecialty.json, korea_new.json, korea_recipes.json에 뽑아 둔 값을 쓰므로 원본 페이지가 없어도 같은 목록이 나온다.
+  해외는 overseas.json, 국내는 korea_all.json, korea_more.json, unspecialty.json, korea_new.json, korea_recipes.json, korea_chains.json에 뽑아 둔 값을 쓰므로 원본 페이지가 없어도 같은 목록이 나온다.
   값을 고칠 때는 catalog.json이 아니라 review.json(원두 정보)과 review_recipes.json(추출법)에 적고 다시 만든다.
 사용: uv run ingest/parse.py <페이지 폴더> <상품 피드 폴더> <두 번째로 모은 페이지 폴더>
   받아 둔 해외 페이지에서 다시 뽑아 overseas.json부터 새로 만든다.
@@ -281,7 +281,7 @@ def overseas(pages, feeds, more):
 def main(*folders):
     if folders: overseas(*folders)
     saved = json.loads((HERE / "overseas.json").read_text(encoding="utf-8")); products, extra, dropped = saved["first"], saved["more"], saved["dropped"]
-    korea = [k for f in ("korea_all.json", "korea_more.json") for k in json.loads((HERE / f).read_text(encoding="utf-8"))] + [k for f in ("unspecialty.json", "korea_new.json", "korea_recipes.json") for k in json.loads((HERE / f).read_text(encoding="utf-8"))["new"]]; where = {u: k for k in korea for u in (k["url"], *k["also"])}; used = set()
+    korea = [k for f in ("korea_all.json", "korea_more.json") for k in json.loads((HERE / f).read_text(encoding="utf-8"))] + [k for f in ("unspecialty.json", "korea_new.json", "korea_recipes.json", "korea_chains.json") for k in json.loads((HERE / f).read_text(encoding="utf-8"))["new"]]; where = {u: k for k in korea for u in (k["url"], *k["also"])}; used = set()
     def add_korea(k):
         used.add((k["url"], k["name"])); products.append(dict({a: b for a, b in k.items() if a != "also"}, id=f"kr-{len(products) + 1:03d}", country="KR", notes=None, checked=k.get("checked", "2026-12-23"), recipes=[dict(r) for r in k["recipes"]]))
         products[-1]["_also"] = k["also"]

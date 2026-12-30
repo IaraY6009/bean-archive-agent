@@ -56,7 +56,7 @@ def photo(): b = io.BytesIO(); Image.new("RGB", (80, 80), "white").save(b, "JPEG
 def test_no_key_means_rules(): assert connect() is None
 
 def test_rules_save(): r, t, c = go(text="필로코페아 스모"); assert r["type"] == "saved" and t == ["search_bean", "get_recipe", "check_recipe", "save_to_shelf"] and len(store().list(c)) == 1
-def test_rules_none_has_references(): r, _, c = go(text="스타벅스 에티오피아 시다모 워시드"); assert r["type"] == "none" and r["refs"] and not store().list(c)
+def test_rules_none_has_references(): r, _, c = go(text="이디야 에티오피아 시다모 워시드"); assert r["type"] == "none" and r["refs"] and not store().list(c)
 def test_choice_is_saved(): r, _, _ = go(chosen=pid("파나마 아부 게이샤 필터")); assert r["type"] == "saved"
 def test_blank_photo_asks_back(): r, _, _ = go(image=photo()); assert r["type"] == "back"
 
@@ -67,7 +67,7 @@ found = lambda r: r["type"] == "choose" and r["candidates"][0]["id"] == pid("미
 
 def test_no_ai_call_when_the_name_is_found(model):
     """대부분의 이름은 코드가 바로 찾으므로 AI 사용량을 쓰지 않는다. 추출법을 모으지 못한 브랜드도 묻지 않는다."""
-    for q, kind in (("필로코페아 스모", "saved"), ("파나마 게이샤", "choose"), ("스타벅스 에티오피아 시다모 워시드", "none")): r, _, _ = go(connect(), text=q); assert r["type"] == kind and r["brain"] == "rules" and not SEEN
+    for q, kind in (("필로코페아 스모", "saved"), ("파나마 게이샤", "choose"), ("이디야 에티오피아 시다모 워시드", "none")): r, _, _ = go(connect(), text=q); assert r["type"] == kind and r["brain"] == "rules" and not SEEN
 
 def test_ai_fixes_the_name(model):
     SCRIPT[:] = [FIX, done("choose")]; r, t, _ = go(model, text=Q); b = SEEN[0]
