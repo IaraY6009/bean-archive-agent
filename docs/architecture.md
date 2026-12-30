@@ -7,7 +7,7 @@
 | 위치 | 하는 일 |
 |---|---|
 | `server/agent.py` | 조정 에이전트. 코드가 먼저 찾고, 못 찾으면 AI가 이름을 바꿔 다시 찾음. 결론은 코드로 다시 확인 |
-| `server/llm.py` | AI 연결. Gemini → Azure OpenAI 순 |
+| `server/llm.py` | AI 연결. OpenAI, Gemini, Azure OpenAI 가운데 키가 있는 것을 이 순서로 씀 |
 | `server/tools.py` | 에이전트가 쓰는 도구 5개(찾기, 추출법, 검산, 비슷한 원두, 저장) |
 | `server/search.py` | 원두 목록 검색. 글자 검색과 한글 소리 비교 |
 | `server/advise.py` | 내 장비에 맞는 레시피 추천과 조절. 후보는 코드가 모으고 AI는 고르기만 함 |
@@ -49,7 +49,7 @@
 | 서버 | FastAPI, uvicorn, python-multipart, pydantic | API와 사진 받기 |
 | | SQLite(FTS5) | 이름 검색, PC에서 원두함 저장. 파이썬에 들어 있음 |
 | 배포 | Vercel, Neon(Postgres), psycopg | 서버 실행과 원두함 저장 |
-| AI | Gemini, Azure OpenAI(둘 다 `openai` 패키지로 부름) | 봉투 사진을 읽고, 못 찾은 이름을 바꿔 가며 다시 찾음 |
+| AI | OpenAI, Gemini, Azure OpenAI(모두 `openai` 패키지로 부름) | 봉투 사진을 읽고, 못 찾은 이름을 바꿔 가며 다시 찾음 |
 | | RapidOCR, onnxruntime, Pillow | AI를 쓸 수 없을 때 봉투 사진 읽기 |
 | 개발할 때만 | pytest, Playwright, httpx | 시험, 화면 확인, 자료 수집 |
 
@@ -63,7 +63,7 @@
 
 - AI는 **봉투 사진을 읽을 때**, **이름을 그대로 찾지 못했을 때**, **레시피를 추천하거나 맞출 때**만 부릅니다. 대부분의 이름 검색은 AI 없이 0.1초 안에 끝납니다.
 - OpenAI에 보낸 것은 [모델 학습에 쓰지 않고, 악용 감시용으로 30일까지 보관합니다](https://developers.openai.com/api/docs/guides/your-data).
-- Gemini 무료 등급은 모델마다 하루 횟수가 정해져 있습니다(gemini-3-flash는 20번이었음). 남은 횟수는 [AI Studio](https://aistudio.google.com/rate-limit)에서 봅니다. 보낸 사진은 구글이 서비스 개선에 쓸 수 있고, Gemini를 쓸 때는 화면에도 그렇게 적습니다.
+- Gemini 무료 등급은 모델마다 하루 횟수가 정해져 있습니다(gemini-3-flash는 20번이었음). 남은 횟수는 [AI Studio](https://aistudio.google.com/rate-limit)에서 봅니다. 보낸 사진은 구글이 서비스 개선에 쓸 수 있습니다.
 
 ## 내 장비와 공식 영상
 
@@ -107,7 +107,7 @@ AI는 글자를 칸(로스터, 이름, 가공방식)에 나눠 읽기만 하고,
 ## 판매 여부 확인
 
 - `vercel.json`의 `schedules`가 매일 한국 시각 새벽 3시쯤 `/api/sale`을 부릅니다. 환경변수 `CRON_SECRET`이 맞을 때만 움직이고, 비어 있으면 돌지 않습니다.
-- 주소 1,126곳을 사흘에 한 번씩, 본 지 오래된 것부터 봅니다. 사이트가 거절하면 그 사이트는 그날 멈춥니다. 한 번에 230초까지 씁니다.
+- 주소 1,322곳을 사흘에 한 번씩, 본 지 오래된 것부터 봅니다. 사이트가 거절하면 그 사이트는 그날 멈춥니다. 한 번에 230초까지 씁니다.
 - 여러 곳에서 파는 원두는 모두 끝났을 때만 품절입니다. 확인한 날을 함께 적고, 10일이 지나면 아무 말도 하지 않습니다.
 
 ## 저장 용량

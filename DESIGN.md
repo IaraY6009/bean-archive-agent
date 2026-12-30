@@ -1,6 +1,6 @@
 # Bean Archive 디자인
 
-화면을 고칠 때 보는 규칙입니다. 실제 값은 `web/src/style.css` 맨 위에 있습니다. `../ui-review.md`, `../New-UI-Final.png`, `../Bean-Archive-Screens.pdf`는 이 디자인 전의 기록입니다.
+화면을 고칠 때 보는 규칙입니다. 실제 값은 `web/src/style.css` 맨 위에 있습니다.
 
 ## 1. 한 줄 요약
 추출법이 주인공입니다. 그림 없이 이름과 숫자, 물 붓는 계단으로만 보여 줍니다.
