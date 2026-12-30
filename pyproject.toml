@@ -19,3 +19,7 @@ dev = ["pytest", "playwright"]
 [tool.uv]
 package = false
 default-groups = ["dev", "ocr"]
+
+# 화면 파일은 누구나 보는 것이라 서버를 거치지 않는다. 미들웨어가 있으면 Vercel이 스스로 끄므로 켜 둔다
+[tool.vercel.fastapi.static]
+cdn = true
