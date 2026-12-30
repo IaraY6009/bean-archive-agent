@@ -2826,6 +2826,10 @@
 "쓴맛 적음": "low bitterness",
 "쓴맛 보통": "medium bitterness",
 "쓴맛 많음": "high bitterness",
-"드립": "pour-over"
+"드립": "pour-over",
+"직접 넣은 원두": "added by you",
+"이름을 모르는 원두": "unnamed coffee",
+"저장하지 못했습니다": "it couldn't be saved",
+"봉투에 적힌 추출법": "recipe on the bag"
 }
 }

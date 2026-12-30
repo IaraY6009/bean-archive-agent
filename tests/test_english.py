@@ -63,7 +63,7 @@ def test_tastes_are_english(): assert not left(n for t in D("taste.json").values
 
 def test_server_sentences_are_english():
     src = {f.name: f.read_text(encoding="utf-8") for f in (ROOT / "server").glob("*.py")}
-    said = [m for s in src.values() for m in re.findall(r"""(?:HTTPException\(\d+, |ValueError\(|KeyError\(f?|RuntimeError\(|"type": "\w+", "text": |"saved": False, "error": |bad\.append\()"([^"{]*[가-힣][^"{]*)\"""", s)]
+    said = [m for s in src.values() for m in re.findall(r"""(?:HTTPException\(\d+, |ValueError\(|KeyError\(f?|RuntimeError\(|"type": "\w+", "text": |"saved": False, "error": |"error"\) or |"label": |\) or |bad\.append\()"([^"{]*[가-힣][^"{]*)\"""", s)]
     said = [s for s in said if not s.endswith("줘.")]   # AI에 보내는 말은 뺀다
     assert len(said) > 50 and not left(said)
     from server.check import NAMES, check
