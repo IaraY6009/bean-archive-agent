@@ -9,7 +9,7 @@ export type Look = { dust?: "many" | "few"; surface?: "mud" | "grain"; shape?: "
 export type Log = { at: number; tool: string; s?: number; flow?: "fast" | "ok" | "slow"; clicks?: [number, number]; grinder?: string; look?: Look };
 export type Bean = { roaster: string; roaster_ko: string; country: string | null; name: string; name_ko: string; kind: string | null; origin: string | null; process: string | null; unstated?: string[] | null; partial?: string[] | null; notes: string | null; ended: boolean; seen?: string | null };
 export type Card = { id: string; tier: "official" | "bag"; bean: Bean; source: { url: string | null; label: string; checked: string }; recipes: Recipe[] };
-export type Item = { item: number; version: number; saved: number; brewed: number | null; brews: number; card: Card; roasted?: string | null; left?: number | null; mine?: Recipe[]; tastes?: Taste[]; logs?: Log[] };
+export type Item = { item: number; version: number; saved: number; brewed: number | null; brews: number; card: Card; roasted?: string | null; left?: number | null; mine?: Recipe[]; tastes?: Taste[]; logs?: Log[]; jots?: Record<string, string> };   // jots: 레시피마다 적은 메모. 이름은 mine.ts의 spotOf
 export type Brief = { id: string; roaster: string; roaster_ko: string; name: string; name_ko: string; origin: string | null; process: string | null; country: string; ended: boolean; methods: string[]; recipe?: Recipe; why?: string[]; more?: boolean; taste?: string; bare?: boolean };
 export type StepEvent = { type: "step"; text: string; tool: string | null; detail: string | null; ms: number };
 /** query: 봉투에서 읽었거나 방금 찾은 말. 결과 화면의 검색 칸에 채운다. bean: 이름만 아는 원두 */

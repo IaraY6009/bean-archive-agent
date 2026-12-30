@@ -137,6 +137,11 @@ def left(code: str, bean: str = Form(), g: float | None = Form(None, ge=0, le=50
 def taste(code: str, bean: str = Form(), at: int = Form(gt=0, lt=2**53), word: Literal["good", "sour", "bitter", ""] = Form(""), tool: str = Form("", max_length=120)):
     store().taste(mine_of(code, bean), bean, at, word, tool); return {"ok": True}
 
+@app.post("/api/shelf/{code}/jot")
+def jot(code: str, bean: str = Form(), recipe: str = Form(min_length=1, max_length=300), words: str = Form("", max_length=2000)):
+    if not store().jot(mine_of(code, bean), bean, recipe, words.replace("\r\n", "\n").strip()): raise HTTPException(422, "이 원두에는 메모를 더 적을 수 없습니다.")
+    return {"ok": True}
+
 Num = Annotated[float, Field(gt=0, le=2000)]
 class Seen(BaseModel):
     """사진에서 본 것(server/look.py). 사진은 남기지 않는다."""

@@ -72,6 +72,25 @@ def test_joining_shelves_keeps_the_later_notes(c):
     pin = c.post("/api/link", data={"shelf": a}).json()["pin"]; r = c.post("/api/join", data={"key": pin, "shelf": b}); assert r.status_code == 200, r.text
     x = next(x for x in c.get(f"/api/shelf/{a}").json() if x["card"]["id"] == d); assert x["roasted"] == "2026-12-15" and [t["at"] for t in x["tastes"]] == [2, 1] and {r["base"]: r["dose_g"] for r in x["mine"]} == {"하리오 V60|": 20, "에스프레소 머신|": 18}
 
+# 레시피마다 적는 메모
+def test_each_recipe_keeps_its_own_memo(c):
+    code = new(c, "다크우드"); b = first(c, code)["card"]["id"]; assert first(c, code)["jots"] == {}
+    assert put(c, code, "jot", bean=b, recipe="하리오 V60|", words=" 더 굵게\r\n물 92도 ").status_code == 200; put(c, code, "jot", bean=b, recipe="mine|하리오 V60|", words="내 것")
+    assert first(c, code)["jots"] == {"하리오 V60|": "더 굵게\n물 92도", "mine|하리오 V60|": "내 것"}
+    put(c, code, "jot", bean=b, recipe="하리오 V60|", words="고침"); assert first(c, code)["jots"]["하리오 V60|"] == "고침"
+    put(c, code, "jot", bean=b, recipe="하리오 V60|", words="  "); assert first(c, code)["jots"] == {"mine|하리오 V60|": "내 것"}
+def test_a_memo_has_limits(c):
+    code = new(c, "다크우드"); b = first(c, code)["card"]["id"]
+    assert put(c, code, "jot", bean=b, recipe="가", words="글" * 2001).status_code == 422 and put(c, code, "jot", bean=b, recipe="", words="글").status_code == 422 and put(c, code, "jot", bean="kr-999999", recipe="가", words="글").status_code == 404
+    assert [put(c, code, "jot", bean=b, recipe=str(i), words="글").status_code for i in range(41)] == [200] * 40 + [422] and put(c, code, "jot", bean=b, recipe="3", words="고침").status_code == 200
+def test_memos_go_with_the_bean_and_are_joined_not_lost(c):
+    a, z = new(c, "다크우드"), new(c, "다크우드", "커피리브레 배드블러드"); x = first(c, a); b = x["card"]["id"]; other = next(i["card"]["id"] for i in c.get(f"/api/shelf/{z}").json() if i["card"]["id"] != b)
+    for s, r, w in ((a, "가", "폰"), (z, "가", "PC"), (a, "나", "같은 글"), (z, "나", "같은 글"), (z, "다", "PC만")): put(c, s, "jot", bean=b, recipe=r, words=w)
+    put(c, z, "jot", bean=other, recipe="가", words="다른 원두")
+    pin = c.post("/api/link", data={"shelf": a}).json()["pin"]; assert c.post("/api/join", data={"key": pin, "shelf": z}).status_code == 200
+    got = {i["card"]["id"]: i["jots"] for i in c.get(f"/api/shelf/{a}").json()}; assert got == {b: {"가": "폰\nPC", "나": "같은 글", "다": "PC만"}, other: {"가": "다른 원두"}}
+    c.delete(f"/api/shelf/{a}/{x['item']}"); last(c.post("/api/find", data={"shelf": a, "text": "다크우드"})); assert next(i["jots"] for i in c.get(f"/api/shelf/{a}").json() if i["card"]["id"] == b) == {}
+
 # 못 찾은 원두
 def test_missing_beans_are_counted_without_who(c):
     code = c.post("/api/shelf").json()["code"]

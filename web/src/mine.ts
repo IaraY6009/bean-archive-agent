@@ -4,6 +4,8 @@ import type { Item, Recipe, Step } from "./types";
 export const key = (r: Recipe) => (r.own ? `mine|${r.base}` : `${r.tool}|${r.style ?? ""}`);
 /** 어느 추출법을 고친 것인가. 도구와 맛의 방향이 같은 추출법이 둘이면 순서로 가른다. */
 const baseKey = (r: Recipe, all: Recipe[]) => { const t = all.filter((x) => !x.own && key(x) === key(r)); return t.length > 1 ? `${key(r)}|${t.indexOf(r)}` : key(r); };
+/** 메모를 붙일 레시피의 이름. 로스터의 추출법과 그것을 고친 나만의 레시피는 메모를 따로 갖는다. */
+export const spotOf = (r: Recipe, all: Recipe[]) => (r.own ? key(r) : baseKey(r, all));
 /** 다른 도구에 맞춘 것은 바탕 이름 뒤에 '@도구'를 붙여, 같은 추출법에서 나온 것끼리 서로 덮어쓰지 않게 한다. */
 export const baseOf = (r: Recipe, all: Recipe[]) => all.find((x) => !x.own && baseKey(x, all) === r.base?.replace(/@[\w-]+$/, ""));
 export const mineOf = (r: Recipe, all: Recipe[]) => all.find((x) => x.own && x.base === baseKey(r, all));

@@ -11,9 +11,9 @@ import { videosFor } from "./videos";
 import { inside, iphone, useInstall, useUpdate, useWebBack } from "./update";
 import { called, moves, PAPERS, pending, plain, toGrind, tune } from "./tune";
 import { best as bestGrind, ground, history, next as advice, plan, signs, telling } from "./coach";
-import { dose, mineOf, mixed, modeOf, start, wrong } from "./mine";
-import { BackBar, Logs, Nav, Settings, type Tab } from "./Menu";
-import { LastTaste, Left, LeftForm, MineSheet, MyGrind, Roasted } from "./Notes";
+import { dose, mineOf, mixed, modeOf, start, wrong, spotOf } from "./mine";
+import { BackBar, Logs, Nav, Settings, WORD, type Tab } from "./Menu";
+import { LastTaste, Left, LeftForm, MineSheet, MyGrind, Roasted, Jot } from "./Notes";
 import { age, bare, canBrew, country, cups, date, day, facts, methods, polite, sale, toolName, trust } from "./format";
 import type { Brief, Item, Log, Recipe, Result, Status, StepEvent, Word } from "./types";
 
@@ -29,11 +29,11 @@ export function App() {
   const [saved, setItems] = useState<Item[]>(api.copy()), items = useMemo(() => saved.map(mixed), [saved]),   // saved: 서버와 같은 것, items: 나만의 레시피를 끼운 것
     [sel, setSel] = useState<number | null>(null), [ri, setRi] = useState(0);
   const [text, setText] = useState(""), [sug, setSug] = useState<Brief[]>([]), [steps, setSteps] = useState<StepEvent[]>([]), [busy, setBusy] = useState(false), [res, setRes] = useState<Result | null>(null);
-  const [err, setErr] = useState(""), [brew, setBrew] = useState(false), [sheet, setSheet] = useState<"link" | "gear" | "move" | "safe" | "find" | "mine" | "ios" | "left" | null>(null), [own, setOwn] = useState(gear), [made, setMade] = useState<Fitted | null>(null), [undo, setUndo] = useState<Item | null>(null), [note, setNote] = useState(""), [st, setSt] = useState<Status | null>(null), [shot, setShot] = useState(""), [fresh, setFresh] = useState<number[]>([]), [gone, setGone] = useState(false), [paired, setPaired] = useState(false), [seek, setSeek] = useState(false);
+  const [redo, setRedo] = useState<(() => void) | null>(null), [auto, setAuto] = useState(false), [err, setErr] = useState(""), [brew, setBrew] = useState(false), [sheet, setSheet] = useState<"link" | "gear" | "move" | "safe" | "find" | "mine" | "ios" | "left" | "logs" | null>(null), [own, setOwn] = useState(gear), [made, setMade] = useState<Fitted | null>(null), [undo, setUndo] = useState<Item | null>(null), [note, setNote] = useState(""), [st, setSt] = useState<Status | null>(null), [shot, setShot] = useState(""), [fresh, setFresh] = useState<number[]>([]), [gone, setGone] = useState(false), [paired, setPaired] = useState(false), [seek, setSeek] = useState(false);
   const ctl = useRef<AbortController | null>(null), cam = useRef<HTMLInputElement>(null), askedBack = useRef(false), roast = useRef<string>(undefined), side = useRef<unknown>(undefined), stop = useRef(() => {}), undoTimer = useRef(0), detail = useRef<HTMLElement>(null), asked = useRef("");
   // 지난번에 내린 원두가 맨 앞이다. 넓은 화면에서는 고르지 않아도 그 원두의 추출법을 펼쳐 둔다
   // 다 마신 원두는 맨 아래로 내린다
-  const empty = (i: Item) => cups(i.left, i.card.recipes[api.pick(i.card)]?.dose_g) === 0, last = items.reduce<Item | null>((m, i) => (i.brewed && !empty(i) && i.brewed > (m?.brewed ?? 0) ? i : m), null), rest = items.filter((i) => i !== last), shelf = [...(last ? [last] : []), ...rest.filter((i) => !empty(i)), ...rest.filter(empty)];
+  const empty = (i: Item) => cups(i.left, i.card.recipes[api.pick(i.card)]?.dose_g) === 0, last = items.reduce<Item | null>((m, i) => (i.brewed && !empty(i) && i.brewed > (m?.brewed ?? 0) ? i : m), null) ?? items.find((i) => !empty(i)), rest = items.filter((i) => i !== last), shelf = [...(last ? [last] : []), ...rest.filter((i) => !empty(i)), ...rest.filter(empty)];
   const up = useUpdate(), install = useInstall();
   const size = useSize(), open_ = items.find((i) => i.item === sel) ?? null, item = open_ ?? (size && !res && !busy ? shelf[0] ?? null : null), at = open_ ? ri : item ? api.pick(item.card) : 0, recipe = item?.card.recipes[Math.min(at, item.card.recipes.length - 1)];
 
@@ -49,7 +49,7 @@ export function App() {
   useEffect(() => { if (text.trim().length < 2 || busy || text === asked.current) {   // 방금 찾은 글자로는 추천을 다시 열지 않는다
      setSug([]); return; } const c = new AbortController(), id = setTimeout(() => api.suggest(text, c.signal).then(setSug).catch(() => {}), 160); return () => { clearTimeout(id); c.abort(); }; }, [text, busy, seek]);
 
-  useEffect(() => { if (!note) return; const id = setTimeout(() => { setNote(""); setFresh([]); }, fresh.length ? 6000 : 3000); return () => clearTimeout(id); }, [note]);
+  useEffect(() => { if (!note) return; const id = setTimeout(() => { setNote(""); setFresh([]); setRedo(null); }, fresh.length || redo ? 6000 : 3000); return () => clearTimeout(id); }, [note]);
 
   useEffect(() => { tint(); ready(); }, []);
   useEffect(() => () => URL.revokeObjectURL(shot), [shot]);
@@ -108,12 +108,15 @@ export function App() {
 
   // 원두마다 남기는 기록. 화면을 먼저 바꾸고, 보내는 일은 기기에 적어 둔 순서대로 한다
   const note_ = (id: number, v: Partial<Item>) => { turn.current++; setItems((x) => { const n = x.map((y) => (y.item === id ? { ...y, ...v } : y)); api.keep(n); return n; }); };
-  const raw = (id: number) => saved.find((y) => y.item === id)!;
+  const raw = (id: number) => live.current.find((y) => y.item === id)!;
   function setRoasted(i: Item, on: string) { note_(i.item, { roasted: on || null }); api.setRoasted(i, on).catch(() => {}); }
   function setLeft(i: Item, g: number | null) { note_(i.item, { left: g }); api.setLeft(i, g).catch(() => {}); setSheet(null); }
   function setTaste(i: Item, at: number, word: Word | "", tool: string) { note_(i.item, { tastes: [...(word ? [{ at, word, tool }] : []), ...(raw(i.item).tastes ?? []).filter((t) => t.at !== at)] }); api.setTaste(i, at, word, tool).catch(() => {}); }
   function setLog(i: Item, l: Log) { note_(i.item, { logs: [l, ...(raw(i.item).logs ?? []).filter((x) => x.at !== l.at)] }); api.setLog(i, l).catch(() => {}); }
+  function setJot(i: Item, recipe: string, words: string) { const now = live.current.find((y) => y.item === i.item); if (!now) return; const { [recipe]: _, ...rest } = now.jots ?? {}; note_(i.item, { jots: words ? { ...rest, [recipe]: words } : rest }); api.setJot(i, recipe, words).catch(() => {}); }
   function setMine(i: Item, r: Recipe, drop = false) {
+    const at_ = spotOf(r, i.card.recipes), memo = raw(i.item).jots?.[at_]; if (drop && memo) setJot(i, at_, "");
+    setRedo(drop ? () => () => { setMine(i, r); if (memo) setJot(i, at_, memo); setNote("되돌렸습니다"); } : null);   // 지운 것은 원두처럼 6초 동안 되돌릴 수 있다
     const old = raw(i.item).mine ?? [], one = { ...r, at: Date.now(), mode: modeOf(r) }, mine = drop ? old.filter((x) => x.base !== r.base) : old.some((x) => x.base === r.base) ? old.map((x) => (x.base === r.base ? one : x)) : [...old, one], card = mixed({ ...raw(i.item), mine }).card;
     note_(i.item, { mine }); api.setMine(i, mine).catch(() => {}); if (!drop) api.remember(card, one); setSel(i.item); setRi(drop ? Math.max(0, card.recipes.findIndex((x) => !x.own && mineOf(x, [...card.recipes, r]) === r)) : card.recipes.indexOf(one)); setSheet(null); setNote(drop ? "나만의 레시피를 지웠습니다" : "나만의 레시피를 저장했습니다"); requestAnimationFrame(() => document.activeElement === document.body && detail.current?.focus({ preventScroll: true }));   // 누른 단추가 사라져도 읽던 자리를 잃지 않게
   }
@@ -147,7 +150,7 @@ export function App() {
       let one: Recipe = { ...x, own: true, base: `method|${id}`, at: Date.now(), scope: "bean", shared_by: 1, evidence: "", why: r.why };
       if (own.dose && one.dose_g && one.dose_g !== own.dose && one.water_g) { const y = dose(one, own.dose, true, one); if (!wrong(y)) one = { ...y, why: `${r.why} 원두를 ${one.dose_g}g에서 ${own.dose}g으로 바꾸고 물도 같은 비율로 맞췄습니다.` }; }
       const [z, ground] = one.method === "filter" ? regrind({ ...one, own: undefined, dose_g: r.recipe.dose_g }, one, own, null, r.recipe.dose_g) : [one, null]; if (ground && !wrong(z)) one = { ...z, why: `${one.why} ${ground}.` };
-      const got = old.filter((y) => y.why), mine = [...old.filter((y) => !(got.length > 4 && y === got[0])), one], card = mixed({ ...now, mine }).card, { key, item: seen, recipe: kept } = look.current;
+      const got = old.filter((y) => y.why), out = got.length > 4 && (got.find((y) => !now.jots?.[spotOf(y, old)]) ?? got[0]), mine = [...old.filter((y) => y !== out), one], card = mixed({ ...now, mine }).card, { key, item: seen, recipe: kept } = look.current;
       note_(i.item, { mine }); api.setMine(i, mine).catch(() => {});
       if (key === was) { api.remember(card, one); setSel(i.item); setRi(card.recipes.indexOf(one)); return; }
       if (seen === i.item && kept) { setSel(i.item); setRi(Math.max(0, card.recipes.indexOf(kept))); }   // 다른 것을 보거나 내리는 중이면 보던 추출법을 그대로 둔다
@@ -187,33 +190,34 @@ export function App() {
         {gone && <div className="err" role="alert">이 기기의 원두함을 서버에서 찾을 수 없습니다.<button className="quiet" onClick={() => api.renew().then((i) => { setItems(i); setGone(false); setErr(""); }).catch((e) => setErr(e.message))}>새 원두함으로 시작</button></div>}
         {!none && <>{!!size && <h2 className="mine">내 원두함 <span>{items.length}</span></h2>}<ul className="shelf">{shelf.map((i) => { const b = i.card.bean, r = i.card.recipes[api.pick(i.card)], n = cups(i.left, r?.dose_g), few = n === 0 ? (i.left! > 0 ? "거의 다 마심" : "다 마심") : n != null && n < 4 && `${n}번 남음`, me = { name: b.name_ko, who: [b.roaster_ko, i.roasted && !empty(i) && age(i.roasted), few].filter(Boolean).join(", "), how: brief(r), fresh: fresh.includes(i.item), onClick: () => tap(i) };
             if (size || i !== last) return <li key={i.item}><Tile {...me} on={!!size && i === item} /></li>;
-            const now = canBrew(r); return (
-            <li key={i.item} className="last"><Tile {...me} who={[b.roaster_ko, i.roasted && age(i.roasted), few || `${day(i.brewed!)} 내림`].filter(Boolean).join(", ")} /><button className="main now" onClick={() => tap(i, now)} aria-label={now ? `${b.name_ko} 바로 내리기` : undefined}>{now ? "바로 내리기" : "추출법 보기"}</button></li>); })}</ul></>}
-        {!phone && <footer className="foot">{!none && <button className="ag" onClick={() => setSheet("gear")}>내 장비</button>}{!none && size !== 2 && <button className="ag" onClick={() => { settle(); setSheet("move"); }}>새 폰으로 옮기기</button>}<button className="ag" onClick={() => { settle(); setRisk(false); setSheet(none ? "find" : "safe"); }}>{none ? "원두함 되찾기" : "분실 대비"}</button>{adding}{told}
+            const now = canBrew(r), said = history(i)[0]?.word; return (
+            <li key={i.item} className="last"><Tile {...me} fresh={false} who={[b.roaster_ko, i.roasted && age(i.roasted), few || i.brewed && `${day(i.brewed)} 내림`, said && WORD[said]].filter(Boolean).join(", ")} /><button className="main now" onClick={() => tap(i, now)} aria-label={now ? `${b.name_ko} 바로 내리기` : undefined}>{now ? "바로 내리기" : "추출법 보기"}</button></li>); })}</ul></>}
+        {!phone && <footer className="foot">{!none && <><button className="ag" onClick={() => setSheet("gear")}>내 장비</button><button className="ag" onClick={() => { settle(); setSheet("logs"); }}>기록</button></>}{!none && size !== 2 && <button className="ag" onClick={() => { settle(); setSheet("move"); }}>새 폰으로 옮기기</button>}<button className="ag" onClick={() => { settle(); setRisk(false); setSheet(none ? "find" : "safe"); }}>{none ? "원두함 되찾기" : "분실 대비"}</button>{adding}{told}
         </footer>}
       </section>
       {(view === "log" || view === "set") && <section className="tabview"><header className="top"><h1>{view === "log" ? "기록" : "설정"}</h1></header>
-        {view === "log" ? <Logs items={items} onOpen={(i) => tap(i)} onBrew={(i, n) => { tap(i); setRi(n); setBrew(true); }} /> : <Settings paired={paired} go={(k) => { settle(); if (k === "safe") setRisk(false); setSheet(k); }}><div className="more">{adding}</div>{told}</Settings>}</section>}
+        {view === "log" ? <Logs items={items} onOpen={(i) => tap(i)} onBrew={(i, n) => { tap(i); setRi(n); setBrew(true); }} /> : <Settings paired={paired} gear={owned(own)} go={(k) => { settle(); if (k === "safe") setRisk(false); setSheet(k); }}><div className="more">{adding}</div>{told}</Settings>}</section>}
 
       <section className="right" ref={detail} tabIndex={-1} aria-live="polite">
         {(res || busy) && <button className="ic back" onClick={leave} aria-label={busy ? "그만 찾기" : "원두함으로"}>{busy ? <Close /> : <Back />}</button>}
         {busy && <Finding steps={steps} shot={shot} />}
         {res && res.type !== "saved" && <Answer res={res} asking={asking} onAdvise={() => adviseNew(res.query ?? "", res.type === "none" ? res.bean?.id : undefined)} onChoose={(id) => go({ chosen: id })} onPhoto={snap} onFind={(t) => { setText(t); go({ text: t }); }} />}
-        {item && recipe && !busy && <Detail key={item.item} item={item} r={recipe} ri={at} setRi={(n) => { setSel(item.item); setRi(n); }} onBack={leave} onBrew={startBrew} onRemove={() => remove(item)} own={own} onGear={() => setSheet("gear")} asking={asking} onAdvise={() => advise(item)} onRoasted={(d) => setRoasted(item, d)} onLeft={() => { setSel(item.item); setRi(at); setSheet("left"); }} fitting={fitting} onTune={(f) => fix(item, recipe, f)} mineIs={bestGrind(items, item, recipe, own)} onGrind={(n) => { const x = toGrind(start(recipe, item.card.recipes), n, own); if (!x) return setNote("이 도구로는 그 분쇄도로 맞출 수 없습니다"); setSel(item.item); setRi(at); setMade({ to: null, label: "", r: x, said: ["내 기록에서 찾은 분쇄도로 맞춥니다"], why: null }); setSheet("mine"); }} onFix={() => { setSel(item.item); setRi(at); setMade(null); setSheet("mine"); }} />}
+        {item && recipe && !busy && <Detail key={item.item} item={item} r={recipe} ri={at} setRi={(n) => { setSel(item.item); setRi(n); }} onBack={leave} onBrew={startBrew} onRemove={() => remove(item)} own={own} onGear={() => setSheet("gear")} asking={asking} auto={auto && !brew} onAuto={() => setAuto(false)} onAdvise={() => advise(item)} onRoasted={(d) => setRoasted(item, d)} onJot={(k, t) => setJot(item, k, t)} onLeft={() => { setSel(item.item); setRi(at); setSheet("left"); }} fitting={fitting} onTune={(f) => fix(item, recipe, f)} mineIs={bestGrind(items, item, recipe, own)} onGrind={(n) => { const x = toGrind(start(recipe, item.card.recipes), n, own); if (!x) return setNote("이 도구로는 그 분쇄도로 맞출 수 없습니다"); setSel(item.item); setRi(at); setMade({ to: null, label: "", r: x, said: ["내 기록에서 찾은 분쇄도로 맞춥니다"], why: null }); setSheet("mine"); }} onFix={() => { setSel(item.item); setRi(at); setMade(null); setSheet("mine"); }} />}
         {!size && (item || res || busy) && !brew && <BackBar onBack={leave}>{item && recipe && !busy && canBrew(recipe) && <button className="main big" onClick={startBrew}>{recipe.mode === "plain" && recipe.method !== "espresso" ? "시간 재기" : "추출 시작"}</button>}</BackBar>}
       </section>
       {phone && !brew && <Nav tab={tab} go={goTab} snap={snap} />}
 
-      {brew && item && recipe && <Brew item={item} recipe={recipe} stop={stop} onClose={() => setBrew(false)} onHome={() => { setBrew(false); back(); scrollTo(0, 0); }} onLog={(l) => setLog(item, l)} onDone={(l) => { const t = Date.now() / 1000; setItems((x) => { const n = order(x.map((y) => (y.item === item.item ? { ...y, brewed: t, brews: y.brews + 1, left: y.left == null ? y.left : Math.max(0, y.left - (recipe.dose_g ?? 0)) } : y))); api.keep(n); return n; }); api.brewed(item, recipe.dose_g).catch(() => {}); setLog(item, l); }} onTaste={(at_, w) => setTaste(item, at_, w, toolName(recipe, item.card.recipes))} />}
-      {sheet === "mine" && item && recipe && (() => { const now = made ? undefined : recipe.own ? recipe : mineOf(recipe, item.card.recipes); return <MineSheet item={item} said={made?.said} why={made?.why} from={made?.r ?? now ?? start(recipe, item.card.recipes)} onSave={(r) => setMine(item, r)} onDrop={now && (() => setMine(item, now, true))}>{(body) => <Sheet title="나만의 레시피" onClose={() => setSheet(null)}>{body}</Sheet>}</MineSheet>; })()}
+      {brew && item && recipe && <Brew item={item} recipe={recipe} jot={item.jots?.[spotOf(recipe, item.card.recipes)] ?? ""} onJot={(t) => setJot(item, spotOf(recipe, item.card.recipes), t)} onTune={tuner(item, recipe, own, bestGrind(items, item, recipe, own)) !== undefined ? () => { setBrew(false); setAuto(true); } : undefined} stop={stop} onClose={() => setBrew(false)} onHome={() => { setBrew(false); back(); scrollTo(0, 0); }} onLog={(l) => setLog(item, l)} onDone={(l) => { const t = Date.now() / 1000; setItems((x) => { const n = order(x.map((y) => (y.item === item.item ? { ...y, brewed: t, brews: y.brews + 1, left: y.left == null ? y.left : Math.max(0, y.left - (recipe.dose_g ?? 0)) } : y))); api.keep(n); return n; }); api.brewed(item, recipe.dose_g).catch(() => {}); setLog(item, l); }} onTaste={(at_, w) => setTaste(item, at_, w, toolName(recipe, item.card.recipes))} />}
+      {sheet === "mine" && item && recipe && (() => { const now = made ? undefined : recipe.own ? recipe : mineOf(recipe, item.card.recipes); return <MineSheet item={item} memo={!!now && !!item.jots?.[spotOf(now, item.card.recipes)]} said={made?.said} why={made?.why} from={made?.r ?? now ?? start(recipe, item.card.recipes)} onSave={(r) => setMine(item, r)} onDrop={now && (() => setMine(item, now, true))}>{(body) => <Sheet title="나만의 레시피" onClose={() => setSheet(null)}>{body}</Sheet>}</MineSheet>; })()}
       {sheet === "link" && <LinkSheet paired={paired} onClose={() => setSheet(null)} onLinked={(r) => { came(r); setNote(r?.moved ? "원두함을 옮겨 왔습니다" : "기기를 연결했습니다"); }} />}
       {sheet === "safe" && <SafeSheet onClose={() => setSheet(null)} onFound={found} />}
       {sheet === "find" && <Sheet title="원두함 되찾기" onClose={() => setSheet(null)}><Recover onDone={found} /></Sheet>}
       {sheet === "ios" && <PhoneSheet some={!none || own.tools.length > 0} onClose={() => setSheet(null)} />}
       {sheet === "left" && item && <Sheet title="남은 원두" onClose={() => setSheet(null)}><LeftForm left={item.left} set={(g) => setLeft(item, g)} /></Sheet>}
+      {sheet === "logs" && <Sheet title="기록" onClose={() => setSheet(null)}><Logs items={items} onOpen={(i) => { setSheet(null); tap(i); }} onBrew={(i, n) => { setSheet(null); tap(i); setRi(n); setBrew(true); }} /></Sheet>}
       {sheet === "move" && <MoveSheet onClose={() => setSheet(null)} />}
       {sheet === "gear" && <GearSheet wish={!!wish} own={own} set={(g) => { setGear(g); setOwn(g); }} onClose={() => { setSheet(null); if (open_) setRi(api.pick(open_.card)); }} />}
-      {note && !undo && <div className="toast note" role="status">{note}</div>}
+      {note && !undo && <div className={`toast note ${redo ? "act" : ""}`} role="status">{redo ? <span>{note}</span> : note}{redo && <button onClick={redo}>되돌리기</button>}</div>}
       {news && <Center title={up.text} yes={up.state === "ready" ? "업데이트" : "다시 하기"} onYes={up.go} onLater={up.later} wait={up.state === "doing"}>저장한 원두와 장비는 그대로 남습니다.</Center>}
       {warn && <Center title="폰이 고장 나도 되찾게 해 둘까요?" yes="정해 두기" onYes={() => { later(); setSheet("safe"); }} onLater={later}>아이디와 비밀번호만 정해 두면 새 폰에서 원두함을 되찾습니다.</Center>}
       {undo && <div className="toast" role="status"><span>‘{undo.card.bean.name_ko}’ 원두를 지웠습니다</span><button onClick={restore}>되돌리기</button></div>}
@@ -285,19 +289,30 @@ function about(b: Item["card"]["bean"], k: "origin" | "process") {
 /** 도구 단추 위의 한 줄. 내 도구에 꼭 맞는 추출법이 아닐 때만 그렇다고 말한다. */
 const WHY = ["추출 도구", "드리퍼 종류가 적혀 있지 않은 추출법입니다", "내 도구와 비슷한 도구의 추출법입니다"];
 
-function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, asking, fitting, onAdvise, onTune, onGear, onRoasted, onLeft, onFix, mineIs, onGrind }: { mineIs: ReturnType<typeof bestGrind>; onGrind: (n: number) => void; fitting: string; onTune: (f?: Fitted) => void; asking: boolean; onAdvise: () => void; item: Item; r: Recipe; ri: number; setRi: (n: number) => void; onBack: () => void; onBrew: () => void; onRemove: () => void; own: Gear; onGear: () => void; onRoasted: (d: string) => void; onLeft: () => void; onFix: () => void }) {
+/** 지난번 맛에 맞춰 조절할 수 있는가. 없으면 undefined, 내 장비에도 함께 맞출 것이 있으면 그것, 맛만 맞추면 null. 두 기록의 사이로 좁혀진 분쇄도가 있으면 그것을 앞세우므로 권하지 않는다. */
+function tuner(item: Item, r: Recipe, own: Gear, mineIs: ReturnType<typeof bestGrind>): Fitted | null | undefined {
+  const all = item.card.recipes, sour = pending(item, r), here = fits(r, all, own).find((f) => !f.to);
+  if (!sour || r.mode === "source" || !(here || moves(item, r, start(r, all)).some((id) => /^(sour|bitter|slow|fast)-/.test(id)))) return;
+  return mineIs?.how === "between" && plan(sour)?.only !== "rest" ? undefined : here ?? null;
+}
+/** 설정에 보이는 내 장비 한 줄. */
+const owned = (g: Gear) => { const t = TOOLS.filter((x) => g.tools.includes(x.id)).map((x) => x.name), n = t.length - 2; return [t.slice(0, 2).join(", ") + (n > 0 ? ` 외 ${n}개` : ""), GRINDERS.find((x) => x.id === g.grinder)?.name].filter(Boolean).join(", "); };
+
+function Detail({ auto, onAuto, onJot, item, r, ri, setRi, onBack, onBrew, onRemove, own, asking, fitting, onAdvise, onTune, onGear, onRoasted, onLeft, onFix, mineIs, onGrind }: { auto: boolean; onAuto: () => void; onJot: (recipe: string, words: string) => void; mineIs: ReturnType<typeof bestGrind>; onGrind: (n: number) => void; fitting: string; onTune: (f?: Fitted) => void; asking: boolean; onAdvise: () => void; item: Item; r: Recipe; ri: number; setRi: (n: number) => void; onBack: () => void; onBrew: () => void; onRemove: () => void; own: Gear; onGear: () => void; onRoasted: (d: string) => void; onLeft: () => void; onFix: () => void }) {
   const { bean: b, source: s, recipes } = item.card, go = canBrew(r), [all, setAll] = useState(false), from = r.source?.url ?? s.url, buy = b.country === "KR" && !(b.ended && b.seen), sum = differs(r), bloom = sum && r.steps[0].label.includes("뜸") && Math.abs(r.steps[r.steps.length - 1].to_g - r.steps[0].to_g - r.water_g!) < 0.5 ? r.steps[0].to_g : 0, esp = r.method === "espresso", drawn = !!r.evidence?.startsWith("[상세 이미지]");
   const right = best(item.card, own), why = !own.tools.length ? WHY[0] : right < 0 ? "내 도구의 추출법은 없습니다" : ri === right ? WHY[fit(r, own)] : WHY[0];
   const mine = inMine(r, own.grinder), rough = !own.grinder && usual(r), fitted = fits(r, recipes, own), here = fitted.find((f) => !f.to), sour = pending(item, r), ask = !sour && !here && (r.own || !mineOf(r, recipes)) && own.tools.length > 0 && fit(r, own) <= 1 && canBrew(r) && moves(item, r, start(r, recipes)).length > 0, films = videosFor(item.card, r);
   // 반영하지 않은 지난번이 있으면 한 번에 하나만 권한다. 두 기록의 사이로 좁혀진 분쇄도가 있을 때만 그것을 앞세운다
-  const seen = sour ?? history(item).find(telling), can = !!sour && r.mode !== "source" && (!!here || moves(item, r, start(r, recipes)).some((id) => /^(sour|bitter|slow|fast)-/.test(id))), grindy = r.mode !== "source" && mineIs && (!sour || mineIs.how === "between") ? mineIs : null, now = ground(r) ?? null;
+  const seen = sour ?? history(item).find(telling), tuned = tuner(item, r, own, mineIs), grindy = r.mode !== "source" && mineIs && (!sour || mineIs.how === "between") ? mineIs : null, now = ground(r) ?? null;
+  useEffect(() => { if (!auto) return; onAuto(); if (tuned !== undefined) onTune(tuned ?? undefined); }, [auto]);   // 다 내린 화면에서 맛에 맞춰 조절하기를 누르고 왔다
   const src = r.mode === "source", table = !src && r.steps.length > 0, plain = !src && !table, note = extra(r), few = recipes.length > 6 && !all && ri < 5, len = b.name_ko.length;
+  const spot = spotOf(r, recipes), lost = Object.entries(item.jots ?? {}).filter(([k]) => !recipes.some((x) => spotOf(x, recipes) === k));   // lost: 로스터가 추출법을 바꿔 붙일 데가 없어진 메모
   return (
     <article className={`detail ${plain ? "plain" : ""}`}>
       <div className="bar"><button className="ic" onClick={onBack} aria-label="원두함으로"><Back /></button><button className="ic remove" onClick={onRemove} aria-label="원두함에서 지우기" title="원두함에서 지우기"><Trash /></button></div>
       <header className="id"><p className="who">{b.roaster_ko}{b.country && b.country !== "KR" ? `, ${country[b.country]}` : ""}</p><h1 className={len > 16 ? "long" : len > 8 ? "mid" : ""}>{b.name_ko}</h1>{b.origin && <p>{b.origin}</p>}<div className="notes"><Roasted on={item.roasted} set={onRoasted} /><Left left={item.left} dose={r.dose_g} onOpen={onLeft} /></div></header>
       <div className="info">
-        <LastTaste t={seen} say={sour ? [advice(sour, r), ...signs(sour, true)] : []} busy={fitting === "taste" || !!sour && fitting === here?.label} onTune={can && !(grindy && plan(sour!)?.only !== "rest") ? () => onTune(here) : undefined} />
+        <LastTaste t={seen} say={sour ? [advice(sour, r), ...signs(sour, true)] : []} busy={fitting === "taste" || !!sour && fitting === here?.label} onTune={tuned !== undefined ? () => onTune(tuned ?? undefined) : undefined} />
         {recipes.length > 1 && <><div className="hd"><h2 className="ask-tool">{why}</h2><button className="quiet" onClick={onGear}>내 장비</button></div>
           <div className="tabs" role="group" aria-label="추출 도구">{recipes.map((x, i) => (few && i > 4 ? null : <button key={i} aria-pressed={i === ri} onClick={() => setRi(i)}><span>{toolName(x, recipes)}</span></button>))}{few && <button onClick={() => setAll(true)}><span>더 보기</span></button>}</div></>}
         <div className="hd"><h2>{trust(item.card, r)}</h2>{r.own && !r.why ? <button className="quiet" onClick={() => onFix()}>고치기</button> : from && <a href={from} target="_blank" rel="noreferrer noopener">원문 보기<Out /></a>}</div>
@@ -315,6 +330,8 @@ function Detail({ item, r, ri, setRi, onBack, onBrew, onRemove, own, asking, fit
         {table && <><Plan r={r} /><Pours r={r} /></>}
         {note && <p className={plain ? "txt" : "how"}>{note}</p>}
         {plain && !esp && !note && <p className="hint">나눠 붓는 방법은 적혀 있지 않습니다</p>}
+        <Jot key={spot} text={item.jots?.[spot] ?? ""} onSave={(t) => onJot(spot, t)} />
+        {lost.map(([k, t]) => <div key={k} className="jot"><b>지난 레시피의 메모</b><span>{t}</span><button className="quiet" onClick={() => onJot(k, "")}>지우기</button></div>)}
         {go && <div className="go"><button className="main big" onClick={onBrew}>{plain && !esp ? "시간 재기" : "추출 시작"}</button></div>}
         {fitted.filter((f) => f.to || !sour).map((f) => <button key={f.label} className="main big line fit" aria-disabled={!!fitting} onClick={() => onTune(f)}>{fitting === f.label ? "맞추는 중" : f.label}</button>)}
         {ask && <button className="main big line fit" aria-disabled={!!fitting} onClick={() => onTune()}>{fitting ? "맞추는 중" : "내 장비에 맞추기"}</button>}

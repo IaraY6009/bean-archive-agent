@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Item, Log, Look, Recipe, Word } from "./types";
 import { drains, ground, next as advice, paced, signs } from "./coach";
-import { AskFlow, AskTaste, LookAt } from "./Notes";
+import { AskFlow, AskTaste, Jot, LookAt } from "./Notes";
 import { VOICE } from "./api";
 import { clock, facts, polite, range, task, toolName } from "./format";
 import { gear } from "./gear";
@@ -26,7 +26,7 @@ const left = (s: number) => { const n = Math.max(0, Math.ceil(s)), m = Math.floo
 
 /** stop: 앱의 뒤로 가기도 닫기 버튼과 똑같이 동작하게 App이 부르는 자리. onHome: 다 내린 뒤 원두함으로.
  * 80cm 떨어져 읽는 화면이다. 위에서부터 할 일, 저울 눈금, 다음 차례, 계단. 다음 물이 가까우면 화면 전체가 어두워져 멀리서도 안다. */
-export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onLog, onTaste }: { item: Item; recipe: Recipe; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: (l: Log) => void; onLog: (l: Log) => void; onTaste: (at: number, w: Word | "") => void }) {
+export function Brew({ item, recipe: r, jot, onJot, onTune, stop, onClose, onHome, onDone, onLog, onTaste }: { item: Item; recipe: Recipe; jot: string; onJot: (t: string) => void; onTune?: () => void; stop: RefObject<() => void>; onClose: () => void; onHome: () => void; onDone: (l: Log) => void; onLog: (l: Log) => void; onTaste: (at: number, w: Word | "") => void }) {
   const t = useTimer(), v = useVoice(), [n, setN] = useState(0), [done, setDone] = useState(false), said = useRef(-1), told = useRef(-1), box = useRef<HTMLDivElement>(null), [ask, setAsk] = useState<"leave" | "end" | null>(null), [word, setWord] = useState<Word | "">(""), [log, setLog] = useState<Log | null>(null), [dry, setDry] = useState<Look>(), b = item.card.bean;
   const shot = r.method === "espresso", timed = r.mode === "timed", manual = r.mode === "steps", steps = r.steps, end = r.time_s?.[1] ?? null;
   const cur = timed ? Math.max(0, steps.findLastIndex((x) => x.t! <= t.s)) : n, now = steps[cur], mine = inMine(r, gear().grinder), next = steps[cur + 1], job = now && task(r, cur);
@@ -73,7 +73,8 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onLog, on
         <dl className="facts">{list.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}<u>{f.u}</u></dd></div>)}</dl>
         <AskTaste word={word} onPick={(w) => { setWord(w); onTaste(log.at, w); }} />
         {drains(r) && <><AskFlow flow={log.flow} onPick={(flow) => more({ flow })} /><LookAt label="남은 가루 찍고 조언받기" want="bed" had={bed} onSeen={(l) => more({ look: { ...(dry ?? {}), ...l } })} /></>}
-        {say.length > 0 && <section className="coach" role="status"><h2>다음에는</h2>{say.map((s) => <p key={s}>{s}</p>)}</section>}</main>
+        {say.length > 0 && <section className="coach" role="status">{say.map((s) => <p key={s}>{s}</p>)}{onTune && <button className="main line" onClick={onTune}>맛에 맞춰 조절하기</button>}</section>}
+        <Jot text={jot} onSave={onJot} /></main>
       <footer><button className="main big" autoFocus onClick={onHome}>원두함으로</button></footer></div>;
   }
 
@@ -105,6 +106,7 @@ export function Brew({ item, recipe: r, stop, onClose, onHome, onDone, onLog, on
           {r.temp_c && <li><b>{shot ? "물 온도" : "물 데우기"}</b><strong>{range(r.temp_c)}<u>°C</u></strong></li>}
           {shot ? r.yield_g && <li><b>추출량</b><strong>{range(r.yield_g)}<u>g</u></strong></li> : steps.length ? <li><b>저울 맞추기</b><strong>0<u>g</u></strong><span>원두를 담은 도구를 올리고 맞추세요</span></li> : r.water_g != null && <li><b>물</b><strong>{r.water_g}<u>g</u></strong></li>}
           {r.note && (!steps.length || r.note.includes("얼음")) && <li><span>{polite(r.note)}</span></li>}
+          {jot && <li className="my"><b>메모</b><span>{jot}</span></li>}
         </ul> : <><p className="cap">{cap}</p><div className={`num ${num[0].length > 3 ? "wide" : ""} ${shot || !now ? "clock" : ""}`}><b>{num[0]}</b><span>{num[1]}</span></div>{then && <p className="nx">{then}</p>}{small && <p className="sm">{small}</p>}</>}
       </main>
       {bars.length > 0 && <Water bars={bars} say={steps.length ? "붓는 순서: " + steps.map((x) => `${x.t == null ? "" : clock(x.t) + "에 "}${x.to_g}g까지`).join(", ") : `목표 시간 ${range(r.time_s, shot ? (s) => `${s}초` : clock)}`} />}

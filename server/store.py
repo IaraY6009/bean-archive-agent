@@ -6,7 +6,7 @@ PATH = Path(os.environ.get("BEAN_DB") or Path(__file__).resolve().parent.parent 
 TASTES = 5   # 화면에 보내는 최근 맛과 추출 기록의 수
 # 쌓이는 자료의 한도. tidy()가 밤마다 이만큼만 남긴다. 사용자가 저장한 원두, 레시피, 날짜는 지우지 않는다
 RUN_DAYS, RUNS, WANTS, TASTED, SEEN = 30, 20_000, 2_000, 30, 3   # 실행 기록(일, 줄), 못 찾은 이름, 원두마다 맛과 추출 기록, 원두마다 봉투 글
-EMPTY_DAYS, ITEMS = 90, 2_000   # 아무것도 저장하지 않은 원두함을 두는 날, 원두함 하나에 담는 원두
+EMPTY_DAYS, ITEMS, JOTS, JOT = 90, 2_000, 40, 2_000   # 아무것도 저장하지 않은 원두함을 두는 날, 원두함 하나에 담는 원두, 원두 하나에 적는 메모, 메모 하나의 글자
 FULL = int(os.environ.get("DB_MB") or 400) << 20   # DB가 이 크기를 넘으면 없어도 되는 기록을 멈춘다(무료 Neon은 512MB)
 ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # 헷갈리는 0·O·1·I는 뺐다
 
@@ -33,6 +33,7 @@ create table if not exists memo(shelf text, bean text, roasted text, mine text, 
 create table if not exists bag(shelf text, bean text, g double precision, at double precision, primary key(shelf, bean));
 create table if not exists taste(shelf text, bean text, at bigint, word text, tool text, primary key(shelf, bean, at));
 create table if not exists brew(shelf text, bean text, at bigint, data text, primary key(shelf, bean, at));
+create table if not exists jot(shelf text, bean text, recipe text, words text, primary key(shelf, bean, recipe));
 create table if not exists wanted(name text primary key, n integer, at double precision);
 create table if not exists seen(bean text, words text, at double precision, primary key(bean, words));
 create table if not exists sale(url text primary key, ended integer, opts text, at double precision, tried double precision)"""
@@ -89,14 +90,17 @@ class Store:
                 self.db.execute("delete from item where shelf=? and bean=?", (mine, a["card"]["id"]))
             self._blend(to, mine)
             if self.db.execute("select 1 from gear where shelf=?", (to,)).fetchone(): self.db.execute("delete from gear where shelf=?", (mine,))
-            for t in ("item", "run", "gear", "guard", "memo", "bag", "taste", "brew"): self.db.execute(f"update {t} set shelf=? where shelf=?", (to, mine))
+            for t in ("item", "run", "gear", "guard", "memo", "bag", "taste", "brew", "jot"): self.db.execute(f"update {t} set shelf=? where shelf=?", (to, mine))
             self.db.execute("update alias set code=? where code=?", (to, mine)); self.db.execute("insert into alias values(?,?)", (mine, to)); self.db.execute("delete from shelf where code=?", (mine,))
             self.db.execute("commit")
         except BaseException: self.db.execute("rollback"); raise
         return to
 
     def _blend(self, to, mine):
-        """두 원두함에 모두 있는 원두의 기록을 합친다. 로스팅 날짜는 나중 것, 나만의 레시피는 도구마다 나중에 고친 것, 남은 양은 나중에 적은 것을 남긴다."""
+        """두 원두함에 모두 있는 원두의 기록을 합친다. 로스팅 날짜는 나중 것, 나만의 레시피는 도구마다 나중에 고친 것, 남은 양은 나중에 적은 것을 남긴다. 같은 레시피에 다르게 적은 메모는 이어 붙인다."""
+        for a in self.db.execute("select a.bean, a.recipe, a.words, b.words bwords from jot a join jot b on a.bean=b.bean and a.recipe=b.recipe where a.shelf=? and b.shelf=?", (mine, to)).fetchall():
+            x, y = a["bwords"], a["words"]; both = x if y in x else y if x in y else f"{x}\n{y}"[:JOT]
+            self.db.execute("update jot set words=? where shelf=? and bean=? and recipe=?", (both, to, a["bean"], a["recipe"])); self.db.execute("delete from jot where shelf=? and bean=? and recipe=?", (mine, a["bean"], a["recipe"]))
         for a in self.db.execute("select a.bean, a.at, b.at bat from bag a join bag b on a.bean=b.bean where a.shelf=? and b.shelf=?", (mine, to)).fetchall(): self.db.execute("delete from bag where shelf=? and bean=?", (to if a["at"] > a["bat"] else mine, a["bean"]))
         for t in ("taste", "brew"): self.db.execute(f"delete from {t} where shelf=? and exists(select 1 from {t} b where b.shelf=? and b.bean={t}.bean and b.at={t}.at)", (mine, to))
         for a in self.db.execute("select a.bean, a.roasted, a.mine, b.roasted broasted, b.mine bmine from memo a join memo b on a.bean=b.bean where a.shelf=? and b.shelf=?", (mine, to)).fetchall():
@@ -132,7 +136,9 @@ class Store:
         for t in self.db.execute("select * from taste where shelf=? order by at desc", (code,)).fetchall(): said.setdefault(t["bean"], []).append({"at": t["at"], "word": t["word"], "tool": t["tool"]})
         logs = {}
         for t in self.db.execute("select * from brew where shelf=? order by at desc", (code,)).fetchall(): logs.setdefault(t["bean"], []).append(json.loads(t["data"]) | {"at": t["at"]})
-        for x in out: m = memo.get(x["card"]["id"]); x |= {"roasted": m and m["roasted"], "mine": json.loads(m["mine"] or "[]") if m else [], "left": bag.get(x["card"]["id"]), "tastes": said.get(x["card"]["id"], [])[:TASTES], "logs": logs.get(x["card"]["id"], [])[:TASTES]}
+        jots = {}
+        for t in self.db.execute("select * from jot where shelf=?", (code,)).fetchall(): jots.setdefault(t["bean"], {})[t["recipe"]] = t["words"]
+        for x in out: m = memo.get(x["card"]["id"]); x |= {"roasted": m and m["roasted"], "mine": json.loads(m["mine"] or "[]") if m else [], "left": bag.get(x["card"]["id"]), "tastes": said.get(x["card"]["id"], [])[:TASTES], "logs": logs.get(x["card"]["id"], [])[:TASTES], "jots": jots.get(x["card"]["id"], {})}
         return sorted(out, key=lambda x: -(x["brewed"] or x["saved"]))
 
     @alone
@@ -150,7 +156,7 @@ class Store:
         r = self.db.execute("select bean from item where id=? and shelf=?", (item, code)).fetchone()
         if r and bean and r["bean"] != bean: return False
         if r:
-            for t in ("item", "memo", "bag", "taste", "brew"): self.db.execute(f"delete from {t} where shelf=? and bean=?", (code, r["bean"]))
+            for t in ("item", "memo", "bag", "taste", "brew", "jot"): self.db.execute(f"delete from {t} where shelf=? and bean=?", (code, r["bean"]))
         return bool(r)
 
     # 원두마다 사용자가 남긴 것: 로스팅 날짜, 나만의 레시피, 내린 뒤의 맛
@@ -180,6 +186,13 @@ class Store:
     def logged(self, code, bean, at, data):
         """한 번 내린 기록: 걸린 시간, 물 빠짐, 분쇄도, 사진에서 본 것. at은 맛 기록과 같은 내린 시각이다."""
         self.db.execute("insert into brew values(?,?,?,?) on conflict(shelf, bean, at) do update set data=excluded.data", (code, bean, at, json.dumps(data, ensure_ascii=False)))
+
+    @alone
+    def jot(self, code, bean, recipe, words):
+        """레시피마다 적는 메모. recipe는 화면이 레시피를 가리키는 이름이다(web/src/mine.ts의 spotOf). 비면 지운다. 새로 적을 자리가 없으면 False."""
+        if not words: self.db.execute("delete from jot where shelf=? and bean=? and recipe=?", (code, bean, recipe)); return True
+        if self.db.execute("select count(*) n from jot where shelf=? and bean=? and recipe<>?", (code, bean, recipe)).fetchone()["n"] >= JOTS: return False
+        self.db.execute("insert into jot values(?,?,?,?) on conflict(shelf, bean, recipe) do update set words=excluded.words", (code, bean, recipe, words)); return True
 
     # 찾지 못한 원두 이름. 누가 찾았는지는 적지 않고 이름마다 횟수만 센다
     @alone

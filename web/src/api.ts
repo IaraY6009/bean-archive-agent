@@ -83,7 +83,7 @@ export const used = (c: Card) => { const t = last()[c.id]; return c.recipes.find
 export const pick = (c: Card) => { const u = used(c); return u >= 0 ? u : Math.max(0, best(c)); };
 
 /** 내리기와 지우기는 기기에 적어 두고 보낸다. 인터넷이 끊기거나 앱을 바로 꺼도 다음에 이어 보내므로 다른 기기와 어긋나지 않는다. */
-type Todo = { op: "brew" | "del" | "roasted" | "left" | "taste" | "log" | "mine"; id: number; bean: string; at: number; dose?: number; hold?: boolean; say?: Record<string, string> };   // dose: 내리는 데 쓴 원두, hold: 아직 되돌릴 수 있는 지우기, say: 서버에 보낼 내용
+type Todo = { op: "brew" | "del" | "roasted" | "left" | "taste" | "log" | "mine" | "jot"; id: number; bean: string; at: number; dose?: number; hold?: boolean; say?: Record<string, string> };   // dose: 내리는 데 쓴 원두, hold: 아직 되돌릴 수 있는 지우기, say: 서버에 보낼 내용
 const TODO = "bean.todo", todo = (): Todo[] => { try { return JSON.parse(box.getItem(TODO) ?? "[]"); } catch { return []; } }, put = (t: Todo[]) => box.setItem(TODO, JSON.stringify(t));
 const same = (a: Todo, b: Todo) => a.op === b.op && a.id === b.id && a.at === b.at && JSON.stringify(a.say) === JSON.stringify(b.say);
 const write = (op: "roasted" | "left" | "taste" | "log" | "mine", i: Item, say: Record<string, string>) => { put([...todo(), { op, id: i.item, bean: i.card.id, at: Date.now(), say }]); return flush(); };
@@ -96,6 +96,8 @@ export const setTaste = (i: Item, at: number, word: Word | "", tool: string) => 
 export const setLog = (i: Item, { at, ...data }: Log) => write("log", i, { at: String(at), data: JSON.stringify(data) });
 /** 간 원두나 다 내린 뒤의 가루 사진을 읽는다. 사진은 서버에 남지 않는다. */
 export const look = async (f: File) => { const b = new FormData(); b.set("shelf", await ensureShelf()); b.set("image", await small(f), "look.jpg"); const { kind, sharp, ...look } = await call<{ kind: "ground" | "bed" | "other"; sharp: boolean } & Look>("/api/look", { method: "POST", body: b, signal: within(40) }); return { kind, sharp, look: look as Look }; };
+/** 레시피의 메모. 적는 동안 여러 번 저장되므로, 아직 보내지 못한 같은 메모는 새 글로 바꾼다. */
+export function setJot(i: Item, recipe: string, words: string) { put([...todo().filter((t) => !(t.op === "jot" && t.bean === i.card.id && t.say?.recipe === recipe)), { op: "jot", id: i.item, bean: i.card.id, at: Date.now(), say: { recipe, words } }]); return flush(); }
 export const setMine = (i: Item, recipes: Recipe[]) => write("mine", i, { recipes: JSON.stringify(recipes) });
 /** 내 장비로 내리는 레시피를 추천받는다. 원두함에 없는 원두(name)는 추천한 레시피와 함께 담긴다. 이미 받은 것(skip)은 빼고 준다. */
 type Advice = { recipe: Recipe & { id: string }; why: string; ai: boolean; left: number; item?: number };

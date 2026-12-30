@@ -1,10 +1,10 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import * as api from "./api";
 import { flowOf, sees, type Best, type Brewed } from "./coach";
 import type { Item, Log, Look, Recipe, Word } from "./types";
 import { age, clock, cups, date, day, range, toolName } from "./format";
 import { baseOf, dose, step, total, wrong } from "./mine";
-import { Camera, Close } from "./icons";
+import { Camera, Close, Minus, Plus } from "./icons";
 
 /** 내린 뒤의 맛. 한 번 누르면 적히고, 다시 누르면 지운다. */
 const WORDS: [Word, string][] = [["good", "좋았어요"], ["sour", "시었어요"], ["bitter", "썼어요"]];
@@ -32,6 +32,17 @@ export function LookAt({ label, want, had, onSeen }: { label: string; want: "gro
 export function LastTaste({ t, say, busy, onTune }: { t?: Brewed; say: string[]; busy: boolean; onTune?: () => void }) {
   if (!t) return null; const f = flowOf(t.log), said = [WORDS.find(([w]) => w === t.word)?.[1], f && f !== "ok" && (f === "slow" ? "물이 느리게 빠졌어요" : "물이 빨리 빠졌어요")].filter(Boolean).join(", ");
   return <div className="tasted"><p><b>{day(t.at / 1000)}</b> {said}<small>{[t.tool, t.log?.s && clock(t.log.s)].filter(Boolean).join(", ")}</small></p>{say.map((s) => <p key={s} className="hint">{s}</p>)}{onTune && <button className="main line" aria-disabled={busy} onClick={onTune}>{busy ? "맞추는 중" : "맛에 맞춰 조절하기"}</button>}</div>;
+}
+
+/** 레시피의 메모. 저장 단추 없이, 손을 멈추거나 칸을 벗어나거나 앱을 닫으면 저장한다. */
+export function Jot({ text, onSave }: { text: string; onSave: (t: string) => void }) {
+  const [v, setV] = useState<string | null>(null), box = useRef<HTMLTextAreaElement>(null), now = useRef({ v, text, onSave }); now.current = { v, text, onSave };
+  const save = () => { const { v, text, onSave } = now.current; if (v != null && v.trim() !== text) onSave(v.trim()); };
+  useEffect(() => { if (v == null) return; const id = setTimeout(save, 800); return () => clearTimeout(id); }, [v]);
+  useEffect(() => { const f = () => { if (document.hidden) save(); }; document.addEventListener("visibilitychange", f); return () => { document.removeEventListener("visibilitychange", f); save(); }; }, []);
+  useLayoutEffect(() => { const b = box.current; if (b) { b.style.height = "auto"; b.style.height = `${b.scrollHeight}px`; } }, [v]);   // 적은 만큼 칸이 자란다
+  if (v == null) return text ? <button className="jot" onClick={() => setV(text)}><b>메모</b><span>{text}</span></button> : <button className="quiet jot-new" onClick={() => setV("")}>메모 적기</button>;
+  return <label className="jot"><b>메모</b><textarea ref={box} autoFocus rows={2} maxLength={Math.max(500, text.length)} value={v} placeholder="예: 다음에는 조금 더 굵게" onFocus={(e) => e.target.setSelectionRange(e.target.value.length, e.target.value.length)} onChange={(e) => setV(e.target.value)} onBlur={() => { save(); setV(null); }} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); e.currentTarget.blur(); } }} /></label>;
 }
 
 /** 내 기록에서 찾은 나에게 맞는 분쇄도. */
@@ -64,13 +75,13 @@ export function LeftForm({ left, set }: { left: number | null | undefined; set: 
 /** 숫자 한 줄. 단추로 조금씩, 또는 숫자를 눌러 바로 적는다. 범위로 적힌 값은 폭을 지킨 채 함께 옮긴다. */
 function Row({ name, unit, v, by, was, show = String, set }: { name: string; unit: string; v: number[]; by: number; was?: string; show?: (n: number) => string; set: (v: [number, number]) => void }) {
   const [typed, setTyped] = useState<string | null>(null), one = v[0] === v[1], move = (d: number) => { setTyped(null); set(v.map((x) => +(d > 0 ? Math.floor(x / by + 1e-6) * by + by : Math.ceil(x / by - 1e-6) * by - by).toFixed(1)) as [number, number]); };
-  return <div className="num-row"><span>{name}{was && <small>로스터 {was}</small>}</span><button className="ic" aria-label={`${name} 줄이기`} onClick={() => move(-1)}>−</button>
+  return <div className="num-row"><span>{name}{was && <small>로스터 {was}</small>}</span><button className="ic" aria-label={`${name} 줄이기`} onClick={() => move(-1)}><Minus /></button>
     {one && show === String ? <label><input inputMode="decimal" aria-label={name} value={typed ?? v[0]} onFocus={(e) => e.target.select()} onChange={(e) => { const s = e.target.value.replace(",", ".").replace(/[^\d.]/g, ""); setTyped(s); if (+s > 0) set([+s, +s]); }} onBlur={() => setTyped(null)} /><u>{unit}</u></label> : <output>{range(v, show)}<u>{unit}</u></output>}
-    <button className="ic" aria-label={`${name} 늘리기`} onClick={() => move(1)}>＋</button></div>;
+    <button className="ic" aria-label={`${name} 늘리기`} onClick={() => move(1)}><Plus /></button></div>;
 }
 
 /** 로스터의 추출법을 복사해 숫자만 고친다. 로스터의 것은 바뀌지 않는다. */
-export function MineSheet({ item, from, said, why, onSave, onDrop, children }: { item: Item; from: Recipe; said?: string[]; why?: string | null; onSave: (r: Recipe) => void; onDrop?: () => void; children: (body: ReactNode) => ReactNode }) {
+export function MineSheet({ item, from, said, why, memo, onSave, onDrop, children }: { memo?: boolean; item: Item; from: Recipe; said?: string[]; why?: string | null; onSave: (r: Recipe) => void; onDrop?: () => void; children: (body: ReactNode) => ReactNode }) {
   const [r, set] = useState(from), [link, setLink] = useState(true), [mark, setMark] = useState(from), base = baseOf(from, item.card.recipes), bad = wrong(r), esp = r.method === "espresso";
   // mark: 비율을 셈하는 바탕. 원두 말고 다른 것을 고치면 그때의 값이 새 바탕이 된다
   const put = (x: Recipe) => { set(x); setMark(x); }, was = (now: unknown, old: unknown, text: string | null | undefined) => (base && text && JSON.stringify(now) !== JSON.stringify(old) ? text : undefined), both = (n: number | null) => [n!, n!];
@@ -90,6 +101,6 @@ export function MineSheet({ item, from, said, why, onSave, onDrop, children }: {
     {r.steps.length > 0 && <details><summary>물 붓는 순서 고치기</summary><div className="edit">{r.steps.map((s, i) => <div key={i} className="pour"><h3>{i + 1}번째</h3>
       {s.t != null && i > 0 && <Row name="시각" unit="" by={5} v={both(s.t)} show={clock} set={([t]) => put(step(r, i, { t }))} />}<Row name="저울 눈금" unit="g" by={5} v={both(s.to_g)} set={([g]) => put(step(r, i, { to_g: g }))} /></div>)}</div></details>}
     {bad && <p className="err" role="alert">{bad}</p>}
-    <button className="main big" disabled={!!bad} onClick={() => onSave({ ...r, why: undefined, grind: r.grind?.trim() || null })}>저장</button>{onDrop && <button className="main big line" onClick={onDrop}>나만의 레시피 지우기</button>}
+    <div className="save"><button className="main big" disabled={!!bad} onClick={() => onSave({ ...r, why: undefined, grind: r.grind?.trim() || null })}>저장</button></div>{onDrop && <button className="main big line" onClick={onDrop}>{memo ? "나만의 레시피와 메모 지우기" : "나만의 레시피 지우기"}</button>}
   </>);
 }

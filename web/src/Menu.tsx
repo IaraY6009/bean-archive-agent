@@ -14,7 +14,7 @@ export function Nav({ tab, go, snap }: { tab: Tab; go: (t: Tab) => void; snap: (
 /** 상세와 결과 화면의 아래쪽 줄. 뒤로 가기와 그 화면의 할 일을 엄지가 닿는 곳에 둔다. */
 export const BackBar = ({ onBack, children }: { onBack: () => void; children?: ReactNode }) => <div className="backbar"><button className="bk" onClick={onBack}><Back />뒤로</button>{children}</div>;
 
-const WORD = { good: "좋았음", sour: "시었음", bitter: "썼음" }, FLOW = { fast: "물이 빨리 빠짐", ok: "", slow: "물이 느리게 빠짐" };
+export const WORD = { good: "좋았음", sour: "시었음", bitter: "썼음" }, FLOW = { fast: "물이 빨리 빠짐", ok: "", slow: "물이 느리게 빠짐" };
 /** 내린 기록. 원두마다 흩어져 있던 것을 날짜로 모은다. */
 export function Logs({ items, onBrew, onOpen }: { items: Item[]; onBrew: (i: Item, ri: number) => void; onOpen: (i: Item) => void }) {
   const all = items.flatMap((i) => history(i).map((h) => ({ i, h }))).sort((a, b) => b.h.at - a.h.at), day = (t: number) => { const n = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5), d = new Date(t); return n <= 0 ? "오늘" : n === 1 ? "어제" : `${d.getMonth() + 1}월 ${d.getDate()}일`; };
@@ -22,7 +22,7 @@ export function Logs({ items, onBrew, onOpen }: { items: Item[]; onBrew: (i: Ite
   return <div className="logs">{[...new Set(all.map((x) => day(x.h.at)))].map((d) => <section key={d}><h2>{d}</h2><ul>{all.filter((x) => day(x.h.at) === d).map(({ i, h }) => { const ri = i.card.recipes.findIndex((r) => toolName(r, i.card.recipes) === h.tool), ok = ri >= 0 && canBrew(i.card.recipes[ri]); return <li key={h.at}><button className="who" onClick={() => onOpen(i)}><b>{i.card.bean.name_ko}</b><span>{[h.tool, h.log?.s && clock(h.log.s)].filter(Boolean).join(", ")}</span><em>{[h.word && WORD[h.word], h.log?.flow && FLOW[h.log.flow]].filter(Boolean).join(", ")}</em></button>{ok && <button className="main line" onClick={() => onBrew(i, ri)}>다시 내리기</button>}</li>; })}</ul></section>)}</div>;
 }
 type Go = "gear" | "link" | "move" | "safe";
-export function Settings({ go, paired, children }: { go: (s: Go) => void; paired: boolean; children: ReactNode }) {
-  const rows: [Go, string, string][] = [["gear", "내 장비", "드리퍼와 그라인더"], ["link", "기기 연결", paired ? "연결됨" : "PC나 다른 폰과 함께 쓰기"], ["move", "새 폰으로 옮기기", ""], ["safe", "분실 대비", "폰이 없어도 원두함 되찾기"]];
+export function Settings({ go, paired, gear, children }: { go: (s: Go) => void; paired: boolean; gear: string; children: ReactNode }) {
+  const rows: [Go, string, string][] = [["gear", "내 장비", gear || "드리퍼와 그라인더 고르기"], ["link", "기기 연결", paired ? "연결됨" : "PC나 다른 폰과 함께 쓰기"], ["move", "새 폰으로 옮기기", "원두함과 장비를 함께 옮기기"], ["safe", "분실 대비", "폰이 없어도 원두함 되찾기"]];
   return <div className="setlist"><ul>{rows.map(([k, name, what]) => <li key={k}><button onClick={() => go(k)}><b>{name}</b>{what && <span>{what}</span>}</button></li>)}</ul>{children}</div>;
 }
