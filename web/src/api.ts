@@ -1,4 +1,4 @@
-import type { Brief, Card, Item, Log, Look, Recipe, Result, Status, StepEvent, Word } from "./types";
+import type { Brief, Card, Item, Log, Look, Recipe, Result, StepEvent, Word } from "./types";
 import { key } from "./mine";
 import { app, box, demo } from "./device";
 import { best, gear, setGear } from "./gear";
@@ -63,6 +63,8 @@ const ASKED = "bean.asked", times = () => Number(box.getItem(ASKED) ?? 0);
 export const unsafe = async (n: number) => !demo && n > 0 && times() < (n >= 5 ? 2 : 1) && !(await isLinked()) && !(await guarded());
 export const asked = (n: number) => box.setItem(ASKED, n >= 5 ? "2" : "1");
 export const guard = async (who: string, word: string) => (await call<{ who: string }>("/api/guard", { method: "POST", body: form({ shelf: await ensureShelf(), who, word }) })).who;
+/** 틀린 정보 알리기. 누가 보냈는지는 서버에 남지 않는다. */
+export const report = async (bean: string, recipe: string, kind: string, words: string) => call<{ ok: boolean }>("/api/report", { method: "POST", body: form({ shelf: await ensureShelf(), bean, recipe, kind, words }) });
 export const recover = async (who: string, word: string) => enter("/api/recover", { who, word });
 function unpack(k: Kit) {
   if (k.grinder || k.tools.length) setGear({ grinder: k.grinder, tools: k.tools, dose: k.dose, basket: k.basket, paper: k.paper });
@@ -118,7 +120,8 @@ function flush(): Promise<void> {
     catch (e) { const s = (e as { status?: number }).status; if (!s || s >= 500 || s === 429) throw e; }   // 잠깐의 문제면 남겨 두고 다음에 다시 보낸다
     put(todo().filter((x) => !same(x, now))); } })().finally(() => { sending = null; }));
 }
-export const status = () => call<Status>("/api/status");
+/** 잠든 서버를 첫 검색 전에 깨운다. */
+export const wake = () => call("/api/status");
 export const suggest = (q: string, signal: AbortSignal) => call<Brief[]>(`/api/suggest?q=${encodeURIComponent(q)}`, { signal });
 
 /** 파일을 바로 풀지 못하는 브라우저에서는 그림으로 띄워 푼다. */

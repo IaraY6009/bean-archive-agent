@@ -5,8 +5,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 from . import advise, agent, look, vision
 from .check import check
@@ -32,6 +31,12 @@ async def life(app):
 app = FastAPI(title="Bean Archive", lifespan=life)
 # 발표자료처럼 다른 곳에 넣은 화면에서도 열리게 한다. 원두함은 코드를 아는 쪽만 열 수 있어 출처를 가리지 않는다. 코드를 담은 쿠키(/api/keep)는 이 주소에서 연 화면에만 오간다
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"])
+SAFE = {h["key"]: h["value"] for h in json.loads((Path(__file__).resolve().parent.parent / "vercel.json").read_text(encoding="utf-8"))["headers"][0]["headers"]}
+
+@app.middleware("http")
+async def safe(request: Request, call_next):
+    """배포본의 화면 파일은 Vercel이 바로 내주므로 같은 값을 vercel.json에 적고, PC도 그것을 읽어 쓴다."""
+    r = await call_next(request); [r.headers.setdefault(k, v) for k, v in SAFE.items()]; return r
 
 
 def who_is(r: Request):
@@ -300,6 +305,14 @@ def recover(request: Request, shelf: str = Form(), who: str = Form(max_length=20
     if not to: store().miss(at); store().miss(f"id:{who}"); raise HTTPException(404, "아이디나 비밀번호가 맞지 않습니다.")
     return got(store().join(to, mine), mine)
 
+@app.post("/api/report")
+def report(request: Request, shelf: str = Form(), bean: str = Form(max_length=80), kind: Literal["recipe", "bean", "sale", "link", "etc"] = Form(), recipe: str = Form("", max_length=300), words: str = Form("", max_length=500)):
+    """틀린 정보 알리기. 원두와 알린 내용만 적고, 누가 보냈는지는 적지 않는다. 읽는 법은 docs/release.md에 있다."""
+    need(shelf); who = f"report:{who_is(request)}"
+    if bean not in index().by_id and bean not in names().by_id: raise HTTPException(404, "목록에 없는 원두입니다.")
+    if store().missed(who, LIFE) >= 10: raise HTTPException(429, "잠시 뒤에 다시 보내 주세요.")
+    store().miss(who); store().report(bean, recipe, kind, words.replace("\r\n", "\n").strip()); return {"ok": True}
+
 @app.post("/api/join")
 def join(request: Request, key: str = Form(), shelf: str = Form()):
     mine, who = need(shelf), who_is(request)
@@ -332,7 +345,4 @@ async def find(shelf: str = Form(), text: str = Form(""), asked_back: bool = For
 
 
 if WEB.exists():
-    app.mount("/assets", StaticFiles(directory=WEB / "assets"), name="assets")
-    @app.get("/{path:path}", include_in_schema=False)
-    def page(path: str):
-        f = (WEB / path).resolve(); return FileResponse(f if path and f.is_relative_to(WEB) and f.is_file() else WEB / "index.html")
+    app.frontend("/", directory=WEB)   # Vercel은 빌드할 때 이 폴더를 CDN에 올려, 서버가 잠들어 있어도 화면이 바로 뜬다

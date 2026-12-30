@@ -6,6 +6,7 @@ PATH = Path(os.environ.get("BEAN_DB") or Path(__file__).resolve().parent.parent 
 TASTES = 5   # 화면에 보내는 최근 맛과 추출 기록의 수
 # 쌓이는 자료의 한도. tidy()가 밤마다 이만큼만 남긴다. 사용자가 저장한 원두, 레시피, 날짜는 지우지 않는다
 RUN_DAYS, RUNS, WANTS, TASTED, SEEN = 30, 20_000, 2_000, 30, 3   # 실행 기록(일, 줄), 못 찾은 이름, 원두마다 맛과 추출 기록, 원두마다 봉투 글
+REPORTS = 1_000   # 알려 준 틀린 정보
 EMPTY_DAYS, ITEMS, JOTS, JOT = 90, 2_000, 40, 2_000   # 아무것도 저장하지 않은 원두함을 두는 날, 원두함 하나에 담는 원두, 원두 하나에 적는 메모, 메모 하나의 글자
 FULL = int(os.environ.get("DB_MB") or 400) << 20   # DB가 이 크기를 넘으면 없어도 되는 기록을 멈춘다(무료 Neon은 512MB)
 ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # 헷갈리는 0·O·1·I는 뺐다
@@ -34,6 +35,7 @@ create table if not exists bag(shelf text, bean text, g double precision, at dou
 create table if not exists taste(shelf text, bean text, at bigint, word text, tool text, primary key(shelf, bean, at));
 create table if not exists brew(shelf text, bean text, at bigint, data text, primary key(shelf, bean, at));
 create table if not exists jot(shelf text, bean text, recipe text, words text, primary key(shelf, bean, recipe));
+create table if not exists report(id {id}, bean text, recipe text, kind text, words text, at double precision);
 create table if not exists wanted(name text primary key, n integer, at double precision);
 create table if not exists seen(bean text, words text, at double precision, primary key(bean, words));
 create table if not exists sale(url text primary key, ended integer, opts text, at double precision, tried double precision)"""
@@ -228,6 +230,7 @@ class Store:
         kept = {r["bean"] for r in self.db.execute("select distinct bean from seen").fetchall()}; [cut("seen", "delete from seen where bean=?", b) for b in kept - set(beans)]
         cut("run", "delete from run where at<?", now - (3 if full else RUN_DAYS) * day); cut("run", "delete from run where at<? and id<=(select coalesce(max(id),0) from run)-?", now - day, RUNS // 10 if full else RUNS)   # 하루치는 AI 사용량을 세는 데 쓴다
         cut("wanted", "delete from wanted where n=1 and at<?", now - 180 * day); cut("wanted", "delete from wanted where name not in (select name from wanted order by n desc, at desc limit ?)", WANTS)
+        cut("report", "delete from report where at<? or id<=(select coalesce(max(id),0) from report)-?", now - 365 * day, REPORTS)
         for t in ("taste", "brew"): cut(t, f"delete from {t} where exists(select 1 from (select shelf, bean, at, row_number() over (partition by shelf, bean order by at desc) k from {t}) x where x.k>? and x.shelf={t}.shelf and x.bean={t}.bean and x.at={t}.at)", TASTED)
         cut("miss", "delete from miss where at<?", now - day); cut("pin", "delete from pin where ends<?", now - day); cut("kit", "delete from kit where pin not in (select pin from pin)")
         for r in self.db.execute("select shelf, bean, max(version) v, sum(brews) n, max(brewed) at from item group by shelf, bean having count(*)>1").fetchall():   # 예전에 새 줄로 쌓인 판. 내린 기록은 남는 줄에 모은다
@@ -298,6 +301,10 @@ class Store:
     def drop_pins(self, code): self.db.execute("delete from pin where code=?", (code,))
     @alone
     def missed(self, who, life): now = time.time(); self.db.execute("delete from miss where at<?", (now - 86400,)); return self.db.execute("select count(*) n from miss where who=? and at>=?", (who, now - life)).fetchone()["n"]
+    @alone
+    def report(self, bean, recipe, kind, words): self.db.execute("insert into report(bean, recipe, kind, words, at) values(?,?,?,?,?)", (bean, recipe, kind, words, time.time()))   # 누가 보냈는지는 적지 않는다
+    @alone
+    def reports(self): return [dict(r) for r in self.db.execute("select * from report order by at desc").fetchall()]
     @alone
     def miss(self, who): self.db.execute("insert into miss values(?,?)", (who, time.time()))
     @alone

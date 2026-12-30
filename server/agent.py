@@ -43,12 +43,13 @@ class Limit(Exception): pass
 
 
 def top(c):
-    """화면에 보여 줄 후보. 이름이 똑같은 것은 모두, 넷째부터는 첫째와 거의 같을 때만 보여 준다."""
-    if c and "sure" in c[0]: return c   # 봉투 사진은 search.bag이 이미 골랐다. more가 붙은 것은 화면이 접어 둔다
-    n = sum(bool(x.get("exact")) for x in c); return [x for i, x in enumerate(c) if x.get("exact") or x["score"] >= c[0]["score"] * (0.6 if i < 3 else 0.97)][:max(5, n and n + 3)]
+    """바로 보여 줄 후보. 이름이 똑같은 것은 모두, 넷째부터는 첫째와 거의 같을 때만 보여 준다. 나머지는 more를 붙여 '더 보기'에 둔다."""
+    if c and ("sure" in c[0] or len(c) > tools.MANY): return c   # 봉투 사진은 search.bag이 이미 골랐다. more가 붙은 것은 화면이 접어 둔다
+    n = sum(bool(x.get("exact")) for x in c); near = [x for i, x in enumerate(c) if x.get("exact") or not x.get("more") and x["score"] >= c[0]["score"] * (0.6 if i < 3 else 0.97)][:max(5, n and n + 3)]
+    return near + [x | {"more": True} for x in c if x not in near]
 
 
-def shown(c): return [x if x.get("bare") else x | {"recipe": tools.card(index().by_id[x["id"]])["recipes"][0]} for x in c]
+def shown(c): return [x if x.get("bare") or x.get("more") else x | {"recipe": tools.card(index().by_id[x["id"]])["recipes"][0]} for x in c]
 
 
 class Run:
@@ -71,7 +72,7 @@ class Run:
         if name == "search_bean":
             c = d["candidates"]; self.last = d
             if d["verdict"] != "none": self.found.append(d)   # 뒤의 검색이 빈손이어도 앞에서 찾은 후보를 잃지 않는다
-            self.say({"confirm": f"목록에서 ‘{c[0]['name_ko']}’ 원두를 찾았습니다" if c else "", "choose": f"비슷한 원두가 {len(top(c))}개 있습니다", "none": "목록에 맞는 원두가 없습니다"}[d["verdict"]], name, d["verdict"])
+            self.say({"confirm": f"목록에서 ‘{c[0]['name_ko']}’ 원두를 찾았습니다" if c else "", "choose": f"비슷한 원두가 {sum(not x.get("more") for x in top(c))}개 있습니다", "none": "목록에 맞는 원두가 없습니다"}[d["verdict"]], name, d["verdict"])
         elif name == "search_taste": self.last = d; self.found.append(d); self.say(f"판매자가 적은 맛이 맞는 원두 {len(d['candidates'])}개를 골랐습니다", name)
         elif name == "get_recipe" and d.get("found"):
             self.cards[d["card"]["id"]] = d["card"]; self.say(f"‘{d['card']['bean']['name_ko']}’ 원두의 추출법 {len(d['card']['recipes'])}개를 가져왔습니다", name)
@@ -106,7 +107,7 @@ async def llm(run: Run, ai, text: str, photo: bool) -> Decision:
         msgs.append({"role": "assistant", "content": m.content, "tool_calls": [{"id": t.id, "type": "function", "function": {"name": t.function.name, "arguments": t.function.arguments}} | {k: v for k, v in (t.model_extra or {}).items() if k == "extra_content"} for t in m.tool_calls]})   # Gemini는 도구 호출에 붙인 서명을 돌려받아야 이어서 답한다
         for i, t in enumerate(m.tool_calls):   # 한 번에 하나만 찾는다
             a = t.function.parsed_arguments; r = run.call("search_bean", query=a.query, roaster=a.roaster) if left and i == 0 else {"error": "이번에는 찾지 않았다."}
-            msgs.append({"role": "tool", "tool_call_id": t.id, "content": json.dumps(r, ensure_ascii=False)})
+            msgs.append({"role": "tool", "tool_call_id": t.id, "content": json.dumps(r | {"candidates": r["candidates"][:tools.MANY]} if "candidates" in r else r, ensure_ascii=False)})   # 넓은 말로 찾은 긴 목록은 앞부분만 보낸다
     raise ValueError("AI가 결론을 내지 않았습니다.")
 
 

@@ -104,3 +104,13 @@ export function MineSheet({ item, from, said, why, memo, onSave, onDrop, childre
     <div className="save"><button className="main big" disabled={!!bad} onClick={() => onSave({ ...r, why: undefined, grind: r.grind?.trim() || null })}>저장</button></div>{onDrop && <button className="main big line" onClick={onDrop}>{memo ? "나만의 레시피와 메모 지우기" : "나만의 레시피 지우기"}</button>}
   </>);
 }
+
+const WRONG = [["recipe", "추출법"], ["bean", "원두 설명"], ["sale", "판매 여부"], ["link", "링크"], ["etc", "그 밖에"]] as const;
+/** 틀린 정보 알리기. 무엇이 틀렸는지만 고르면 보낼 수 있고, 자세한 내용은 적고 싶을 때만 적는다. */
+export function ReportForm({ send, onSent }: { send: (kind: string, words: string) => Promise<unknown>; onSent: () => void }) {
+  const [kind, setKind] = useState(""), [words, setWords] = useState(""), [busy, setBusy] = useState(false), [err, setErr] = useState("");
+  return <form className="report" onSubmit={async (e) => { e.preventDefault(); if (!kind || busy) return; setBusy(true); setErr(""); try { await send(kind, words.trim()); onSent(); } catch (x) { setErr((x as Error).message); setBusy(false); } }}>
+    <h3 id="wrong">무엇이 다른가요?</h3><div className="tabs" role="group" aria-labelledby="wrong">{WRONG.map(([k, t]) => <button type="button" key={k} aria-pressed={k === kind} onClick={() => setKind(k)}><span>{t}</span></button>)}</div>
+    <label className="jot"><b>자세한 내용 (안 적어도 됩니다)</b><textarea rows={3} maxLength={500} value={words} onChange={(e) => setWords(e.target.value)} /></label>
+    {err && <p className="err" role="alert">{err}</p>}<div className="save"><button className="main big" disabled={!kind} aria-disabled={busy}>{busy ? "보내는 중" : "보내기"}</button></div></form>;
+}

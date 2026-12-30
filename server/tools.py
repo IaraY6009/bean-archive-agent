@@ -3,7 +3,7 @@ import re, time
 from functools import lru_cache
 from .check import check, BATCH_TOOLS
 from . import sale, taste
-from .search import DATA, SHOW, Index, like, printed, sound, squeeze, tokens
+from .search import COMMON, DATA, LANDS, SHOW, WAYS, Index, like, printed, sound, squeeze, tokens
 from .store import Store
 
 
@@ -65,11 +65,43 @@ def says(w: str, i: str) -> bool:
     return any(squeeze(w) in n or sound(w, re.sub("블렌드$", "", n)) >= 0.75 for n in own) or any(like(w, t) >= 0.75 or sound(w, t) >= 0.75 for n in x.tok[i][0] for t in n)
 
 
+CHANNELS = {"언스페셜티": "unspecialty.com", "unspecialty": "unspecialty.com", "코케홈카페": "koke.kr"}   # 여러 로스터의 원두를 파는 곳. 이름만 치면 그곳에서 추출법을 옮긴 원두를 모두 준다
+ALL = 200   # 로스터, 판매처, 산지, 품종만 말했을 때 '더 보기'까지 합친 수
+
+
+def spread(rows: list[dict], first=(), near=lambda p: 0) -> list[dict]:
+    """넓은 말로 찾은 원두를 늘어놓는다. 국내에서 살 수 있고 추출법이 있는 것을 먼저, 앞자리는 한 로스터에 하나씩 준다. near는 작을수록 물어본 말에 가깝다."""
+    rows = sorted(rows, key=lambda p: (p["id"] not in first, not p["recipes"], p["country"] != "KR", p["ended"], near(p), p["name_ko"])); front, back, seen = [], [], set()
+    for p in rows: (front if len(front) < SHOW and (p["id"] in first or p["roaster"] not in seen and not p["ended"]) else back).append(p); seen.add(p["roaster"])
+    front += back[:max(0, SHOW - len(front))]; got = {p["id"] for p in front}
+    return [{"id": p["id"], "score": 1.0, "exact": p["id"] in first, "more": n >= SHOW} for n, p in enumerate((front + [p for p in back if p["id"] not in got])[:ALL])]
+
+
+def sold_at(q: str) -> list[dict]:
+    site = CHANNELS.get(squeeze(re.sub(r"(?:원두|커피|추천)\s*", "", q))); return spread([p for p in index().items if site in " ".join([p["url"] or "", *((r.get("source") or {}).get("url") or "" for r in p["recipes"])])]) if site else []
+
+
+def part(q: str) -> set[str]:
+    """'스티머스'처럼 '스티머스 커피팩토리'의 앞부분만 말한 로스터. 그런 로스터가 하나일 때만 준다."""
+    z = squeeze(q); got = {p["roaster"] for x in (index(), names()) for p in x.items if any(n and squeeze(n.split()[0]) == z for n in (p["roaster_ko"], p["roaster"], p.get("roaster_en")))}
+    return got if len(z) >= 3 and len(got) == 1 else set()
+
+
+def broad(q: str) -> list[dict]:
+    """'게이샤', '에티오피아 내추럴'처럼 산지, 품종, 가공만 말했으면 거기에 맞는 원두를 모두 준다. 원두 이름을 가리키는 말이 하나라도 있으면 빈 목록이다."""
+    ix, nx = index(), names(); words = [t for t in tokens(q) if t not in COMMON]; plain = ix.weak | set(WAYS) | {t for k, v in LANDS.items() for t in (k, *v.split())}
+    if not words or not all(t in plain for t in words): return []
+    land = {t: k for k, v in LANDS.items() for t in v.split()}; words = [land.get(t, t) for t in words]
+    def fits(x, p): own = {land.get(t, t) for n in x.tok[p["id"]][0] for t in n} | {land.get(t, t) for t in tokens(f"{p['origin'] or ''} {p['process'] or ''}")}; return all(w in own for w in words)
+    return spread([p for x in (ix, nx) for p in x.items if fits(x, p)], {i for x in (ix, nx) for i in x.same.get(squeeze(q), [])},
+                  lambda p: (not all(w in squeeze(p["name_ko"]) for w in words), (p["origin"] or "").count(",")))   # 이름에 그 말이 있는 것, 여러 나라를 섞지 않은 것이 먼저다
+
+
 def search_bean(query: str, roaster: str = "", from_photo: bool = False) -> dict:
     """원두 이름(한국어·영어·일본어)으로 목록을 찾는다. verdict는 코드가 정한 판정이다: confirm=확정, choose=후보 중 고르기, none=없음."""
     ix, nx = index(), names(); q = CALLED[0].sub(lambda m: CALLED[1][squeeze(m[0])], query[:600]); full = f"{q} {roaster[:80]}".strip(); mine = ix.roasters_in(full); who = set() if squeeze(full) in ix.same or squeeze(full) in nx.same else mine | nx.roasters_in(full)   # 이름이 똑같은 원두가 있으면 이름 속의 '라 테라사'를 테라로사로 읽지 않는다
     of = lambda i: bean_of(i)["roaster"]; out = lambda v, c: {"verdict": v, "candidates": [brief(bean_of(h["id"])) | {"score": h["score"], "exact": h.get("exact", False), "more": h.get("more", False)} for h in c], "roasters": sorted(who)}
-    if not from_photo and (all_ := whole(full, who)): return out("choose", all_)
+    if not from_photo and (all_ := whole(full, who) or sold_at(full)): return out("choose", all_)
     a, b = (x.search(q, roaster[:80], k=MANY, photo=from_photo) for x in (ix, nx)); v = ix.decide(a, from_photo); words = [w for w in re.findall(r"\w+", q) if w not in ("커피", "원두", "coffee")]
     if who and (mine or v != "confirm"): a = [h for h in a if of(h["id"]) in who]; v = ix.decide(a, from_photo)
     if who: b = [h for h in b if of(h["id"]) in who]
@@ -80,10 +112,13 @@ def search_bean(query: str, roaster: str = "", from_photo: bool = False) -> dict
     if v == "confirm" and not (b and b[0].get("exact") and of(b[0]["id"]) != of(a[0]["id"])): return out(v, a[:SHOW])
     if w == "confirm" and said(b) >= said(a) + 0.06 and not any(h.get("exact") for h in a): return out(w, b[:SHOW])
     c = blend(a if v != "none" else [], b if w != "none" else []); best = c[0]["score"] if c else 0; odd = False
-    c = [h for h in c if h.get("exact") or h["score"] >= 0.6 * best]; near = [h for n, h in enumerate(c) if h.get("exact") or n < 3 or h["score"] >= 0.9 * best][:SHOW]
+    rest = []; c = [h for h in c if h.get("exact") or h["score"] >= 0.6 * best]; near = [h for n, h in enumerate(c) if h.get("exact") or n < 3 or h["score"] >= 0.9 * best][:SHOW]
     if who and c and (rest := [w for w in words if not any(like(w.lower(), t) >= 0.75 or w in squeeze(r) for r in who for x in (ix, nx) for t in x.called(r))]):   # 로스터 말고 물은 말. 그 말이 이름에 있는 원두만 앞에 둔다
         fit = [h for h in c if any(says(w, h["id"]) or w in (bean_of(h["id"])["origin"] or "") for w in rest)]; near = [h for h in near if h in fit] or fit[:SHOW] or near
         odd = not fit and max(h["overlap"]["name"] for h in c) < 0.2   # 로스터만 맞고 이름은 하나도 안 맞는다. 찾은 것처럼 묻지 않고, 그 로스터의 다른 원두로 아래에 보여 준다
+    if not from_photo and c and not odd:   # 로스터만, 또는 산지나 품종만 말했다. 몇 개만 보여 주지 않고 모두 볼 수 있게 한다
+        wide = (whole("", who) if len(who) == 1 and not rest else []) if who else broad(q) or whole("", part(q))
+        if len(wide) > len(near): return out("choose", wide)
     return out("choose" if c and not odd else "none", near + [h | {"more": True} for h in c if h not in near])
 
 

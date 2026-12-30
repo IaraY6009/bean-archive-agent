@@ -34,7 +34,7 @@ def test_every_recipe_is_counted_when_checked(c):
     assert "추출법 5개를 검산했습니다. 이상 없습니다" in say[0] and "1개는 숫자가 맞지 않아 원문만 보여 줍니다" in say[1] and "‘배드블러드’ 원두의 추출법 5개" in say[1]
 
 def test_candidates_carry_a_recipe(c):
-    r = last(c.post("/api/find", data={"shelf": shelf(c), "text": "파나마 게이샤"})); assert r["type"] == "choose" and all(x.get("bare") or x["recipe"]["mode"] for x in r["candidates"])
+    r = last(c.post("/api/find", data={"shelf": shelf(c), "text": "파나마 게이샤"})); assert r["type"] == "choose" and all(x.get("bare") or x["recipe"]["mode"] for x in r["candidates"] if not x["more"])
 
 def test_errors(c):
     code = c.post("/api/shelf").json()["code"]

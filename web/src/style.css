@@ -187,3 +187,4 @@ h1 { font-size: 28px; font-weight: 750; letter-spacing: -.025em; line-height: 1.
 @media not all and (min-width: 700px) and (min-height: 500px) { .toast.note.act { top: auto; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } }
 /* 나만의 레시피가 길어도 저장 단추는 늘 보인다 */
 .sheet .save { position: sticky; bottom: 0; z-index: 1; margin-top: 8px; padding: 10px 0 14px; background: var(--bg); } .sheet .save .main.big { margin-top: 0; } .sheet .save + .main.big { margin-top: -4px; }
+.report .jot b { font-weight: 600; } .report .err { margin: 12px 0 0; }
