@@ -93,7 +93,7 @@
 | 올웨이즈어거스트 | [alwaysau8ust.co.kr](https://alwaysau8ust.co.kr) | 77 |
 | 에센티아팩토리 | [essentiafactory.com](https://essentiafactory.com) | 65 |
 | 카페알트로 | [cafealtro.co.kr](https://cafealtro.co.kr) | 64 |
-| 1kg커피 | [1kgcoffee.co.kr](https://1kgcoffee.co.kr) | 55 |
+| 1킬로커피 | [1kgcoffee.co.kr](https://1kgcoffee.co.kr) | 55 |
 | 스카이랩커피 | [skylabcoffee.com](https://skylabcoffee.com) | 52 |
 | 버니빈 커피 | [bunnybean.co.kr](https://bunnybean.co.kr) | 42 |
 | 달빛커피공장 | [dalbitcoffee.kr](https://dalbitcoffee.kr) | 38 |

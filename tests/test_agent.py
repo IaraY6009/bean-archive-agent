@@ -146,7 +146,7 @@ def test_photo_of_a_bean_without_a_recipe(model):
 
 def test_name_of_a_bean_without_a_recipe():
     r, _, _ = go(text="프릳츠 올드독"); assert r["type"] == "none" and r["bean"]["name_ko"] == "올드독"
-    r, _, _ = go(chosen=nid("1kg커피", "케냐 AA TOP")); assert r["type"] == "none" and r["bean"]["origin"] == "케냐" and r["refs"]
+    r, _, _ = go(chosen=nid("1킬로커피", "케냐 AA TOP")); assert r["type"] == "none" and r["bean"]["origin"] == "케냐" and r["refs"]
 
 def test_recipe_on_the_bag_wins_for_a_bare_bean(model):
     SCRIPT[:] = [BARE | {"recipe_on_bag": {"method": "filter", "dose_g": 20, "water_g": 300}}]; r, _, _ = go(model, image=photo()); assert r["type"] == "saved" and r["card"]["bean"]["roaster_ko"] == "프릳츠" and r["card"]["bean"]["name_ko"] == "올드독"

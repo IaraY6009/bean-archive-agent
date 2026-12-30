@@ -164,7 +164,7 @@ def test_advise_keeps_what_is_known(c):
     """이름만 아는 원두를 추천받으면 로스터와 산지까지 담고, 다시 찾으면 담아 둔 것을 연다."""
     code = c.post("/api/shelf").json()["code"]; i = next(x for x in c.get("/api/suggest", params={"q": "1kg커피 케냐"}).json() if x.get("bare"))["id"]
     r = c.post("/api/advise", data={"shelf": code, "bean": i, "gear": '["v60"]'}); assert r.status_code == 200, r.text
-    b = c.get(f"/api/shelf/{code}").json()[0]["card"]; assert b["id"] == i and b["bean"]["roaster_ko"] == "1kg커피" and b["bean"]["origin"] == "케냐" and b["recipes"][0]["why"]
+    b = c.get(f"/api/shelf/{code}").json()[0]["card"]; assert b["id"] == i and b["bean"]["roaster_ko"] == "1킬로커피" and b["bean"]["origin"] == "케냐" and b["recipes"][0]["why"]
     assert '"existing": true' in c.post("/api/find", data={"shelf": code, "chosen": i}).text
 
 def test_daily_ai_limit(c, monkeypatch):

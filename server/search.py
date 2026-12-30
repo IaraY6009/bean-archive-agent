@@ -40,6 +40,7 @@ PLAIN = re.compile(r"[\x00-\x7f가-힣]*")   # 바꿀 것이 없는 글자
 def norm(s: str) -> str:
     s = re.sub(r"(?<=[A-Za-z가-힣]) ?\+(?![\w+])", " 플러스", s or "")   # 'Classic Espresso +'는 '클래식 플러스'다
     s = re.sub(r"(\d+) ?°(?= ?(?:blend|블렌드))", r"\1도", s, flags=re.I)   # '44° BLEND'는 '44도 블렌드'다
+    s = re.sub(r"(?<!\d)1kg커피", "1킬로커피", s, flags=re.I)   # 같은 로스터를 부르는 두 이름
     if PLAIN.fullmatch(s): return s.lower().replace("스윗", "스위트")
     s = "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c))
     return unicodedata.normalize("NFC", s).lower().replace("스윗", "스위트")

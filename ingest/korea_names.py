@@ -12,6 +12,7 @@ HOST = {"haneulaecoffee.com": "하늘에커피", "hytte.co.kr": "히떼 로스�
         "www.countryside.co.kr": "컨트리사이드", "inthemass.com": "인더매스", "localcoffee.co.kr": "로컬커피 로스터스", "coffeetemple.co.kr": "커피템플", "180coffee.com": "180커피로스터스", "roastery.co.kr": "커피볶는집", "dohwa-apartment.com": "도화아파트먼트", "www.achromatic.kr": "애크로매틱 커피 컴퍼니", "coffeehanyakbang.com": "커피한약방", "www.gangyeulcoffee.com": "간결 커피 로스터스"}
 EN = {"하늘에커피": "Haneulae Coffee", "히떼 로스터리": "Hytte Roastery", "앤트러사이트": "Anthracite Coffee", "크레마코스타": "Crema Costa", "테일러커피": "Tailor Coffee", "커피템플": "Coffee Temple", "커피한약방": "Coffee Hanyakbang"}
 SAME = {"컨트리사이드 커피": "컨트리사이드", "한국맥널티": "맥널티커피", "TANAT": "타낫"}
+CALL = {"1kg커피": "1킬로커피"}   # 공식 사이트가 쓰는 이름. 원두 번호는 저장한 원두와 이어지도록 앞의 이름으로 만든다
 # 원두가 아닌 것: 믹스, 분말, 캔, 잔, 도구, 묶음
 NOT = re.compile(r"(?i)\d+\s*(?:개입|ea\b|ml|매\b|개\b|카톤)|분말|분쇄|믹스(?!드)|병커피|핸드드립 커피|하드\s?(?:POD|파드)|안캅|통후추|칠링락|퍽 스크린|테이스팅 프로그램|컬렉션|콜렉션|번들|instant|원두 시리즈|브라질 시리즈|에스프레소의 과학|아이브루|스테비아|헤이즐넛향|\bPOD\b|위클리|월픽")
 BLEND = re.compile(r"(?i)블렌드|블렌딩|블랜드|blend")
@@ -72,8 +73,8 @@ def build():
     load = lambda p: json.loads(p.read_text(encoding="utf-8")) if p.exists() else []; C = load(HERE.parent / "data" / "catalog.json"); squeeze = lambda s: re.sub(r"커피로스터스|로스터스|로스터리|커피컴퍼니|커피|\s", "", s or "")
     known = {squeeze(p["roaster_ko"]): (p["roaster_ko"], p["roaster_en"] if p.get("roaster_en") else None) for p in C if p["country"] == "KR"}; have = {(squeeze(p["roaster_ko"]), K.same(n)) for p in C for n in (p["name_ko"], p["name"], *(p.get("aka") or [])) if n}; urls = {u for p in C for u in (p["url"], *p.get("also", []))}; out = {}
     for x in load(HERE / "korea_brands.json") + load(HERE / "korea_names.json") + load(HERE / "korea_shops_names.json"):
-        ro, en = known.get(squeeze(x["roaster_ko"]), (x["roaster_ko"], None)); n = x["name_ko"]; k = (squeeze(ro), K.same(n))
-        if ro in CHAIN or k in have or k in out or x["url"] and x["url"] in urls or f"{ro}|{n}" in SEEN: continue
+        ro, en = known.get(squeeze(x["roaster_ko"]), (x["roaster_ko"], None)); n = x["name_ko"]; k = (squeeze(ro), K.same(n)); ro = CALL.get(ro, ro)
+        if ro in CHAIN or (squeeze(ro), k[1]) in have or k in out or x["url"] and x["url"] in urls or f"{ro}|{n}" in SEEN: continue
         t = f"{n} {x.get('name_en') or ''}"; blend = x.get("kind") == "블렌드" or bool(BLEND.search(t)); o = x.get("origin") or (None if blend else N.origin(n, x.get("name_en") or ""))
         out[k] = dict(id="nm-" + hashlib.sha1("|".join(k).encode()).hexdigest()[:8], roaster=ro, roaster_ko=ro, roaster_en=x.get("roaster_en") or en, country="KR", name=x.get("name_en") or n, name_ko=n, name_en=x.get("name_en"), kind=x.get("kind") or ("블렌드" if blend else "싱글오리진" if o else None), origin=o, process=x.get("process") or N.process(t), notes=None, ended=x["ended"], url=x["url"], checked=x["checked"], channel="판매 페이지", recipes=[], **({"aka": x["aka"]} if x.get("aka") else {}))
     v = list(out.values()); assert len({x["id"] for x in v}) == len(v); return v

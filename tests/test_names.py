@@ -11,7 +11,7 @@ def test_names_are_clean():
     urls = {u for p in index().items for u in (p["url"], *p.get("also", []))}
     for p in names().items: assert p["id"].startswith("nm-") and not p["recipes"] and (not p["url"] or p["url"] not in urls and p["url"].startswith("http")) and not re.search(r"개입|분말|믹스(?!드)|분쇄|캡슐|드립백", p["name_ko"]), p
 
-@pytest.mark.parametrize("q,who,name", [("프릳츠 올드독", "프릳츠", "올드독"), ("앤트러사이트 공기와 꿈", "앤트러사이트", "공기와 꿈"), ("1kg커피 케냐 AA TOP", "1kg커피", "케냐 AA TOP"), ("맥널티 시그니처 블렌드", "맥널티커피", "시그니처 블렌드"), ("피코크 케냐 AA FAQ", "피코크", "케냐 에이에이 에프에이큐")])
+@pytest.mark.parametrize("q,who,name", [("프릳츠 올드독", "프릳츠", "올드독"), ("앤트러사이트 공기와 꿈", "앤트러사이트", "공기와 꿈"), ("1kg커피 케냐 AA TOP", "1킬로커피", "케냐 AA TOP"), ("1킬로커피 케냐 AA TOP", "1킬로커피", "케냐 AA TOP"), ("맥널티 시그니처 블렌드", "맥널티커피", "시그니처 블렌드"), ("피코크 케냐 AA FAQ", "피코크", "케냐 에이에이 에프에이큐")])
 def test_beans_without_recipes_are_found(q, who, name): v, c = got(q); assert v == "confirm" and c[0] == (who, name)
 
 @pytest.mark.parametrize("q", ["커피리브레 배드블러드", "나무사이로 다크우드", "배드블러드"])
